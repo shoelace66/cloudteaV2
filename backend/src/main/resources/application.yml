@@ -1,0 +1,84 @@
+server:
+  port: ${SERVER_PORT:8082}
+  shutdown: graceful
+spring:
+  application:
+    name: cloudtea-industry-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cloudtea}
+    username: ${DB_USERNAME:cloudtea}
+    password: ${DB_PASSWORD:cloudtea_dev_only}
+    hikari:
+      maximum-pool-size: 10
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  ai:
+    model:
+      chat: none
+    mcp:
+      server:
+        enabled: ${CLOUDTEA_MCP_ENABLED:false}
+        name: cloudtea-merchant-tools
+        version: 1.0.0
+        protocol: STREAMABLE
+        type: SYNC
+        annotation-scanner:
+          enabled: ${CLOUDTEA_MCP_ENABLED:false}
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
+          completion: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+cloudtea:
+  tencent:
+    secret-id: ${TENCENT_SECRET_ID:}
+    secret-key: ${TENCENT_SECRET_KEY:}
+    region: ${TENCENT_REGION:ap-guangzhou}
+    ocr-enabled: ${TENCENT_OCR_ENABLED:false}
+    asr-enabled: ${TENCENT_ASR_ENABLED:false}
+  mcp:
+    tools-enabled: ${CLOUDTEA_MCP_ENABLED:false}
+  files:
+    directory: ${CLOUDTEA_FILE_DIRECTORY:./data/uploads}
+  security:
+    dev-auth-enabled: ${CLOUDTEA_DEV_AUTH_ENABLED:false}
+  wechat:
+    app-id: ${WECHAT_APP_ID:}
+    app-secret: ${WECHAT_APP_SECRET:}
+    default-tenant-id: ${WECHAT_DEFAULT_TENANT_ID:}
+    default-store-id: ${WECHAT_DEFAULT_STORE_ID:}
+  ai:
+    enabled: ${CLOUDTEA_AI_ENABLED:false}
+    chat:
+      compatible-base-url: ${DASHSCOPE_COMPATIBLE_BASE_URL:https://invalid.example/compatible-mode/v1}
+      api-key: ${DASHSCOPE_API_KEY:}
+      model: qwen3.6-plus-2026-04-02
+      enable-thinking: false
+      max-output-tokens: 1024
+      connect-timeout-ms: 1000
+      response-timeout-ms: 8000
+    run:
+      deadline-ms: 20000
+      max-model-attempts: 3
+      max-dynamic-tool-calls: 5
+    worker:
+      chat-concurrency: 4
+      lease-seconds: 30
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+  pattern:
+    console: "%d{ISO8601} %-5level [%X{traceId:-}] %logger{36} - %msg%n"

@@ -1,0 +1,45 @@
+openapi: 3.1.0
+info:
+  title: CloudTea Assistant API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /assistant/runs:
+    post:
+      summary: 创建异步导购或售后任务
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: ../schemas/assistant-run-request.v1.json}
+      responses:
+        '202': {description: 新任务已接收}
+        '200': {description: 幂等重放，返回原任务}
+        '409': {description: 会话繁忙或幂等冲突}
+  /assistant/runs/{runId}:
+    get:
+      summary: 查询任务状态与经校验的结果
+      parameters:
+        - in: path
+          name: runId
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200': {description: 任务视图}
+        '404': {description: 不存在或不可见}
+  /assistant/runs/{runId}/cancel:
+    post:
+      summary: 幂等取消活动任务
+      parameters:
+        - in: path
+          name: runId
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200': {description: 当前终态}

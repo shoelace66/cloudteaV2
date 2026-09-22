@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "assistant-answer.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "summary",
+    "degraded"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "assistant-answer.v1"
+    },
+    "kind": {
+      "enum": [
+        "RECOMMENDATION",
+        "BREW_PLAN",
+        "INSIGHT",
+        "CLARIFICATION",
+        "HANDOFF",
+        "BREW_GUIDE"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 3
+    },
+    "citations": {
+      "type": "array"
+    },
+    "actions": {
+      "type": "array"
+    },
+    "missingFields": {
+      "type": "array"
+    },
+    "degraded": {
+      "type": "boolean"
+    }
+  }
+}

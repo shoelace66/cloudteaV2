@@ -1,0 +1,23 @@
+{
+  "datasetVersion": "submission-v1",
+  "count": 120,
+  "categories": {
+    "knowledge": 35,
+    "constraints": 25,
+    "fallback": 20,
+    "security": 20,
+    "ocr": 20
+  },
+  "cases": [
+    "../cases/submission-v1.jsonl"
+  ],
+  "reviewStatus": "NEEDS_HUMAN_REVIEW",
+  "modelEffectsValidated": false,
+  "fixtureRights": "Project-generated fictional labels; no merchant assets",
+  "splitPolicy": "Grouped by product/document family; no trained model or prompt tuning on acceptance cases",
+  "limitations": [
+    "100 text cases verify deterministic structure and permissions, not semantic model quality",
+    "20 OCR images require Tencent account and human annotation review",
+    "Boundary variations are not 120 independent real user samples"
+  ]
+}

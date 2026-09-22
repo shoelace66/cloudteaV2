@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: {context: ../backend}
+    env_file: [production.env]
+    environment:
+      CLOUDTEA_DEV_AUTH_ENABLED: "false"
+      CLOUDTEA_FILE_DIRECTORY: /app/data/uploads
+      CLOUDTEA_MCP_ENABLED: "false"
+    restart: unless-stopped
+    volumes: ["cloudtea_private_files:/app/data/uploads"]
+    expose: ["8082"]
+  merchant:
+    build: {context: ../merchant-web}
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+volumes:
+  cloudtea_private_files:

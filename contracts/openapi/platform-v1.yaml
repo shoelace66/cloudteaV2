@@ -1,0 +1,456 @@
+openapi: 3.1.0
+info:
+  title: CloudTea Platform API
+  version: 2.1.0
+  description: 顾客、店员和商家工作台共用的业务契约。除 public 与支付通知外均需要业务会话。
+servers:
+  - url: /api/v1
+tags:
+  - {name: Public}
+  - {name: Identity}
+  - {name: Catalog}
+  - {name: Knowledge}
+  - {name: Commerce}
+  - {name: Service}
+  - {name: Operations}
+paths:
+  /auth/wechat:
+    post:
+      tags: [Identity]
+      summary: 使用微信临时 code 建立哈希业务会话
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses:
+        '200': {description: 会话与过期时间}
+        '503': {$ref: '#/components/responses/NotConfigured'}
+  /staff/invitations/accept:
+    post:
+      tags: [Identity]
+      summary: 使用一次性限时口令接受店员邀请
+      security: [{businessSession: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [invitationCode]
+              properties: {invitationCode: {type: string, minLength: 24, maxLength: 80}}
+      responses:
+        '200': {description: 已加入门店，需刷新会话}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /public/stores:
+    get:
+      tags: [Public]
+      summary: 查询可用门店
+      responses: {'200': {description: 门店列表}}
+  /public/products:
+    get:
+      tags: [Public]
+      summary: 查询已发布且有可售库存的商品
+      parameters:
+        - {$ref: '#/components/parameters/TenantId'}
+        - {$ref: '#/components/parameters/StoreId'}
+        - {in: query, name: budgetMaxFen, schema: {type: integer, minimum: 0, maximum: 10000000}}
+      responses: {'200': {description: 商品、价格及可售库存}}
+  /public/scenes/{sceneId}:
+    get:
+      tags: [Public]
+      summary: 解析短场景码
+      parameters: [{in: path, name: sceneId, required: true, schema: {type: string, maxLength: 32}}]
+      responses: {'200': {description: 受控目标}, '404': {$ref: '#/components/responses/NotFound'}}
+  /merchant/catalog:
+    get:
+      tags: [Catalog]
+      summary: 查询当前门店商品台账
+      security: [{businessSession: []}]
+      responses: {'200': {description: 商品、SKU 与库存}}
+    post:
+      tags: [Catalog]
+      summary: 新建商品、SKU 与初始库存草稿
+      security: [{businessSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: 商品草稿}}
+  /merchant/catalog/{productId}/publish:
+    post:
+      tags: [Catalog]
+      summary: 审核并发布商品
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/ProductId'}]
+      responses: {'200': {description: 已发布}, '409': {$ref: '#/components/responses/Conflict'}}
+  /merchant/catalog/{productId}/batches:
+    get:
+      tags: [Catalog]
+      summary: 查询商品批次与追溯状态
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/ProductId'}]
+      responses: {'200': {description: 商品批次列表}}
+    post:
+      tags: [Catalog]
+      summary: 新建产地及有效期明确的商品批次
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/ProductId'}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: ACTIVE 批次}, '409': {$ref: '#/components/responses/Conflict'}}
+  /merchant/catalog/{productId}/batch-differences:
+    get:
+      tags: [Catalog]
+      summary: 查询批次产地冲突、过期与召回提醒
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/ProductId'}]
+      responses: {'200': {description: 确定性批次差异提醒}}
+  /merchant/catalog/skus/{skuId}/stock:
+    post:
+      tags: [Catalog]
+      summary: 按修订号调整库存并写库存流水
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/SkuId'}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'200': {description: 新库存快照}, '409': {$ref: '#/components/responses/Conflict'}}
+  /catalog/imports:
+    get:
+      tags: [Knowledge]
+      summary: 查询当前门店导入任务
+      security: [{businessSession: []}]
+      responses: {'200': {description: 导入任务}}
+    post:
+      tags: [Knowledge]
+      summary: 上传并解析商品/知识文件
+      security: [{businessSession: []}]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, title]
+              properties:
+                file: {type: string, format: binary}
+                title: {type: string, maxLength: 200}
+                productId: {type: string, format: uuid}
+                visibility: {type: string, enum: [CUSTOMER_PUBLIC, STAFF_ONLY]}
+      responses:
+        '201': {description: 提取结果与人工审核任务}
+        '413': {description: 文件超过 20MB}
+        '415': {description: 文件签名或类型不支持}
+  /merchant/knowledge:
+    get:
+      tags: [Knowledge]
+      summary: 查询知识文档与版本状态
+      security: [{businessSession: []}]
+      responses: {'200': {description: 文档台账}}
+    post:
+      tags: [Knowledge]
+      summary: 新建待审核知识正文
+      security: [{businessSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: 文档与版本}}
+  /merchant/knowledge/{documentId}/versions/{versionId}/approve:
+    post:
+      tags: [Knowledge]
+      summary: 审核版本并生成片段索引
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/DocumentId'}, {$ref: '#/components/parameters/VersionId'}]
+      responses: {'200': {description: READY 版本}}
+  /merchant/knowledge/{documentId}/versions/{versionId}/publish:
+    post:
+      tags: [Knowledge]
+      summary: 原子发布指定版本
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/DocumentId'}, {$ref: '#/components/parameters/VersionId'}]
+      responses: {'200': {description: PUBLISHED 版本}, '409': {$ref: '#/components/responses/Conflict'}}
+  /orders/quote:
+    post:
+      tags: [Commerce]
+      summary: 按实时价格和库存创建十分钟报价
+      security: [{businessSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'200': {description: 报价快照}, '409': {$ref: '#/components/responses/Conflict'}}
+  /orders:
+    get:
+      tags: [Commerce]
+      summary: 查询当前顾客订单
+      security: [{businessSession: []}]
+      responses: {'200': {description: 订单列表}}
+    post:
+      tags: [Commerce]
+      summary: 幂等创建订单并预占库存
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: 待支付订单}, '409': {$ref: '#/components/responses/Conflict'}, '503': {$ref: '#/components/responses/NotConfigured'}}
+  /orders/{orderId}/cancel:
+    post:
+      tags: [Commerce]
+      summary: 顾客取消待支付订单并释放库存
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/OrderId'}]
+      responses: {'200': {description: 已关闭}, '409': {$ref: '#/components/responses/Conflict'}}
+  /orders/{orderId}/refunds:
+    get:
+      tags: [Commerce]
+      summary: 查询当前顾客该订单退款记录
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/OrderId'}]
+      responses: {'200': {description: 退款记录}}
+    post:
+      tags: [Commerce]
+      summary: 申请全额或部分退款
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/OrderId'}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: REQUESTED 退款}, '409': {$ref: '#/components/responses/Conflict'}}
+  /payments/wechat/prepay:
+    post:
+      tags: [Commerce]
+      summary: 为当前顾客微信订单创建预支付参数
+      security: [{businessSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'200': {description: 小程序支付参数}, '503': {$ref: '#/components/responses/NotConfigured'}}
+  /payments/wechat/notify:
+    post:
+      tags: [Commerce]
+      summary: 验签、校验金额并幂等处理微信支付通知
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object}}}
+      responses: {'200': {description: 微信回调确认}, '503': {$ref: '#/components/responses/NotConfigured'}}
+  /bookings/slots:
+    get:
+      tags: [Service]
+      summary: 查询当前门店可预约时段
+      security: [{businessSession: []}]
+      responses: {'200': {description: 时段及实时余量}}
+  /bookings:
+    post:
+      tags: [Service]
+      summary: 幂等创建试饮预约
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: 已确认预约}, '409': {$ref: '#/components/responses/Conflict'}}
+  /bookings/{bookingId}/checkin:
+    post:
+      tags: [Service]
+      summary: 当前门店员工在允许时间窗核销预约
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/BookingId'}]
+      responses: {'200': {description: 已核销}, '409': {$ref: '#/components/responses/Conflict'}}
+  /tasting-events:
+    get:
+      tags: [Service]
+      summary: 查询当前门店开放的主题品鉴活动及本人报名状态
+      security: [{businessSession: []}]
+      responses: {'200': {description: 活动余位、候补和报名状态}}
+  /tasting-events/{eventId}/registrations:
+    post:
+      tags: [Service]
+      summary: 幂等报名活动，满员时按顺序进入候补
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/EventId'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: CONFIRMED 或 WAITLISTED 报名}, '409': {$ref: '#/components/responses/Conflict'}}
+  /tasting-registrations/{registrationId}/cancel:
+    post:
+      tags: [Service]
+      summary: 顾客取消报名并按候补顺序自动补位
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/RegistrationId'}]
+      responses: {'200': {description: 已取消及补位数量}, '409': {$ref: '#/components/responses/Conflict'}}
+  /me/tasting-registrations:
+    get:
+      tags: [Service]
+      summary: 查询当前顾客活动报名和候补进度
+      security: [{businessSession: []}]
+      responses: {'200': {description: 本人报名列表}}
+  /transcriptions:
+    post:
+      tags: [Service]
+      summary: 上传不超过 60 秒的短语音并返回待用户确认转写
+      security: [{businessSession: []}]
+      responses: {'200': {description: 可编辑转写}, '503': {$ref: '#/components/responses/NotConfigured'}}
+  /service-tickets:
+    post:
+      tags: [Service]
+      summary: 幂等创建应用内服务工单
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: OPEN 工单}, '404': {$ref: '#/components/responses/NotFound'}}
+  /me/cabinet:
+    get:
+      tags: [Service]
+      summary: 查询当前顾客已购茶柜
+      security: [{businessSession: []}]
+      responses: {'200': {description: 已购茶品}}
+  /me/preferences:
+    get:
+      tags: [Service]
+      summary: 查询当前顾客可纠正偏好
+      security: [{businessSession: []}]
+      responses: {'200': {description: 偏好与来源}}
+  /me/notification-consents/{templateKey}:
+    put:
+      tags: [Service]
+      summary: 保存一次微信订阅消息选择
+      security: [{businessSession: []}]
+      parameters: [{in: path, name: templateKey, required: true, schema: {type: string}}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'200': {description: 授权状态与剩余次数}}
+  /merchant/dashboard:
+    get:
+      tags: [Operations]
+      summary: 查询当前门店待办指标
+      security: [{businessSession: []}]
+      responses: {'200': {description: 指标快照}}
+  /merchant/metrics/funnel:
+    get:
+      tags: [Operations]
+      summary: 查询服务漏斗固定口径快照
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/Days'}]
+      responses: {'200': {description: 指标、窗口、过滤和限制}}
+  /merchant/metrics/sales-summary:
+    get:
+      tags: [Operations]
+      summary: 查询非演示核验销售汇总
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/Days'}]
+      responses: {'200': {description: 销售指标与限制}}
+  /merchant/metrics/stock-alerts:
+    get:
+      tags: [Operations]
+      summary: 查询低库存 SKU
+      security: [{businessSession: []}]
+      responses: {'200': {description: 库存提醒}}
+  /merchant/staff/invitations:
+    get:
+      tags: [Operations]
+      summary: 查询当前门店员工邀请
+      security: [{businessSession: []}]
+      responses: {'200': {description: 邀请列表，不返回口令明文}}
+    post:
+      tags: [Operations]
+      summary: 店主签发一次性限时员工邀请
+      security: [{businessSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'200': {description: 仅本次返回明文邀请口令}}
+  /merchant/staff/invitations/{invitationId}/revoke:
+    post:
+      tags: [Operations]
+      summary: 店主撤销尚未使用的邀请
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/InvitationId'}]
+      responses: {'200': {description: REVOKED 邀请}, '409': {$ref: '#/components/responses/Conflict'}}
+  /merchant/tasting-events:
+    get:
+      tags: [Operations]
+      summary: 查询主题品鉴活动的容量、候补与到场汇总
+      security: [{businessSession: []}]
+      responses: {'200': {description: 门店活动列表}}
+    post:
+      tags: [Operations]
+      summary: 新建需审核发布的品鉴活动草稿
+      security: [{businessSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: DRAFT 活动}}
+  /merchant/tasting-events/{eventId}/publish:
+    post:
+      tags: [Operations]
+      summary: 店主通过内容门禁后发布品鉴活动
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/EventId'}]
+      responses: {'200': {description: PUBLISHED 活动}, '409': {$ref: '#/components/responses/Conflict'}}
+  /merchant/tasting-events/{eventId}/registrations:
+    get:
+      tags: [Operations]
+      summary: 查询活动确认、候补和到场名单
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/EventId'}]
+      responses: {'200': {description: 报名名单}}
+  /merchant/campaigns:
+    get:
+      tags: [Operations]
+      summary: 查询活动草稿和状态
+      security: [{businessSession: []}]
+      responses: {'200': {description: 活动列表}}
+    post:
+      tags: [Operations]
+      summary: 新建不会自动发布的活动草稿
+      security: [{businessSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'200': {description: DRAFT 活动}}
+  /merchant/experiments:
+    get:
+      tags: [Operations]
+      summary: 查询当前门店实验
+      security: [{businessSession: []}]
+      responses: {'200': {description: 实验列表}}
+    post:
+      tags: [Operations]
+      summary: 店主创建可停止的稳定分流实验
+      security: [{businessSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: DRAFT 实验}}
+  /experiments/{experimentId}/events:
+    post:
+      tags: [Operations]
+      summary: 幂等记录预先定义的实验曝光或结果事件
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/ExperimentId'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody: {$ref: '#/components/requestBodies/JsonBody'}
+      responses: {'201': {description: 事件与稳定版本}, '409': {$ref: '#/components/responses/Conflict'}}
+  /merchant/experiments/{experimentId}/results:
+    get:
+      tags: [Operations]
+      summary: 查询各版本描述性曝光和结果统计
+      security: [{businessSession: []}]
+      parameters: [{$ref: '#/components/parameters/ExperimentId'}]
+      responses: {'200': {description: 描述性统计及限制，不声称显著性}}
+components:
+  securitySchemes:
+    businessSession:
+      type: http
+      scheme: bearer
+      description: 生产业务会话；X-Dev-Actor 仅在显式开发配置下可用
+  requestBodies:
+    JsonBody:
+      required: true
+      content: {application/json: {schema: {type: object, additionalProperties: true}}}
+  parameters:
+    TenantId: {in: query, name: tenantId, required: true, schema: {type: string, format: uuid}}
+    StoreId: {in: query, name: storeId, required: true, schema: {type: string, format: uuid}}
+    ProductId: {in: path, name: productId, required: true, schema: {type: string, format: uuid}}
+    SkuId: {in: path, name: skuId, required: true, schema: {type: string, format: uuid}}
+    DocumentId: {in: path, name: documentId, required: true, schema: {type: string, format: uuid}}
+    VersionId: {in: path, name: versionId, required: true, schema: {type: string, format: uuid}}
+    OrderId: {in: path, name: orderId, required: true, schema: {type: string, format: uuid}}
+    BookingId: {in: path, name: bookingId, required: true, schema: {type: string, format: uuid}}
+    EventId: {in: path, name: eventId, required: true, schema: {type: string, format: uuid}}
+    RegistrationId: {in: path, name: registrationId, required: true, schema: {type: string, format: uuid}}
+    InvitationId: {in: path, name: invitationId, required: true, schema: {type: string, format: uuid}}
+    ExperimentId: {in: path, name: experimentId, required: true, schema: {type: string, format: uuid}}
+    Days: {in: query, name: days, schema: {type: integer, minimum: 1, maximum: 31, default: 7}}
+    IdempotencyKey: {in: header, name: Idempotency-Key, required: true, schema: {type: string, maxLength: 100}}
+  responses:
+    Conflict:
+      description: 资源状态、修订号、幂等内容或库存冲突
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}}}
+    NotFound:
+      description: 资源不存在或不在当前主体授权范围
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}}}
+    NotConfigured:
+      description: 外部供应商账号、证书或模板尚未配置
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}}}
+  schemas:
+    Problem:
+      type: object
+      required: [error, traceId]
+      properties:
+        error:
+          type: object
+          required: [code, message, retryable]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            retryable: {type: boolean}
+        traceId: {type: string}

@@ -1,0 +1,2 @@
+const {request}=require('../../utils/request')
+Page({data:{code:'',submitting:false,result:null,error:''},input(e){this.setData({code:e.detail.value.trim(),error:''})},async accept(){if(this.data.code.length<24){this.setData({error:'请输入店主提供的完整邀请口令'});return}this.setData({submitting:true,error:''});try{const result=await request({url:'/api/v1/staff/invitations/accept',method:'POST',data:{invitationCode:this.data.code}});this.setData({result})}catch(e){this.setData({error:e.message})}finally{this.setData({submitting:false})}}})

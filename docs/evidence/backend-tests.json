@@ -1,0 +1,187 @@
+{
+  "recordedAt": "2026-09-22T06:18:17.505917+00:00",
+  "totals": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "database": "Real PostgreSQL 17 + pgvector Testcontainers",
+  "paidProviders": "SDK response stubs only; no live Tencent/model calls",
+  "suites": [
+    {
+      "name": "com.cloudtea.assistant.api.AssistantRunIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 13.048,
+      "cases": [
+        {
+          "name": "enforcesAuthenticationAndMerchantRole",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsMalformedJsonAsClientError",
+          "status": "PASS"
+        },
+        {
+          "name": "bookingIsIdempotentAndNeverExceedsCapacity",
+          "status": "PASS"
+        },
+        {
+          "name": "createsProcessesAndReplaysGuideRun",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.assistant.api.AssistantRunRequestValidationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.101,
+      "cases": [
+        {
+          "name": "rejectsEmptyInputAndUnsafeBudget",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsVersionedGuideContract",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.assistant.api.CloudGatewayTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.58,
+      "cases": [
+        {
+          "name": "rejectsOversizedAudioBeforePaidCall",
+          "status": "PASS"
+        },
+        {
+          "name": "ocrPreservesProviderTextAndReferenceWithoutAutoPublishing",
+          "status": "PASS"
+        },
+        {
+          "name": "asrUsesInlineAudioAndDoesNotInventConfidence",
+          "status": "PASS"
+        },
+        {
+          "name": "providerFailureHasStableErrorWithoutCredentialDetails",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.assistant.api.SubmissionIntegrationTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 6.508,
+      "cases": [
+        {
+          "name": "missingPaymentModeIsBadRequest",
+          "status": "PASS"
+        },
+        {
+          "name": "privateKnowledgeCannotBePublishedByCustomer",
+          "status": "PASS"
+        },
+        {
+          "name": "unknownHardConstraintRequiresHandoff",
+          "status": "PASS"
+        },
+        {
+          "name": "unreviewedKnowledgeCannotPublish",
+          "status": "PASS"
+        },
+        {
+          "name": "changedPriceRequiresNewConfirmation",
+          "status": "PASS"
+        },
+        {
+          "name": "abandonedOrderExpiresAndReleasesStock",
+          "status": "PASS"
+        },
+        {
+          "name": "fulfilledPurchaseEntersCabinetExactlyOnce",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelledQueuedRunNeverProducesRecommendation",
+          "status": "PASS"
+        },
+        {
+          "name": "withdrawnEvidenceDisappearsFromSavedAnswer",
+          "status": "PASS"
+        },
+        {
+          "name": "lastUnitConcurrentOrdersCannotOversell",
+          "status": "PASS"
+        },
+        {
+          "name": "webLoginRequiresMerchantAndExchangesOnlyOnce",
+          "status": "PASS"
+        },
+        {
+          "name": "lastBookingSeatConcurrentRequestsCannotOverbook",
+          "status": "PASS"
+        },
+        {
+          "name": "repeatedOrderKeyReplaysWithoutDoubleReservation",
+          "status": "PASS"
+        },
+        {
+          "name": "unconfiguredCloudCapabilitiesDoNotReportSuccess",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelDoesNotReleaseTwice",
+          "status": "PASS"
+        },
+        {
+          "name": "crossTenantDocumentRevisionIsNotFound",
+          "status": "PASS"
+        },
+        {
+          "name": "merchantRoutesRejectCustomer",
+          "status": "PASS"
+        },
+        {
+          "name": "oneQuoteCannotCreateTwoOrders",
+          "status": "PASS"
+        },
+        {
+          "name": "deadlineWatchdogReleasesReservation",
+          "status": "PASS"
+        },
+        {
+          "name": "missingIdempotencyHeaderIsBadRequest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.database.MigrationIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.18,
+      "cases": [
+        {
+          "name": "migratesPgvectorSchemaAndSeedsExplicitDemoTenant",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

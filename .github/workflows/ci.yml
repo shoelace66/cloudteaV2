@@ -1,0 +1,56 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.1-pg17@sha256:3e8b3adfd27b5707128f60956f62a793c3c9326ea8cfaf0eab7adccb5d700b21
+        env: {POSTGRES_DB: cloudtea, POSTGRES_USER: cloudtea, POSTGRES_PASSWORD: cloudtea_dev_only}
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U cloudtea -d cloudtea" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: 'package-lock.json'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r scripts/requirements.txt
+      - run: npm ci && npm ci --prefix merchant-web
+      - run: npx playwright install --with-deps chromium
+      - run: python scripts/check-contracts.py && npm run check
+      - run: mvn -B verify
+        working-directory: backend
+      - run: npm run build --prefix merchant-web
+      - name: Start isolated demo services
+        env:
+          DB_URL: jdbc:postgresql://127.0.0.1:5432/cloudtea
+          CLOUDTEA_DEV_AUTH_ENABLED: 'true'
+          CLOUDTEA_AI_ENABLED: 'false'
+          DEBUG: 'false'
+        run: |
+          java -jar backend/target/cloudtea-backend-2.0.0-SNAPSHOT.jar --debug=false > backend.log 2>&1 &
+          node scripts/serve-merchant.mjs > merchant.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8082/actuator/health; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: python scripts/evaluate.py
+      - name: Verify multi-client business flows and responsive UI
+        env:
+          CLOUDTEA_TEST_API: http://127.0.0.1:8082
+          CLOUDTEA_TEST_WEB: http://127.0.0.1:8080
+        run: npm run test:e2e
+      - if: always()
+        run: python scripts/test-summary.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-evidence
+          path: |
+            docs/evidence/
+            evaluations/reports/local-regression.json

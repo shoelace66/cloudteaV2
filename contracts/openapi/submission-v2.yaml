@@ -1,0 +1,49 @@
+openapi: 3.1.0
+info:
+  title: CloudTea V2 submission additions
+  version: 2.0.0
+servers: [{url: /api/v1}]
+paths:
+  /public/runtime:
+    get:
+      summary: 查询演示模式和版本
+      responses: {'200': {description: demoMode, version, loginMethod}}
+  /public/web-login:
+    post:
+      summary: 建立五分钟电脑登录请求
+      responses: {'200': {description: pollToken 与 approvalCode；不得写入日志}}
+  /public/web-login/exchange:
+    post:
+      summary: 以 pollToken 单次兑换已批准的会话
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [pollToken], properties: {pollToken: {type: string, minLength: 72, maxLength: 72}}}
+      responses: {'200': {description: WAITING 或 accessToken}, '410': {description: 已过期或已兑换}}
+  /auth/web-login/approve:
+    post:
+      summary: 商家在微信登录会话中确认本人电脑登录
+      responses: {'200': {description: APPROVED}, '403': {description: 非商家}, '409': {description: 登录码失效}}
+  /auth/me:
+    get:
+      summary: 当前身份与服务端角色
+      responses: {'200': {description: actorId, tenantId, storeId, roles, demoMode}, '401': {description: 未登录}}
+  /auth/logout:
+    post:
+      summary: 撤销当前 Bearer 会话
+      responses: {'200': {description: 会话已撤销}}
+  /bookings/slots:
+    post:
+      summary: 商家开放未来日常试饮时段
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [startsAt, endsAt, capacity]
+              properties:
+                startsAt: {type: string, format: date-time}
+                endsAt: {type: string, format: date-time}
+                capacity: {type: integer, minimum: 1, maximum: 100}
+      responses: {'201': {description: 时段 ID}, '400': {description: 时间或人数无效}, '403': {description: 非商家}}

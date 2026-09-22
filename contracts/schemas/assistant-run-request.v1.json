@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"assistant-run-request.v1","type":"object","additionalProperties":false,
+  "required":["schemaVersion","storeId","scene","clientMessageId","input"],
+  "properties":{
+    "schemaVersion":{"const":"assistant-run-request.v1"},"storeId":{"type":"string","maxLength":64},
+    "conversationId":{"type":["string","null"],"maxLength":64},"scene":{"enum":["GUIDE","BREW_SUPPORT","MERCHANT_INSIGHT"]},
+    "clientMessageId":{"type":"string","format":"uuid"},
+    "input":{"type":"object","additionalProperties":false,"required":["text","attachmentIds"],"properties":{"text":{"type":"string","maxLength":2000},"attachmentIds":{"type":"array","maxItems":3,"items":{"type":"string","maxLength":64}}},"anyOf":[{"properties":{"text":{"minLength":1}}},{"properties":{"attachmentIds":{"minItems":1}}}]},
+    "explicitDemand":{"type":["object","null"],"additionalProperties":false,"properties":{"budgetMaxFen":{"type":"integer","minimum":0,"maximum":10000000},"budgetScope":{"enum":["PER_ITEM","TOTAL"]},"purpose":{"enum":["SELF","GIFT"]},"quantity":{"type":"integer","minimum":1,"maximum":99},"preferredTeaTypes":{"type":"array","maxItems":20,"items":{"type":"string","maxLength":40}},"avoidTags":{"type":"array","maxItems":20,"uniqueItems":true,"items":{"type":"string","maxLength":40}}}},
+    "brewContext":{"type":["object","null"],"additionalProperties":false,"properties":{"productId":{"type":"string","maxLength":64},"ownedTeaId":{"type":"string","maxLength":64},"vessel":{"type":"string","maxLength":50},"waterMl":{"type":"integer","minimum":20,"maximum":5000},"teaGrams":{"type":"number","exclusiveMinimum":0,"maximum":100},"waterTempC":{"type":"integer","minimum":1,"maximum":100},"durationSeconds":{"type":"integer","minimum":1,"maximum":3600}}}
+  }
+}

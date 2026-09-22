@@ -1,0 +1,15 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),cp=require('node:child_process')
+const root=path.resolve(__dirname,'../wechat-miniprogram'),app=JSON.parse(fs.readFileSync(path.join(root,'app.json'),'utf8'))
+const known=new Set(['view','text','button','input','textarea','navigator','scroll-view','slider','switch','picker','image','block','form','label','checkbox','checkbox-group','radio','radio-group','rich-text'])
+for(const page of app.pages){
+ for(const ext of ['js','json','wxml','wxss'])assert(fs.existsSync(path.join(root,page+'.'+ext)),`${page}.${ext} missing`)
+ const js=fs.readFileSync(path.join(root,page+'.js'),'utf8'),wxml=fs.readFileSync(path.join(root,page+'.wxml'),'utf8')
+ new vm.Script(js,{filename:page+'.js'});JSON.parse(fs.readFileSync(path.join(root,page+'.json'),'utf8'))
+ assert(!/\?{3,}|\uFFFD/.test(js+wxml),`${page}: damaged text encoding`)
+ for(const [,tag]of wxml.matchAll(/<\/?([a-z][a-z0-9-]*)\b/g))assert(known.has(tag),`${page}: unsupported component ${tag}`)
+ for(const [,handler]of wxml.matchAll(/(?:bind|catch)(?:tap|input|change|submit|confirm)="([\w]+)"/g))assert(new RegExp('\\b'+handler+'\\s*\\(').test(js),`${page}: missing event handler ${handler}`)
+ for(const [,target]of wxml.matchAll(/url="(\/pages\/[^?"{]+)/g))assert(app.pages.includes(target.slice(1)),`${page}: missing target ${target}`)
+}
+const files=fs.readdirSync(root,{recursive:true}).filter(x=>x.endsWith('.js'))
+for(const file of files)new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file})
+console.log(`PASS: ${app.pages.length} pages, ${files.length} JavaScript files, WXML components/events/routes and encoding`)

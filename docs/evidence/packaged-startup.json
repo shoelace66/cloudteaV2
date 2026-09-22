@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-09-22T06:20:12.124766+00:00",
+  "backendHealth": "UP",
+  "merchantHttpStatus": 200,
+  "sameOriginApiProxy": "PASS",
+  "demoMode": true,
+  "startStopScripts": "PASS",
+  "isolatedDatabasePort": 55433,
+  "backendJarSha256": "2f79eef5bb4f40606707fa1e59a962aa8fd200bb68ff33161f47f0f13b65f86f",
+  "limitations": [
+    "Java 21 and Node 22 supplied by host; PostgreSQL 17 in Docker",
+    "Full application Docker image build not verified locally due registry DNS failure"
+  ]
+}

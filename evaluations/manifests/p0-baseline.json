@@ -1,0 +1,14 @@
+{
+  "datasetVersion": "p0-baseline-2026-09-22",
+  "cases": [
+    "../cases/guide-p0.jsonl"
+  ],
+  "model": "qwen3.6-plus-2026-04-02",
+  "promptVersion": "guide-summary-v1",
+  "retrievalVersion": "retrieval-v1",
+  "status": "SUPERSEDED",
+  "limitations": [
+    "Historical 6-case baseline; current 120-case dataset is submission-v1.json"
+  ],
+  "supersededBy": "submission-v1.json"
+}

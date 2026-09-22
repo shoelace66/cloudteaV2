@@ -1,0 +1,76 @@
+{
+  "recordedAt": "2026-09-22T06:07:42.466Z",
+  "environment": {
+    "api": "http://127.0.0.1:18082",
+    "web": "http://127.0.0.1:18080"
+  },
+  "results": [
+    {
+      "name": "Merchant desktop: all 8 navigation pages load",
+      "status": "PASS",
+      "elapsedMs": 1392
+    },
+    {
+      "name": "Merchant UI creates and publishes product and knowledge",
+      "status": "PASS",
+      "elapsedMs": 1102
+    },
+    {
+      "name": "Customer page -> staff page -> customer cabinet",
+      "status": "PASS",
+      "elapsedMs": 432
+    },
+    {
+      "name": "Customer refund -> merchant UI approval -> customer progress",
+      "status": "PASS",
+      "elapsedMs": 561
+    },
+    {
+      "name": "Customer service request -> staff response -> customer history",
+      "status": "PASS",
+      "elapsedMs": 46
+    },
+    {
+      "name": "Merchant slot -> customer booking -> staff check-in",
+      "status": "PASS",
+      "elapsedMs": 48
+    },
+    {
+      "name": "Customer guide has live citations and preference changes are reversible",
+      "status": "PASS",
+      "elapsedMs": 1200
+    },
+    {
+      "name": "Merchant settings and campaign draft-review-activate-end",
+      "status": "PASS",
+      "elapsedMs": 324
+    },
+    {
+      "name": "Merchant experiment lifecycle and staff invitation acceptance",
+      "status": "PASS",
+      "elapsedMs": 284
+    },
+    {
+      "name": "Merchant responsive UI: 1440, 1024, 768, 375, 320 px",
+      "status": "PASS",
+      "elapsedMs": 5088
+    },
+    {
+      "name": "Browser has no unhandled JS errors",
+      "status": "PASS",
+      "elapsedMs": 0
+    }
+  ],
+  "screens": [
+    "merchant-1440.png",
+    "merchant-1024.png",
+    "merchant-768.png",
+    "merchant-375.png",
+    "merchant-320.png"
+  ],
+  "apiErrors": [],
+  "limitations": [
+    "Mini-program tests execute actual page JavaScript with a simulated wx shell and real backend",
+    "Native WXML/WXSS rendering, microphone, login and sharing require WeChat device verification"
+  ]
+}

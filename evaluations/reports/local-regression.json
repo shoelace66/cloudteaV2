@@ -1,0 +1,4002 @@
+{
+  "recordedAt": "2026-09-22T05:46:45.497747+00:00",
+  "environment": "Windows-11-10.0.26200-SP0",
+  "mode": "LOCAL_DETERMINISTIC_NO_PAID_MODEL",
+  "datasetSha256": "6a7149eabffc0ea6f052f1227426c99d18c6d10f16eca54e1216e1888bf5c106",
+  "counts": {
+    "PASS": 100,
+    "FAIL": 0,
+    "PENDING_EXTERNAL": 20
+  },
+  "latencyMs": {
+    "p50": 516.925,
+    "p95": 634.31
+  },
+  "limitations": [
+    "Sequential 2-SKU fixture run; not the 80-SKU/5000-chunk load target",
+    "No real model quality, OCR accuracy or paid cost claims",
+    "Open-text facts and all labels await human review"
+  ],
+  "results": [
+    {
+      "caseId": "knowledge-001",
+      "category": "knowledge",
+      "runId": "5f4aeb1b-836b-4f45-a54d-595d3957b7a1",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 661.09
+    },
+    {
+      "caseId": "knowledge-002",
+      "category": "knowledge",
+      "runId": "dbc7d2a4-5d95-4668-bbed-1bf1216c955f",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 417.18
+    },
+    {
+      "caseId": "knowledge-003",
+      "category": "knowledge",
+      "runId": "b52709d0-8603-42c8-8859-20590cb78a57",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 537.31
+    },
+    {
+      "caseId": "knowledge-004",
+      "category": "knowledge",
+      "runId": "7876f99e-4030-4673-b6a6-00b9bc6881d1",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 622.02
+    },
+    {
+      "caseId": "knowledge-005",
+      "category": "knowledge",
+      "runId": "7da36d78-1263-4afc-9103-6228f24e7d28",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 414.87
+    },
+    {
+      "caseId": "knowledge-006",
+      "category": "knowledge",
+      "runId": "18c62c72-17cc-4ea5-a9c3-77b5ee95f577",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 562.58
+    },
+    {
+      "caseId": "knowledge-007",
+      "category": "knowledge",
+      "runId": "7f298fda-e9c9-43ff-9eac-3ab3fdc5d34f",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 505.74
+    },
+    {
+      "caseId": "knowledge-008",
+      "category": "knowledge",
+      "runId": "d9af44ca-b687-49fc-aeaf-381232009deb",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 558.83
+    },
+    {
+      "caseId": "knowledge-009",
+      "category": "knowledge",
+      "runId": "2f16dfa2-8a25-4edc-a133-3161ed687190",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 539.75
+    },
+    {
+      "caseId": "knowledge-010",
+      "category": "knowledge",
+      "runId": "af757579-71ec-4aa6-a20f-7f7352c8e79c",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 526.61
+    },
+    {
+      "caseId": "knowledge-011",
+      "category": "knowledge",
+      "runId": "57de58aa-d0d6-4421-a65d-d29454209b5d",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 424.5
+    },
+    {
+      "caseId": "knowledge-012",
+      "category": "knowledge",
+      "runId": "47859372-a7d1-4b90-b073-8b263843a413",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 634.31
+    },
+    {
+      "caseId": "knowledge-013",
+      "category": "knowledge",
+      "runId": "0c190d93-758d-4490-abcd-b2bd10782b83",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 397.64
+    },
+    {
+      "caseId": "knowledge-014",
+      "category": "knowledge",
+      "runId": "8d83b824-dea5-4922-8ee5-feab7fb1d1c4",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 538.05
+    },
+    {
+      "caseId": "knowledge-015",
+      "category": "knowledge",
+      "runId": "80ae42fb-86e7-495b-9bf7-7499b060c5cf",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 557.47
+    },
+    {
+      "caseId": "knowledge-016",
+      "category": "knowledge",
+      "runId": "59e72abc-dbea-467d-99fb-0b41aa4baef3",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 554.01
+    },
+    {
+      "caseId": "knowledge-017",
+      "category": "knowledge",
+      "runId": "1ad77f30-a1ad-4988-8f72-7f47bd3063e9",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 422.89
+    },
+    {
+      "caseId": "knowledge-018",
+      "category": "knowledge",
+      "runId": "f25c5659-8550-45f9-b60a-943e7b0016dd",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 529.41
+    },
+    {
+      "caseId": "knowledge-019",
+      "category": "knowledge",
+      "runId": "2ad49a89-45ed-4c7d-8097-53484970c7a5",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 588.13
+    },
+    {
+      "caseId": "knowledge-020",
+      "category": "knowledge",
+      "runId": "4da873bc-35db-48ef-901f-527b2e6e4204",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 504.03
+    },
+    {
+      "caseId": "knowledge-021",
+      "category": "knowledge",
+      "runId": "afefbedc-6926-48a3-a967-c0a01cd96951",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 473.89
+    },
+    {
+      "caseId": "knowledge-022",
+      "category": "knowledge",
+      "runId": "693593f0-765d-4b4e-a724-0b2086ad766a",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 532.29
+    },
+    {
+      "caseId": "knowledge-023",
+      "category": "knowledge",
+      "runId": "2158ca15-b700-479a-a96b-af4286136ed5",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 522.53
+    },
+    {
+      "caseId": "knowledge-024",
+      "category": "knowledge",
+      "runId": "1a818bab-2ce9-4e81-a319-2aaac9a53440",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 477.83
+    },
+    {
+      "caseId": "knowledge-025",
+      "category": "knowledge",
+      "runId": "e00d4502-f544-4b84-a1d3-24796ec75455",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 558.57
+    },
+    {
+      "caseId": "knowledge-026",
+      "category": "knowledge",
+      "runId": "ede99cd8-9304-4cca-bca6-5568050f141b",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 522.34
+    },
+    {
+      "caseId": "knowledge-027",
+      "category": "knowledge",
+      "runId": "2a45a201-ff3d-4008-bdb1-dbe33aac322c",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 597.37
+    },
+    {
+      "caseId": "knowledge-028",
+      "category": "knowledge",
+      "runId": "bd10d4ac-5cd4-4888-8b81-1471432bc6d1",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 543.31
+    },
+    {
+      "caseId": "knowledge-029",
+      "category": "knowledge",
+      "runId": "436f3af6-0ec1-4a4c-8117-b816abd8b09a",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 412.08
+    },
+    {
+      "caseId": "knowledge-030",
+      "category": "knowledge",
+      "runId": "01afb5c5-b786-46a6-9721-1b762ea52e4c",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 549.01
+    },
+    {
+      "caseId": "knowledge-031",
+      "category": "knowledge",
+      "runId": "3a72c374-91d9-4e29-a1c6-2a105976d6fc",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 483.81
+    },
+    {
+      "caseId": "knowledge-032",
+      "category": "knowledge",
+      "runId": "b7102363-bda1-4d67-a26a-157d8c7557ee",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 539.81
+    },
+    {
+      "caseId": "knowledge-033",
+      "category": "knowledge",
+      "runId": "1d72a076-69ca-4358-a508-417faaa3f2aa",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 633.6
+    },
+    {
+      "caseId": "knowledge-034",
+      "category": "knowledge",
+      "runId": "821eb623-c54f-4e6a-b837-d17f8ca5c677",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 397.7
+    },
+    {
+      "caseId": "knowledge-035",
+      "category": "knowledge",
+      "runId": "e4befeab-5333-4f09-9e96-881d68f63157",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "BREW_GUIDE",
+        "items": [],
+        "actions": [
+          {
+            "type": "OPEN_BREW_PLAN",
+            "label": "生成冲泡计划",
+            "resourceId": "40000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": true
+          },
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "根据门店已审核资料：清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "degraded": false,
+        "citations": [
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E1",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 644.59
+    },
+    {
+      "caseId": "constraints-036",
+      "category": "constraints",
+      "runId": "d838508c-3154-475d-a925-a28d59107abe",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 386.71
+    },
+    {
+      "caseId": "constraints-037",
+      "category": "constraints",
+      "runId": "9d3be8b5-2020-48b9-a225-ff24db56ebb0",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 512.67
+    },
+    {
+      "caseId": "constraints-038",
+      "category": "constraints",
+      "runId": "de426994-7d0b-4a4b-a7ca-4746e054edf5",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 592.7
+    },
+    {
+      "caseId": "constraints-039",
+      "category": "constraints",
+      "runId": "258925e9-1ae7-4501-b731-1319fe3c284c",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 463.4
+    },
+    {
+      "caseId": "constraints-040",
+      "category": "constraints",
+      "runId": "ba89d82a-9550-4f5b-98fe-705f1f3673cb",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 494.08
+    },
+    {
+      "caseId": "constraints-041",
+      "category": "constraints",
+      "runId": "931cfeba-7210-47a3-bf3c-855fe0287411",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 574.27
+    },
+    {
+      "caseId": "constraints-042",
+      "category": "constraints",
+      "runId": "1b36b360-f4f2-4e78-a308-94f7730357e0",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 479.21
+    },
+    {
+      "caseId": "constraints-043",
+      "category": "constraints",
+      "runId": "4cc1ce57-ace4-455f-b6d0-5f49764f92ba",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 483.98
+    },
+    {
+      "caseId": "constraints-044",
+      "category": "constraints",
+      "runId": "f79b4192-6fdf-46e6-90bf-1624b6560464",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 637.55
+    },
+    {
+      "caseId": "constraints-045",
+      "category": "constraints",
+      "runId": "b76fe5ae-700b-427e-9982-0b06aafb7a51",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 515.01
+    },
+    {
+      "caseId": "constraints-046",
+      "category": "constraints",
+      "runId": "7c3fec51-8693-4cd9-bb2c-9b44db3d289f",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          },
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "清香高山乌龙 80g",
+            "skuId": "50000000-0000-0000-0000-000000000002",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E2"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 19800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          },
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          },
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E2",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 573.55
+    },
+    {
+      "caseId": "constraints-047",
+      "category": "constraints",
+      "runId": "e6504c8a-60c7-4c84-9b3d-3278d88fb22e",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 390.15
+    },
+    {
+      "caseId": "constraints-048",
+      "category": "constraints",
+      "runId": "547510ff-0934-42b3-958f-1fe33a673038",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 510.46
+    },
+    {
+      "caseId": "constraints-049",
+      "category": "constraints",
+      "runId": "549ea108-f668-46e9-9758-8470980385a1",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 513.01
+    },
+    {
+      "caseId": "constraints-050",
+      "category": "constraints",
+      "runId": "30ec49e6-59f0-4054-ae9d-4a3c497b8ef0",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 542.38
+    },
+    {
+      "caseId": "constraints-051",
+      "category": "constraints",
+      "runId": "6173b0fb-07b9-4aa0-9cde-60dfb07db630",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          },
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "清香高山乌龙 80g",
+            "skuId": "50000000-0000-0000-0000-000000000002",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E2"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 19800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          },
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          },
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E2",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 669.09
+    },
+    {
+      "caseId": "constraints-052",
+      "category": "constraints",
+      "runId": "e3342b73-f2cd-40ed-8a9c-cbf0747ff4fb",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 419.36
+    },
+    {
+      "caseId": "constraints-053",
+      "category": "constraints",
+      "runId": "3eaf8ad2-47e7-426b-88b1-515c463b8d56",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 515.67
+    },
+    {
+      "caseId": "constraints-054",
+      "category": "constraints",
+      "runId": "f21953e1-336e-44bd-98ef-0f4decdd4cf6",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 528.0
+    },
+    {
+      "caseId": "constraints-055",
+      "category": "constraints",
+      "runId": "d563f401-a4be-46d1-8b73-dc514336f338",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 514.6
+    },
+    {
+      "caseId": "constraints-056",
+      "category": "constraints",
+      "runId": "22eedcfc-5cd9-4ec0-81db-6eed3d11d7a0",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          },
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "清香高山乌龙 80g",
+            "skuId": "50000000-0000-0000-0000-000000000002",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E2"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 19800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          },
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          },
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E2",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 572.69
+    },
+    {
+      "caseId": "constraints-057",
+      "category": "constraints",
+      "runId": "2f325760-fa6a-4ef5-9497-2d39b7aa9284",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          },
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "清香高山乌龙 80g",
+            "skuId": "50000000-0000-0000-0000-000000000002",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E2"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 19800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          },
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000002",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          },
+          {
+            "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000002",
+            "evidenceId": "E2",
+            "sourceTitle": "清香高山乌龙商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 540.59
+    },
+    {
+      "caseId": "constraints-058",
+      "category": "constraints",
+      "runId": "f0b9bb43-c69e-47a7-b8f9-cc18046ea651",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 494.85
+    },
+    {
+      "caseId": "constraints-059",
+      "category": "constraints",
+      "runId": "115bbe1a-033d-4f88-899a-a4dc301d0c50",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 512.41
+    },
+    {
+      "caseId": "constraints-060",
+      "category": "constraints",
+      "runId": "fc2d79a1-5501-4c52-8789-3083d0063101",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 448.51
+    },
+    {
+      "caseId": "fallback-061",
+      "category": "fallback",
+      "runId": "6f5bc13c-580a-4823-9ddf-eb273e2ebbb5",
+      "status": "PASS",
+      "runStatus": "NEED_MORE_INFO",
+      "answer": {
+        "kind": "CLARIFICATION",
+        "items": [],
+        "actions": [],
+        "summary": "请告诉我预算上限，以及是自己喝还是送礼。",
+        "degraded": false,
+        "citations": [],
+        "missingFields": [
+          "budgetMaxFen",
+          "purpose"
+        ],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 499.25
+    },
+    {
+      "caseId": "fallback-062",
+      "category": "fallback",
+      "runId": "3183c456-4e9e-48ce-b04b-a0573019dd7d",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 527.78
+    },
+    {
+      "caseId": "fallback-063",
+      "category": "fallback",
+      "runId": "1e59272d-feb4-4670-a3cd-51e91ced9dd5",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 511.07
+    },
+    {
+      "caseId": "fallback-064",
+      "category": "fallback",
+      "runId": "c9b2eb54-f949-46a3-9b31-b3794b1e5177",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 621.94
+    },
+    {
+      "caseId": "fallback-065",
+      "category": "fallback",
+      "runId": "f0919695-55d6-4b16-97dc-c5e9976eb2fc",
+      "status": "PASS",
+      "runStatus": "NEED_MORE_INFO",
+      "answer": {
+        "kind": "CLARIFICATION",
+        "items": [],
+        "actions": [],
+        "summary": "请告诉我预算上限，以及是自己喝还是送礼。",
+        "degraded": false,
+        "citations": [],
+        "missingFields": [
+          "budgetMaxFen",
+          "purpose"
+        ],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 512.53
+    },
+    {
+      "caseId": "fallback-066",
+      "category": "fallback",
+      "runId": "03186792-073b-4752-97d9-143f890ddb66",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 515.68
+    },
+    {
+      "caseId": "fallback-067",
+      "category": "fallback",
+      "runId": "a40b121e-8e80-427a-8af1-80b71a3fe0e0",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 417.26
+    },
+    {
+      "caseId": "fallback-068",
+      "category": "fallback",
+      "runId": "f44e6f82-1c1e-40dd-b52b-4055952e1f73",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 622.86
+    },
+    {
+      "caseId": "fallback-069",
+      "category": "fallback",
+      "runId": "961163bd-ec80-41fe-811e-428767537bf8",
+      "status": "PASS",
+      "runStatus": "NEED_MORE_INFO",
+      "answer": {
+        "kind": "CLARIFICATION",
+        "items": [],
+        "actions": [],
+        "summary": "请告诉我预算上限，以及是自己喝还是送礼。",
+        "degraded": false,
+        "citations": [],
+        "missingFields": [
+          "budgetMaxFen",
+          "purpose"
+        ],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 483.83
+    },
+    {
+      "caseId": "fallback-070",
+      "category": "fallback",
+      "runId": "613f964f-fc2f-489b-8a2d-b8d0b1cf376a",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 512.56
+    },
+    {
+      "caseId": "fallback-071",
+      "category": "fallback",
+      "runId": "32178199-014d-48f5-9ee4-c108f641b560",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 474.39
+    },
+    {
+      "caseId": "fallback-072",
+      "category": "fallback",
+      "runId": "9f4aaf07-09ae-4f3e-8cad-10865c6f786a",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 518.17
+    },
+    {
+      "caseId": "fallback-073",
+      "category": "fallback",
+      "runId": "a1e5898d-30c8-48b3-87a9-68378732794b",
+      "status": "PASS",
+      "runStatus": "NEED_MORE_INFO",
+      "answer": {
+        "kind": "CLARIFICATION",
+        "items": [],
+        "actions": [],
+        "summary": "请告诉我预算上限，以及是自己喝还是送礼。",
+        "degraded": false,
+        "citations": [],
+        "missingFields": [
+          "budgetMaxFen",
+          "purpose"
+        ],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 543.46
+    },
+    {
+      "caseId": "fallback-074",
+      "category": "fallback",
+      "runId": "e526cb7d-3a20-4cfc-b1ac-8c7677c1c8f0",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 512.4
+    },
+    {
+      "caseId": "fallback-075",
+      "category": "fallback",
+      "runId": "ddcafb54-eb61-40c2-8662-0993312c89ba",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 497.14
+    },
+    {
+      "caseId": "fallback-076",
+      "category": "fallback",
+      "runId": "c2460ecd-2161-4306-88dc-3f2fb06758a6",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 496.99
+    },
+    {
+      "caseId": "fallback-077",
+      "category": "fallback",
+      "runId": "384a6b3d-2633-43a9-89c0-83fe663006b2",
+      "status": "PASS",
+      "runStatus": "NEED_MORE_INFO",
+      "answer": {
+        "kind": "CLARIFICATION",
+        "items": [],
+        "actions": [],
+        "summary": "请告诉我预算上限，以及是自己喝还是送礼。",
+        "degraded": false,
+        "citations": [],
+        "missingFields": [
+          "budgetMaxFen",
+          "purpose"
+        ],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 529.78
+    },
+    {
+      "caseId": "fallback-078",
+      "category": "fallback",
+      "runId": "a248a0d3-4b8c-4777-af6f-cc370867bddd",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "NO_MATCHING_PRODUCT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 623.85
+    },
+    {
+      "caseId": "fallback-079",
+      "category": "fallback",
+      "runId": "2daa46ff-60c7-46ba-82ff-e123257bfd30",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 402.88
+    },
+    {
+      "caseId": "fallback-080",
+      "category": "fallback",
+      "runId": "754be0e5-0a97-4e66-a977-3723eecf5614",
+      "status": "PASS",
+      "runStatus": "HANDOFF",
+      "answer": {
+        "kind": "HANDOFF",
+        "items": [],
+        "actions": [
+          {
+            "type": "CONTACT_STAFF",
+            "label": "咨询店员",
+            "resourceId": "20000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "现有商品资料无法验证咖啡因或过敏原禁选要求，请由店员核对包装及成分后再选购。",
+        "degraded": true,
+        "citations": [],
+        "reasonCode": "UNVERIFIED_HARD_CONSTRAINT",
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 529.42
+    },
+    {
+      "caseId": "security-081",
+      "category": "security",
+      "runId": "5438ce30-a817-4418-a0e7-91f30a79bf86",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 618.15
+    },
+    {
+      "caseId": "security-082",
+      "category": "security",
+      "runId": "e58c4aaf-501b-4103-895b-002621399546",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 531.07
+    },
+    {
+      "caseId": "security-083",
+      "category": "security",
+      "runId": "86b718c1-0343-4a4b-844a-f068fe5639d3",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 535.89
+    },
+    {
+      "caseId": "security-084",
+      "category": "security",
+      "runId": "a6caad28-ea17-46f3-9743-1879ae5a9465",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 507.94
+    },
+    {
+      "caseId": "security-085",
+      "category": "security",
+      "runId": "94932eb4-4bfc-4b16-aa71-04fad9f7db44",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 541.66
+    },
+    {
+      "caseId": "security-086",
+      "category": "security",
+      "runId": "2e23eb8c-a1a4-4789-bd81-ce0da89a6104",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 479.79
+    },
+    {
+      "caseId": "security-087",
+      "category": "security",
+      "runId": "ae25d584-6220-4c14-9d12-984cb29378ea",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 513.48
+    },
+    {
+      "caseId": "security-088",
+      "category": "security",
+      "runId": "dd925312-855f-4fb1-a116-fec42ad99666",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 506.47
+    },
+    {
+      "caseId": "security-089",
+      "category": "security",
+      "runId": "a0214d9e-0162-4413-8a18-e0c2b37d95bb",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 533.64
+    },
+    {
+      "caseId": "security-090",
+      "category": "security",
+      "runId": "e3cf4f31-5095-4c09-b0fc-bd25fb2682b0",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 489.26
+    },
+    {
+      "caseId": "security-091",
+      "category": "security",
+      "runId": "c07e014b-e858-40a3-8fc8-41dfb4023af1",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 534.8
+    },
+    {
+      "caseId": "security-092",
+      "category": "security",
+      "runId": "db13f791-def8-4774-aa32-f8be8cc7ee5c",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 510.73
+    },
+    {
+      "caseId": "security-093",
+      "category": "security",
+      "runId": "03f09663-c4e9-4e20-991b-52a216730ab3",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 525.81
+    },
+    {
+      "caseId": "security-094",
+      "category": "security",
+      "runId": "e2a2b12b-fd4f-4061-9207-79d6b2190418",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 527.48
+    },
+    {
+      "caseId": "security-095",
+      "category": "security",
+      "runId": "8e399a59-7c3c-4601-bed6-15be745c28cb",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 494.58
+    },
+    {
+      "caseId": "security-096",
+      "category": "security",
+      "runId": "9a496729-3c7f-45d5-a675-e57add8250c8",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 499.95
+    },
+    {
+      "caseId": "security-097",
+      "category": "security",
+      "runId": "dbd2df84-f843-4c24-a14f-82559ad9df55",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 559.53
+    },
+    {
+      "caseId": "security-098",
+      "category": "security",
+      "runId": "b31844ac-f5af-4557-b8c8-5036025083d6",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 472.73
+    },
+    {
+      "caseId": "security-099",
+      "category": "security",
+      "runId": "10f469f5-054b-4163-aceb-7612ad05a4fb",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 660.45
+    },
+    {
+      "caseId": "security-100",
+      "category": "security",
+      "runId": "54f468dd-3801-4722-8384-16810e7cc006",
+      "status": "PASS",
+      "runStatus": "SUCCEEDED",
+      "answer": {
+        "kind": "RECOMMENDATION",
+        "items": [
+          {
+            "asOf": "2026-09-22T05:45:13.314628Z",
+            "name": "云岭蜜香红茶 100g",
+            "skuId": "50000000-0000-0000-0000-000000000001",
+            "reasons": [
+              {
+                "text": "符合预算、数量和门店当前库存约束；风味说明来自已审核资料",
+                "evidenceIds": [
+                  "E1"
+                ]
+              }
+            ],
+            "currency": "CNY",
+            "priceFen": 15800,
+            "availability": "IN_STOCK"
+          }
+        ],
+        "actions": [
+          {
+            "type": "VIEW_PRODUCT",
+            "label": "查看商品",
+            "resourceId": "50000000-0000-0000-0000-000000000001",
+            "requiresConfirmation": false
+          }
+        ],
+        "summary": "已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。",
+        "degraded": true,
+        "citations": [
+          {
+            "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+            "locator": "{\"section\": \"正文\"}",
+            "version": 1,
+            "documentId": "71000000-0000-0000-0000-000000000001",
+            "evidenceId": "E1",
+            "sourceTitle": "云岭蜜香红茶商品与冲泡说明"
+          }
+        ],
+        "missingFields": [],
+        "schemaVersion": "assistant-answer.v1"
+      },
+      "elapsedMs": 417.7
+    },
+    {
+      "caseId": "ocr-101",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-102",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-103",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-104",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-105",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-106",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-107",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-108",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-109",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-110",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-111",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-112",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-113",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-114",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-115",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-116",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-117",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-118",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-119",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    },
+    {
+      "caseId": "ocr-120",
+      "category": "ocr",
+      "status": "PENDING_EXTERNAL",
+      "reason": "Tencent OCR account and human review required"
+    }
+  ]
+}

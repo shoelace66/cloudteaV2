@@ -1,0 +1,15 @@
+const {request}=require('../../utils/request')
+Page({
+  data:{teas:[],selected:null,plan:null,session:null,remaining:0,loading:true,error:'',working:false},
+  onShow(){this.visible=true;this.load();if(this.data.session)this.resumeTimer()},
+  onHide(){this.visible=false;this.stopTimer()},onUnload(){this.onHide()},
+  async load(){this.setData({loading:true,error:''});try{const teas=await request({url:'/api/v1/me/cabinet'});this.setData({teas});if(teas.length&&!this.data.selected)this.selectTea({currentTarget:{dataset:{index:0}}})}catch(e){this.setData({error:e.message})}finally{this.setData({loading:false})}},
+  selectTea(e){const tea=this.data.teas[Number(e.currentTarget.dataset.index)];const plan=tea.plan_id?{planId:tea.plan_id,vessel:tea.vessel,waterMl:tea.water_ml,teaGrams:tea.tea_grams,waterTempC:tea.water_temp_c,steepSeconds:tea.steep_seconds,steps:tea.steps}:null;this.setData({selected:tea,plan,session:null,remaining:plan?.steepSeconds||0});this.stopTimer()},
+  async createPlan(){if(!this.data.selected||this.data.working)return;this.setData({working:true});try{const plan=await request({url:`/api/v1/me/cabinet/${this.data.selected.id}/brew-plan`,method:'POST',data:{}});this.setData({plan,remaining:plan.steepSeconds});wx.showToast({title:'冲泡方案已生成'})}catch(e){wx.showToast({title:e.message,icon:'none'})}finally{this.setData({working:false})}},
+  async start(){if(!this.data.plan||this.data.session||this.data.working)return;this.setData({working:true});try{const session=await request({url:'/api/v1/me/brew-sessions',method:'POST',data:{ownedTeaId:this.data.selected.id,planId:this.data.plan.planId}});this.setData({session,remaining:this.data.plan.steepSeconds});this.resumeTimer()}catch(e){wx.showToast({title:e.message,icon:'none'})}finally{this.setData({working:false})}},
+  resumeTimer(){this.stopTimer();if(!this.visible||!this.data.session)return;this.tick();this.timer=setInterval(()=>this.tick(),1000)},
+  tick(){const elapsed=Math.floor((Date.now()-Date.parse(this.data.session.startedAt))/1000);const remaining=Math.max(0,this.data.plan.steepSeconds-elapsed);this.setData({remaining});if(remaining===0){this.stopTimer();wx.vibrateShort({type:'light'})}},
+  stopTimer(){if(this.timer)clearInterval(this.timer);this.timer=null},
+  async complete(){if(!this.data.session)return;try{await request({url:`/api/v1/me/brew-sessions/${this.data.session.sessionId}/complete`,method:'POST'});this.stopTimer();this.setData({session:null});wx.showToast({title:'已完成本次冲泡'})}catch(e){wx.showToast({title:e.message,icon:'none'})}},
+  feedback(){if(!this.data.selected)return;wx.showActionSheet({itemList:['刚刚好','偏浓或偏涩','偏淡'],success:async r=>{const tags=[['balanced'],['too_strong'],['too_light']][r.tapIndex];try{await request({url:'/api/v1/me/feedback',method:'POST',data:{ownedTeaId:this.data.selected.id,brewSessionId:this.data.session?.sessionId||null,rating:r.tapIndex===0?5:3,tasteTags:tags,comment:'',preferenceConsent:false}});wx.showToast({title:'反馈已保存'})}catch(e){wx.showToast({title:e.message,icon:'none'})}}})}
+})

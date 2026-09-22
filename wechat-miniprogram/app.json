@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/store/index",
+    "pages/guide/index",
+    "pages/cabinet/index",
+    "pages/profile/index",
+    "pages/booking/index",
+    "pages/tasting-events/index",
+    "pages/orders/index",
+    "pages/preferences/index",
+    "pages/staff/index",
+    "pages/staff-join/index",
+    "pages/product/index",
+    "pages/tickets/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#143f36",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "云茶社",
+    "backgroundColor": "#f4f2eb",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#89928d",
+    "selectedColor": "#17604e",
+    "backgroundColor": "#fffef9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/store/index",
+        "text": "门店"
+      },
+      {
+        "pagePath": "pages/guide/index",
+        "text": "选茶"
+      },
+      {
+        "pagePath": "pages/cabinet/index",
+        "text": "我的茶柜"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.record": {
+      "desc": "用于将您主动录制的选茶需求转写为文字，校对后再发送"
+    }
+  }
+}
