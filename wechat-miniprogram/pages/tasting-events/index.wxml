@@ -1,14 +1,15 @@
 <view class="page">
   <view class="hero"><text class="eyebrow">THEMED TASTING</text><text class="hero-title">和懂茶的人，认真喝一泡</text><text class="hero-copy">小规模、有限额。满员后进入候补，有空位时按顺序转为已确认。</text></view>
-  <view class="people card"><text>报名人数</text><slider min="0" max="3" step="1" value="0" activeColor="#245748" bindchange="changeSize"/><text>{{partySize}} 人</text></view>
+  <view class="people card"><text>报名人数</text><slider min="1" max="4" step="1" value="{{partySize}}" activeColor="#245748" bindchange="changeSize"/><text>{{partySize}} 人</text></view>
+  <view class="empty" wx:if="{{loading}}">正在加载品鉴会…</view>
   <view class="error" wx:if="{{error}}">{{error}}</view>
   <view class="empty" wx:if="{{!loading && !events.length}}">近期还没有开放报名的品鉴会</view>
   <view class="event card" wx:for="{{events}}" wx:key="id">
-    <view class="event-top"><text class="date">{{item.starts_at}}</text><text class="state {{item.registration_status==='WAITLISTED'?'waiting':''}}">{{item.registration_status==='CONFIRMED'?'已确认':item.registration_status==='WAITLISTED'?'候补中':item.remaining+' 个余位'}}</text></view>
+    <view class="event-top"><text class="date">{{item.startsText}}</text><text class="state {{item.registration_status==='WAITLISTED'?'waiting':''}}">{{item.registrationText || (item.canRegister ? item.remaining+' 个余位' : '报名已截止')}}</text></view>
     <text class="title">{{item.title}}</text><text class="copy">{{item.description}}</text>
     <view class="place"><text>{{item.store_name}}</text><text>{{item.address}}</text></view>
-    <view class="wait" wx:if="{{item.registration_status==='WAITLISTED'}}">前方还有 {{item.waitlist_ahead}} 笔候补，请留意服务通知。</view>
-    <button wx:if="{{!item.registration_status}}" class="primary" loading="{{busy===item.id}}" data-id="{{item.id}}" bindtap="register">{{item.remaining>=partySize?'确认报名':'加入候补'}}</button>
-    <button wx:if="{{item.registration_status==='CONFIRMED'||item.registration_status==='WAITLISTED'}}" class="cancel" data-id="{{item.registration_id}}" bindtap="cancel">取消报名</button>
+    <view class="wait" wx:if="{{item.registration_status==='WAITLISTED'}}">前方还有 {{item.waitlist_ahead}} 笔候补，请返回此页查看最新进度。</view>
+    <button wx:if="{{!item.registration_status && item.canRegister}}" class="primary" disabled="{{!!busy}}" loading="{{busy===item.id}}" data-id="{{item.id}}" bindtap="register">{{item.remaining>=partySize?'确认报名':'加入候补'}}</button>
+    <button wx:if="{{item.registration_status==='CONFIRMED'||item.registration_status==='WAITLISTED'}}" class="cancel" disabled="{{!!busy}}" loading="{{busy===item.registration_id}}" data-id="{{item.registration_id}}" bindtap="cancel">取消报名</button>
   </view>
 </view>
