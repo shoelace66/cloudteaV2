@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1710" viewBox="0 0 1680 1710" role="img" aria-labelledby="title description">
+<title id="title">三端业务总流程图</title><desc id="description">主链路从商家发布商品和知识开始，经顾客导购、服务端报价与库存重检、店员收银履约进入顾客茶柜和经营反馈。附退款、预约核销、工单协作及异常路径。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#719387"/></marker>
+<marker id="cloud-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b18a43"/></marker></defs>
+<style>text {font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif} .edge {fill:none;stroke:#719387;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round} .cloud {stroke:#b18a43;stroke-dasharray:8 7}</style>
+<rect x="0" y="0" width="1680" height="1710" rx="0" fill="#f5f6f0" stroke="none" stroke-width="1.5"/>
+<text x="60" y="58" fill="#60746c" font-size="18" font-weight="700" text-anchor="start">CLOUDTEA V2 / 云茶社</text>
+<text x="60" y="114" fill="#193f36" font-size="38" font-weight="700" text-anchor="start">三端业务总流程图</text>
+<text x="60" y="155" fill="#60746c" font-size="20" font-weight="400" text-anchor="start">从资料准备到服务交付 · 主链路按箭头蛇形阅读 · 辅助流程各自独立发起</text>
+<rect x="60" y="178" width="164" height="32" rx="16" fill="#245748" stroke="none" stroke-width="1.5"/>
+<text x="142" y="201" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">商家端</text>
+<rect x="246" y="178" width="164" height="32" rx="16" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="328" y="201" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">顾客端</text>
+<rect x="432" y="178" width="164" height="32" rx="16" fill="#86603f" stroke="none" stroke-width="1.5"/>
+<text x="514" y="201" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">店员端</text>
+<rect x="618" y="178" width="164" height="32" rx="16" fill="#665486" stroke="none" stroke-width="1.5"/>
+<text x="700" y="201" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">业务服务</text>
+<text x="1100" y="201" fill="#60746c" font-size="17" font-weight="400" text-anchor="start">角色标签代表执行方；编号表示主链顺序</text>
+<rect x="60" y="246" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="79" y="268" width="5" height="107" rx="2" fill="#245748" stroke="none" stroke-width="1.5"/>
+<text x="98" y="278" fill="#245748" font-size="16" font-weight="700" text-anchor="start">01  /  商家端</text>
+<text x="98" y="312" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">准备可售商品与资料</text>
+<text x="98" y="346" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">录入价格、库存及来源</text>
+<text x="98" y="373" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">审核并发布商品和知识</text>
+<rect x="470" y="246" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="489" y="268" width="5" height="107" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="508" y="278" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">02  /  顾客端</text>
+<text x="508" y="312" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">表达选茶需求</text>
+<text x="508" y="346" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">浏览货架，输入预算与口味</text>
+<text x="508" y="373" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">可选语音：先转写并校对</text>
+<rect x="880" y="246" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="899" y="268" width="5" height="107" rx="2" fill="#665486" stroke="none" stroke-width="1.5"/>
+<text x="918" y="278" fill="#665486" font-size="16" font-weight="700" text-anchor="start">03  /  业务服务</text>
+<text x="918" y="312" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">检索与推荐</text>
+<text x="918" y="346" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">校验授权知识、库存与预算</text>
+<text x="918" y="373" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">返回商品建议及可查看引用</text>
+<rect x="1290" y="246" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="1309" y="268" width="5" height="107" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="1328" y="278" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">04  /  顾客端</text>
+<text x="1328" y="312" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">选择商品与数量</text>
+<text x="1328" y="346" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">查看详情和知识来源</text>
+<text x="1328" y="373" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">请求服务端报价</text>
+<rect x="1290" y="457" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="1309" y="479" width="5" height="107" rx="2" fill="#665486" stroke="none" stroke-width="1.5"/>
+<text x="1328" y="489" fill="#665486" font-size="16" font-weight="700" text-anchor="start">05  /  业务服务</text>
+<text x="1328" y="523" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">确认报价并创建订单</text>
+<text x="1328" y="557" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">顾客确认金额后重检价格</text>
+<text x="1328" y="584" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">幂等下单，原子预占库存</text>
+<rect x="880" y="457" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="899" y="479" width="5" height="107" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="918" y="489" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">06  /  顾客端</text>
+<text x="918" y="523" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">查看待付款购买单</text>
+<text x="918" y="557" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">核对订单及到店安排</text>
+<text x="918" y="584" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">可取消并释放预占库存</text>
+<rect x="470" y="457" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="489" y="479" width="5" height="107" rx="2" fill="#86603f" stroke="none" stroke-width="1.5"/>
+<text x="508" y="489" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">07  /  店员端</text>
+<text x="508" y="523" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">核对收款并登记</text>
+<text x="508" y="557" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">实际收银：填写真实凭据</text>
+<text x="508" y="584" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">演示模式：明确标记模拟</text>
+<rect x="60" y="457" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="79" y="479" width="5" height="107" rx="2" fill="#86603f" stroke="none" stroke-width="1.5"/>
+<text x="98" y="489" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">08  /  店员端</text>
+<text x="98" y="523" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">核对并确认交付</text>
+<text x="98" y="557" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">从已登记收款订单履约</text>
+<text x="98" y="584" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">防止重复交付和重复扣减</text>
+<rect x="60" y="668" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="79" y="690" width="5" height="107" rx="2" fill="#665486" stroke="none" stroke-width="1.5"/>
+<text x="98" y="700" fill="#665486" font-size="16" font-weight="700" text-anchor="start">09  /  业务服务</text>
+<text x="98" y="734" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">完成履约并写入茶柜</text>
+<text x="98" y="768" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">扣减库存，记录业务事件</text>
+<text x="98" y="795" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">顾客茶柜关联真实购买记录</text>
+<rect x="470" y="668" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="489" y="690" width="5" height="107" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="508" y="700" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">10  /  顾客端</text>
+<text x="508" y="734" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">冲泡与口感反馈</text>
+<text x="508" y="768" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">查看有来源方案或通用提示</text>
+<text x="508" y="795" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">计时可恢复，提交冲泡反馈</text>
+<rect x="880" y="668" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="899" y="690" width="5" height="107" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="918" y="700" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">11  /  顾客端</text>
+<text x="918" y="734" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">管理个人偏好</text>
+<text x="918" y="768" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">本人确认后保存偏好</text>
+<text x="918" y="795" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">支持更正和删除</text>
+<rect x="1290" y="668" width="330" height="151" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="1309" y="690" width="5" height="107" rx="2" fill="#245748" stroke="none" stroke-width="1.5"/>
+<text x="1328" y="700" fill="#245748" font-size="16" font-weight="700" text-anchor="start">12  /  商家端</text>
+<text x="1328" y="734" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">查看经营与服务结果</text>
+<text x="1328" y="768" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">订单、库存与服务漏斗</text>
+<text x="1328" y="795" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">据实际事件调整经营安排</text>
+<path d="M 390 321 L 470 321" class="edge" marker-end="url(#arrow)"/>
+<path d="M 800 321 L 880 321" class="edge" marker-end="url(#arrow)"/>
+<path d="M 1210 321 L 1290 321" class="edge" marker-end="url(#arrow)"/>
+<path d="M 470 532 L 390 532" class="edge" marker-end="url(#arrow)"/>
+<path d="M 880 532 L 800 532" class="edge" marker-end="url(#arrow)"/>
+<path d="M 1290 532 L 1210 532" class="edge" marker-end="url(#arrow)"/>
+<path d="M 390 743 L 470 743" class="edge" marker-end="url(#arrow)"/>
+<path d="M 800 743 L 880 743" class="edge" marker-end="url(#arrow)"/>
+<path d="M 1210 743 L 1290 743" class="edge" marker-end="url(#arrow)"/>
+<path d="M 1455 397 L 1455 457" class="edge" marker-end="url(#arrow)"/>
+<path d="M 225 608 L 225 668" class="edge" marker-end="url(#arrow)"/>
+<text x="1478" y="433" fill="#60746c" font-size="17" font-weight="400" text-anchor="start">确认</text>
+<text x="248" y="644" fill="#60746c" font-size="17" font-weight="400" text-anchor="start">履约完成</text>
+<rect x="60" y="847" width="1560" height="102" rx="18" fill="#fff6e6" stroke="#e4d3b2" stroke-width="1.5"/>
+<text x="82" y="880" fill="#806029" font-size="21" font-weight="700" text-anchor="start">主链异常分支</text>
+<text x="82" y="913" fill="#806029" font-size="19" font-weight="400" text-anchor="start">③ 无可靠证据 / 硬约束无法核实 → 转人工；⑤ 改价 / 库存不足 → 刷新报价；⑥ 取消或 30 分钟未付款 → 释放库存。</text>
+<text x="82" y="937" fill="#806029" font-size="16" font-weight="400" text-anchor="start">自动超时释放仅作用于未付款的演示单和外部收银单；不代表已实现微信自动关单。</text>
+<text x="60" y="999" fill="#193f36" font-size="26" font-weight="700" text-anchor="start">服务支线  /  三端持续协作</text>
+<text x="60" y="1028" fill="#193f36" font-size="21" font-weight="700" text-anchor="start">A  退款与售后</text>
+<rect x="60" y="1040" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="79" y="1062" width="5" height="82" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="98" y="1072" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">顾客端</text>
+<text x="98" y="1106" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">提交退款申请</text>
+<text x="98" y="1140" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">订单页填写原因</text>
+<path d="M 390 1105 L 470 1105" class="edge" marker-end="url(#arrow)"/>
+<rect x="470" y="1040" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="489" y="1062" width="5" height="82" rx="2" fill="#245748" stroke="none" stroke-width="1.5"/>
+<text x="508" y="1072" fill="#245748" font-size="16" font-weight="700" text-anchor="start">商家端</text>
+<text x="508" y="1106" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">审核申请</text>
+<text x="508" y="1140" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">不通过：说明原因并反馈</text>
+<path d="M 800 1105 L 880 1105" class="edge" marker-end="url(#arrow)"/>
+<rect x="880" y="1040" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="899" y="1062" width="5" height="82" rx="2" fill="#245748" stroke="none" stroke-width="1.5"/>
+<text x="918" y="1072" fill="#245748" font-size="16" font-weight="700" text-anchor="start">商家端</text>
+<text x="918" y="1106" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">按实际渠道退款</text>
+<text x="918" y="1140" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">审核通过后填写处理凭据</text>
+<path d="M 1210 1105 L 1290 1105" class="edge" marker-end="url(#arrow)"/>
+<rect x="1290" y="1040" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="1309" y="1062" width="5" height="82" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="1328" y="1072" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">顾客端</text>
+<text x="1328" y="1106" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">查看售后进度</text>
+<text x="1328" y="1140" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">失败如实保留，库存另行处理</text>
+<text x="60" y="1206" fill="#193f36" font-size="21" font-weight="700" text-anchor="start">B  到店预约</text>
+<rect x="60" y="1218" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="79" y="1240" width="5" height="82" rx="2" fill="#245748" stroke="none" stroke-width="1.5"/>
+<text x="98" y="1250" fill="#245748" font-size="16" font-weight="700" text-anchor="start">商家端</text>
+<text x="98" y="1284" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">开放预约时段</text>
+<text x="98" y="1318" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">设置未来时间与容量</text>
+<path d="M 390 1283 L 470 1283" class="edge" marker-end="url(#arrow)"/>
+<rect x="470" y="1218" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="489" y="1240" width="5" height="82" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="508" y="1250" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">顾客端</text>
+<text x="508" y="1284" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">选择人数并预约</text>
+<text x="508" y="1318" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">服务端校验容量并防重</text>
+<path d="M 800 1283 L 880 1283" class="edge" marker-end="url(#arrow)"/>
+<rect x="880" y="1218" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="899" y="1240" width="5" height="82" rx="2" fill="#86603f" stroke="none" stroke-width="1.5"/>
+<text x="918" y="1250" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">店员端</text>
+<text x="918" y="1284" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">核对到店并核销</text>
+<text x="918" y="1318" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">校验权限及允许核销时间</text>
+<path d="M 1210 1283 L 1290 1283" class="edge" marker-end="url(#arrow)"/>
+<rect x="1290" y="1218" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="1309" y="1240" width="5" height="82" rx="2" fill="#665486" stroke="none" stroke-width="1.5"/>
+<text x="1328" y="1250" fill="#665486" font-size="16" font-weight="700" text-anchor="start">业务服务</text>
+<text x="1328" y="1284" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">记录到店结果</text>
+<text x="1328" y="1318" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">同步状态及经营服务事件</text>
+<text x="60" y="1384" fill="#193f36" font-size="21" font-weight="700" text-anchor="start">C  顾客工单</text>
+<rect x="60" y="1396" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="79" y="1418" width="5" height="82" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="98" y="1428" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">顾客端</text>
+<text x="98" y="1462" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">提交问题</text>
+<text x="98" y="1496" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">填写实际需求或异常</text>
+<path d="M 390 1461 L 470 1461" class="edge" marker-end="url(#arrow)"/>
+<rect x="470" y="1396" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="489" y="1418" width="5" height="82" rx="2" fill="#86603f" stroke="none" stroke-width="1.5"/>
+<text x="508" y="1428" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">店员端</text>
+<text x="508" y="1462" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">接手处理</text>
+<text x="508" y="1496" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">按门店权限查看与跟进</text>
+<path d="M 800 1461 L 880 1461" class="edge" marker-end="url(#arrow)"/>
+<rect x="880" y="1396" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="899" y="1418" width="5" height="82" rx="2" fill="#86603f" stroke="none" stroke-width="1.5"/>
+<text x="918" y="1428" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">店员端</text>
+<text x="918" y="1462" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">回复并解决</text>
+<text x="918" y="1496" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">填写真实回复，更新状态</text>
+<path d="M 1210 1461 L 1290 1461" class="edge" marker-end="url(#arrow)"/>
+<rect x="1290" y="1396" width="330" height="126" rx="18" fill="#fff" stroke="#d7e2da" stroke-width="1.5"/>
+<rect x="1309" y="1418" width="5" height="82" rx="2" fill="#386aa2" stroke="none" stroke-width="1.5"/>
+<text x="1328" y="1428" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">顾客端</text>
+<text x="1328" y="1462" fill="#193f36" font-size="24" font-weight="700" text-anchor="start">查看处理记录</text>
+<text x="1328" y="1496" fill="#60746c" font-size="19" font-weight="400" text-anchor="start">看到回复原文及解决状态</text>
+<rect x="60" y="1553" width="1560" height="102" rx="18" fill="#e9eee6" stroke="none" stroke-width="1.5"/>
+<text x="84" y="1588" fill="#193f36" font-size="21" font-weight="700" text-anchor="start">其他经营协作</text>
+<text x="84" y="1620" fill="#60746c" font-size="20" font-weight="400" text-anchor="start">商家：员工邀请 → 店员接受；活动草稿 → 审核 → 启用 → 结束；实验创建 → 启动 → 查看结果 → 停止。</text>
+<text x="84" y="1644" fill="#60746c" font-size="17" font-weight="400" text-anchor="start">品鉴活动支持限额报名、候补及核销；取消报名释放名额。通知队列已具备，当前通过应用内页面查看进度。</text>
+<text x="60" y="1687" fill="#60746c" font-size="16" font-weight="400" text-anchor="start">CLOUDTEA V2  ·  业务状态以服务端与数据库为准</text>
+<text x="1620" y="1687" fill="#60746c" font-size="16" font-weight="400" text-anchor="end">详细操作：docs/demo-walkthrough.md</text>
+</svg>

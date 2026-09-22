@@ -1,5 +1,9 @@
 # 架构决策：V2 模块化单体
 
+![CloudTea V2 总体架构图](diagrams/cloudtea-architecture.svg)
+
+可编辑 SVG 与三端业务流程见 [图表说明](diagrams/README.md)。实线表示内部调用，虚线表示需账号配置与真实联调的外部适配；未启用能力在图底部单独列明。
+
 CloudTea V2 使用原生小程序、Vue 商家端和一个 Spring Boot 模块化单体。商品、库存、预约、AI 工具与经营指标共享同一事务规则和 PostgreSQL 主账，旧云数据库与云函数不再作为业务写入入口。
 
 AI 请求先持久化为 `ai_run`，Worker 领取时递增 fence；供应商调用在事务外完成，提交时必须匹配活动状态与 fence，避免取消、超时或旧 Worker 的晚响应覆盖终态。客户端只提交场景与需求，不得提交租户、角色、系统提示词或工具名。
