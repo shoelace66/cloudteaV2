@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "description": "Every architecture leaf owns the listed tracked source files or directory. Items are implementation locations, not planned features.",
+  "sections": [
+    {
+      "id": "1", "label": "微信小程序 wechat-miniprogram/", "modules": [
+        {"id":"1.1","label":"应用入口与全局配置","leaves":[
+          {"id":"1.1.1","label":"启动、会话恢复与接口地址","tech":"原生微信小程序 JavaScript","sources":["wechat-miniprogram/app.js","wechat-miniprogram/config.js"]},
+          {"id":"1.1.2","label":"页面注册、全局样式与项目配置","tech":"app.json / WXSS / 微信项目配置","sources":["wechat-miniprogram/app.json","wechat-miniprogram/app.wxss","wechat-miniprogram/theme.wxss","wechat-miniprogram/project.config.json","wechat-miniprogram/sitemap.json","project.config.json"]}
+        ]},
+        {"id":"1.2","label":"顾客业务页面 pages/","leaves":[
+          {"id":"1.2.1","label":"门店货架与商品详情","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/store/","wechat-miniprogram/pages/product/"]},
+          {"id":"1.2.2","label":"选茶导购与证据查看","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/guide/"]},
+          {"id":"1.2.3","label":"订单、茶柜与个人偏好","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/orders/","wechat-miniprogram/pages/cabinet/","wechat-miniprogram/pages/preferences/"]},
+          {"id":"1.2.4","label":"预约、品鉴与工单","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/booking/","wechat-miniprogram/pages/tasting-events/","wechat-miniprogram/pages/tickets/"]},
+          {"id":"1.2.5","label":"个人入口与登录授权","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/profile/"]}
+        ]},
+        {"id":"1.3","label":"店员业务页面 pages/","leaves":[
+          {"id":"1.3.1","label":"订单、预约与工单工作台","tech":"原生 Page API / WXML","sources":["wechat-miniprogram/pages/staff/"]},
+          {"id":"1.3.2","label":"员工邀请接受","tech":"原生 Page API / WXML","sources":["wechat-miniprogram/pages/staff-join/"]}
+        ]},
+        {"id":"1.4","label":"共享客户端工具 utils/","leaves":[
+          {"id":"1.4.1","label":"业务请求、会话头与语音上传","tech":"wx.request / wx.uploadFile","sources":["wechat-miniprogram/utils/request.js"]},
+          {"id":"1.4.2","label":"状态、日期与确认弹窗","tech":"JavaScript / wx.showModal","sources":["wechat-miniprogram/utils/format.js"]}
+        ]}
+      ]
+    },
+    {
+      "id": "2", "label": "商家工作台 merchant-web/", "modules": [
+        {"id":"2.1","label":"Vue 应用入口 src/","leaves":[
+          {"id":"2.1.1","label":"应用挂载与角色登录门禁","tech":"Vue 3 / sessionStorage","sources":["merchant-web/src/main.ts","merchant-web/src/LoginGate.vue"]},
+          {"id":"2.1.2","label":"八个业务导航与操作页面","tech":"Vue SFC / TypeScript","sources":["merchant-web/src/App.vue"]},
+          {"id":"2.1.3","label":"共享 API 与会话请求","tech":"TypeScript / fetch","sources":["merchant-web/src/api.ts","merchant-web/src/vite-env.d.ts"]}
+        ]},
+        {"id":"2.2","label":"界面样式 src/","leaves":[
+          {"id":"2.2.1","label":"工作台基础与宽屏布局","tech":"CSS Grid / 媒体查询","sources":["merchant-web/src/style.css"]},
+          {"id":"2.2.2","label":"组件主题与窄屏适配","tech":"CSS 变量 / 媒体查询","sources":["merchant-web/src/theme.css"]}
+        ]},
+        {"id":"2.3","label":"构建与静态服务","leaves":[
+          {"id":"2.3.1","label":"Vue 类型检查与生产构建","tech":"Vite 7 / vue-tsc / npm","sources":["merchant-web/package.json","merchant-web/package-lock.json","merchant-web/index.html","merchant-web/vite.config.ts","merchant-web/tsconfig.json","merchant-web/tsconfig.app.json"]},
+          {"id":"2.3.2","label":"静态站点与同源 API 代理","tech":"Node 22 构建 / Nginx 1.28","sources":["merchant-web/Dockerfile","merchant-web/.dockerignore","merchant-web/nginx.conf"]}
+        ]}
+      ]
+    },
+    {
+      "id": "3", "label": "统一后端 backend/", "modules": [
+        {"id":"3.1","label":"应用入口与构建","leaves":[
+          {"id":"3.1.1","label":"Spring Boot 启动与全局配置","tech":"Java 21 / Spring Boot 3.5","sources":["backend/src/main/java/com/cloudtea/CloudTeaApplication.java","backend/src/main/resources/application.yml"]},
+          {"id":"3.1.2","label":"后端依赖与容器镜像","tech":"Maven 3.9 / JRE 21","sources":["backend/pom.xml","backend/Dockerfile","backend/.dockerignore","backend/mvnw","backend/mvnw.cmd","backend/.mvn/"]}
+        ]},
+        {"id":"3.2","label":"身份 identity/","leaves":[
+          {"id":"3.2.1","label":"微信、电脑登录与员工邀请","tech":"Spring MVC / RestClient / JDBC","sources":["backend/src/main/java/com/cloudtea/identity/AuthController.java","backend/src/main/java/com/cloudtea/identity/WebLoginController.java","backend/src/main/java/com/cloudtea/identity/StaffInvitationController.java"]},
+          {"id":"3.2.2","label":"业务主体、角色与安全配置","tech":"Spring Security / ActorContext","sources":["backend/src/main/java/com/cloudtea/identity/ActorContext.java","backend/src/main/java/com/cloudtea/identity/ActorPrincipal.java","backend/src/main/java/com/cloudtea/identity/SecurityConfiguration.java"]},
+          {"id":"3.2.3","label":"Bearer 与开发身份过滤","tech":"OncePerRequestFilter","sources":["backend/src/main/java/com/cloudtea/identity/BearerSessionFilter.java","backend/src/main/java/com/cloudtea/identity/DevActorFilter.java"]}
+        ]},
+        {"id":"3.3","label":"商品 catalog/","leaves":[
+          {"id":"3.3.1","label":"公开货架、商家商品与 SKU 查询","tech":"Spring MVC / JdbcClient","sources":["backend/src/main/java/com/cloudtea/catalog/PublicCatalogController.java","backend/src/main/java/com/cloudtea/catalog/MerchantCatalogController.java","backend/src/main/java/com/cloudtea/catalog/CatalogService.java","backend/src/main/java/com/cloudtea/catalog/ProductView.java"]},
+          {"id":"3.3.2","label":"资料文件导入与字段候选","tech":"Multipart / PDFBox / POI","sources":["backend/src/main/java/com/cloudtea/catalog/CatalogImportController.java"]}
+        ]},
+        {"id":"3.4","label":"知识 knowledge/","leaves":[
+          {"id":"3.4.1","label":"商家知识审核、发布与撤回接口","tech":"Spring MVC / JdbcClient","sources":["backend/src/main/java/com/cloudtea/knowledge/MerchantKnowledgeController.java"]},
+          {"id":"3.4.2","label":"知识版本、分片与授权检索","tech":"PostgreSQL / 本地确定性向量","sources":["backend/src/main/java/com/cloudtea/knowledge/KnowledgeService.java"]}
+        ]},
+        {"id":"3.5","label":"AI 任务 assistant/","leaves":[
+          {"id":"3.5.1","label":"运行接口与请求结果类型","tech":"Spring MVC / Java record","sources":["backend/src/main/java/com/cloudtea/assistant/api/"]},
+          {"id":"3.5.2","label":"应用服务与异步 Worker","tech":"JdbcClient / @Scheduled / Executor","sources":["backend/src/main/java/com/cloudtea/assistant/application/"]},
+          {"id":"3.5.3","label":"并发、预算与任务配置","tech":"Spring ConfigurationProperties","sources":["backend/src/main/java/com/cloudtea/assistant/config/"]},
+          {"id":"3.5.4","label":"可选摘要模型网关","tech":"Spring RestClient / 百炼兼容 API","sources":["backend/src/main/java/com/cloudtea/assistant/provider/"]}
+        ]},
+        {"id":"3.6","label":"交易 commerce/","leaves":[
+          {"id":"3.6.1","label":"报价、订单、库存预占与履约","tech":"Spring MVC / PostgreSQL 事务","sources":["backend/src/main/java/com/cloudtea/commerce/OrderController.java"]},
+          {"id":"3.6.2","label":"微信支付接口边界","tech":"Spring MVC / WechatPaymentGateway","sources":["backend/src/main/java/com/cloudtea/commerce/PaymentController.java"]},
+          {"id":"3.6.3","label":"顾客申请与人工退款处理","tech":"Spring MVC / JdbcClient","sources":["backend/src/main/java/com/cloudtea/commerce/RefundController.java"]},
+          {"id":"3.6.4","label":"未付款演示单过期释放","tech":"@Scheduled / 行级锁","sources":["backend/src/main/java/com/cloudtea/commerce/OrderExpiryWorker.java"]}
+        ]},
+        {"id":"3.7","label":"顾客 customer/","leaves":[
+          {"id":"3.7.1","label":"茶柜、冲泡、反馈与偏好接口","tech":"Spring MVC / JdbcClient","sources":["backend/src/main/java/com/cloudtea/customer/CustomerController.java"]},
+          {"id":"3.7.2","label":"门店场景码与分享卡接口","tech":"Spring MVC / 本地内容审核","sources":["backend/src/main/java/com/cloudtea/customer/PublicExperienceController.java"]}
+        ]},
+        {"id":"3.8","label":"预约 booking/","leaves":[
+          {"id":"3.8.1","label":"时段、预约、取消与到店核销","tech":"Spring MVC / PostgreSQL 行级锁","sources":["backend/src/main/java/com/cloudtea/booking/BookingController.java"]}
+        ]},
+        {"id":"3.9","label":"运营 operations/","leaves":[
+          {"id":"3.9.1","label":"门店设置、营销活动与员工管理","tech":"Spring MVC / JdbcClient","sources":["backend/src/main/java/com/cloudtea/operations/MerchantController.java","backend/src/main/java/com/cloudtea/operations/MerchantOperationsController.java"]},
+          {"id":"3.9.2","label":"经营指标与实验分组","tech":"JdbcClient 聚合 / 稳定分组","sources":["backend/src/main/java/com/cloudtea/operations/MerchantMetricsService.java","backend/src/main/java/com/cloudtea/operations/ExperimentController.java"]},
+          {"id":"3.9.3","label":"品鉴活动与顾客工单","tech":"Spring MVC / PostgreSQL","sources":["backend/src/main/java/com/cloudtea/operations/TastingEventController.java","backend/src/main/java/com/cloudtea/operations/ServiceTicketController.java"]},
+          {"id":"3.9.4","label":"通知授权、入队与投递状态","tech":"JdbcClient / @Scheduled / Outbox","sources":["backend/src/main/java/com/cloudtea/operations/NotificationController.java","backend/src/main/java/com/cloudtea/operations/NotificationDispatcher.java"]}
+        ]},
+        {"id":"3.10","label":"外部适配 integration/","leaves":[
+          {"id":"3.10.1","label":"腾讯 OCR 配置与识别网关","tech":"腾讯云 OCR SDK 3.2.31","sources":["backend/src/main/java/com/cloudtea/integration/TencentConfiguration.java","backend/src/main/java/com/cloudtea/integration/ocr/"]},
+          {"id":"3.10.2","label":"语音上传与腾讯 ASR 网关","tech":"腾讯云 ASR SDK 3.2.29","sources":["backend/src/main/java/com/cloudtea/integration/asr/"]},
+          {"id":"3.10.3","label":"微信支付和通知网关接口","tech":"接口与 Disabled 实现；真实渠道未接","sources":["backend/src/main/java/com/cloudtea/integration/wechat/"]},
+          {"id":"3.10.4","label":"只读 MCP 经营工具","tech":"Spring AI MCP；默认关闭","sources":["backend/src/main/java/com/cloudtea/integration/mcp/"]}
+        ]},
+        {"id":"3.11","label":"共享能力 shared/","leaves":[
+          {"id":"3.11.1","label":"统一业务异常与 HTTP 映射","tech":"Spring @RestControllerAdvice","sources":["backend/src/main/java/com/cloudtea/shared/api/"]},
+          {"id":"3.11.2","label":"公开内容本地规则审核","tech":"ContentSafetyService / JdbcClient","sources":["backend/src/main/java/com/cloudtea/shared/safety/"]}
+        ]},
+        {"id":"3.12","label":"数据库资源 resources/","leaves":[
+          {"id":"3.12.1","label":"平台、交易、运营与提交约束迁移","tech":"Flyway V1～V11 / PostgreSQL","sources":["backend/src/main/resources/db/migration/"]}
+        ]},
+        {"id":"3.13","label":"后端测试 src/test/","leaves":[
+          {"id":"3.13.1","label":"真实数据库和网关测试","tech":"JUnit 5 / Testcontainers","sources":["backend/src/test/"]}
+        ]}
+      ]
+    },
+    {
+      "id":"4", "label":"接口契约 contracts/", "modules":[
+        {"id":"4.1","label":"HTTP 接口契约","leaves":[
+          {"id":"4.1.1","label":"助手、平台和提交接口描述","tech":"OpenAPI YAML","sources":["contracts/openapi/"]}
+        ]},
+        {"id":"4.2","label":"结构化对象契约","leaves":[
+          {"id":"4.2.1","label":"AI 请求、结果及商品抽取约束","tech":"JSON Schema","sources":["contracts/schemas/"]}
+        ]}
+      ]
+    },
+    {
+      "id":"5", "label":"部署配置 deploy/", "modules":[
+        {"id":"5.1","label":"本地与生产编排","leaves":[
+          {"id":"5.1.1","label":"本地服务与 pgvector 数据库","tech":"Docker Compose 开发配置","sources":["deploy/compose.dev.yml"]},
+          {"id":"5.1.2","label":"后端与商家生产组合","tech":"Docker Compose 生产配置","sources":["deploy/compose.production.yml"]}
+        ]},
+        {"id":"5.2","label":"环境变量与首位店主","leaves":[
+          {"id":"5.2.1","label":"云账号和模型变量示例","tech":"环境变量示例文件；无真实密钥","sources":["deploy/ai.env.example","deploy/production.env.example"]},
+          {"id":"5.2.2","label":"首位店主初始化","tech":"PostgreSQL bootstrap SQL","sources":["deploy/bootstrap-owner.sql"]}
+        ]}
+      ]
+    },
+    {
+      "id":"6", "label":"验证与交付", "modules":[
+        {"id":"6.1","label":"持续集成与本地脚本","leaves":[
+          {"id":"6.1.1","label":"跨端检查、评测、绘图、打包与启动","tech":"Node.js / Python / PowerShell","sources":["scripts/"]},
+          {"id":"6.1.2","label":"自动构建与验证工作流","tech":"GitHub Actions","sources":[".github/"]},
+          {"id":"6.1.3","label":"根目录测试依赖与忽略规则","tech":"npm / gitignore / gitattributes","sources":["package.json","package-lock.json",".gitignore",".gitattributes"]}
+        ]},
+        {"id":"6.2","label":"评测资料与报告","leaves":[
+          {"id":"6.2.1","label":"合成用例与图片样本","tech":"JSONL / PNG","sources":["evaluations/cases/","evaluations/fixtures/"]},
+          {"id":"6.2.2","label":"评测清单与本地结果","tech":"JSON / 自动化报告","sources":["evaluations/manifests/","evaluations/reports/"]}
+        ]},
+        {"id":"6.3","label":"项目文档","leaves":[
+          {"id":"6.3.1","label":"方案、状态、图表与验收说明","tech":"Markdown / SVG / PNG","sources":["docs/","README.md","CloudTea_茶商产业服务重构技术方案.md"]}
+        ]}
+      ]
+    }
+  ]
+}

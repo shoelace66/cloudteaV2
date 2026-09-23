@@ -1,30 +1,19 @@
-# CloudTea V2 系统架构与流程图
+# CloudTea V2 源码结构树与业务流程图
 
-两张图依据本次交付代码、功能状态和演示流程绘制。文件为独立 SVG，文字可编辑，可直接用浏览器打开，也可导入支持 SVG 的排版软件。无需联网加载图片或脚本。中文采用本机字体回退；推荐微软雅黑、苹方或 Noto Sans CJK SC。
+| 图表 | 文件 | 内容 |
+| --- | --- | --- |
+| [真实项目架构树](cloudtea-architecture.svg) | `cloudtea-architecture.svg` | 仓库根分区 → 实际目录/模块 → 叶节点；每片叶子列技术与代码路径 |
+| [三端业务总流程](cloudtea-workflow.svg) | `cloudtea-workflow.svg` | 商家、顾客、店员的主链、取消和失败分支 |
 
-| 图表 | 文件 | 尺寸 | 内容 |
-| --- | --- | --- | --- |
-| 实际系统架构树 | [cloudtea-architecture.svg](cloudtea-architecture.svg) | 1900 × 4614 | 按客户端、接入、领域、基础设施、交付验证五层展开；各分支按实际实现数量展开，叶节点包含职责与技术选型 |
-| 三端业务总流程图 | [cloudtea-workflow.svg](cloudtea-workflow.svg) | 1680 × 1710 | 12 步主链、角色分工、失败与取消路径、退款/预约/工单支线，以及活动/实验/员工协作 |
+架构树由 [源码归属清单](architecture-inventory.json) 生成。一级编号是仓库根分区：`1` 微信小程序、`2` 商家 Web、`3` 统一后端、`4` 契约、`5` 部署、`6` 验证与文档；二级编号是实际目录或业务模块；三级编号是实现叶节点。各分支长度按现有代码决定，没有固定为每组三个。叶节点的“位置”显示一个起始路径；悬浮提示及 JSON 清单包含它归属的全部已跟踪文件。图中不表示尚未实现的服务，也不把模型调用误写为 Spring AI ChatModel：摘要网关实际使用 Spring RestClient。
 
-## 实际系统架构树
+该图是**源码结构图**，用于定位下一步开发的位置。跨模块运行关系和业务先后顺序见 [流程图](cloudtea-workflow.svg) 与 [架构决策](../architecture.md)。真实微信支付和通知网关只有接口及停用实现，腾讯云 OCR/ASR 有 SDK 适配但尚需账号联调；状态以 [功能边界](../implementation-status.md) 和 [人工操作表](../manual-actions.md) 为准。
 
-![CloudTea V2 实际系统架构树](cloudtea-architecture.svg)
-
-图采用参考材料中的纵向树布局，节点内容对应当前仓库。左侧根节点为 CloudTea V2，一级节点 `1～5` 对应架构层，二级节点对应代码或运行模块，三级叶节点对应实现单元。分支数量由源码实际职责决定，随内容自动排版，不固定为每组 3 个。每个叶节点内部同时列出职责和所用技术。虚线标识包含需真实账号联调能力的外部服务适配模块。
-
-## 三端业务流程
-
-![CloudTea V2 三端业务总流程图](cloudtea-workflow.svg)
-
-主链按 01～12 和箭头蛇形阅读。颜色区分商家、顾客、店员与业务服务。图中表示业务衔接，不要求顾客完成冲泡和偏好设置后商家才能查看订单数据。退款、预约、工单各自独立发起。异常说明与未启用能力以 [人工操作表](../manual-actions.md) 为准。
-
-## 编辑与重绘
-
-修改 `scripts/draw-diagrams.py` 的节点、文本或坐标，然后在项目根目录执行：
+修改清单或代码后，从仓库根目录运行：
 
 ```console
 python scripts/draw-diagrams.py
+python scripts/draw_architecture.py --check
 ```
 
-生成脚本只使用 Python 标准库。SVG 已通过 XML 解析、浏览器文本边界/重叠检查与人工渲染检查。
+校验命令会检查每个路径真实存在、所有 Git 跟踪文件恰好属于一个叶节点、编号连续且 SVG 与清单一致。CI 对每次提交执行同一校验。两张 SVG 均可由浏览器打开，不加载外部资源。

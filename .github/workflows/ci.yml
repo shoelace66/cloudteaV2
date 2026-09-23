@@ -21,6 +21,7 @@ jobs:
       - run: pip install -r scripts/requirements.txt
       - run: npm ci && npm ci --prefix merchant-web
       - run: npx playwright install --with-deps chromium
+      - run: python scripts/draw_architecture.py --check
       - run: python scripts/check-contracts.py && npm run check
       - run: mvn -B verify
         working-directory: backend

@@ -2,7 +2,7 @@
 
 ![CloudTea V2 实际系统架构树](diagrams/cloudtea-architecture.svg)
 
-可编辑 SVG 与三端业务流程见 [图表说明](diagrams/README.md)。架构树按代码中的客户端层、接入层、领域层、基础设施层、交付验证层展开，使用 `1 → 1.1 → 1.1.1` 表示架构层、模块和实现单元。每个末级叶节点同时写明职责与技术选型；虚线模块表示已有适配接口但仍需外部账号联调。
+可编辑 SVG 与三端业务流程见 [图表说明](diagrams/README.md)。架构树从真实仓库路径生成，使用 `1 → 1.1 → 1.1.1` 表示根分区、目录/模块和实现叶节点。每个叶节点包含技术选型及代码位置；完整源文件归属见 [结构清单](diagrams/architecture-inventory.json)。
 
 CloudTea V2 使用原生小程序、Vue 商家端和一个 Spring Boot 模块化单体。商品、库存、预约、AI 工具与经营指标共享同一事务规则和 PostgreSQL 主账，旧云数据库与云函数不再作为业务写入入口。
 
