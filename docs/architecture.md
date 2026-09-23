@@ -1,8 +1,8 @@
 # 架构决策：V2 模块化单体
 
-![CloudTea V2 总体架构图](diagrams/cloudtea-architecture.svg)
+![CloudTea V2 按角色划分的功能层次结构图](diagrams/cloudtea-architecture.svg)
 
-可编辑 SVG 与三端业务流程见 [图表说明](diagrams/README.md)。实线表示内部调用，虚线表示需账号配置与真实联调的外部适配；未启用能力在图底部单独列明。
+可编辑 SVG 与三端业务流程见 [图表说明](diagrams/README.md)。结构图按顾客、店员、商家、平台服务四类角色拆分，使用 `1 → 1.1 → 1.1.1` 表示角色模块、业务子模块和功能节点；每个角色模块同时标注实际技术选型。
 
 CloudTea V2 使用原生小程序、Vue 商家端和一个 Spring Boot 模块化单体。商品、库存、预约、AI 工具与经营指标共享同一事务规则和 PostgreSQL 主账，旧云数据库与云函数不再作为业务写入入口。
 
