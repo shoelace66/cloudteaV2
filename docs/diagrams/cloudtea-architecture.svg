@@ -1,451 +1,493 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="3740" viewBox="0 0 1900 3740" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="4614" viewBox="0 0 1900 4614" role="img" aria-labelledby="title description">
 <title id="title">CloudTea V2 实际系统架构树</title><desc id="description">CloudTea V2 按代码中的客户端、接入与身份、领域应用、基础设施与外部集成、部署与验证五层结构展开。每个末级叶节点同时描述实际职责和对应技术选型。</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#719387"/></marker>
 <marker id="cloud-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b18a43"/></marker></defs>
 <style>text {font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif} .edge {fill:none;stroke:#719387;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round} .cloud {stroke:#b18a43;stroke-dasharray:8 7}</style>
-<rect x="0" y="0" width="1900" height="3740" rx="0" fill="#f7f7f3" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1900" height="4614" rx="0" fill="#f7f7f3" stroke="none" stroke-width="1.5"/>
 <text x="60" y="58" fill="#60746c" font-size="18" font-weight="700" text-anchor="start">CLOUDTEA V2 / 云茶社</text>
 <text x="60" y="114" fill="#193f36" font-size="38" font-weight="700" text-anchor="start">CloudTea V2 实际系统架构树</text>
-<text x="60" y="157" fill="#60746c" font-size="20" font-weight="400" text-anchor="start">依据源码包、依赖与部署文件绘制 · 叶节点同时标注职责和技术</text>
+<text x="60" y="157" fill="#60746c" font-size="20" font-weight="400" text-anchor="start">依据源码包、依赖与部署文件绘制 · 每个分支按实际单元数展开</text>
 <text x="1840" y="157" fill="#60746c" font-size="18" font-weight="400" text-anchor="end">层级：1 架构层 → 1.1 模块 → 1.1.1 实现单元</text>
-<rect x="62" y="1667.5" width="116" height="350" rx="16" fill="#fff" stroke="#193f36" stroke-width="1.5"/>
-<text x="120.0" y="1781.5" fill="#193f36" font-size="17" font-weight="700" text-anchor="middle">CloudTea</text>
-<text x="120.0" y="1815.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="middle">V2</text>
-<text x="120.0" y="1849.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="middle">云</text>
-<text x="120.0" y="1883.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="middle">茶</text>
-<text x="120.0" y="1917.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="middle">社</text>
-<path d="M 178 1842.5 L 205 1842.5" class="edge"/>
-<path d="M 205 420.0 L 205 3265.0" class="edge"/>
-<path d="M 205 420.0 L 250 420.0" class="edge"/>
-<rect x="250" y="295.0" width="120" height="250" rx="16" fill="#fff" stroke="#386aa2" stroke-width="1.5"/>
-<text x="310.0" y="359.0" fill="#386aa2" font-size="17" font-weight="700" text-anchor="middle">1</text>
-<text x="310.0" y="393.0" fill="#386aa2" font-size="20" font-weight="700" text-anchor="middle">客</text>
-<text x="310.0" y="427.0" fill="#386aa2" font-size="20" font-weight="700" text-anchor="middle">户</text>
-<text x="310.0" y="461.0" fill="#386aa2" font-size="20" font-weight="700" text-anchor="middle">端</text>
-<text x="310.0" y="495.0" fill="#386aa2" font-size="20" font-weight="700" text-anchor="middle">层</text>
-<path d="M 370 420.0 L 425 420.0" class="edge"/>
-<path d="M 425 325 L 425 515" class="edge"/>
-<path d="M 425 325 L 470 325" class="edge"/>
-<rect x="470" y="293" width="350" height="64" rx="10" fill="#fff" stroke="#386aa2" stroke-width="1.5"/>
-<text x="490" y="332" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">1.1</text>
-<text x="575" y="332" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">微信小程序客户端</text>
-<path d="M 820 325 L 865 325" class="edge"/>
-<path d="M 865 263 L 865 387" class="edge"/>
-<path d="M 865 263 L 930 263" class="edge"/>
-<rect x="930" y="233" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="267" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.1.1</text>
-<text x="1042" y="258" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">顾客业务页面</text>
-<text x="1042" y="282" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">货架、导购、订单、茶柜、预约、品鉴、工单与偏好</text>
-<text x="1800" y="267" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：原生 WXML / WXSS / JavaScript</text>
-<path d="M 865 325 L 930 325" class="edge"/>
-<rect x="930" y="295" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="329" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.1.2</text>
-<text x="1042" y="320" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">店员工作台页面</text>
-<text x="1042" y="344" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">收银交付、预约核销、品鉴核销与工单回复</text>
-<text x="1800" y="329" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：原生 Page API + 共享页面样式</text>
-<path d="M 865 387 L 930 387" class="edge"/>
-<rect x="930" y="357" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="391" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.1.3</text>
-<text x="1042" y="382" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">小程序运行与请求层</text>
-<text x="1042" y="406" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">登录会话、HTTP、上传、录音与错误恢复</text>
-<text x="1800" y="391" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：wx.login / request / uploadFile / RecorderManager</text>
-<path d="M 425 515 L 470 515" class="edge"/>
-<rect x="470" y="483" width="350" height="64" rx="10" fill="#fff" stroke="#386aa2" stroke-width="1.5"/>
-<text x="490" y="522" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">1.2</text>
-<text x="575" y="522" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">商家 Web 客户端</text>
-<path d="M 820 515 L 865 515" class="edge"/>
-<path d="M 865 453 L 865 577" class="edge"/>
-<path d="M 865 453 L 930 453" class="edge"/>
-<rect x="930" y="423" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="457" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.2.1</text>
-<text x="1042" y="448" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商家业务工作台</text>
-<text x="1042" y="472" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">八个业务导航、表单、状态与角色操作</text>
-<text x="1800" y="457" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：Vue 3 SFC + TypeScript 5.9</text>
-<path d="M 865 515 L 930 515" class="edge"/>
-<rect x="930" y="485" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="519" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.2.2</text>
-<text x="1042" y="510" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商家登录门禁</text>
-<text x="1042" y="534" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">演示模式、登录码确认、Bearer 会话与退出</text>
-<text x="1800" y="519" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：Vue Composition API + sessionStorage</text>
-<path d="M 865 577 L 930 577" class="edge"/>
-<rect x="930" y="547" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="581" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.2.3</text>
-<text x="1042" y="572" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">构建与接口代理</text>
-<text x="1042" y="596" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">静态资源构建、SPA 路由及同源 API 转发</text>
-<text x="1800" y="581" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：Vite 7 + Nginx 1.28</text>
-<path d="M 205 965.0 L 250 965.0" class="edge"/>
-<rect x="250" y="840.0" width="120" height="250" rx="16" fill="#fff" stroke="#86603f" stroke-width="1.5"/>
-<text x="310.0" y="921.0" fill="#86603f" font-size="17" font-weight="700" text-anchor="middle">2</text>
-<text x="310.0" y="955.0" fill="#86603f" font-size="20" font-weight="700" text-anchor="middle">接</text>
-<text x="310.0" y="989.0" fill="#86603f" font-size="20" font-weight="700" text-anchor="middle">入</text>
-<text x="310.0" y="1023.0" fill="#86603f" font-size="20" font-weight="700" text-anchor="middle">层</text>
-<path d="M 370 965.0 L 425 965.0" class="edge"/>
-<path d="M 425 775 L 425 1155" class="edge"/>
-<path d="M 425 775 L 470 775" class="edge"/>
-<rect x="470" y="743" width="350" height="64" rx="10" fill="#fff" stroke="#86603f" stroke-width="1.5"/>
-<text x="490" y="782" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">2.1</text>
-<text x="575" y="782" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">HTTP API 边界</text>
-<path d="M 820 775 L 865 775" class="edge"/>
-<path d="M 865 713 L 865 837" class="edge"/>
-<path d="M 865 713 L 930 713" class="edge"/>
-<rect x="930" y="683" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="717" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.1.1</text>
-<text x="1042" y="708" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">REST 控制器</text>
-<text x="1042" y="732" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">面向三端提供 /api/v1 业务接口</text>
-<text x="1800" y="717" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Spring Web MVC + Jackson</text>
-<path d="M 865 775 L 930 775" class="edge"/>
-<rect x="930" y="745" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="779" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.1.2</text>
-<text x="1042" y="770" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">请求校验与错误响应</text>
-<text x="1042" y="794" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">字段约束、类型错误和统一错误结构</text>
-<text x="1800" y="779" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Jakarta Validation + RestControllerAdvice</text>
-<path d="M 865 837 L 930 837" class="edge"/>
-<rect x="930" y="807" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="841" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.1.3</text>
-<text x="1042" y="832" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">接口与结果契约</text>
-<text x="1042" y="856" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">描述平台 API、AI 请求和结构化结果</text>
-<text x="1800" y="841" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：OpenAPI 3 + JSON Schema</text>
-<path d="M 425 965 L 470 965" class="edge"/>
-<rect x="470" y="933" width="350" height="64" rx="10" fill="#fff" stroke="#86603f" stroke-width="1.5"/>
-<text x="490" y="972" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">2.2</text>
-<text x="575" y="972" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">身份与业务会话</text>
-<path d="M 820 965 L 865 965" class="edge"/>
-<path d="M 865 903 L 865 1027" class="edge"/>
-<path d="M 865 903 L 930 903" class="edge"/>
-<rect x="930" y="873" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="907" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.2.1</text>
-<text x="1042" y="898" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">微信身份交换</text>
-<text x="1042" y="922" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">用小程序 code 换 openid 并创建业务会话</text>
-<text x="1800" y="907" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Spring RestClient + 微信 jscode2session</text>
-<path d="M 865 965 L 930 965" class="edge"/>
-<rect x="930" y="935" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="969" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.2.2</text>
-<text x="1042" y="960" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商家电脑授权登录</text>
-<text x="1042" y="984" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">五分钟登录码、小程序批准、单次令牌兑换</text>
-<text x="1800" y="969" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Spring MVC + PostgreSQL challenge</text>
-<path d="M 865 1027 L 930 1027" class="edge"/>
-<rect x="930" y="997" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1031" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.2.3</text>
-<text x="1042" y="1022" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">会话过滤与主体上下文</text>
-<text x="1042" y="1046" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">解析 Bearer 或开发身份并生成 ActorPrincipal</text>
-<text x="1800" y="1031" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Spring Security + OncePerRequestFilter</text>
-<path d="M 425 1155 L 470 1155" class="edge"/>
-<rect x="470" y="1123" width="350" height="64" rx="10" fill="#fff" stroke="#86603f" stroke-width="1.5"/>
-<text x="490" y="1162" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">2.3</text>
-<text x="575" y="1162" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">权限与安全边界</text>
-<path d="M 820 1155 L 865 1155" class="edge"/>
-<path d="M 865 1093 L 865 1217" class="edge"/>
-<path d="M 865 1093 L 930 1093" class="edge"/>
-<rect x="930" y="1063" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1097" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.3.1</text>
-<text x="1042" y="1088" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">租户门店角色授权</text>
-<text x="1042" y="1112" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">所有业务从认证主体读取 tenant、store 与 roles</text>
-<text x="1800" y="1097" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：ActorContext + 服务端范围校验</text>
-<path d="M 865 1155 L 930 1155" class="edge"/>
-<rect x="930" y="1125" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1159" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.3.2</text>
-<text x="1042" y="1150" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">内容与输入安全</text>
-<text x="1042" y="1174" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">公开内容本地审核、上传类型与大小限制</text>
-<text x="1800" y="1159" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：ContentSafetyService + Multipart 校验</text>
-<path d="M 865 1217 L 930 1217" class="edge"/>
-<rect x="930" y="1187" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1221" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.3.3</text>
-<text x="1042" y="1212" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">审计与开发模式隔离</text>
-<text x="1042" y="1236" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">关键操作写审计，生产禁用 X-Dev-Actor</text>
-<text x="1800" y="1221" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：PostgreSQL audit_log + 配置条件过滤器</text>
-<path d="M 205 1700.0 L 250 1700.0" class="edge"/>
-<rect x="250" y="1575.0" width="120" height="250" rx="16" fill="#fff" stroke="#245748" stroke-width="1.5"/>
-<text x="310.0" y="1656.0" fill="#245748" font-size="17" font-weight="700" text-anchor="middle">3</text>
-<text x="310.0" y="1690.0" fill="#245748" font-size="20" font-weight="700" text-anchor="middle">领</text>
-<text x="310.0" y="1724.0" fill="#245748" font-size="20" font-weight="700" text-anchor="middle">域</text>
-<text x="310.0" y="1758.0" fill="#245748" font-size="20" font-weight="700" text-anchor="middle">层</text>
-<path d="M 370 1700.0 L 425 1700.0" class="edge"/>
-<path d="M 425 1415 L 425 1985" class="edge"/>
-<path d="M 425 1415 L 470 1415" class="edge"/>
-<rect x="470" y="1383" width="350" height="64" rx="10" fill="#fff" stroke="#245748" stroke-width="1.5"/>
-<text x="490" y="1422" fill="#245748" font-size="16" font-weight="700" text-anchor="start">3.1</text>
-<text x="575" y="1422" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">商品与知识域</text>
-<path d="M 820 1415 L 865 1415" class="edge"/>
-<path d="M 865 1353 L 865 1477" class="edge"/>
-<path d="M 865 1353 L 930 1353" class="edge"/>
-<rect x="930" y="1323" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1357" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.1.1</text>
-<text x="1042" y="1348" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商品 SKU 与库存</text>
-<text x="1042" y="1372" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">发布状态、价格、门店库存与可售查询</text>
-<text x="1800" y="1357" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：Spring Service + JdbcClient SQL</text>
-<path d="M 865 1415 L 930 1415" class="edge"/>
-<rect x="930" y="1385" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1419" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.1.2</text>
-<text x="1042" y="1410" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">资料导入与人工审核</text>
-<text x="1042" y="1434" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">文档解析、OCR 候选、版本审核与发布</text>
-<text x="1800" y="1419" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：PDFBox + Apache POI + OcrGateway</text>
-<path d="M 865 1477 L 930 1477" class="edge"/>
-<rect x="930" y="1447" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1481" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.1.3</text>
-<text x="1042" y="1472" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">知识检索与引用</text>
-<text x="1042" y="1496" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">只读取授权已发布版本并复核引用有效性</text>
-<text x="1800" y="1481" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：PostgreSQL / pgvector + KnowledgeService</text>
-<path d="M 425 1605 L 470 1605" class="edge"/>
-<rect x="470" y="1573" width="350" height="64" rx="10" fill="#fff" stroke="#245748" stroke-width="1.5"/>
-<text x="490" y="1612" fill="#245748" font-size="16" font-weight="700" text-anchor="start">3.2</text>
-<text x="575" y="1612" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">AI 助手域</text>
-<path d="M 820 1605 L 865 1605" class="edge"/>
-<path d="M 865 1543 L 865 1667" class="edge"/>
-<path d="M 865 1543 L 930 1543" class="edge"/>
-<rect x="930" y="1513" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1547" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.2.1</text>
-<text x="1042" y="1538" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">AI Run 应用服务</text>
-<text x="1042" y="1562" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">创建、查询、取消任务并管理幂等和配额</text>
-<text x="1800" y="1547" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：Spring Transaction + JdbcClient</text>
+<rect x="62" y="2088.375" width="116" height="350" rx="16" fill="#fff" stroke="#193f36" stroke-width="1.5"/>
+<text x="120.0" y="2202.375" fill="#193f36" font-size="17" font-weight="700" text-anchor="middle">CloudTea</text>
+<text x="120.0" y="2236.375" fill="#193f36" font-size="20" font-weight="700" text-anchor="middle">V2</text>
+<text x="120.0" y="2270.375" fill="#193f36" font-size="20" font-weight="700" text-anchor="middle">云</text>
+<text x="120.0" y="2304.375" fill="#193f36" font-size="20" font-weight="700" text-anchor="middle">茶</text>
+<text x="120.0" y="2338.375" fill="#193f36" font-size="20" font-weight="700" text-anchor="middle">社</text>
+<path d="M 178 2263.375 L 205 2263.375" class="edge"/>
+<path d="M 205 435.75 L 205 4091.0" class="edge"/>
+<path d="M 205 435.75 L 250 435.75" class="edge"/>
+<rect x="250" y="310.75" width="120" height="250" rx="16" fill="#fff" stroke="#386aa2" stroke-width="1.5"/>
+<text x="310.0" y="374.75" fill="#386aa2" font-size="17" font-weight="700" text-anchor="middle">1</text>
+<text x="310.0" y="408.75" fill="#386aa2" font-size="20" font-weight="700" text-anchor="middle">客</text>
+<text x="310.0" y="442.75" fill="#386aa2" font-size="20" font-weight="700" text-anchor="middle">户</text>
+<text x="310.0" y="476.75" fill="#386aa2" font-size="20" font-weight="700" text-anchor="middle">端</text>
+<text x="310.0" y="510.75" fill="#386aa2" font-size="20" font-weight="700" text-anchor="middle">层</text>
+<path d="M 370 435.75 L 425 435.75" class="edge"/>
+<path d="M 425 340.0 L 425 531.5" class="edge"/>
+<path d="M 425 340.0 L 470 340.0" class="edge"/>
+<rect x="470" y="308.0" width="350" height="64" rx="10" fill="#fff" stroke="#386aa2" stroke-width="1.5"/>
+<text x="490" y="347.0" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">1.1</text>
+<text x="575" y="347.0" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">微信小程序客户端</text>
+<path d="M 820 340.0 L 865 340.0" class="edge"/>
+<path d="M 865 275 L 865 405" class="edge"/>
+<path d="M 865 275 L 930 275" class="edge"/>
+<rect x="930" y="245" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="279" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.1.1</text>
+<text x="1042" y="270" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">顾客业务页面</text>
+<text x="1042" y="294" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">货架、导购、订单、茶柜、预约、品鉴、工单与偏好</text>
+<text x="1800" y="279" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：原生 WXML / WXSS / JavaScript</text>
+<path d="M 865 340 L 930 340" class="edge"/>
+<rect x="930" y="310" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="344" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.1.2</text>
+<text x="1042" y="335" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">店员工作台页面</text>
+<text x="1042" y="359" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">收银交付、预约核销、品鉴核销与工单回复</text>
+<text x="1800" y="344" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：原生 Page API + 共享页面样式</text>
+<path d="M 865 405 L 930 405" class="edge"/>
+<rect x="930" y="375" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="409" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.1.3</text>
+<text x="1042" y="400" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">小程序运行与请求层</text>
+<text x="1042" y="424" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">登录会话、HTTP、上传、录音与错误恢复</text>
+<text x="1800" y="409" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：wx.login / request / uploadFile / RecorderManager</text>
+<path d="M 425 531.5 L 470 531.5" class="edge"/>
+<rect x="470" y="499.5" width="350" height="64" rx="10" fill="#fff" stroke="#386aa2" stroke-width="1.5"/>
+<text x="490" y="538.5" fill="#386aa2" font-size="16" font-weight="700" text-anchor="start">1.2</text>
+<text x="575" y="538.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">商家 Web 客户端</text>
+<path d="M 820 531.5 L 865 531.5" class="edge"/>
+<path d="M 865 499 L 865 564" class="edge"/>
+<path d="M 865 499 L 930 499" class="edge"/>
+<rect x="930" y="469" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="503" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.2.1</text>
+<text x="1042" y="494" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商家业务工作台</text>
+<text x="1042" y="518" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">八个业务导航、表单、状态与角色操作</text>
+<text x="1800" y="503" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：Vue 3 SFC + TypeScript 5.9</text>
+<path d="M 865 564 L 930 564" class="edge"/>
+<rect x="930" y="534" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="568" fill="#386aa2" font-size="15" font-weight="700" text-anchor="start">1.2.2</text>
+<text x="1042" y="559" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商家登录门禁</text>
+<text x="1042" y="583" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">演示模式、登录码确认、Bearer 会话与退出</text>
+<text x="1800" y="568" fill="#386aa2" font-size="14" font-weight="700" text-anchor="end">技术：Vue Composition API + sessionStorage</text>
+<path d="M 205 1035.75 L 250 1035.75" class="edge"/>
+<rect x="250" y="910.75" width="120" height="250" rx="16" fill="#fff" stroke="#86603f" stroke-width="1.5"/>
+<text x="310.0" y="991.75" fill="#86603f" font-size="17" font-weight="700" text-anchor="middle">2</text>
+<text x="310.0" y="1025.75" fill="#86603f" font-size="20" font-weight="700" text-anchor="middle">接</text>
+<text x="310.0" y="1059.75" fill="#86603f" font-size="20" font-weight="700" text-anchor="middle">入</text>
+<text x="310.0" y="1093.75" fill="#86603f" font-size="20" font-weight="700" text-anchor="middle">层</text>
+<path d="M 370 1035.75 L 425 1035.75" class="edge"/>
+<path d="M 425 763.0 L 425 1308.5" class="edge"/>
+<path d="M 425 763.0 L 470 763.0" class="edge"/>
+<rect x="470" y="731.0" width="350" height="64" rx="10" fill="#fff" stroke="#86603f" stroke-width="1.5"/>
+<text x="490" y="770.0" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">2.1</text>
+<text x="575" y="770.0" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">HTTP API 边界</text>
+<path d="M 820 763.0 L 865 763.0" class="edge"/>
+<path d="M 865 698 L 865 828" class="edge"/>
+<path d="M 865 698 L 930 698" class="edge"/>
+<rect x="930" y="668" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="702" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.1.1</text>
+<text x="1042" y="693" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">REST 控制器</text>
+<text x="1042" y="717" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">面向三端提供 /api/v1 业务接口</text>
+<text x="1800" y="702" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Spring Web MVC + Jackson</text>
+<path d="M 865 763 L 930 763" class="edge"/>
+<rect x="930" y="733" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="767" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.1.2</text>
+<text x="1042" y="758" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">请求校验与错误响应</text>
+<text x="1042" y="782" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">字段约束、类型错误和统一错误结构</text>
+<text x="1800" y="767" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Jakarta Validation + RestControllerAdvice</text>
+<path d="M 865 828 L 930 828" class="edge"/>
+<rect x="930" y="798" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="832" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.1.3</text>
+<text x="1042" y="823" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">接口与结果契约</text>
+<text x="1042" y="847" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">描述平台 API、AI 请求和结构化结果</text>
+<text x="1800" y="832" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：OpenAPI 3 + JSON Schema</text>
+<path d="M 425 1019.5 L 470 1019.5" class="edge"/>
+<rect x="470" y="987.5" width="350" height="64" rx="10" fill="#fff" stroke="#86603f" stroke-width="1.5"/>
+<text x="490" y="1026.5" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">2.2</text>
+<text x="575" y="1026.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">身份与业务会话</text>
+<path d="M 820 1019.5 L 865 1019.5" class="edge"/>
+<path d="M 865 922 L 865 1117" class="edge"/>
+<path d="M 865 922 L 930 922" class="edge"/>
+<rect x="930" y="892" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="926" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.2.1</text>
+<text x="1042" y="917" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">微信身份交换</text>
+<text x="1042" y="941" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">用小程序 code 换 openid 并创建业务会话</text>
+<text x="1800" y="926" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Spring RestClient + 微信 jscode2session</text>
+<path d="M 865 987 L 930 987" class="edge"/>
+<rect x="930" y="957" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="991" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.2.2</text>
+<text x="1042" y="982" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商家电脑授权登录</text>
+<text x="1042" y="1006" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">五分钟登录码、小程序批准、单次令牌兑换</text>
+<text x="1800" y="991" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Spring MVC + PostgreSQL challenge</text>
+<path d="M 865 1052 L 930 1052" class="edge"/>
+<rect x="930" y="1022" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1056" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.2.3</text>
+<text x="1042" y="1047" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">会话过滤与主体上下文</text>
+<text x="1042" y="1071" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">解析 Bearer 或开发身份并生成 ActorPrincipal</text>
+<text x="1800" y="1056" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：Spring Security + OncePerRequestFilter</text>
+<path d="M 865 1117 L 930 1117" class="edge"/>
+<rect x="930" y="1087" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1121" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.2.4</text>
+<text x="1042" y="1112" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">员工邀请与角色绑定</text>
+<text x="1042" y="1136" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">一次性邀请链接、接受后获取门店身份</text>
+<text x="1800" y="1121" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：StaffInvitationController + PostgreSQL</text>
+<path d="M 425 1308.5 L 470 1308.5" class="edge"/>
+<rect x="470" y="1276.5" width="350" height="64" rx="10" fill="#fff" stroke="#86603f" stroke-width="1.5"/>
+<text x="490" y="1315.5" fill="#86603f" font-size="16" font-weight="700" text-anchor="start">2.3</text>
+<text x="575" y="1315.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">权限与安全边界</text>
+<path d="M 820 1308.5 L 865 1308.5" class="edge"/>
+<path d="M 865 1211 L 865 1406" class="edge"/>
+<path d="M 865 1211 L 930 1211" class="edge"/>
+<rect x="930" y="1181" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1215" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.3.1</text>
+<text x="1042" y="1206" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">租户门店角色授权</text>
+<text x="1042" y="1230" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">所有业务从认证主体读取 tenant、store 与 roles</text>
+<text x="1800" y="1215" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：ActorContext + 服务端范围校验</text>
+<path d="M 865 1276 L 930 1276" class="edge"/>
+<rect x="930" y="1246" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1280" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.3.2</text>
+<text x="1042" y="1271" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">内容与输入安全</text>
+<text x="1042" y="1295" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">公开内容本地审核、上传类型与大小限制</text>
+<text x="1800" y="1280" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：ContentSafetyService + Multipart 校验</text>
+<path d="M 865 1341 L 930 1341" class="edge"/>
+<rect x="930" y="1311" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1345" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.3.3</text>
+<text x="1042" y="1336" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">业务操作审计</text>
+<text x="1042" y="1360" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">关键资料、经营操作写入审计记录</text>
+<text x="1800" y="1345" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：PostgreSQL audit_log</text>
+<path d="M 865 1406 L 930 1406" class="edge"/>
+<rect x="930" y="1376" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1410" fill="#86603f" font-size="15" font-weight="700" text-anchor="start">2.3.4</text>
+<text x="1042" y="1401" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">开发身份隔离</text>
+<text x="1042" y="1425" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">仅演示环境接收 X-Dev-Actor</text>
+<text x="1800" y="1410" fill="#86603f" font-size="14" font-weight="700" text-anchor="end">技术：DevActorFilter + 配置门禁</text>
+<path d="M 205 2087.25 L 250 2087.25" class="edge"/>
+<rect x="250" y="1962.25" width="120" height="250" rx="16" fill="#fff" stroke="#245748" stroke-width="1.5"/>
+<text x="310.0" y="2043.25" fill="#245748" font-size="17" font-weight="700" text-anchor="middle">3</text>
+<text x="310.0" y="2077.25" fill="#245748" font-size="20" font-weight="700" text-anchor="middle">领</text>
+<text x="310.0" y="2111.25" fill="#245748" font-size="20" font-weight="700" text-anchor="middle">域</text>
+<text x="310.0" y="2145.25" fill="#245748" font-size="20" font-weight="700" text-anchor="middle">层</text>
+<path d="M 370 2087.25 L 425 2087.25" class="edge"/>
+<path d="M 425 1637.5 L 425 2537.0" class="edge"/>
+<path d="M 425 1637.5 L 470 1637.5" class="edge"/>
+<rect x="470" y="1605.5" width="350" height="64" rx="10" fill="#fff" stroke="#245748" stroke-width="1.5"/>
+<text x="490" y="1644.5" fill="#245748" font-size="16" font-weight="700" text-anchor="start">3.1</text>
+<text x="575" y="1644.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">商品与知识域</text>
+<path d="M 820 1637.5 L 865 1637.5" class="edge"/>
+<path d="M 865 1540 L 865 1735" class="edge"/>
+<path d="M 865 1540 L 930 1540" class="edge"/>
+<rect x="930" y="1510" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1544" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.1.1</text>
+<text x="1042" y="1535" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商品 SKU 与库存</text>
+<text x="1042" y="1559" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">发布状态、价格、门店库存与可售查询</text>
+<text x="1800" y="1544" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：Spring Service + JdbcClient SQL</text>
 <path d="M 865 1605 L 930 1605" class="edge"/>
 <rect x="930" y="1575" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1609" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.2.2</text>
-<text x="1042" y="1600" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">异步任务 Worker</text>
-<text x="1042" y="1624" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">领取、Lease/Fence、Deadline、恢复和并发控制</text>
-<text x="1800" y="1609" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：@Scheduled + ThreadPoolTaskExecutor + SKIP LOCKED</text>
-<path d="M 865 1667 L 930 1667" class="edge"/>
-<rect x="930" y="1637" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1671" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.2.3</text>
-<text x="1042" y="1662" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">导购结果与证据</text>
-<text x="1042" y="1686" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">规则检索、可选模型摘要、结构化答案和失效拦截</text>
-<text x="1800" y="1671" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：Spring AI ChatGateway + JSON Schema</text>
-<path d="M 425 1795 L 470 1795" class="edge"/>
-<rect x="470" y="1763" width="350" height="64" rx="10" fill="#fff" stroke="#245748" stroke-width="1.5"/>
-<text x="490" y="1802" fill="#245748" font-size="16" font-weight="700" text-anchor="start">3.3</text>
-<text x="575" y="1802" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">交易与顾客域</text>
-<path d="M 820 1795 L 865 1795" class="edge"/>
-<path d="M 865 1733 L 865 1857" class="edge"/>
-<path d="M 865 1733 L 930 1733" class="edge"/>
-<rect x="930" y="1703" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1737" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.3.1</text>
-<text x="1042" y="1728" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">报价与订单</text>
-<text x="1042" y="1752" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">服务端报价、价格重检、幂等下单和库存预占</text>
-<text x="1800" y="1737" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：Spring MVC + PostgreSQL 事务锁</text>
-<path d="M 865 1795 L 930 1795" class="edge"/>
-<rect x="930" y="1765" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1799" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.3.2</text>
-<text x="1042" y="1790" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">收款履约与退款</text>
-<text x="1042" y="1814" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">演示/外部收银、单次履约及人工退款状态机</text>
-<text x="1800" y="1799" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：JdbcClient + Gateway 接口</text>
-<path d="M 865 1857 L 930 1857" class="edge"/>
-<rect x="930" y="1827" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1861" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.3.3</text>
-<text x="1042" y="1852" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">茶柜冲泡与偏好</text>
-<text x="1042" y="1876" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">购买入柜、冲泡计划、反馈和偏好可逆更新</text>
-<text x="1800" y="1861" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：CustomerController + PostgreSQL</text>
-<path d="M 425 1985 L 470 1985" class="edge"/>
-<rect x="470" y="1953" width="350" height="64" rx="10" fill="#fff" stroke="#245748" stroke-width="1.5"/>
-<text x="490" y="1992" fill="#245748" font-size="16" font-weight="700" text-anchor="start">3.4</text>
-<text x="575" y="1992" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">到店与经营域</text>
-<path d="M 820 1985 L 865 1985" class="edge"/>
-<path d="M 865 1923 L 865 2047" class="edge"/>
-<path d="M 865 1923 L 930 1923" class="edge"/>
-<rect x="930" y="1893" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1927" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.4.1</text>
-<text x="1042" y="1918" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">预约与品鉴活动</text>
-<text x="1042" y="1942" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">容量并发、候补转正、取消和时间窗核销</text>
-<text x="1800" y="1927" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：Spring Transaction + 行级锁</text>
-<path d="M 865 1985 L 930 1985" class="edge"/>
-<rect x="930" y="1955" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="1989" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.4.2</text>
-<text x="1042" y="1980" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">工单与通知</text>
-<text x="1042" y="2004" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">工单接手回复、通知授权、投递及失败记录</text>
-<text x="1800" y="1989" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：JdbcClient + Outbox Dispatcher</text>
-<path d="M 865 2047 L 930 2047" class="edge"/>
-<rect x="930" y="2017" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2051" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.4.3</text>
-<text x="1042" y="2042" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">经营活动与实验</text>
-<text x="1042" y="2066" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">员工邀请、活动审核、稳定分组和指标汇总</text>
-<text x="1800" y="2051" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：Spring MVC + PostgreSQL 聚合查询</text>
-<path d="M 205 2530.0 L 250 2530.0" class="edge"/>
-<rect x="250" y="2405.0" width="120" height="250" rx="16" fill="#fff" stroke="#665486" stroke-width="1.5"/>
-<text x="310.0" y="2469.0" fill="#665486" font-size="17" font-weight="700" text-anchor="middle">4</text>
-<text x="310.0" y="2503.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">基</text>
-<text x="310.0" y="2537.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">础</text>
-<text x="310.0" y="2571.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">设</text>
-<text x="310.0" y="2605.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">施</text>
-<path d="M 370 2530.0 L 425 2530.0" class="edge"/>
-<path d="M 425 2245 L 425 2815" class="edge"/>
-<path d="M 425 2245 L 470 2245" class="edge"/>
-<rect x="470" y="2213" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
-<text x="490" y="2252" fill="#665486" font-size="16" font-weight="700" text-anchor="start">4.1</text>
-<text x="575" y="2252" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">数据持久化</text>
-<path d="M 820 2245 L 865 2245" class="edge"/>
-<path d="M 865 2183 L 865 2307" class="edge"/>
+<text x="948" y="1609" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.1.2</text>
+<text x="1042" y="1600" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">多格式资料导入</text>
+<text x="1042" y="1624" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">文档解析、OCR 候选、文件去重与字段提取</text>
+<text x="1800" y="1609" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：PDFBox + Apache POI + OcrGateway</text>
+<path d="M 865 1670 L 930 1670" class="edge"/>
+<rect x="930" y="1640" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1674" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.1.3</text>
+<text x="1042" y="1665" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">知识审核与版本发布</text>
+<text x="1042" y="1689" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">人工复核资料和冲泡事实，原子发布或撤回</text>
+<text x="1800" y="1674" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：KnowledgeService + JdbcClient 事务</text>
+<path d="M 865 1735 L 930 1735" class="edge"/>
+<rect x="930" y="1705" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1739" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.1.4</text>
+<text x="1042" y="1730" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">知识检索与引用复核</text>
+<text x="1042" y="1754" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">只读取授权已发布版本，撤回后引用失效</text>
+<text x="1800" y="1739" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：PostgreSQL 授权检索 + KnowledgeService</text>
+<path d="M 425 1926.5 L 470 1926.5" class="edge"/>
+<rect x="470" y="1894.5" width="350" height="64" rx="10" fill="#fff" stroke="#245748" stroke-width="1.5"/>
+<text x="490" y="1933.5" fill="#245748" font-size="16" font-weight="700" text-anchor="start">3.2</text>
+<text x="575" y="1933.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">AI 助手域</text>
+<path d="M 820 1926.5 L 865 1926.5" class="edge"/>
+<path d="M 865 1829 L 865 2024" class="edge"/>
+<path d="M 865 1829 L 930 1829" class="edge"/>
+<rect x="930" y="1799" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1833" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.2.1</text>
+<text x="1042" y="1824" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">AI Run 应用服务</text>
+<text x="1042" y="1848" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">创建、查询、取消任务并管理幂等和配额</text>
+<text x="1800" y="1833" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：Spring Transaction + JdbcClient</text>
+<path d="M 865 1894 L 930 1894" class="edge"/>
+<rect x="930" y="1864" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1898" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.2.2</text>
+<text x="1042" y="1889" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">异步任务 Worker</text>
+<text x="1042" y="1913" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">领取、Lease/Fence、Deadline、恢复和并发控制</text>
+<text x="1800" y="1898" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：@Scheduled + ThreadPoolTaskExecutor + SKIP LOCKED</text>
+<path d="M 865 1959 L 930 1959" class="edge"/>
+<rect x="930" y="1929" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="1963" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.2.3</text>
+<text x="1042" y="1954" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">导购与冲泡场景</text>
+<text x="1042" y="1978" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">规则约束检索，可选模型摘要与安全转人工</text>
+<text x="1800" y="1963" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：CatalogService + ChatGateway</text>
+<path d="M 865 2024 L 930 2024" class="edge"/>
+<rect x="930" y="1994" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2028" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.2.4</text>
+<text x="1042" y="2019" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">结构化结果与证据</text>
+<text x="1042" y="2043" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">保存引用和工具轨迹，读取时复核来源</text>
+<text x="1800" y="2028" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：JSON Schema + Evidence API</text>
+<path d="M 425 2215.5 L 470 2215.5" class="edge"/>
+<rect x="470" y="2183.5" width="350" height="64" rx="10" fill="#fff" stroke="#245748" stroke-width="1.5"/>
+<text x="490" y="2222.5" fill="#245748" font-size="16" font-weight="700" text-anchor="start">3.3</text>
+<text x="575" y="2222.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">交易与顾客域</text>
+<path d="M 820 2215.5 L 865 2215.5" class="edge"/>
+<path d="M 865 2118 L 865 2313" class="edge"/>
+<path d="M 865 2118 L 930 2118" class="edge"/>
+<rect x="930" y="2088" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2122" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.3.1</text>
+<text x="1042" y="2113" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">报价与订单</text>
+<text x="1042" y="2137" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">服务端报价、价格重检、幂等下单和库存预占</text>
+<text x="1800" y="2122" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：Spring MVC + PostgreSQL 事务锁</text>
 <path d="M 865 2183 L 930 2183" class="edge"/>
 <rect x="930" y="2153" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2187" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.1.1</text>
-<text x="1042" y="2178" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">业务主数据库</text>
-<text x="1042" y="2202" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">统一保存身份、商品、知识、交易和运营数据</text>
-<text x="1800" y="2187" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：PostgreSQL 17 + pgvector 0.8.1</text>
-<path d="M 865 2245 L 930 2245" class="edge"/>
-<rect x="930" y="2215" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2249" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.1.2</text>
-<text x="1042" y="2240" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">数据库迁移</text>
-<text x="1042" y="2264" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">从平台基线到提交一致性约束的版本迁移</text>
-<text x="1800" y="2249" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Flyway V1～V11</text>
-<path d="M 865 2307 L 930 2307" class="edge"/>
-<rect x="930" y="2277" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2311" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.1.3</text>
-<text x="1042" y="2302" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">数据访问与连接池</text>
-<text x="1042" y="2326" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">显式 SQL、事务、行锁和参数绑定</text>
-<text x="1800" y="2311" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring JdbcClient + HikariCP</text>
-<path d="M 425 2435 L 470 2435" class="edge"/>
-<rect x="470" y="2403" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
-<text x="490" y="2442" fill="#665486" font-size="16" font-weight="700" text-anchor="start">4.2</text>
-<text x="575" y="2442" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">异步与后台任务</text>
-<path d="M 820 2435 L 865 2435" class="edge"/>
-<path d="M 865 2373 L 865 2497" class="edge"/>
-<path d="M 865 2373 L 930 2373" class="edge"/>
-<rect x="930" y="2343" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2377" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.2.1</text>
-<text x="1042" y="2368" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">AI 执行器</text>
-<text x="1042" y="2392" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">限制模型并发并等待任务优雅停止</text>
-<text x="1800" y="2377" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：ThreadPoolTaskExecutor + Semaphore</text>
-<path d="M 865 2435 L 930 2435" class="edge"/>
-<rect x="930" y="2405" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2439" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.2.2</text>
-<text x="1042" y="2430" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">周期任务</text>
-<text x="1042" y="2454" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">AI 领取恢复、订单过期和通知投递</text>
-<text x="1800" y="2439" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring @Scheduled</text>
-<path d="M 865 2497 L 930 2497" class="edge"/>
-<rect x="930" y="2467" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2501" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.2.3</text>
-<text x="1042" y="2492" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">可靠事件状态</text>
-<text x="1042" y="2516" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">通知 Outbox、投递次数、失败原因及审计</text>
-<text x="1800" y="2501" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：PostgreSQL 状态表 + SKIP LOCKED</text>
-<path d="M 425 2625 L 470 2625" class="edge"/>
-<rect x="470" y="2593" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="490" y="2632" fill="#665486" font-size="16" font-weight="700" text-anchor="start">4.3</text>
-<text x="575" y="2632" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">外部服务适配</text>
-<path d="M 820 2625 L 865 2625" class="edge"/>
-<path d="M 865 2563 L 865 2687" class="edge"/>
-<path d="M 865 2563 L 930 2563" class="edge"/>
-<rect x="930" y="2533" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2567" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.3.1</text>
-<text x="1042" y="2558" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">模型摘要适配</text>
-<text x="1042" y="2582" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">可选调用百炼 OpenAI 兼容接口；未配置走本地结果</text>
-<text x="1800" y="2567" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring AI OpenAI ChatModel</text>
-<path d="M 865 2625 L 930 2625" class="edge"/>
-<rect x="930" y="2595" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2629" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.3.2</text>
-<text x="1042" y="2620" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">文字与语音识别</text>
-<text x="1042" y="2644" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">包装 OCR 和一句话 ASR，配置关闭时显式降级</text>
-<text x="1800" y="2629" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：腾讯云 OCR 3.2.31 / ASR 3.2.29 SDK</text>
-<path d="M 865 2687 L 930 2687" class="edge"/>
-<rect x="930" y="2657" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2691" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.3.3</text>
-<text x="1042" y="2682" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">微信业务适配</text>
-<text x="1042" y="2706" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">真实登录已接入；支付和订阅消息保留禁用网关</text>
-<text x="1800" y="2691" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：RestClient + Wechat Gateway 接口</text>
-<path d="M 425 2815 L 470 2815" class="edge"/>
-<rect x="470" y="2783" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
-<text x="490" y="2822" fill="#665486" font-size="16" font-weight="700" text-anchor="start">4.4</text>
-<text x="575" y="2822" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">文件与管理接口</text>
-<path d="M 820 2815 L 865 2815" class="edge"/>
-<path d="M 865 2753 L 865 2877" class="edge"/>
-<path d="M 865 2753 L 930 2753" class="edge"/>
-<rect x="930" y="2723" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2757" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.4.1</text>
-<text x="1042" y="2748" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">私有文件存储</text>
-<text x="1042" y="2772" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">保存导入原件，容器部署时挂载持久卷</text>
-<text x="1800" y="2757" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Java NIO + Multipart + Docker Volume</text>
-<path d="M 865 2815 L 930 2815" class="edge"/>
-<rect x="930" y="2785" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2819" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.4.2</text>
-<text x="1042" y="2810" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">经营 MCP 接口</text>
-<text x="1042" y="2834" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">三个只读经营工具，默认关闭并复用业务身份</text>
-<text x="1800" y="2819" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring AI MCP Streamable HTTP</text>
-<path d="M 865 2877 L 930 2877" class="edge"/>
-<rect x="930" y="2847" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="2881" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.4.3</text>
-<text x="1042" y="2872" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">运行状态与日志</text>
-<text x="1042" y="2896" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">提供健康检查、指标和应用日志</text>
-<text x="1800" y="2881" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring Boot Actuator + SLF4J</text>
-<path d="M 205 3265.0 L 250 3265.0" class="edge"/>
-<rect x="250" y="3140.0" width="120" height="250" rx="16" fill="#fff" stroke="#665486" stroke-width="1.5"/>
-<text x="310.0" y="3204.0" fill="#665486" font-size="17" font-weight="700" text-anchor="middle">5</text>
-<text x="310.0" y="3238.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">交</text>
-<text x="310.0" y="3272.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">付</text>
-<text x="310.0" y="3306.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">验</text>
-<text x="310.0" y="3340.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">证</text>
-<path d="M 370 3265.0 L 425 3265.0" class="edge"/>
-<path d="M 425 3075 L 425 3455" class="edge"/>
-<path d="M 425 3075 L 470 3075" class="edge"/>
-<rect x="470" y="3043" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
-<text x="490" y="3082" fill="#665486" font-size="16" font-weight="700" text-anchor="start">5.1</text>
-<text x="575" y="3082" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">运行拓扑</text>
-<path d="M 820 3075 L 865 3075" class="edge"/>
-<path d="M 865 3013 L 865 3137" class="edge"/>
-<path d="M 865 3013 L 930 3013" class="edge"/>
-<rect x="930" y="2983" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="3017" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.1.1</text>
-<text x="1042" y="3008" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">后端应用进程</text>
-<text x="1042" y="3032" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">运行模块化单体并监听 8082</text>
-<text x="1800" y="3017" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Java 21 + Spring Boot 可执行 JAR</text>
-<path d="M 865 3075 L 930 3075" class="edge"/>
-<rect x="930" y="3045" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="3079" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.1.2</text>
-<text x="1042" y="3070" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商家静态站点</text>
-<text x="1042" y="3094" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">提供 Vue 构建产物并反向代理 API</text>
-<text x="1800" y="3079" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Nginx 容器 / Node 本地预览器</text>
-<path d="M 865 3137 L 930 3137" class="edge"/>
-<rect x="930" y="3107" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="3141" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.1.3</text>
-<text x="1042" y="3132" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">数据与文件卷</text>
-<text x="1042" y="3156" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">启动 pgvector 数据库并持久化上传文件</text>
-<text x="1800" y="3141" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Docker Compose + Named Volumes</text>
-<path d="M 425 3265 L 470 3265" class="edge"/>
-<rect x="470" y="3233" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
-<text x="490" y="3272" fill="#665486" font-size="16" font-weight="700" text-anchor="start">5.2</text>
-<text x="575" y="3272" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">自动化验证</text>
-<path d="M 820 3265 L 865 3265" class="edge"/>
-<path d="M 865 3203 L 865 3327" class="edge"/>
-<path d="M 865 3203 L 930 3203" class="edge"/>
-<rect x="930" y="3173" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="3207" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.2.1</text>
-<text x="1042" y="3198" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">后端与数据库测试</text>
-<text x="1042" y="3222" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">验证权限、并发、幂等、状态机和云网关映射</text>
-<text x="1800" y="3207" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：JUnit 5 + Testcontainers PostgreSQL</text>
-<path d="M 865 3265 L 930 3265" class="edge"/>
-<rect x="930" y="3235" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="3269" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.2.2</text>
-<text x="1042" y="3260" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">三端流程与响应式检查</text>
-<text x="1042" y="3284" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">真实浏览器和小程序页面逻辑联调后端</text>
-<text x="1800" y="3269" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Playwright 1.58 + Node.js 22</text>
-<path d="M 865 3327 L 930 3327" class="edge"/>
-<rect x="930" y="3297" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="3331" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.2.3</text>
-<text x="1042" y="3322" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">契约与评测检查</text>
-<text x="1042" y="3346" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">校验 Schema、OpenAPI、页面路由和 120 条用例</text>
-<text x="1800" y="3331" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Python 3 + jsonschema + 自定义检查器</text>
-<path d="M 425 3455 L 470 3455" class="edge"/>
-<rect x="470" y="3423" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
-<text x="490" y="3462" fill="#665486" font-size="16" font-weight="700" text-anchor="start">5.3</text>
-<text x="575" y="3462" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">构建与发布</text>
-<path d="M 820 3455 L 865 3455" class="edge"/>
-<path d="M 865 3393 L 865 3517" class="edge"/>
-<path d="M 865 3393 L 930 3393" class="edge"/>
-<rect x="930" y="3363" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="3397" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.3.1</text>
-<text x="1042" y="3388" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">容器构建定义</text>
-<text x="1042" y="3412" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">分别构建 Java 后端和商家静态站点</text>
-<text x="1800" y="3397" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Dockerfile + Docker Compose</text>
-<path d="M 865 3455 L 930 3455" class="edge"/>
-<rect x="930" y="3425" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="3459" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.3.2</text>
-<text x="1042" y="3450" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">持续集成</text>
-<text x="1042" y="3474" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">每次推送执行构建、测试、评测和跨端回归</text>
-<text x="1800" y="3459" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：GitHub Actions</text>
-<path d="M 865 3517 L 930 3517" class="edge"/>
-<rect x="930" y="3487" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
-<text x="948" y="3521" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.3.3</text>
-<text x="1042" y="3512" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">提交归档</text>
-<text x="1042" y="3536" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">打包源码、JAR、静态文件并生成逐文件校验</text>
-<text x="1800" y="3521" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Python zipfile + SHA-256 Manifest</text>
-<rect x="60" y="3580" width="1760" height="82" rx="14" fill="#fff6e6" stroke="#e2ceaa" stroke-width="1.5"/>
-<text x="84" y="3612" fill="#806029" font-size="18" font-weight="700" text-anchor="start">架构边界</text>
-<text x="184" y="3612" fill="#806029" font-size="16" font-weight="400" text-anchor="start">虚线节点是已实现接口但需外部账号联调的适配层；自动微信交易 / 消息、RLS / COS / 病毒扫描不属于当前已完成架构。</text>
-<text x="60" y="3715" fill="#60746c" font-size="16" font-weight="400" text-anchor="start">图 1  CloudTea V2 实际系统架构树</text>
-<text x="1840" y="3715" fill="#60746c" font-size="16" font-weight="400" text-anchor="end">依据：源码目录、依赖清单与部署文件</text>
+<text x="948" y="2187" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.3.2</text>
+<text x="1042" y="2178" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">收款与单次履约</text>
+<text x="1042" y="2202" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">演示/外部收银登记，交付后扣减库存</text>
+<text x="1800" y="2187" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：PaymentController + JdbcClient</text>
+<path d="M 865 2248 L 930 2248" class="edge"/>
+<rect x="930" y="2218" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2252" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.3.3</text>
+<text x="1042" y="2243" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">退款售后状态机</text>
+<text x="1042" y="2267" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">申请、审核、人工渠道退款及失败记录</text>
+<text x="1800" y="2252" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：RefundController + JdbcClient</text>
+<path d="M 865 2313 L 930 2313" class="edge"/>
+<rect x="930" y="2283" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2317" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.3.4</text>
+<text x="1042" y="2308" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">茶柜冲泡与偏好</text>
+<text x="1042" y="2332" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">购买入柜、冲泡计划、反馈和偏好可逆更新</text>
+<text x="1800" y="2317" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：CustomerController + PostgreSQL</text>
+<path d="M 425 2537.0 L 470 2537.0" class="edge"/>
+<rect x="470" y="2505.0" width="350" height="64" rx="10" fill="#fff" stroke="#245748" stroke-width="1.5"/>
+<text x="490" y="2544.0" fill="#245748" font-size="16" font-weight="700" text-anchor="start">3.4</text>
+<text x="575" y="2544.0" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">到店与经营域</text>
+<path d="M 820 2537.0 L 865 2537.0" class="edge"/>
+<path d="M 865 2407 L 865 2667" class="edge"/>
+<path d="M 865 2407 L 930 2407" class="edge"/>
+<rect x="930" y="2377" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2411" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.4.1</text>
+<text x="1042" y="2402" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">日常预约</text>
+<text x="1042" y="2426" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">时段容量并发、取消和到店核销</text>
+<text x="1800" y="2411" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：BookingController + 行级锁</text>
+<path d="M 865 2472 L 930 2472" class="edge"/>
+<rect x="930" y="2442" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2476" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.4.2</text>
+<text x="1042" y="2467" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">品鉴活动</text>
+<text x="1042" y="2491" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">报名、候补转正、名单和核销</text>
+<text x="1800" y="2476" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：TastingEventController + PostgreSQL</text>
+<path d="M 865 2537 L 930 2537" class="edge"/>
+<rect x="930" y="2507" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2541" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.4.3</text>
+<text x="1042" y="2532" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">顾客服务工单</text>
+<text x="1042" y="2556" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">接手、回复、解决和进度查询</text>
+<text x="1800" y="2541" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：ServiceTicketController + JdbcClient</text>
+<path d="M 865 2602 L 930 2602" class="edge"/>
+<rect x="930" y="2572" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2606" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.4.4</text>
+<text x="1042" y="2597" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">通知授权与投递</text>
+<text x="1042" y="2621" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">记录授权、排队、失败原因；真实发送未启用</text>
+<text x="1800" y="2606" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：NotificationController + Dispatcher</text>
+<path d="M 865 2667 L 930 2667" class="edge"/>
+<rect x="930" y="2637" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2671" fill="#245748" font-size="15" font-weight="700" text-anchor="start">3.4.5</text>
+<text x="1042" y="2662" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">活动实验与经营指标</text>
+<text x="1042" y="2686" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">审核活动、稳定分组与事件漏斗</text>
+<text x="1800" y="2671" fill="#245748" font-size="14" font-weight="700" text-anchor="end">技术：ExperimentController + MetricsService</text>
+<path d="M 205 3234.5 L 250 3234.5" class="edge"/>
+<rect x="250" y="3109.5" width="120" height="250" rx="16" fill="#fff" stroke="#665486" stroke-width="1.5"/>
+<text x="310.0" y="3173.5" fill="#665486" font-size="17" font-weight="700" text-anchor="middle">4</text>
+<text x="310.0" y="3207.5" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">基</text>
+<text x="310.0" y="3241.5" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">础</text>
+<text x="310.0" y="3275.5" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">设</text>
+<text x="310.0" y="3309.5" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">施</text>
+<path d="M 370 3234.5 L 425 3234.5" class="edge"/>
+<path d="M 425 2866.0 L 425 3603.0" class="edge"/>
+<path d="M 425 2866.0 L 470 2866.0" class="edge"/>
+<rect x="470" y="2834.0" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
+<text x="490" y="2873.0" fill="#665486" font-size="16" font-weight="700" text-anchor="start">4.1</text>
+<text x="575" y="2873.0" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">数据持久化</text>
+<path d="M 820 2866.0 L 865 2866.0" class="edge"/>
+<path d="M 865 2801 L 865 2931" class="edge"/>
+<path d="M 865 2801 L 930 2801" class="edge"/>
+<rect x="930" y="2771" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2805" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.1.1</text>
+<text x="1042" y="2796" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">业务主数据库</text>
+<text x="1042" y="2820" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">统一保存身份、商品、知识、交易和运营数据</text>
+<text x="1800" y="2805" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：PostgreSQL 17 + pgvector 0.8.1</text>
+<path d="M 865 2866 L 930 2866" class="edge"/>
+<rect x="930" y="2836" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2870" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.1.2</text>
+<text x="1042" y="2861" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">数据库迁移</text>
+<text x="1042" y="2885" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">从平台基线到提交一致性约束的版本迁移</text>
+<text x="1800" y="2870" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Flyway V1～V11</text>
+<path d="M 865 2931 L 930 2931" class="edge"/>
+<rect x="930" y="2901" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="2935" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.1.3</text>
+<text x="1042" y="2926" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">数据访问与连接池</text>
+<text x="1042" y="2950" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">显式 SQL、事务、行锁和参数绑定</text>
+<text x="1800" y="2935" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring JdbcClient + HikariCP</text>
+<path d="M 425 3090.0 L 470 3090.0" class="edge"/>
+<rect x="470" y="3058.0" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
+<text x="490" y="3097.0" fill="#665486" font-size="16" font-weight="700" text-anchor="start">4.2</text>
+<text x="575" y="3097.0" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">异步与后台任务</text>
+<path d="M 820 3090.0 L 865 3090.0" class="edge"/>
+<path d="M 865 3025 L 865 3155" class="edge"/>
+<path d="M 865 3025 L 930 3025" class="edge"/>
+<rect x="930" y="2995" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3029" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.2.1</text>
+<text x="1042" y="3020" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">AI 执行器</text>
+<text x="1042" y="3044" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">限制模型并发并等待任务优雅停止</text>
+<text x="1800" y="3029" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：ThreadPoolTaskExecutor + Semaphore</text>
+<path d="M 865 3090 L 930 3090" class="edge"/>
+<rect x="930" y="3060" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3094" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.2.2</text>
+<text x="1042" y="3085" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">周期任务</text>
+<text x="1042" y="3109" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">AI 领取恢复、订单过期和通知投递</text>
+<text x="1800" y="3094" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring @Scheduled</text>
+<path d="M 865 3155 L 930 3155" class="edge"/>
+<rect x="930" y="3125" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3159" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.2.3</text>
+<text x="1042" y="3150" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">可靠事件状态</text>
+<text x="1042" y="3174" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">通知 Outbox、投递次数、失败原因及审计</text>
+<text x="1800" y="3159" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：PostgreSQL 状态表 + SKIP LOCKED</text>
+<path d="M 425 3346.5 L 470 3346.5" class="edge"/>
+<rect x="470" y="3314.5" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="490" y="3353.5" fill="#665486" font-size="16" font-weight="700" text-anchor="start">4.3</text>
+<text x="575" y="3353.5" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">外部服务适配</text>
+<path d="M 820 3346.5 L 865 3346.5" class="edge"/>
+<path d="M 865 3249 L 865 3444" class="edge"/>
+<path d="M 865 3249 L 930 3249" class="edge"/>
+<rect x="930" y="3219" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3253" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.3.1</text>
+<text x="1042" y="3244" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">模型摘要适配</text>
+<text x="1042" y="3268" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">可选调用百炼 OpenAI 兼容接口；未配置走本地结果</text>
+<text x="1800" y="3253" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring AI OpenAI ChatModel</text>
+<path d="M 865 3314 L 930 3314" class="edge"/>
+<rect x="930" y="3284" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3318" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.3.2</text>
+<text x="1042" y="3309" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">包装文字识别</text>
+<text x="1042" y="3333" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">高精度 OCR，配置关闭时显式降级</text>
+<text x="1800" y="3318" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：腾讯云 OCR SDK 3.2.31</text>
+<path d="M 865 3379 L 930 3379" class="edge"/>
+<rect x="930" y="3349" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3383" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.3.3</text>
+<text x="1042" y="3374" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">一句话语音识别</text>
+<text x="1042" y="3398" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">录音转写，顾客确认文字后发送</text>
+<text x="1800" y="3383" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：腾讯云 ASR SDK 3.2.29</text>
+<path d="M 865 3444 L 930 3444" class="edge"/>
+<rect x="930" y="3414" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3448" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.3.4</text>
+<text x="1042" y="3439" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">微信业务适配</text>
+<text x="1042" y="3463" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">真实登录已接入；支付和订阅消息保留禁用网关</text>
+<text x="1800" y="3448" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：RestClient + Wechat Gateway 接口</text>
+<path d="M 425 3603.0 L 470 3603.0" class="edge"/>
+<rect x="470" y="3571.0" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
+<text x="490" y="3610.0" fill="#665486" font-size="16" font-weight="700" text-anchor="start">4.4</text>
+<text x="575" y="3610.0" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">文件与管理接口</text>
+<path d="M 820 3603.0 L 865 3603.0" class="edge"/>
+<path d="M 865 3538 L 865 3668" class="edge"/>
+<path d="M 865 3538 L 930 3538" class="edge"/>
+<rect x="930" y="3508" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3542" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.4.1</text>
+<text x="1042" y="3533" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">私有文件存储</text>
+<text x="1042" y="3557" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">保存导入原件，容器部署时挂载持久卷</text>
+<text x="1800" y="3542" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Java NIO + Multipart + Docker Volume</text>
+<path d="M 865 3603 L 930 3603" class="edge"/>
+<rect x="930" y="3573" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3607" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.4.2</text>
+<text x="1042" y="3598" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">经营 MCP 接口</text>
+<text x="1042" y="3622" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">三个只读经营工具，默认关闭并复用业务身份</text>
+<text x="1800" y="3607" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring AI MCP Streamable HTTP</text>
+<path d="M 865 3668 L 930 3668" class="edge"/>
+<rect x="930" y="3638" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3672" fill="#665486" font-size="15" font-weight="700" text-anchor="start">4.4.3</text>
+<text x="1042" y="3663" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">运行状态与日志</text>
+<text x="1042" y="3687" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">提供健康检查、指标和应用日志</text>
+<text x="1800" y="3672" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Spring Boot Actuator + SLF4J</text>
+<path d="M 205 4091.0 L 250 4091.0" class="edge"/>
+<rect x="250" y="3966.0" width="120" height="250" rx="16" fill="#fff" stroke="#665486" stroke-width="1.5"/>
+<text x="310.0" y="4030.0" fill="#665486" font-size="17" font-weight="700" text-anchor="middle">5</text>
+<text x="310.0" y="4064.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">交</text>
+<text x="310.0" y="4098.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">付</text>
+<text x="310.0" y="4132.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">验</text>
+<text x="310.0" y="4166.0" fill="#665486" font-size="20" font-weight="700" text-anchor="middle">证</text>
+<path d="M 370 4091.0 L 425 4091.0" class="edge"/>
+<path d="M 425 3867.0 L 425 4315.0" class="edge"/>
+<path d="M 425 3867.0 L 470 3867.0" class="edge"/>
+<rect x="470" y="3835.0" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
+<text x="490" y="3874.0" fill="#665486" font-size="16" font-weight="700" text-anchor="start">5.1</text>
+<text x="575" y="3874.0" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">运行拓扑</text>
+<path d="M 820 3867.0 L 865 3867.0" class="edge"/>
+<path d="M 865 3802 L 865 3932" class="edge"/>
+<path d="M 865 3802 L 930 3802" class="edge"/>
+<rect x="930" y="3772" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3806" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.1.1</text>
+<text x="1042" y="3797" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">后端应用进程</text>
+<text x="1042" y="3821" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">运行模块化单体并监听 8082</text>
+<text x="1800" y="3806" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Java 21 + Spring Boot 可执行 JAR</text>
+<path d="M 865 3867 L 930 3867" class="edge"/>
+<rect x="930" y="3837" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3871" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.1.2</text>
+<text x="1042" y="3862" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">商家静态站点</text>
+<text x="1042" y="3886" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">提供 Vue 构建产物并反向代理 API</text>
+<text x="1800" y="3871" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Nginx 容器 / Node 本地预览器</text>
+<path d="M 865 3932 L 930 3932" class="edge"/>
+<rect x="930" y="3902" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="3936" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.1.3</text>
+<text x="1042" y="3927" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">数据与文件卷</text>
+<text x="1042" y="3951" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">启动 pgvector 数据库并持久化上传文件</text>
+<text x="1800" y="3936" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Docker Compose + Named Volumes</text>
+<path d="M 425 4091.0 L 470 4091.0" class="edge"/>
+<rect x="470" y="4059.0" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
+<text x="490" y="4098.0" fill="#665486" font-size="16" font-weight="700" text-anchor="start">5.2</text>
+<text x="575" y="4098.0" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">自动化验证</text>
+<path d="M 820 4091.0 L 865 4091.0" class="edge"/>
+<path d="M 865 4026 L 865 4156" class="edge"/>
+<path d="M 865 4026 L 930 4026" class="edge"/>
+<rect x="930" y="3996" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="4030" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.2.1</text>
+<text x="1042" y="4021" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">后端与数据库测试</text>
+<text x="1042" y="4045" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">验证权限、并发、幂等、状态机和云网关映射</text>
+<text x="1800" y="4030" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：JUnit 5 + Testcontainers PostgreSQL</text>
+<path d="M 865 4091 L 930 4091" class="edge"/>
+<rect x="930" y="4061" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="4095" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.2.2</text>
+<text x="1042" y="4086" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">三端流程与响应式检查</text>
+<text x="1042" y="4110" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">真实浏览器和小程序页面逻辑联调后端</text>
+<text x="1800" y="4095" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Playwright 1.58 + Node.js 22</text>
+<path d="M 865 4156 L 930 4156" class="edge"/>
+<rect x="930" y="4126" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="4160" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.2.3</text>
+<text x="1042" y="4151" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">契约与评测检查</text>
+<text x="1042" y="4175" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">校验 Schema、OpenAPI、页面路由和 120 条用例</text>
+<text x="1800" y="4160" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Python 3 + jsonschema + 自定义检查器</text>
+<path d="M 425 4315.0 L 470 4315.0" class="edge"/>
+<rect x="470" y="4283.0" width="350" height="64" rx="10" fill="#fff" stroke="#665486" stroke-width="1.5"/>
+<text x="490" y="4322.0" fill="#665486" font-size="16" font-weight="700" text-anchor="start">5.3</text>
+<text x="575" y="4322.0" fill="#193f36" font-size="20" font-weight="700" text-anchor="start">构建与发布</text>
+<path d="M 820 4315.0 L 865 4315.0" class="edge"/>
+<path d="M 865 4250 L 865 4380" class="edge"/>
+<path d="M 865 4250 L 930 4250" class="edge"/>
+<rect x="930" y="4220" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="4254" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.3.1</text>
+<text x="1042" y="4245" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">容器构建定义</text>
+<text x="1042" y="4269" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">分别构建 Java 后端和商家静态站点</text>
+<text x="1800" y="4254" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Dockerfile + Docker Compose</text>
+<path d="M 865 4315 L 930 4315" class="edge"/>
+<rect x="930" y="4285" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="4319" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.3.2</text>
+<text x="1042" y="4310" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">持续集成</text>
+<text x="1042" y="4334" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">每次推送执行构建、测试、评测和跨端回归</text>
+<text x="1800" y="4319" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：GitHub Actions</text>
+<path d="M 865 4380 L 930 4380" class="edge"/>
+<rect x="930" y="4350" width="890" height="60" rx="8" fill="#fff" stroke="#d9dfda" stroke-width="1.5"/>
+<text x="948" y="4384" fill="#665486" font-size="15" font-weight="700" text-anchor="start">5.3.3</text>
+<text x="1042" y="4375" fill="#193f36" font-size="18" font-weight="700" text-anchor="start">提交归档</text>
+<text x="1042" y="4399" fill="#60746c" font-size="14" font-weight="400" text-anchor="start">打包源码、JAR、静态文件并生成逐文件校验</text>
+<text x="1800" y="4384" fill="#665486" font-size="14" font-weight="700" text-anchor="end">技术：Python zipfile + SHA-256 Manifest</text>
+<rect x="60" y="4504" width="1760" height="65" rx="14" fill="#fff6e6" stroke="#e2ceaa" stroke-width="1.5"/>
+<text x="84" y="4539" fill="#806029" font-size="18" font-weight="700" text-anchor="start">架构边界</text>
+<text x="184" y="4539" fill="#806029" font-size="16" font-weight="400" text-anchor="start">虚线模块含需外部账号联调的适配器；自动微信交易 / 消息、RLS / COS / 病毒扫描尚未实现。</text>
+<text x="60" y="4596" fill="#60746c" font-size="16" font-weight="400" text-anchor="start">图 1  CloudTea V2 实际系统架构树</text>
+<text x="1840" y="4596" fill="#60746c" font-size="16" font-weight="400" text-anchor="end">依据：源码目录、依赖清单与部署文件</text>
 </svg>
