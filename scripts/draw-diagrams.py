@@ -52,96 +52,89 @@ class Svg:
 
 
 def architecture():
-    s=Svg(3670,'CloudTea V2 系统功能结构图','参考功能结构图的纵向角色树样式，CloudTea V2 从系统根节点分为顾客端、店员端、商家端和平台服务四个角色模块，再逐级展开业务子模块、功能节点和技术选型。',1900,'#f7f7f3')
-    s.text(60,157,'按角色分支 · 模块逐级展开 · 编号对应 1 → 1.1 → 1.1.1',20,MUTED)
-    s.text(1840,157,'功能与技术范围以当前源码为准',18,MUTED,anchor='end')
+    s=Svg(3740,'CloudTea V2 实际系统架构树','CloudTea V2 按代码中的客户端、接入与身份、领域应用、基础设施与外部集成、部署与验证五层结构展开。每个末级叶节点同时描述实际职责和对应技术选型。',1900,'#f7f7f3')
+    s.text(60,157,'依据源码包、依赖与部署文件绘制 · 叶节点同时标注职责和技术',20,MUTED)
+    s.text(1840,157,'层级：1 架构层 → 1.1 模块 → 1.1.1 实现单元',18,MUTED,anchor='end')
 
     roles = [
-        ('1','顾客端',COLORS['顾客端'],[
-            ('1.1','选茶与购买',[
-                ('1.1.1','门店货架与商品详情','已发布且有货'),
-                ('1.1.2','AI 导购与证据引用','预算口味 · 来源可查'),
-                ('1.1.3','报价确认与创建订单','重检价格 · 预占库存')]),
-            ('1.2','订单与购后',[
-                ('1.2.1','订单状态与退款申请','原因与进度'),
-                ('1.2.2','茶柜冲泡与口感反馈','购买关联 · 计时恢复'),
-                ('1.2.3','个人偏好管理','确认 · 更正 · 删除')]),
-            ('1.3','到店与客户服务',[
-                ('1.3.1','日常预约与取消','时段人数 · 容量防重'),
-                ('1.3.2','品鉴报名与候补','限额 · 候补 · 释放'),
-                ('1.3.3','顾客工单与回复记录','问题与店员回复')]),
-            ('1.4','技术选型',[
-                ('1.4.1','原生微信小程序','顾客页面容器'),
-                ('1.4.2','WXML · WXSS · JavaScript','原生组件与样式'),
-                ('1.4.3','wx.login · RecorderManager','身份与语音录制')])]),
-        ('2','店员端',COLORS['店员端'],[
-            ('2.1','收款与履约',[
-                ('2.1.1','待处理订单工作台','按状态筛选待办'),
-                ('2.1.2','实际收款凭据登记','演示与真实收银区分'),
-                ('2.1.3','交付确认','单次履约 · 防重复扣减')]),
-            ('2.2','到店服务',[
-                ('2.2.1','日常预约核销','核对顾客与人数'),
-                ('2.2.2','品鉴活动核销','确认报名与候补结果'),
-                ('2.2.3','核销时间窗与防重','服务端状态校验')]),
-            ('2.3','客户支持与身份',[
-                ('2.3.1','工单接手','门店范围领取'),
-                ('2.3.2','真实回复与解决','回复原文 · 更新状态'),
-                ('2.3.3','员工邀请接受','一次性邀请 · 分配角色')]),
-            ('2.4','技术选型',[
-                ('2.4.1','原生微信小程序','店员工作台容器'),
-                ('2.4.2','共享请求与格式化层','认证 · 错误 · 中文状态'),
-                ('2.4.3','门店角色权限','服务端范围校验')])]),
-        ('3','商家端',COLORS['商家端'],[
-            ('3.1','商品与库存',[
-                ('3.1.1','商品草稿与发布','创建 · 审核 · 撤回'),
-                ('3.1.2','SKU 价格与库存','价格历史 · 库存修正'),
-                ('3.1.3','库存提醒','可售数量与异常状态')]),
-            ('3.2','知识与 AI 资料',[
-                ('3.2.1','资料录入与导入','文本 · 文档 · 图片候选'),
-                ('3.2.2','审核索引与版本发布','人工复核 · 发布 · 撤回'),
-                ('3.2.3','来源事实与商品关联','有来源才填写参数')]),
-            ('3.3','交易与门店服务',[
-                ('3.3.1','订单与人工退款','审核 · 凭据 · 进度'),
-                ('3.3.2','预约时段与品鉴名单','容量 · 候补 · 到场'),
-                ('3.3.3','工单与服务漏斗','处理结果 · 经营事件')]),
-            ('3.4','运营与团队',[
-                ('3.4.1','营销活动生命周期','草稿 · 审核 · 启用 · 结束'),
-                ('3.4.2','实验生命周期','创建 · 启停 · 结果'),
-                ('3.4.3','员工邀请与设置','店主权限 · 门店协作')]),
-            ('3.5','技术选型',[
-                ('3.5.1','Vue 3 · TypeScript','组件与类型系统'),
-                ('3.5.2','Vite · 响应式 CSS','320～1440 px 适配'),
-                ('3.5.3','同源 API 代理','浏览器会话与接口转发')])]),
-        ('4','平台服务',COLORS['业务服务'],[
-            ('4.1','身份与安全',[
-                ('4.1.1','微信与电脑授权登录','code2session · 登录码'),
-                ('4.1.2','业务会话与退出','Bearer · 单次兑换'),
-                ('4.1.3','租户门店角色与审计','应用层权限边界')]),
-            ('4.2','核心业务引擎',[
-                ('4.2.1','报价库存与幂等','价格重检 · 并发控制'),
-                ('4.2.2','业务状态机','履约 · 退款 · 预约 · 工单'),
-                ('4.2.3','后台任务与事件','过期释放 · Outbox · 审计')]),
-            ('4.3','AI 任务与证据',[
-                ('4.3.1','授权知识检索','已发布资料 · 本地降级'),
-                ('4.3.2','任务编排','取消 · Deadline · Fence'),
-                ('4.3.3','证据复核与安全转交','失效拦截 · 转人工')]),
-            ('4.4','数据与外部适配',[
-                ('4.4.1','主账与迁移','PostgreSQL · pgvector · Flyway'),
-                ('4.4.2','文件与接口契约','私有目录 · OpenAPI · Schema'),
-                ('4.4.3','云服务与可选接口','微信 · 百炼 · OCR/ASR · MCP')]),
-            ('4.5','技术选型',[
-                ('4.5.1','Java 21 · Spring Boot 3.5','模块化单体'),
-                ('4.5.2','Spring AI 1.1 · JDBC','任务编排与数据访问'),
-                ('4.5.3','Docker · GitHub Actions','本地演示与持续验证')])])]
+        ('1','客户端层',COLORS['顾客端'],[
+            ('1.1','微信小程序客户端',[
+                ('1.1.1','顾客业务页面','货架、导购、订单、茶柜、预约、品鉴、工单与偏好','技术：原生 WXML / WXSS / JavaScript'),
+                ('1.1.2','店员工作台页面','收银交付、预约核销、品鉴核销与工单回复','技术：原生 Page API + 共享页面样式'),
+                ('1.1.3','小程序运行与请求层','登录会话、HTTP、上传、录音与错误恢复','技术：wx.login / request / uploadFile / RecorderManager')]),
+            ('1.2','商家 Web 客户端',[
+                ('1.2.1','商家业务工作台','八个业务导航、表单、状态与角色操作','技术：Vue 3 SFC + TypeScript 5.9'),
+                ('1.2.2','商家登录门禁','演示模式、登录码确认、Bearer 会话与退出','技术：Vue Composition API + sessionStorage'),
+                ('1.2.3','构建与接口代理','静态资源构建、SPA 路由及同源 API 转发','技术：Vite 7 + Nginx 1.28')])]),
+        ('2','接入层',COLORS['店员端'],[
+            ('2.1','HTTP API 边界',[
+                ('2.1.1','REST 控制器','面向三端提供 /api/v1 业务接口','技术：Spring Web MVC + Jackson'),
+                ('2.1.2','请求校验与错误响应','字段约束、类型错误和统一错误结构','技术：Jakarta Validation + RestControllerAdvice'),
+                ('2.1.3','接口与结果契约','描述平台 API、AI 请求和结构化结果','技术：OpenAPI 3 + JSON Schema')]),
+            ('2.2','身份与业务会话',[
+                ('2.2.1','微信身份交换','用小程序 code 换 openid 并创建业务会话','技术：Spring RestClient + 微信 jscode2session'),
+                ('2.2.2','商家电脑授权登录','五分钟登录码、小程序批准、单次令牌兑换','技术：Spring MVC + PostgreSQL challenge'),
+                ('2.2.3','会话过滤与主体上下文','解析 Bearer 或开发身份并生成 ActorPrincipal','技术：Spring Security + OncePerRequestFilter')]),
+            ('2.3','权限与安全边界',[
+                ('2.3.1','租户门店角色授权','所有业务从认证主体读取 tenant、store 与 roles','技术：ActorContext + 服务端范围校验'),
+                ('2.3.2','内容与输入安全','公开内容本地审核、上传类型与大小限制','技术：ContentSafetyService + Multipart 校验'),
+                ('2.3.3','审计与开发模式隔离','关键操作写审计，生产禁用 X-Dev-Actor','技术：PostgreSQL audit_log + 配置条件过滤器')])]),
+        ('3','领域层',COLORS['商家端'],[
+            ('3.1','商品与知识域',[
+                ('3.1.1','商品 SKU 与库存','发布状态、价格、门店库存与可售查询','技术：Spring Service + JdbcClient SQL'),
+                ('3.1.2','资料导入与人工审核','文档解析、OCR 候选、版本审核与发布','技术：PDFBox + Apache POI + OcrGateway'),
+                ('3.1.3','知识检索与引用','只读取授权已发布版本并复核引用有效性','技术：PostgreSQL / pgvector + KnowledgeService')]),
+            ('3.2','AI 助手域',[
+                ('3.2.1','AI Run 应用服务','创建、查询、取消任务并管理幂等和配额','技术：Spring Transaction + JdbcClient'),
+                ('3.2.2','异步任务 Worker','领取、Lease/Fence、Deadline、恢复和并发控制','技术：@Scheduled + ThreadPoolTaskExecutor + SKIP LOCKED'),
+                ('3.2.3','导购结果与证据','规则检索、可选模型摘要、结构化答案和失效拦截','技术：Spring AI ChatGateway + JSON Schema')]),
+            ('3.3','交易与顾客域',[
+                ('3.3.1','报价与订单','服务端报价、价格重检、幂等下单和库存预占','技术：Spring MVC + PostgreSQL 事务锁'),
+                ('3.3.2','收款履约与退款','演示/外部收银、单次履约及人工退款状态机','技术：JdbcClient + Gateway 接口'),
+                ('3.3.3','茶柜冲泡与偏好','购买入柜、冲泡计划、反馈和偏好可逆更新','技术：CustomerController + PostgreSQL')]),
+            ('3.4','到店与经营域',[
+                ('3.4.1','预约与品鉴活动','容量并发、候补转正、取消和时间窗核销','技术：Spring Transaction + 行级锁'),
+                ('3.4.2','工单与通知','工单接手回复、通知授权、投递及失败记录','技术：JdbcClient + Outbox Dispatcher'),
+                ('3.4.3','经营活动与实验','员工邀请、活动审核、稳定分组和指标汇总','技术：Spring MVC + PostgreSQL 聚合查询')])]),
+        ('4','基础设施',COLORS['业务服务'],[
+            ('4.1','数据持久化',[
+                ('4.1.1','业务主数据库','统一保存身份、商品、知识、交易和运营数据','技术：PostgreSQL 17 + pgvector 0.8.1'),
+                ('4.1.2','数据库迁移','从平台基线到提交一致性约束的版本迁移','技术：Flyway V1～V11'),
+                ('4.1.3','数据访问与连接池','显式 SQL、事务、行锁和参数绑定','技术：Spring JdbcClient + HikariCP')]),
+            ('4.2','异步与后台任务',[
+                ('4.2.1','AI 执行器','限制模型并发并等待任务优雅停止','技术：ThreadPoolTaskExecutor + Semaphore'),
+                ('4.2.2','周期任务','AI 领取恢复、订单过期和通知投递','技术：Spring @Scheduled'),
+                ('4.2.3','可靠事件状态','通知 Outbox、投递次数、失败原因及审计','技术：PostgreSQL 状态表 + SKIP LOCKED')]),
+            ('4.3','外部服务适配',[
+                ('4.3.1','模型摘要适配','可选调用百炼 OpenAI 兼容接口；未配置走本地结果','技术：Spring AI OpenAI ChatModel'),
+                ('4.3.2','文字与语音识别','包装 OCR 和一句话 ASR，配置关闭时显式降级','技术：腾讯云 OCR 3.2.31 / ASR 3.2.29 SDK'),
+                ('4.3.3','微信业务适配','真实登录已接入；支付和订阅消息保留禁用网关','技术：RestClient + Wechat Gateway 接口')]),
+            ('4.4','文件与管理接口',[
+                ('4.4.1','私有文件存储','保存导入原件，容器部署时挂载持久卷','技术：Java NIO + Multipart + Docker Volume'),
+                ('4.4.2','经营 MCP 接口','三个只读经营工具，默认关闭并复用业务身份','技术：Spring AI MCP Streamable HTTP'),
+                ('4.4.3','运行状态与日志','提供健康检查、指标和应用日志','技术：Spring Boot Actuator + SLF4J')])]),
+        ('5','交付验证',COLORS['业务服务'],[
+            ('5.1','运行拓扑',[
+                ('5.1.1','后端应用进程','运行模块化单体并监听 8082','技术：Java 21 + Spring Boot 可执行 JAR'),
+                ('5.1.2','商家静态站点','提供 Vue 构建产物并反向代理 API','技术：Nginx 容器 / Node 本地预览器'),
+                ('5.1.3','数据与文件卷','启动 pgvector 数据库并持久化上传文件','技术：Docker Compose + Named Volumes')]),
+            ('5.2','自动化验证',[
+                ('5.2.1','后端与数据库测试','验证权限、并发、幂等、状态机和云网关映射','技术：JUnit 5 + Testcontainers PostgreSQL'),
+                ('5.2.2','三端流程与响应式检查','真实浏览器和小程序页面逻辑联调后端','技术：Playwright 1.58 + Node.js 22'),
+                ('5.2.3','契约与评测检查','校验 Schema、OpenAPI、页面路由和 120 条用例','技术：Python 3 + jsonschema + 自定义检查器')]),
+            ('5.3','构建与发布',[
+                ('5.3.1','容器构建定义','分别构建 Java 后端和商家静态站点','技术：Dockerfile + Docker Compose'),
+                ('5.3.2','持续集成','每次推送执行构建、测试、评测和跨端回归','技术：GitHub Actions'),
+                ('5.3.3','提交归档','打包源码、JAR、静态文件并生成逐文件校验','技术：Python zipfile + SHA-256 Manifest')])])]
 
-    group_gap=165
+    group_gap=190
     role_gap=70
     start_y=245
     role_layout=[]
     cursor=start_y
     for number,title,accent,groups in roles:
-        first_center=cursor+75
-        last_center=cursor+(len(groups)-1)*group_gap+75
+        first_center=cursor+80
+        last_center=cursor+(len(groups)-1)*group_gap+80
         role_layout.append((cursor,(first_center+last_center)/2,number,title,accent,groups))
         cursor += len(groups)*group_gap+role_gap
 
@@ -152,12 +145,13 @@ def architecture():
         for i,token in enumerate(tokens):
             s.text(x+w/2,center-total/2+i*34+7,token,20 if i else 17,accent,700,'middle')
 
-    def leaf(y,number,title,detail,accent):
+    def leaf(y,number,title,detail,technology,accent):
         x=930
-        s.rect(x,y-25,890,50,'#fff','#d9dfda',8)
-        s.text(x+18,y+6,number,15,accent,700)
-        s.text(x+118,y+6,title,18,INK,700)
-        s.text(x+490,y+6,detail,16,MUTED)
+        s.rect(x,y-30,890,60,'#fff','#d9dfda',8)
+        s.text(x+18,y+4,number,15,accent,700)
+        s.text(x+112,y-5,title,18,INK,700)
+        s.text(x+112,y+19,detail,14,MUTED)
+        s.text(x+870,y+4,technology,14,accent,700,'end')
 
     root_center=(role_layout[0][1]+role_layout[-1][1])/2
     role_x=250
@@ -170,28 +164,28 @@ def architecture():
     for y,role_center,number,title,accent,groups in role_layout:
         s.edge([(205,role_center),(role_x,role_center)],False)
         vertical_box(role_x,role_center,120,250,[number,*list(title)],accent,'#fff')
-        first=y+75
-        last=y+(len(groups)-1)*group_gap+75
+        first=y+80
+        last=y+(len(groups)-1)*group_gap+80
         s.edge([(370,role_center),(425,role_center)],False)
         s.edge([(425,first),(425,last)],False)
         for i,(sub,title2,items) in enumerate(groups):
-            center=y+i*group_gap+75
+            center=y+i*group_gap+80
             s.edge([(425,center),(470,center)],False)
-            s.rect(470,center-32,350,64,'#fff',accent,10,sub.endswith('.5') or sub.endswith('.4') and title2=='技术选型')
+            s.rect(470,center-32,350,64,'#fff',accent,10,sub=='4.3')
             s.text(490,center+7,sub,16,accent,700)
             s.text(575,center+7,title2,20,INK,700)
-            leaf_centers=[center-54,center,center+54]
+            leaf_centers=[center-62,center,center+62]
             s.edge([(820,center),(865,center)],False)
             s.edge([(865,leaf_centers[0]),(865,leaf_centers[-1])],False)
             for leaf_center,item in zip(leaf_centers,items):
                 s.edge([(865,leaf_center),(930,leaf_center)],False)
                 leaf(leaf_center,*item,accent)
 
-    s.rect(60,3530,1760,82,'#fff6e6','#e2ceaa',14)
-    s.text(84,3562,'交付边界',18,'#806029',700)
-    s.text(184,3562,'微信身份、百炼、腾讯 OCR / ASR 需真实账号联调；自动微信交易 / 消息、RLS / COS / 病毒扫描未启用。',16,'#806029')
-    s.text(60,3645,'图 1  CloudTea V2 系统功能结构图',16,MUTED)
-    s.text(1840,3645,'详细配置：docs/manual-actions.md',16,MUTED,anchor='end')
+    s.rect(60,3580,1760,82,'#fff6e6','#e2ceaa',14)
+    s.text(84,3612,'架构边界',18,'#806029',700)
+    s.text(184,3612,'虚线节点是已实现接口但需外部账号联调的适配层；自动微信交易 / 消息、RLS / COS / 病毒扫描不属于当前已完成架构。',16,'#806029')
+    s.text(60,3715,'图 1  CloudTea V2 实际系统架构树',16,MUTED)
+    s.text(1840,3715,'依据：源码目录、依赖清单与部署文件',16,MUTED,anchor='end')
     s.save('cloudtea-architecture.svg')
 
 

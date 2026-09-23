@@ -25,7 +25,7 @@ powershell -ExecutionPolicy Bypass -File scripts/stop-demo.ps1
 
 ## 交付文档
 
-- [按角色功能层次结构图与三端流程图（SVG）](docs/diagrams/README.md)
+- [实际系统架构树与三端流程图（SVG）](docs/diagrams/README.md)
 - [人工操作表：微信、腾讯云、真机与参赛提交](docs/manual-actions.md)
 - [功能状态与边界](docs/implementation-status.md)
 - [部署与回退](docs/deployment.md)
