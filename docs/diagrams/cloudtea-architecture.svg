@@ -852,8 +852,8 @@ docs/demo-walkthrough.md
 docs/deployment.md
 docs/diagrams/README.md
 docs/diagrams/architecture-inventory.json
-docs/diagrams/cloudtea-architecture.jpg
 docs/diagrams/cloudtea-architecture.svg
+docs/diagrams/cloudtea-overview.jpg
 docs/diagrams/cloudtea-workflow.svg
 docs/evidence/backend-tests.json
 docs/evidence/e2e-report.json

@@ -3,7 +3,7 @@
 | 图表 | 文件 | 内容 |
 | --- | --- | --- |
 | [真实项目架构树](cloudtea-architecture.svg) | `cloudtea-architecture.svg` | 仓库根分区 → 实际目录/模块 → 叶节点；每片叶子列技术与代码路径 |
-| [架构树 JPG](cloudtea-architecture.jpg) | `cloudtea-architecture.jpg` | 同一架构树的 1900 × 5370 像素静态图片，便于插入文档 |
+| [架构与流程总览 JPG](cloudtea-overview.jpg) | `cloudtea-overview.jpg` | 架构树和业务流程上下拼接的单张 1900 × 7120 像素图片 |
 | [三端业务总流程](cloudtea-workflow.svg) | `cloudtea-workflow.svg` | 商家、顾客、店员的主链、取消和失败分支 |
 
 架构树由 [源码归属清单](architecture-inventory.json) 生成。一级编号是仓库根分区：`1` 微信小程序、`2` 商家 Web、`3` 统一后端、`4` 契约、`5` 部署、`6` 验证与文档；二级编号是实际目录或业务模块；三级编号是实现叶节点。各分支长度按现有代码决定，没有固定为每组三个。叶节点的“位置”显示一个起始路径；悬浮提示及 JSON 清单包含它归属的全部已跟踪文件。图中不表示尚未实现的服务，也不把模型调用误写为 Spring AI ChatModel：摘要网关实际使用 Spring RestClient。
