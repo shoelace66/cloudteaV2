@@ -852,6 +852,7 @@ docs/demo-walkthrough.md
 docs/deployment.md
 docs/diagrams/README.md
 docs/diagrams/architecture-inventory.json
+docs/diagrams/cloudtea-architecture.jpg
 docs/diagrams/cloudtea-architecture.svg
 docs/diagrams/cloudtea-workflow.svg
 docs/evidence/backend-tests.json
@@ -871,7 +872,7 @@ docs/submission-readiness.md</title>
 <rect x="916" y="5216" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="5238" font-size="16" fill="#193f36" font-weight="700">6.3.1  方案、状态、图表与验收说明</text>
 <text x="931" y="5259" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / SVG / PNG</text>
-<text x="931" y="5277" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 23 个文件</text>
+<text x="931" y="5277" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 24 个文件</text>
 </g>
 <text x="54" y="5341" font-size="15" fill="#52675e" font-weight="400">来源：docs/diagrams/architecture-inventory.json  ·  路径完整清单见叶节点悬浮提示及 JSON 文件</text>
 </svg>
