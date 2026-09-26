@@ -31,10 +31,12 @@ public class StaffInvitationController {
     Map<String, Object> accept(@Valid @RequestBody AcceptInvitation request) {
         ActorPrincipal actor = actors.require();
         var invitation = jdbc.sql("""
-                SELECT id::text,tenant_id::text,store_id::text,role,status,(expires_at<=now()) expired
-                FROM staff_invitation
-                WHERE token_hash=:hash
-                FOR UPDATE
+                SELECT i.id::text,i.tenant_id::text,i.store_id::text,i.role,i.status,(i.expires_at<=now()) expired
+                FROM staff_invitation i
+                JOIN tenant t ON t.id=i.tenant_id AND t.status='ACTIVE'
+                JOIN store s ON s.id=i.store_id AND s.tenant_id=i.tenant_id AND s.status='ACTIVE'
+                WHERE i.token_hash=:hash
+                FOR UPDATE OF i
                 """).param("hash", sha(request.invitationCode())).query().listOfRows().stream().findFirst()
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "INVITATION_NOT_FOUND", "邀请口令无效"));
         if (!"PENDING".equals(invitation.get("status"))) {

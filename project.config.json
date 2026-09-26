@@ -1,7 +1,12 @@
 {
   "description": "云茶社小程序",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      { "type": "folder", "value": "wechat-miniprogram/pages/staff" },
+      { "type": "folder", "value": "wechat-miniprogram/pages/staff-join" },
+      { "type": "folder", "value": "pages/staff" },
+      { "type": "folder", "value": "pages/staff-join" }
+    ],
     "include": []
   },
   "setting": {

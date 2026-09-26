@@ -2,6 +2,8 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import * as api from './api'
 import type { Dashboard, Row } from './api'
+import AccountAccess from './AccountAccess.vue'
+import AgentHandoffs from './AgentHandoffs.vue'
 
 const active = ref('overview')
 const identity=ref<Row>({roles:[]}), storeInfo=ref<Row>({})
@@ -41,8 +43,8 @@ const updatedAt = computed(() => dashboard.value ? new Date(dashboard.value.asOf
 const catalogProducts = computed(() => Array.from(new Map(rows.value.map(item => [item.product_id,item])).values()))
 const nav = [
   ['overview', '经营总览', '⌁'], ['catalog', '商品资料', '◇'], ['knowledge', '知识审核', '▤'],
-  ['orders', '订单库存', '▦'], ['service', '到店服务', '◷'], ['customers', '客户服务', '◎'],
-  ['insights', '经营分析', '↗'], ['settings', '系统设置', '⚙']
+  ['orders', '订单库存', '▦'], ['service', '到店服务', '◷'], ['customers', '客户服务', '◎'], ['agent-handoffs', '智能体转人工', '☷'],
+  ['insights', '经营分析', '↗'], ['settings', '系统设置', '⚙'], ['account', '账户授权', '↗']
 ]
 const title = computed(() => nav.find(item => item[0] === active.value)?.[1] || '经营总览')
 
@@ -219,6 +221,8 @@ const workItems = computed(() => {
 
         <section v-else-if="active === 'insights'" class="insight-layout"><article class="panel"><div class="panel-head"><div><small>VERIFIED FUNNEL</small><h3>近 7 日服务漏斗</h3></div><span class="status-dot">{{ pageData.metricVersion }}</span></div><div class="insight-numbers"><div><b>{{ pageData.values?.consultations ?? 0 }}</b><span>有效咨询</span></div><div><b>{{ pageData.values?.bookings ?? 0 }}</b><span>提交预约</span></div><div><b>{{ pageData.values?.checkins ?? 0 }}</b><span>实际到店</span></div><div><b>{{ pageData.values?.paid_orders ?? 0 }}</b><span>核验成交</span></div></div><p class="caveat">核验收入 {{ money(pageData.values?.verified_revenue_fen) }}；已剔除演示支付。指标口径和限制随响应返回。</p></article><article class="panel"><div class="panel-head"><div><small>STOCK SIGNAL</small><h3>低库存商品</h3></div></div><div v-if="!extraRows.length" class="soft-empty">当前没有低库存提醒。</div><div v-for="item in extraRows" :key="item.sku_id" class="mini-row"><span>{{ item.name }}</span><b>可售 {{ item.available }}</b></div></article></section>
 
+        <AgentHandoffs v-else-if="active === 'agent-handoffs'" />
+        <AccountAccess v-else-if="active === 'account'" />
         <section v-else-if="active === 'settings'" class="workspace-grid">
           <article class="panel editor-panel">
             <div class="panel-head"><div><small>STORE PROFILE</small><h3>门店设置</h3></div></div>

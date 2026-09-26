@@ -1,0 +1,153 @@
+{
+  "source": "local extracted source",
+  "sourceFiles": [
+    {
+      "path": "backend/src/main/java/com/cloudtea/assistant/application/AssistantWorker.java",
+      "sha256": "21d943af97c63b4b87665af1df1c1aa1605f0ba49b30037a8ffecd5b46a902c3"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/booking/BookingController.java",
+      "sha256": "d18e7478f2c501c84760ef54fffa738ced0497c5a689a72e53686930d0ae23ef"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/catalog/CatalogImportController.java",
+      "sha256": "0c99cb211c198b1b1a2de682fe808f151311b9768447581544fc16eaeb5027a4"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/catalog/MerchantCatalogController.java",
+      "sha256": "3222514692d6836e67bbd67d2103fc66ff6c0ab5cb0409716abe2d7c0561ea61"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/commerce/OrderController.java",
+      "sha256": "ca52c353646cb87fd8434cc9ea51768130ba2a34257d17192dcbf755a191435b"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/commerce/RefundController.java",
+      "sha256": "d49066e352d6fcb569cc067854086f3d69b8c761adf0482a066e064d32f59f90"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/customer/CustomerController.java",
+      "sha256": "77ae5fa24757335c610ddb13905d76df258f154f108e176ec7fd4d94e76dfe2a"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/identity/WebLoginController.java",
+      "sha256": "82ed70607cf36e7f65e1e3ccf7d6daa57ad3b582b1957582cf4d647e0bb4d2dc"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/knowledge/MerchantKnowledgeController.java",
+      "sha256": "a6018b004f200767665ef673b29f3a098fd2b909695f4c1d4d79260671bae637"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/operations/ExperimentController.java",
+      "sha256": "efc3cf204201a7e688d2d68bf69c647a118709a51483bd5e88d4e37ae11e2ca7"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/operations/MerchantController.java",
+      "sha256": "c585f6be3e11f5815401f59202330bd6368a761632b3be02858d0751f81a96e1"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/operations/MerchantOperationsController.java",
+      "sha256": "7087186ed184409db3ff015ff84076b64ddd9640da543d86a0b3a25e33532110"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/operations/ServiceTicketController.java",
+      "sha256": "c7b8aad2fc78db8ed66cf6925d29b35d5526b3d5ac906ebef93327f73ba9e16a"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/operations/TastingEventController.java",
+      "sha256": "8796874e1b9a33ac9c1186a16b42e139cf3a4d8a5ecf5cbcd3d1e89dde018d1e"
+    },
+    {
+      "path": "merchant-web/src/App.vue",
+      "sha256": "3d33e0aaccb99045d79a9aa322fb28c7ff667c835656dd0d466cac81853aa71b"
+    },
+    {
+      "path": "wechat-miniprogram/pages/booking/index.js",
+      "sha256": "f742a3cd35a8fa376169b4a2aea4141235b6958e73b52a913677f6ba74b17426"
+    },
+    {
+      "path": "wechat-miniprogram/pages/cabinet/index.js",
+      "sha256": "646401606ba11cfa4d977a56189729f74757e3131dec0bea762fb7ec1614b0f1"
+    },
+    {
+      "path": "wechat-miniprogram/pages/guide/index.js",
+      "sha256": "78c27dbd6729cd229131f95db82bbfd0c5f6ff748bd39ef3ee71731f01f541f3"
+    },
+    {
+      "path": "wechat-miniprogram/pages/orders/index.js",
+      "sha256": "11d99889546c3b9c33c3d796c9534a15b33b646c9096c403ec66c66abae030ab"
+    },
+    {
+      "path": "wechat-miniprogram/pages/preferences/index.js",
+      "sha256": "38a747e5209862110abc28e1a7d64e2c963ea959010f8264e7497282e131de0c"
+    },
+    {
+      "path": "wechat-miniprogram/pages/product/index.js",
+      "sha256": "46ba8a3cff61b9eb509763366c4b942acd55a3b0ca822851fbd8836378f80afa"
+    },
+    {
+      "path": "wechat-miniprogram/pages/profile/index.js",
+      "sha256": "1d8cde068b0f5e31947773de3b9b40715a6fadf23b0c582c9e9906d9a7fe9328"
+    },
+    {
+      "path": "wechat-miniprogram/pages/staff-join/index.js",
+      "sha256": "83967a90b94ce880be9594163a884cf7436ae6d97375f73e62bbb83d94f038ad"
+    },
+    {
+      "path": "wechat-miniprogram/pages/staff/index.js",
+      "sha256": "ebeef82e7488236ca3a6f220d4e6a3236782af679fdcec405bd3a33441b83395"
+    },
+    {
+      "path": "wechat-miniprogram/pages/store/index.js",
+      "sha256": "eeb380e49e7fd7a9db0dc6f1593f54e5a83f7750ee887f594f4791806478ee4b"
+    },
+    {
+      "path": "wechat-miniprogram/pages/tasting-events/index.js",
+      "sha256": "bb92e33a6a7cba7212a1df4d2a67a67fd30be76a475f943bebd9ae31e42add3b"
+    },
+    {
+      "path": "wechat-miniprogram/pages/tickets/index.js",
+      "sha256": "7b3503142d6dabe4ba677fdc9c58b326035a3768766cf9b23236c425847b0717"
+    }
+  ],
+  "roles": 3,
+  "modules": 19,
+  "functions": 65,
+  "pages": [
+    {
+      "name": "01-云茶社功能架构总图",
+      "width": 1920,
+      "height": 2353,
+      "nodes": 118,
+      "edges": 87
+    },
+    {
+      "name": "02-顾客功能细化图",
+      "width": 1460,
+      "height": 1760,
+      "nodes": 38,
+      "edges": 31
+    },
+    {
+      "name": "03-店员功能细化图",
+      "width": 1460,
+      "height": 1052,
+      "nodes": 23,
+      "edges": 15
+    },
+    {
+      "name": "04-商家（店主）功能细化图",
+      "width": 1460,
+      "height": 2076,
+      "nodes": 46,
+      "edges": 38
+    }
+  ],
+  "checks": [
+    "all referenced source files exist",
+    "all text fits its declared width",
+    "all nodes fit page bounds",
+    "SVG and draw.io XML parse successfully"
+  ],
+  "verificationScope": "Static source review and diagram artifact validation; no application execution or real cloud service verification."
+}

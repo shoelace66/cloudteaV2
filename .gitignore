@@ -91,6 +91,7 @@ temp/
 # Local verification toolchain
 .tools/
 deploy/ai.env
+deploy/customer-agent.local.env
 deploy/production.env
 data/
 releases/

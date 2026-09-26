@@ -1,1 +1,21 @@
-<view class="page"><view class="profile card"><view class="avatar">茶</view><view><text class="name">{{demo?'演示茶友':loggedIn?'已登录茶友':'欢迎来到云茶社'}}</text><text class="muted">{{demo?'本地演示 · 虚构门店数据':'预约、购买与偏好使用微信身份'}}</text></view></view><button wx:if="!loggedIn" bindtap="login">微信登录</button><button wx:else bindtap="logout">退出登录</button><button wx:if="{{loggedIn}}" bindtap="copyAccount">复制账号编号（门店授权使用）</button><view wx:if="error" class="error card">{{error}}</view><view class="menu card"><view bindtap="goBookings">我的预约<text>{{bookings}} 笔 ›</text></view><view bindtap="goOrders">订单与售后<text>{{orders}} 笔 ›</text></view><view bindtap="goPreferences">偏好与隐私<text>{{preferences}} 条 ›</text></view><view bindtap="goTickets">联系店员与服务记录<text>›</text></view><view bindtap="goJoin">接受店员邀请<text>一次性口令 ›</text></view><view wx:if="{{isStaff || demo}}" bindtap="goStaff">店员工作台<text>›</text></view></view><view wx:if="{{isStaff || demo}}" class="card login-panel"><text class="section-title">确认电脑登录</text><text>输入本人电脑工作台显示的 12 位登录码。</text><input value="{{loginCode}}" bindinput="inputCode" maxlength="12" placeholder="电脑登录码"/><button bindtap="approveLogin">确认本人登录</button></view><view class="privacy">偏好只保存你明确确认的选择，按商户隔离，可随时更正或关闭。</view></view>
+<view class="page">
+  <view class="profile card">
+    <view class="avatar">茶</view>
+    <view>
+      <text class="name">{{demo?'演示茶友':loggedIn?'已登录茶友':'欢迎来到云茶社'}}</text>
+      <text class="muted">{{demo?'本地演示 · 虚构门店数据':'预约、购买与偏好使用微信身份'}}</text>
+    </view>
+  </view>
+  <button wx:if="{{!loggedIn}}" bindtap="login">微信登录</button>
+  <button wx:else bindtap="logout">退出登录</button>
+  <view wx:if="{{error}}" class="error card">{{error}}</view>
+  <view class="menu card">
+    <view bindtap="goBookings">我的预约<text>{{bookings}} 笔 ›</text></view>
+    <view bindtap="goOrders">订单与售后<text>{{orders}} 笔 ›</text></view>
+    <view bindtap="goPreferences">偏好与隐私<text>{{preferences}} 条 ›</text></view>
+    <view bindtap="goTickets">联系店员与服务记录<text>›</text></view>
+    <view wx:if="{{loggedIn || demo}}" bindtap="goAccountLink">账号与登录授权<text>›</text></view>
+  </view>
+  <view class="privacy">这里是顾客服务端。门店经营与店员工作请在商家 Web 工作台处理。偏好仅保存你明确确认的选择，可随时更正或关闭。</view>
+</view>
+<customer-agent />

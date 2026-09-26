@@ -25,10 +25,21 @@ public class BearerSessionFilter extends OncePerRequestFilter {
         String auth=request.getHeader("Authorization");
         if(auth!=null&&auth.startsWith("Bearer ")&&SecurityContextHolder.getContext().getAuthentication()==null){
             String token=auth.substring(7).trim();if(token.length()>=32){
+                var admin=jdbc.sql("""
+                    SELECT a.id::text FROM admin_session s JOIN admin_account a ON a.id=s.admin_id
+                    WHERE s.token_hash=:hash AND s.expires_at>now() AND s.revoked_at IS NULL AND a.status='ACTIVE'
+                    """).param("hash",sha(token)).query(String.class).optional();
+                if(admin.isPresent()) {
+                    var actor=new ActorPrincipal(admin.get(),"","",Set.of("ADMIN"));
+                    SecurityContextHolder.getContext().setAuthentication(UsernamePasswordAuthenticationToken.authenticated(
+                            actor,"N/A",List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))));
+                } else {
                 var row=jdbc.sql("""
                     SELECT s.user_id::text,s.tenant_id::text,s.store_id::text,
                            coalesce(array_agg(m.role) FILTER(WHERE m.role IS NOT NULL),'{}') roles
                     FROM business_session s JOIN platform_user u ON u.id=s.user_id AND u.status='ACTIVE'
+                    JOIN tenant t ON t.id=s.tenant_id AND t.status='ACTIVE'
+                    JOIN store st ON st.id=s.store_id AND st.tenant_id=s.tenant_id AND st.status='ACTIVE'
                     LEFT JOIN staff_membership m ON m.user_id=s.user_id AND m.tenant_id=s.tenant_id AND m.store_id=s.store_id AND m.status='ACTIVE'
                     WHERE s.token_hash=:hash AND s.expires_at>now() AND s.revoked_at IS NULL
                     GROUP BY s.id
@@ -36,6 +47,7 @@ public class BearerSessionFilter extends OncePerRequestFilter {
                         Set<String> roles=new HashSet<>();java.sql.Array arr=rs.getArray("roles");if(arr!=null)roles.addAll(Arrays.asList((String[])arr.getArray()));roles.add("CUSTOMER");return new ActorPrincipal(rs.getString("user_id"),rs.getString("tenant_id"),rs.getString("store_id"),Set.copyOf(roles));
                     }).optional();
                 row.ifPresent(actor->{var grants=actor.roles().stream().map(x->new SimpleGrantedAuthority("ROLE_"+x)).toList();SecurityContextHolder.getContext().setAuthentication(UsernamePasswordAuthenticationToken.authenticated(actor,"N/A",grants));});
+                }
             }
         }
         chain.doFilter(request,response);

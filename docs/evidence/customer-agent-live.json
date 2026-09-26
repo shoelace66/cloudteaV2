@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-09-26T06:21:41.911Z",
+  "api": "http://127.0.0.1:8082",
+  "conversationId": "51bb9ebf-8d7a-44b6-a6fe-0d485b8745ff",
+  "handoffId": "e247604c-a718-4a4f-b5c9-e1e3be01030f",
+  "ticketId": "464f1059-80f1-4c5d-8fe4-c7c97b97c751",
+  "results": [
+    "actual mini-program store sends through real HTTP",
+    "cross-page state survives",
+    "disabled model reported honestly",
+    "confirmed manual handoff creates a real ticket",
+    "new frontend instance restores conversation and handoff"
+  ],
+  "limitations": [
+    "No native WeChat rendering",
+    "No live cloud provider",
+    "Merchant browser reply is verified separately"
+  ]
+}

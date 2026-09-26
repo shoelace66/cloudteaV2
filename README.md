@@ -1,17 +1,19 @@
 # CloudTea V2 云茶社
 
-面向茶商的三端参赛项目：Vue 商家工作台、原生微信顾客端与店员端、Spring Boot 统一服务。覆盖商品与知识发布、带引用导购、报价下单、收银登记、履约入茶柜、退款、工单、预约核销、活动与员工邀请。
+面向茶商的三端参赛项目：原生微信顾客小程序、Vue 商家工作台、独立 Vue 管理后台，由 Spring Boot 统一提供服务。商家员工业务统一在 Web 工作台办理，管理员使用独立身份，不能继承商家或顾客权限。
 
-本次交付重点是多端界面适配与业务闭环。已通过 31 项后端测试、11 项跨端流程/浏览器检查和商家端 320～1440 px 五种宽度检查。小程序流程检查调用真实页面逻辑与后端，原生渲染及真机验收仍需微信工具。完整证据见 [交付验收说明](docs/submission-readiness.md)。
+三端重构与顾客智能体代码已实现，当前正在完成外部环境验收。先读 [顾客智能体实现与接手说明](docs/customer-agent-handoff.md)：包括 agent loop、图谱/RAG、百炼配置和逐项验收状态。139 项后端测试、31 项小程序行为测试、13 项商家测试及两个 Web 构建通过；真实百炼和微信原生渲染尚未验证。旧版验收文档只代表历史版本，不是本轮智能体的运行证明。
 
 ## 快速演示
 
-准备 Java 21、Node.js 22、Docker Desktop。交付 ZIP 已包含后端 JAR 和商家构建产物；从 Git 克隆时先构建：
+准备 Java 21、Node.js 22、Docker Desktop。本轮修改尚未重新打包发布 ZIP；请先构建当前源码：
 
 ```powershell
 backend\mvnw.cmd -f backend\pom.xml verify
 npm.cmd ci --prefix merchant-web
 npm.cmd run build --prefix merchant-web
+npm.cmd ci --prefix admin-web
+npm.cmd run build --prefix admin-web
 ```
 
 启动与停止：
@@ -21,10 +23,11 @@ powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1
 powershell -ExecutionPolicy Bypass -File scripts/stop-demo.ps1
 ```
 
-商家端 `http://127.0.0.1:8080`，后端 `http://127.0.0.1:8082`。微信开发者工具导入根目录 `project.config.json`，接口地址在 `wechat-miniprogram/config.js`。演示身份与模拟收款有明确标记，发布版关闭开发身份。逐步操作见 [三端演示手册](docs/demo-walkthrough.md)。
+商家端 `http://127.0.0.1:8080`，管理后台 `http://127.0.0.1:8081`，后端 `http://127.0.0.1:8082`。微信开发者工具导入根目录 `project.config.json`，接口地址在 `wechat-miniprogram/config.js`。演示身份与模拟收款有明确标记，发布版关闭开发身份。正式管理账号通过 `CLOUDTEA_ADMIN_BOOTSTRAP_USERNAME` 和 BCrypt 格式的 `CLOUDTEA_ADMIN_BOOTSTRAP_PASSWORD_HASH` 初始化，没有内置生产密码。
 
 ## 交付文档
 
+- [本轮：顾客智能体实现、配置与验收](docs/customer-agent-handoff.md)
 - [实际系统架构树与三端流程图（SVG）](docs/diagrams/README.md)
 - [人工操作表：微信、腾讯云、真机与参赛提交](docs/manual-actions.md)
 - [功能状态与边界](docs/implementation-status.md)
@@ -32,7 +35,7 @@ powershell -ExecutionPolicy Bypass -File scripts/stop-demo.ps1
 - [来源与 AI 辅助说明](docs/history-and-ai-use.md)
 - [原始技术方案](CloudTea_茶商产业服务重构技术方案.md)
 
-`backend/` 为 Java 服务；`merchant-web/` 为商家 UI；`wechat-miniprogram/` 为顾客与店员小程序；`contracts/` 为接口契约；`evaluations/` 为合成评测及报告；`scripts/` 为启动、验证和打包工具。
+`backend/` 为 Java 服务；`merchant-web/` 为商家 UI；`admin-web/` 为独立管理后台；`wechat-miniprogram/` 为顾客小程序；`contracts/` 为接口契约；`evaluations/` 为合成评测及报告；`scripts/` 为启动、验证和打包工具。
 
 ## 验证
 

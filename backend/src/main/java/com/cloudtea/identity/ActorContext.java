@@ -8,9 +8,18 @@ import org.springframework.stereotype.Component;
 @Component
 public class ActorContext {
     public ActorPrincipal require() {
-        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        Object principal = authentication == null ? null : authentication.getPrincipal();
         if (principal instanceof ActorPrincipal actor) return actor;
         throw new ApiException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "请先登录");
+    }
+
+    public ActorPrincipal requireAdmin() {
+        ActorPrincipal actor = require();
+        if (!actor.hasRole("ADMIN")) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "ADMIN_PERMISSION_REQUIRED", "当前操作需要平台管理员身份");
+        }
+        return actor;
     }
 
     public ActorPrincipal requireMerchant() {

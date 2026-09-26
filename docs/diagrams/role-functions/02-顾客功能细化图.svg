@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1760" viewBox="0 0 1460 1760" role="img" aria-labelledby="title desc">
+<title id="title">顾客功能细化图</title>
+<desc id="desc">角色、业务模块与具体功能构成的树状结构。连接线表示功能归属，不表示业务执行顺序。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 286 904.0 L 320 904.0 L 320 304.0 L 357 304.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 304.0 L 713 304.0 L 713 251.5 L 748 251.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 304.0 L 713 304.0 L 713 299.5 L 748 299.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 304.0 L 713 304.0 L 713 347.5 L 748 347.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 286 904.0 L 320 904.0 L 320 500.0 L 357 500.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 500.0 L 713 500.0 L 713 423.5 L 748 423.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 500.0 L 713 500.0 L 713 471.5 L 748 471.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 500.0 L 713 500.0 L 713 519.5 L 748 519.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 500.0 L 713 500.0 L 713 567.5 L 748 567.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 286 904.0 L 320 904.0 L 320 696.0 L 357 696.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 696.0 L 713 696.0 L 713 643.5 L 748 643.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 696.0 L 713 696.0 L 713 691.5 L 748 691.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 696.0 L 713 696.0 L 713 739.5 L 748 739.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 286 904.0 L 320 904.0 L 320 892.0 L 357 892.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 892.0 L 713 892.0 L 713 815.5 L 748 815.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 892.0 L 713 892.0 L 713 863.5 L 748 863.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 892.0 L 713 892.0 L 713 911.5 L 748 911.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 892.0 L 713 892.0 L 713 959.5 L 748 959.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 286 904.0 L 320 904.0 L 320 1112.0 L 357 1112.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1112.0 L 713 1112.0 L 713 1035.5 L 748 1035.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1112.0 L 713 1112.0 L 713 1083.5 L 748 1083.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1112.0 L 713 1112.0 L 713 1131.5 L 748 1131.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1112.0 L 713 1112.0 L 713 1179.5 L 748 1179.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 286 904.0 L 320 904.0 L 320 1332.0 L 357 1332.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1332.0 L 713 1332.0 L 713 1255.5 L 748 1255.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1332.0 L 713 1332.0 L 713 1303.5 L 748 1303.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1332.0 L 713 1332.0 L 713 1351.5 L 748 1351.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1332.0 L 713 1332.0 L 713 1399.5 L 748 1399.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 286 904.0 L 320 904.0 L 320 1504.0 L 357 1504.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1504.0 L 713 1504.0 L 713 1475.5 L 748 1475.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 677 1504.0 L 713 1504.0 L 713 1523.5 L 748 1523.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<text x="46" y="42.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="700" fill="#65736D" text-anchor="start" dominant-baseline="central">CLOUDTEA V2  /  云茶社</text>
+<text x="46" y="99.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="40" font-weight="700" fill="#233631" text-anchor="start" dominant-baseline="central">顾客功能细化图</text>
+<text x="46" y="157.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="22" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">微信小程序  ·  角色 → 功能模块 → 具体功能</text>
+<rect x="46" y="843.0" width="240" height="122" rx="6" fill="#285F91" stroke="#285F91" stroke-width="1.5"/>
+<text x="166.0" y="884.86" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="29" font-weight="700" fill="white" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="166.0" y="923.14" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="29" font-weight="700" fill="white" text-anchor="middle" dominant-baseline="central">顾客</text>
+<rect x="357" y="259.0" width="320" height="90" rx="6" fill="#EDF4FA" stroke="#D2DFD7" stroke-width="1.5"/>
+<text x="517.0" y="286.84" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">1.1</text>
+<text x="517.0" y="321.15999999999997" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">商品与门店浏览</text>
+<rect x="748" y="232" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="251.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.1.1  浏览在售商品及详情</text>
+<rect x="748" y="280" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="299.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.1.2  查看价格与可售库存</text>
+<rect x="748" y="328" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="347.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.1.3  查看门店位置与分享商品</text>
+<rect x="357" y="455.0" width="320" height="90" rx="6" fill="#EDF4FA" stroke="#D2DFD7" stroke-width="1.5"/>
+<text x="517.0" y="482.84" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">1.2</text>
+<text x="517.0" y="517.16" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">智能选茶</text>
+<rect x="748" y="404" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="423.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.2.1  填写预算、用途与口味需求</text>
+<rect x="748" y="452" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="471.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.2.2  语音转写并校对文字 †</text>
+<rect x="748" y="500" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="519.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.2.3  查看推荐与已审核资料来源</text>
+<rect x="748" y="548" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="567.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.2.4  需要时转交店员处理</text>
+<rect x="357" y="651.0" width="320" height="90" rx="6" fill="#EDF4FA" stroke="#D2DFD7" stroke-width="1.5"/>
+<text x="517.0" y="678.84" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">1.3</text>
+<text x="517.0" y="713.1600000000001" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">订单与售后</text>
+<rect x="748" y="624" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="643.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.3.1  确认数量和报价并创建购买单</text>
+<rect x="748" y="672" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="691.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.3.2  查看订单与取消未付款订单</text>
+<rect x="748" y="720" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="739.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.3.3  申请退款并查询处理进度</text>
+<rect x="357" y="847.0" width="320" height="90" rx="6" fill="#EDF4FA" stroke="#D2DFD7" stroke-width="1.5"/>
+<text x="517.0" y="874.84" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">1.4</text>
+<text x="517.0" y="909.1600000000001" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">茶柜与冲泡</text>
+<rect x="748" y="796" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="815.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.4.1  查看已购茶品</text>
+<rect x="748" y="844" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="863.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.4.2  获取冲泡方案与参数</text>
+<rect x="748" y="892" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="911.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.4.3  开始与完成首泡计时</text>
+<rect x="748" y="940" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="959.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.4.4  提交口感反馈</text>
+<rect x="357" y="1067.0" width="320" height="90" rx="6" fill="#EDF4FA" stroke="#D2DFD7" stroke-width="1.5"/>
+<text x="517.0" y="1094.84" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">1.5</text>
+<text x="517.0" y="1129.1599999999999" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">预约与品鉴</text>
+<rect x="748" y="1016" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1035.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.5.1  选择时段与人数进行预约</text>
+<rect x="748" y="1064" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1083.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.5.2  查看与取消日常预约</text>
+<rect x="748" y="1112" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1131.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.5.3  品鉴活动报名、候补及查询</text>
+<rect x="748" y="1160" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1179.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.5.4  取消品鉴活动报名</text>
+<rect x="357" y="1287.0" width="320" height="90" rx="6" fill="#EDF4FA" stroke="#D2DFD7" stroke-width="1.5"/>
+<text x="517.0" y="1314.84" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">1.6</text>
+<text x="517.0" y="1349.1599999999999" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">账户与偏好</text>
+<rect x="748" y="1236" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1255.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.6.1  微信登录与退出 †</text>
+<rect x="748" y="1284" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1303.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.6.2  查看个人业务概况</text>
+<rect x="748" y="1332" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1351.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.6.3  保存茶类与口味偏好</text>
+<rect x="748" y="1380" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1399.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.6.4  查看及关闭已保存偏好</text>
+<rect x="357" y="1459.0" width="320" height="90" rx="6" fill="#EDF4FA" stroke="#D2DFD7" stroke-width="1.5"/>
+<text x="517.0" y="1486.84" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">1.7</text>
+<text x="517.0" y="1521.1599999999999" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="26" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">联系店员</text>
+<rect x="748" y="1456" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1475.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.7.1  提交问题与服务请求</text>
+<rect x="748" y="1504" width="667" height="39" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="763" y="1523.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.7.2  查看店员回复和处理状态</text>
+<text x="46" y="1611.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">智能选茶采用受控商品检索，可选接入模型摘要；模型未启用时显示降级提示。</text>
+<text x="46" y="1646.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">冲泡方案依据已审核资料或通用参数生成；当前流程不调用大模型。</text>
+<text x="46" y="1733.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="19" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">★ 店主权限　† 外部服务需配置联调　|　按当前页面入口归类，角色权限可重叠</text>
+</svg>

@@ -32,13 +32,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @org.springframework.test.annotation.DirtiesContext(classMode=org.springframework.test.annotation.DirtiesContext.ClassMode.AFTER_CLASS)
 @AutoConfigureMockMvc
-@Testcontainers
 class AssistantRunIntegrationTest {
-    private static final DockerImageName PGVECTOR = DockerImageName.parse("pgvector/pgvector:0.8.1-pg17@sha256:3e8b3adfd27b5707128f60956f62a793c3c9326ea8cfaf0eab7adccb5d700b21")
-            .asCompatibleSubstituteFor("postgres");
-
-    @Container
-    static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>(PGVECTOR);
+    static final com.cloudtea.database.TestPostgres postgres = new com.cloudtea.database.TestPostgres();
+    @org.junit.jupiter.api.AfterAll static void stop(){postgres.close();}
 
     @DynamicPropertySource
     static void database(DynamicPropertyRegistry registry) {

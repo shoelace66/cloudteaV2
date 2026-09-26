@@ -42,6 +42,19 @@ management:
       exposure:
         include: health,info,metrics
 cloudtea:
+  admin:
+    bootstrap-username: ${CLOUDTEA_ADMIN_BOOTSTRAP_USERNAME:}
+    bootstrap-password-hash: ${CLOUDTEA_ADMIN_BOOTSTRAP_PASSWORD_HASH:}
+  customer-agent:
+    worker-enabled: ${CLOUDTEA_CUSTOMER_AGENT_WORKER_ENABLED:true}
+  agent:
+    embedding:
+      enabled: ${CLOUDTEA_EMBEDDING_ENABLED:false}
+      base-url: ${CLOUDTEA_EMBEDDING_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+      api-key: ${CLOUDTEA_EMBEDDING_API_KEY:}
+      model: ${CLOUDTEA_EMBEDDING_MODEL:text-embedding-v3}
+      timeout-ms: 3000
+      max-index-per-query: 6
   tencent:
     secret-id: ${TENCENT_SECRET_ID:}
     secret-key: ${TENCENT_SECRET_KEY:}
@@ -64,7 +77,7 @@ cloudtea:
     chat:
       compatible-base-url: ${DASHSCOPE_COMPATIBLE_BASE_URL:https://invalid.example/compatible-mode/v1}
       api-key: ${DASHSCOPE_API_KEY:}
-      model: qwen3.6-plus-2026-04-02
+      model: ${DASHSCOPE_CHAT_MODEL:qwen3.6-plus-2026-04-02}
       enable-thinking: false
       max-output-tokens: 1024
       connect-timeout-ms: 1000

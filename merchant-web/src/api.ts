@@ -6,22 +6,43 @@ export type Dashboard = {
 }
 
 export type Row = Record<string, any>
+export type MerchantHandoffStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED'
+export type SharedContextMessage = { role: 'USER' | 'ASSISTANT'; text: string }
+export type MerchantHandoffMessage = { id: string; role: 'MERCHANT'; text: string; createdAt: string }
+export type MerchantHandoff = {
+  id: string; ticketId: string; subject: string; description: string; status: MerchantHandoffStatus; customerName: string
+  context: SharedContextMessage[]; messages: MerchantHandoffMessage[]; createdAt: string
+}
+export type HandoffReplyRequest = { clientMessageId: string; text: string; resolve: boolean }
+export class ApiError extends Error {
+  constructor(message: string, public readonly status: number, public readonly code: string) { super(message); this.name = 'ApiError' }
+}
+type SessionChange = 'TOKEN_CHANGED' | 'SESSION_CLEARED' | 'SCOPE_CHANGED'
+const sessionListeners = new Set<(reason: SessionChange) => void>()
+let sessionRevision = 0
+function announceSessionChange(reason: SessionChange) { sessionRevision++; sessionListeners.forEach(listener => listener(reason)) }
+export function onSessionChange(listener: (reason: SessionChange) => void) { sessionListeners.add(listener); return () => { sessionListeners.delete(listener) } }
+export function currentSessionRevision() { return sessionRevision }
 let demoMode = false
-export function setDemoMode(value: boolean) { demoMode = value }
-export function saveToken(token: string) { sessionStorage.setItem('cloudtea-token',token) }
-export function clearToken() { sessionStorage.removeItem('cloudtea-token') }
+let demoActor: 'owner' | 'staff' = 'owner'
+export function setDemoMode(value: boolean) { if(demoMode !== value) { demoMode = value; announceSessionChange('SCOPE_CHANGED') } }
+export function setDemoActor(value: 'owner' | 'staff') { if(demoActor !== value) { demoActor = value; announceSessionChange('SCOPE_CHANGED') } }
+export function saveToken(token: string) { if(sessionStorage.getItem('cloudtea-token') !== token) { sessionStorage.setItem('cloudtea-token',token); announceSessionChange('TOKEN_CHANGED') } }
+export function clearToken() { sessionStorage.removeItem('cloudtea-token'); announceSessionChange('SESSION_CLEARED') }
 
 async function call<T>(url: string, options: RequestInit = {}): Promise<T> {
   const token = sessionStorage.getItem('cloudtea-token')
   const baseHeaders: Record<string,string> = { 'Content-Type': 'application/json' }
   if (token) baseHeaders.Authorization = `Bearer ${token}`
-  else if (demoMode) baseHeaders['X-Dev-Actor'] = 'owner'
+  else if (demoMode) baseHeaders['X-Dev-Actor'] = demoActor
   if (options.body instanceof FormData) delete baseHeaders['Content-Type']
   const response = await fetch(url, { ...options, headers: { ...baseHeaders, ...(options.headers || {}) } })
   if (!response.ok) {
     let message = '服务暂时不可用'
-    try { message = (await response.json()).error?.message || message } catch { /* response may be empty */ }
-    throw new Error(message)
+    let code = 'REQUEST_FAILED'
+    try { const problem = await response.json() as { error?: { message?: string; code?: string } }; message = problem.error?.message || message; code = problem.error?.code || code } catch { /* response may be empty */ }
+    if (response.status === 401 && token && sessionStorage.getItem('cloudtea-token') === token) clearToken()
+    throw new ApiError(message,response.status,code)
   }
   return response.status === 204 ? undefined as T : response.json()
 }
@@ -33,6 +54,10 @@ export const createSlot = (body: Row) => call<Row>('/api/v1/bookings/slots',json
 export const getImports = () => call<Row[]>('/api/v1/catalog/imports')
 export const beginLogin = () => call<Row>('/api/v1/public/web-login',json('POST'))
 export const exchangeLogin = (pollToken: string) => call<Row>('/api/v1/public/web-login/exchange',json('POST',{pollToken}))
+export const passwordLogin = (body: { username: string; password: string; storeId?: string }) => call<Row>('/api/v1/public/merchant-login',json('POST',body))
+export const registerInvitation = (body: { username: string; password: string; displayName: string; invitationCode: string }) => call<Row>('/api/v1/public/merchant-register',json('POST',body))
+export const approveWebLogin = (code: string) => call<Row>('/api/v1/auth/web-login/approve',json('POST',{code}))
+export const acceptInvitation = (invitationCode: string) => call<Row>('/api/v1/staff/invitations/accept',json('POST',{invitationCode}))
 export const logout = () => call<void>('/api/v1/auth/logout',json('POST'))
 
 export const getDashboard = () => call<Dashboard>('/api/v1/merchant/dashboard')
@@ -68,6 +93,9 @@ export const getTastingRegistrations = (id: string) => call<Row[]>(`/api/v1/merc
 export const checkinTastingRegistration = (id: string) => call<Row>(`/api/v1/merchant/tasting-registrations/${id}/checkin`, json('POST'))
 export const getTickets = () => call<Row[]>('/api/v1/service-tickets/merchant')
 export const updateTicket = (id: string, status: string, resolutionNote = '') => call<Row>(`/api/v1/service-tickets/${id}`, json('PATCH', { status, resolutionNote }))
+export const getAgentHandoffs = (signal?: AbortSignal) => call<MerchantHandoff[]>('/api/v1/merchant/agent-handoffs', { signal })
+export const replyToAgentHandoff = (id: string, body: HandoffReplyRequest, signal?: AbortSignal) =>
+  call<MerchantHandoff>(`/api/v1/merchant/agent-handoffs/${encodeURIComponent(id)}/reply`, { ...json('POST',body), signal })
 export const getFunnel = () => call<Row>('/api/v1/merchant/metrics/funnel?days=7')
 export const getStockAlerts = () => call<Row>('/api/v1/merchant/metrics/stock-alerts')
 export const getSettings = async () => { const value = await call<Row>('/api/v1/merchant/settings'); if (typeof value.settings === 'string') value.settings = JSON.parse(value.settings); return value }

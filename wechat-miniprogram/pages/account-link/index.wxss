@@ -1,0 +1,1 @@
+.account-card{padding:30rpx;margin:24rpx 0}.account-card .label{display:block;margin-bottom:16rpx}.account-id{display:block;word-break:break-all;font-size:24rpx;color:#526b5d;line-height:1.8}.section-title{font-family:"Songti SC",STSong,serif;font-size:32rpx;display:block;margin-bottom:18rpx}.success{color:#245847;line-height:1.8;font-size:26rpx}

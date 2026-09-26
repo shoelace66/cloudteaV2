@@ -19,13 +19,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -r scripts/requirements.txt
-      - run: npm ci && npm ci --prefix merchant-web
+      - run: npm ci && npm ci --prefix merchant-web && npm ci --prefix admin-web
       - run: npx playwright install --with-deps chromium
       - run: python scripts/draw_architecture.py --check
-      - run: python scripts/check-contracts.py && npm run check
-      - run: mvn -B verify
+      - run: python scripts/check-contracts.py && npm run check && node --test scripts/customer-surface.test.cjs scripts/customer-agent.test.cjs
+      - run: mvn -B verify -Dcloudtea.test.jdbc-url=jdbc:postgresql://127.0.0.1:5432/cloudtea -Dcloudtea.test.jdbc-username=cloudtea -Dcloudtea.test.jdbc-password=cloudtea_dev_only
         working-directory: backend
-      - run: npm run build --prefix merchant-web
+      - run: npm run build:web && npm test --prefix merchant-web
       - name: Start isolated demo services
         env:
           DB_URL: jdbc:postgresql://127.0.0.1:5432/cloudtea
@@ -35,12 +35,17 @@ jobs:
         run: |
           java -jar backend/target/cloudtea-backend-2.0.0-SNAPSHOT.jar --debug=false > backend.log 2>&1 &
           node scripts/serve-merchant.mjs > merchant.log 2>&1 &
+          node scripts/serve-merchant.mjs --admin > admin.log 2>&1 &
           for attempt in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:8082/actuator/health; then exit 0; fi
             sleep 1
           done
           exit 1
       - run: python scripts/evaluate.py
+      - name: Customer agent state machine against real HTTP (model disabled)
+        env:
+          CLOUDTEA_TEST_API: http://127.0.0.1:8082
+        run: node scripts/verify-customer-agent-live.cjs
       - name: Verify multi-client business flows and responsive UI
         env:
           CLOUDTEA_TEST_API: http://127.0.0.1:8082

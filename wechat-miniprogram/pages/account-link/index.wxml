@@ -1,0 +1,21 @@
+<view class="page">
+  <text class="eyebrow">ACCOUNT &amp; AUTHORIZATION</text>
+  <text class="page-title title">账号与登录授权</text>
+  <text class="notice">此页仅用于账号识别和确认本人登录，不提供门店经营功能。商家和店员请使用商家 Web 工作台。</text>
+  <view class="card account-card" wx:if="{{actorId}}">
+    <text class="label">我的账号编号</text>
+    <text class="account-id">{{actorId}}</text>
+    <button bindtap="copyAccount">复制账号编号</button>
+  </view>
+  <view class="card login-panel" wx:if="{{canApprove}}">
+    <text class="section-title">确认本人商家 Web 登录</text>
+    <text class="muted">此账号已获门店成员授权。只输入您本人电脑显示的登录码，不要替他人确认。</text>
+    <input value="{{loginCode}}" bindinput="inputCode" maxlength="12" disabled="{{busy}}" placeholder="12 位电脑登录码"/>
+    <button class="primary" bindtap="approveLogin" loading="{{busy}}" disabled="{{busy}}">确认本人登录</button>
+  </view>
+  <view class="notice" wx:if="{{loading}}">正在读取账号信息…</view>
+  <view class="notice" wx:if="{{!loading && actorId && !canApprove}}">您当前使用顾客身份，无需商家登录授权。如需加入门店团队，请前往商家 Web 工作台接受邀请。</view>
+  <view class="error card account-card" wx:if="{{error}}">{{error}}<button bindtap="load">重新读取账号</button></view>
+  <view class="success card account-card" wx:if="{{success}}">{{success}}</view>
+</view>
+<customer-agent />

@@ -13,3 +13,4 @@
     <button wx:if="{{item.registration_status==='CONFIRMED'||item.registration_status==='WAITLISTED'}}" class="cancel" disabled="{{!!busy}}" loading="{{busy===item.registration_id}}" data-id="{{item.registration_id}}" bindtap="cancel">取消报名</button>
   </view>
 </view>
+<customer-agent />

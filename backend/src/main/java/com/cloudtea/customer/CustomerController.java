@@ -94,10 +94,10 @@ public class CustomerController {
     Map<String,Object> membership(){ActorPrincipal a=actors.requireCustomer();return jdbc.sql("SELECT level,points_balance,status,joined_at FROM membership WHERE tenant_id=:t::uuid AND customer_id=:c::uuid").param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows().stream().findFirst().orElse(Map.of("level","TEA_FRIEND","points_balance",0,"status","NOT_JOINED"));}
 
     private void upsertPreference(ActorPrincipal a,String key,Object value,String source,UUID sourceId,boolean confirmed){jdbc.sql("""
-        INSERT INTO customer_preference(id,tenant_id,customer_id,preference_key,preference_value,source_type,source_id,confirmed,active)
-        VALUES (:id,:t::uuid,:c::uuid,:key,CAST(:value AS jsonb),:source,:sourceId,:confirmed,true)
-        ON CONFLICT(tenant_id,customer_id,preference_key) DO UPDATE SET preference_value=excluded.preference_value,source_type=excluded.source_type,source_id=excluded.source_id,confirmed=excluded.confirmed,active=true,revision=customer_preference.revision+1,updated_at=now()
-        """).param("id",UUID.randomUUID()).param("t",a.tenantId()).param("c",a.actorId()).param("key",key).param("value",write(value)).param("source",source).param("sourceId",sourceId).param("confirmed",confirmed).update();}
+        INSERT INTO customer_preference(id,tenant_id,customer_id,source_store_id,preference_key,preference_value,source_type,source_id,confirmed,active)
+        VALUES (:id,:t::uuid,:c::uuid,:store::uuid,:key,CAST(:value AS jsonb),:source,:sourceId,:confirmed,true)
+        ON CONFLICT(tenant_id,customer_id,preference_key) DO UPDATE SET preference_value=excluded.preference_value,source_type=excluded.source_type,source_id=excluded.source_id,source_store_id=excluded.source_store_id,confirmed=excluded.confirmed,active=true,revision=customer_preference.revision+1,updated_at=now()
+        """).param("id",UUID.randomUUID()).param("t",a.tenantId()).param("c",a.actorId()).param("store",a.storeId()).param("key",key).param("value",write(value)).param("source",source).param("sourceId",sourceId).param("confirmed",confirmed).update();}
     private int defaultTemp(String type){return switch(type){case"绿茶"->80;case"红茶"->90;default->95;};}
     private UUID parse(String v,String f){try{return UUID.fromString(v);}catch(Exception e){throw new ApiException(HttpStatus.BAD_REQUEST,"INVALID_IDENTIFIER",f+" 必须是 UUID");}}
     private UUID parseOptional(String v){return v==null||v.isBlank()?null:parse(v,"id");}

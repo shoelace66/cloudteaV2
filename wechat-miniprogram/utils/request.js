@@ -5,13 +5,14 @@ function authHeaders(actor='customer') {
 }
 function request({url,method='GET',data,actor='customer',header={}}) {
   const app=getApp()
+  const tokenAtStart = app.globalData.accessToken
   return new Promise((resolve,reject)=>wx.request({
     url:`${app.globalData.apiBaseUrl}${url}`,method,data,timeout:15000,
     header:{'content-type':'application/json',...authHeaders(actor),...header},
     success:res=>{
       if(res.statusCode>=200&&res.statusCode<300)return resolve(res.data)
-      if(res.statusCode===401){app.globalData.accessToken='';wx.removeStorageSync('cloudtea-session')}
-      reject({code:res.data?.error?.code||'NETWORK_ERROR',message:res.data?.error?.message||'服务暂不可用'})
+      if(res.statusCode===401 && app.globalData.accessToken === tokenAtStart){app.globalData.accessToken='';wx.removeStorageSync('cloudtea-session');if(app.resetCustomerAgent)app.resetCustomerAgent()}
+      reject({status:res.statusCode,code:res.data?.error?.code||'HTTP_ERROR',message:res.data?.error?.message||'服务暂不可用'})
     },fail:()=>reject({code:'NETWORK_ERROR',message:'无法连接服务，请检查网络和后端地址'})
   }))
 }

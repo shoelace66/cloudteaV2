@@ -1,0 +1,44 @@
+{
+  "project": "CloudTea V2 云茶社",
+  "title": "云茶社系统功能结构图",
+  "basis": "当前页面入口与主要业务职责；经本地源码静态核对",
+  "roles": [
+    {
+      "id": "1", "name": "顾客", "surface": "微信小程序", "color": "#285F91", "light": "#EDF4FA",
+      "modules": [
+        {"name":"商品与门店浏览","items":["浏览在售商品及详情","查看价格与可售库存","查看门店位置与分享商品"],"sources":["wechat-miniprogram/pages/store/index.js","wechat-miniprogram/pages/product/index.js"]},
+        {"name":"智能选茶","items":["填写预算、用途与口味需求","语音转写并校对文字 †","查看推荐与已审核资料来源","需要时转交店员处理"],"sources":["wechat-miniprogram/pages/guide/index.js","backend/src/main/java/com/cloudtea/assistant/application/AssistantWorker.java"]},
+        {"name":"订单与售后","items":["确认数量和报价并创建购买单","查看订单与取消未付款订单","申请退款并查询处理进度"],"sources":["wechat-miniprogram/pages/product/index.js","wechat-miniprogram/pages/orders/index.js"]},
+        {"name":"茶柜与冲泡","items":["查看已购茶品","获取冲泡方案与参数","开始与完成首泡计时","提交口感反馈"],"sources":["wechat-miniprogram/pages/cabinet/index.js","backend/src/main/java/com/cloudtea/customer/CustomerController.java"]},
+        {"name":"预约与品鉴","items":["选择时段与人数进行预约","查看与取消日常预约","品鉴活动报名、候补及查询","取消品鉴活动报名"],"sources":["wechat-miniprogram/pages/booking/index.js","wechat-miniprogram/pages/tasting-events/index.js"]},
+        {"name":"账户与偏好","items":["微信登录与退出 †","查看个人业务概况","保存茶类与口味偏好","查看及关闭已保存偏好"],"sources":["wechat-miniprogram/pages/profile/index.js","wechat-miniprogram/pages/preferences/index.js"]},
+        {"name":"联系店员","items":["提交问题与服务请求","查看店员回复和处理状态"],"sources":["wechat-miniprogram/pages/tickets/index.js"]}
+      ],
+      "notes":["智能选茶采用受控商品检索，可选接入模型摘要；模型未启用时显示降级提示。","冲泡方案依据已审核资料或通用参数生成；当前流程不调用大模型。"]
+    },
+    {
+      "id":"2", "name":"店员", "surface":"微信小程序工作台", "color":"#8B6134", "light":"#FAF3E9",
+      "modules":[
+        {"name":"入店与身份确认","items":["接受店主邀请并加入门店","确认本人电脑工作台登录"],"sources":["wechat-miniprogram/pages/staff-join/index.js","wechat-miniprogram/pages/profile/index.js","backend/src/main/java/com/cloudtea/identity/WebLoginController.java"]},
+        {"name":"收款与交付","items":["查看门店订单及商品明细","登记实际收款凭据","确认商品交付"],"sources":["wechat-miniprogram/pages/staff/index.js","backend/src/main/java/com/cloudtea/commerce/OrderController.java"]},
+        {"name":"预约接待","items":["查看待到店数量与预约记录","核对预约人、人数及时间","确认到店并核销预约"],"sources":["wechat-miniprogram/pages/staff/index.js","backend/src/main/java/com/cloudtea/booking/BookingController.java"]},
+        {"name":"顾客工单","items":["查看待处理数量与服务请求","接手处理工单","回复顾客并标记解决"],"sources":["wechat-miniprogram/pages/staff/index.js","backend/src/main/java/com/cloudtea/operations/ServiceTicketController.java"]}
+      ],
+      "notes":["此分支列出店员小程序入口；员工还可经授权登录电脑工作台。","员工与店主共享部分商品、订单、知识、接待及统计接口权限。","品鉴活动核销在电脑工作台操作，当前店员小程序没有该入口。"]
+    },
+    {
+      "id":"3", "name":"商家（店主）", "surface":"电脑工作台 · 兼具店员业务权限", "color":"#226453", "light":"#EDF5F0",
+      "modules":[
+        {"name":"商品与库存管理","items":["录入商品、规格、价格与库存","审核发布商品 ★","登记商品包装批次","调整库存并记录原因"],"sources":["merchant-web/src/App.vue","backend/src/main/java/com/cloudtea/catalog/MerchantCatalogController.java"]},
+        {"name":"知识资料管理","items":["导入文件或录入来源正文","设置资料范围与冲泡参数","审核资料并建立检索索引","发布与撤回知识版本 ★"],"sources":["merchant-web/src/App.vue","backend/src/main/java/com/cloudtea/catalog/CatalogImportController.java","backend/src/main/java/com/cloudtea/knowledge/MerchantKnowledgeController.java"]},
+        {"name":"订单与退款管理","items":["查询门店订单台账","登记外部收银并确认交付","审核退款申请","登记退款成功或失败结果"],"sources":["merchant-web/src/App.vue","backend/src/main/java/com/cloudtea/commerce/OrderController.java","backend/src/main/java/com/cloudtea/commerce/RefundController.java"]},
+        {"name":"预约与品鉴管理","items":["开放预约时段与接待名额","查看日常预约并核销到店","创建品鉴会草稿与候补设置","发布或取消品鉴活动 ★","查看报名名单并核销到场"],"sources":["merchant-web/src/App.vue","backend/src/main/java/com/cloudtea/booking/BookingController.java","backend/src/main/java/com/cloudtea/operations/TastingEventController.java"]},
+        {"name":"客户服务管理","items":["查看顾客问题与工单状态","接手处理并填写回复","标记解决并保存处理结果"],"sources":["merchant-web/src/App.vue","backend/src/main/java/com/cloudtea/operations/ServiceTicketController.java"]},
+        {"name":"经营数据分析","items":["查看经营概况与门店待办","查看服务漏斗与核验收入","查看低库存商品提醒"],"sources":["merchant-web/src/App.vue","backend/src/main/java/com/cloudtea/operations/MerchantController.java","backend/src/main/java/com/cloudtea/operations/MerchantOperationsController.java"]},
+        {"name":"门店与员工管理","items":["维护门店资料和营业时间 ★","查看员工名单","创建、查看与撤销员工邀请 ★"],"sources":["merchant-web/src/App.vue","backend/src/main/java/com/cloudtea/operations/MerchantOperationsController.java"]},
+        {"name":"营销活动与实验","items":["录入营销活动文案草稿","审核、启用与结束活动 ★","创建、启动与停止实验 ★","查看各版本曝光及转化统计"],"sources":["merchant-web/src/App.vue","backend/src/main/java/com/cloudtea/operations/MerchantOperationsController.java","backend/src/main/java/com/cloudtea/operations/ExperimentController.java"]}
+      ],
+      "notes":["★ 表示后端明确要求店主权限；未标星功能也可能向员工开放。","系统设置导航仅店主可见，包含门店、员工邀请、营销活动与实验。","收款与退款为门店实际渠道的人工登记；自动微信支付及退款未接通。"]
+    }
+  ]
+}

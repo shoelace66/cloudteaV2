@@ -23,7 +23,7 @@ public class WebLoginController {
         this.jdbc=jdbc; this.actors=actors; this.demo=demo;
     }
     @GetMapping("/public/runtime")
-    Map<String,Object> runtime() { return Map.of("demoMode",demo,"version","2.0.0","loginMethod","WECHAT_APPROVAL"); }
+    Map<String,Object> runtime() { return Map.of("demoMode",demo,"version","2.0.0","loginMethod","MERCHANT_PASSWORD","surfaces",java.util.List.of("CUSTOMER_MINIPROGRAM","MERCHANT_WEB","ADMIN_WEB")); }
     @GetMapping("/auth/me")
     Map<String,Object> me() { var a=actors.require();return Map.of("actorId",a.actorId(),"tenantId",a.tenantId(),"storeId",a.storeId(),"roles",a.roles(),"demoMode",demo); }
 
@@ -58,7 +58,7 @@ public class WebLoginController {
         var row=rows.getFirst();
         if(row.get("user_id")==null)return Map.of("status","WAITING");
         // Recheck staff status at exchange, not just at mobile approval.
-        if(jdbc.sql("SELECT count(*) FROM staff_membership m JOIN platform_user u ON u.id=m.user_id WHERE m.user_id=:u AND m.tenant_id=:t AND m.store_id=:s AND m.status='ACTIVE' AND u.status='ACTIVE'")
+        if(jdbc.sql("SELECT count(*) FROM staff_membership m JOIN platform_user u ON u.id=m.user_id JOIN tenant t ON t.id=m.tenant_id AND t.status='ACTIVE' JOIN store s ON s.id=m.store_id AND s.tenant_id=m.tenant_id AND s.status='ACTIVE' WHERE m.user_id=:u AND m.tenant_id=:t AND m.store_id=:s AND m.status='ACTIVE' AND u.status='ACTIVE'")
                 .param("u",row.get("user_id")).param("t",row.get("tenant_id")).param("s",row.get("store_id")).query(Integer.class).single()==0)
             throw new ApiException(HttpStatus.FORBIDDEN,"STAFF_DISABLED","商家身份已失效");
         String token=UUID.randomUUID().toString()+UUID.randomUUID();
@@ -73,6 +73,8 @@ public class WebLoginController {
     void logout(@RequestHeader("Authorization") String authorization) {
         actors.require();
         jdbc.sql("UPDATE business_session SET revoked_at=now() WHERE token_hash=:hash")
+                .param("hash",BearerSessionFilter.sha(authorization.replaceFirst("^Bearer ",""))).update();
+        jdbc.sql("UPDATE admin_session SET revoked_at=now() WHERE token_hash=:hash")
                 .param("hash",BearerSessionFilter.sha(authorization.replaceFirst("^Bearer ",""))).update();
     }
     public record Approval(@NotBlank @Pattern(regexp="[A-F0-9]{12}") String code) {}

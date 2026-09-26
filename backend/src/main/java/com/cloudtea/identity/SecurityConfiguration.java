@@ -9,6 +9,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
+import org.springframework.security.authorization.AuthorizationDecision;
 
 import java.io.IOException;
 import java.util.Map;
@@ -23,7 +24,14 @@ public class SecurityConfiguration {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/error", "/actuator/health", "/api/v1/public/**", "/api/v1/auth/wechat", "/api/v1/payments/wechat/notify").permitAll()
-                        .anyRequest().authenticated())
+                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/v1/auth/me", "/api/v1/auth/logout").authenticated()
+                        .anyRequest().access((authentication, context) -> {
+                            var currentAuthentication = authentication.get();
+                            // An administration session must never become a tenant/customer session.
+                            return new AuthorizationDecision(currentAuthentication.getPrincipal() instanceof ActorPrincipal actor
+                                    && !actor.hasRole("ADMIN"));
+                        }))
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, ex) ->
                                 writeProblem(response, json, 401, "UNAUTHENTICATED", "请先登录", request.getHeader("X-Trace-Id")))

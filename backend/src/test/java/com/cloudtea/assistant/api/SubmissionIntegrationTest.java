@@ -27,9 +27,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 @SpringBootTest(properties={"cloudtea.security.dev-auth-enabled=true","cloudtea.ai.enabled=false","cloudtea.ai.worker.initial-delay-ms=600000","logging.level.root=WARN","logging.level.org.springframework=WARN"})
 @org.springframework.test.annotation.DirtiesContext(classMode=org.springframework.test.annotation.DirtiesContext.ClassMode.AFTER_CLASS)
 @AutoConfigureMockMvc
-@Testcontainers
 class SubmissionIntegrationTest {
-    @Container static final PostgreSQLContainer<?> db=new PostgreSQLContainer<>(DockerImageName.parse("pgvector/pgvector:0.8.1-pg17").asCompatibleSubstituteFor("postgres"));
+    static final com.cloudtea.database.TestPostgres db=new com.cloudtea.database.TestPostgres();
+    @org.junit.jupiter.api.AfterAll static void stop(){db.close();}
     @DynamicPropertySource static void database(DynamicPropertyRegistry r){r.add("spring.datasource.url",db::getJdbcUrl);r.add("spring.datasource.username",db::getUsername);r.add("spring.datasource.password",db::getPassword);}
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;

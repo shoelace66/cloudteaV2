@@ -13,15 +13,16 @@
           {"id":"1.2.2","label":"选茶导购与证据查看","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/guide/"]},
           {"id":"1.2.3","label":"订单、茶柜与个人偏好","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/orders/","wechat-miniprogram/pages/cabinet/","wechat-miniprogram/pages/preferences/"]},
           {"id":"1.2.4","label":"预约、品鉴与工单","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/booking/","wechat-miniprogram/pages/tasting-events/","wechat-miniprogram/pages/tickets/"]},
-          {"id":"1.2.5","label":"个人入口与登录授权","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/profile/"]}
+          {"id":"1.2.5","label":"个人入口与账号授权确认","tech":"WXML / WXSS / Page API","sources":["wechat-miniprogram/pages/profile/","wechat-miniprogram/pages/account-link/"]}
         ]},
-        {"id":"1.3","label":"店员业务页面 pages/","leaves":[
+        {"id":"1.3","label":"旧店员页面（不注册、不打包）","leaves":[
           {"id":"1.3.1","label":"订单、预约与工单工作台","tech":"原生 Page API / WXML","sources":["wechat-miniprogram/pages/staff/"]},
           {"id":"1.3.2","label":"员工邀请接受","tech":"原生 Page API / WXML","sources":["wechat-miniprogram/pages/staff-join/"]}
         ]},
         {"id":"1.4","label":"共享客户端工具 utils/","leaves":[
           {"id":"1.4.1","label":"业务请求、会话头与语音上传","tech":"wx.request / wx.uploadFile","sources":["wechat-miniprogram/utils/request.js"]},
-          {"id":"1.4.2","label":"状态、日期与确认弹窗","tech":"JavaScript / wx.showModal","sources":["wechat-miniprogram/utils/format.js"]}
+          {"id":"1.4.2","label":"状态、日期与确认弹窗","tech":"JavaScript / wx.showModal","sources":["wechat-miniprogram/utils/format.js"]},
+          {"id":"1.4.3","label":"跨页智能体组件与共享会话状态","tech":"Component / JavaScript / 轮询与确认","sources":["wechat-miniprogram/components/customer-agent/","wechat-miniprogram/utils/customer-agent-store.js"]}
         ]}
       ]
     },
@@ -29,8 +30,9 @@
       "id": "2", "label": "商家工作台 merchant-web/", "modules": [
         {"id":"2.1","label":"Vue 应用入口 src/","leaves":[
           {"id":"2.1.1","label":"应用挂载与角色登录门禁","tech":"Vue 3 / sessionStorage","sources":["merchant-web/src/main.ts","merchant-web/src/LoginGate.vue"]},
-          {"id":"2.1.2","label":"八个业务导航与操作页面","tech":"Vue SFC / TypeScript","sources":["merchant-web/src/App.vue"]},
-          {"id":"2.1.3","label":"共享 API 与会话请求","tech":"TypeScript / fetch","sources":["merchant-web/src/api.ts","merchant-web/src/vite-env.d.ts"]}
+          {"id":"2.1.2","label":"经营业务导航与操作页面","tech":"Vue SFC / TypeScript","sources":["merchant-web/src/App.vue"]},
+          {"id":"2.1.3","label":"共享 API 与会话请求","tech":"TypeScript / fetch","sources":["merchant-web/src/api.ts","merchant-web/src/vite-env.d.ts"]},
+          {"id":"2.1.4","label":"账号接入与智能体转人工回复","tech":"Vue / 身份隔离 / 幂等回复","sources":["merchant-web/src/AccountAccess.vue","merchant-web/src/AgentHandoffs.vue","merchant-web/src/handoffReplyState.ts","merchant-web/src/handoffSession.ts"]}
         ]},
         {"id":"2.2","label":"界面样式 src/","leaves":[
           {"id":"2.2.1","label":"工作台基础与宽屏布局","tech":"CSS Grid / 媒体查询","sources":["merchant-web/src/style.css"]},
@@ -49,7 +51,7 @@
           {"id":"3.1.2","label":"后端依赖与容器镜像","tech":"Maven 3.9 / JRE 21","sources":["backend/pom.xml","backend/Dockerfile","backend/.dockerignore","backend/mvnw","backend/mvnw.cmd","backend/.mvn/"]}
         ]},
         {"id":"3.2","label":"身份 identity/","leaves":[
-          {"id":"3.2.1","label":"微信、电脑登录与员工邀请","tech":"Spring MVC / RestClient / JDBC","sources":["backend/src/main/java/com/cloudtea/identity/AuthController.java","backend/src/main/java/com/cloudtea/identity/WebLoginController.java","backend/src/main/java/com/cloudtea/identity/StaffInvitationController.java"]},
+          {"id":"3.2.1","label":"三端身份、密码登录与员工邀请","tech":"Spring MVC / RestClient / JDBC","sources":["backend/src/main/java/com/cloudtea/identity/AuthController.java","backend/src/main/java/com/cloudtea/identity/WebLoginController.java","backend/src/main/java/com/cloudtea/identity/StaffInvitationController.java","backend/src/main/java/com/cloudtea/identity/PasswordLoginService.java","backend/src/main/java/com/cloudtea/identity/SurfaceLoginController.java"]},
           {"id":"3.2.2","label":"业务主体、角色与安全配置","tech":"Spring Security / ActorContext","sources":["backend/src/main/java/com/cloudtea/identity/ActorContext.java","backend/src/main/java/com/cloudtea/identity/ActorPrincipal.java","backend/src/main/java/com/cloudtea/identity/SecurityConfiguration.java"]},
           {"id":"3.2.3","label":"Bearer 与开发身份过滤","tech":"OncePerRequestFilter","sources":["backend/src/main/java/com/cloudtea/identity/BearerSessionFilter.java","backend/src/main/java/com/cloudtea/identity/DevActorFilter.java"]}
         ]},
@@ -97,17 +99,27 @@
           {"id":"3.11.2","label":"公开内容本地规则审核","tech":"ContentSafetyService / JdbcClient","sources":["backend/src/main/java/com/cloudtea/shared/safety/"]}
         ]},
         {"id":"3.12","label":"数据库资源 resources/","leaves":[
-          {"id":"3.12.1","label":"平台、交易、运营与提交约束迁移","tech":"Flyway V1～V11 / PostgreSQL","sources":["backend/src/main/resources/db/migration/"]}
+          {"id":"3.12.1","label":"业务、管理身份、图谱与智能体迁移","tech":"Flyway V1～V15 / PostgreSQL","sources":["backend/src/main/resources/db/migration/"]}
         ]},
         {"id":"3.13","label":"后端测试 src/test/","leaves":[
           {"id":"3.13.1","label":"真实数据库和网关测试","tech":"JUnit 5 / Testcontainers","sources":["backend/src/test/"]}
+        ]},
+        {"id":"3.14","label":"顾客智能体 customeragent/","leaves":[
+          {"id":"3.14.1","label":"持久化循环、七个工具与人工闭环","tech":"Function Calling / JDBC / 用户确认","sources":["backend/src/main/java/com/cloudtea/customeragent/"]}
+        ]},
+        {"id":"3.15","label":"顾客知识图谱 knowledgegraph/","leaves":[
+          {"id":"3.15.1","label":"图谱检索、授权记忆与可选语义向量","tech":"PostgreSQL 节点/边 / pgvector / embedding","sources":["backend/src/main/java/com/cloudtea/knowledgegraph/"]}
+        ]},
+        {"id":"3.16","label":"独立管理 API admin/","leaves":[
+          {"id":"3.16.1","label":"管理员初始化、平台状态与审计","tech":"Spring MVC / 独立管理员权限","sources":["backend/src/main/java/com/cloudtea/admin/"]}
         ]}
       ]
     },
     {
       "id":"4", "label":"接口契约 contracts/", "modules":[
         {"id":"4.1","label":"HTTP 接口契约","leaves":[
-          {"id":"4.1.1","label":"助手、平台和提交接口描述","tech":"OpenAPI YAML","sources":["contracts/openapi/"]}
+          {"id":"4.1.1","label":"助手、平台和提交接口描述","tech":"OpenAPI YAML","sources":["contracts/openapi/"]},
+          {"id":"4.1.2","label":"顾客智能体与转人工接口","tech":"Markdown / 状态与权限契约","sources":["contracts/customer-agent.md"]}
         ]},
         {"id":"4.2","label":"结构化对象契约","leaves":[
           {"id":"4.2.1","label":"AI 请求、结果及商品抽取约束","tech":"JSON Schema","sources":["contracts/schemas/"]}
@@ -118,10 +130,10 @@
       "id":"5", "label":"部署配置 deploy/", "modules":[
         {"id":"5.1","label":"本地与生产编排","leaves":[
           {"id":"5.1.1","label":"本地服务与 pgvector 数据库","tech":"Docker Compose 开发配置","sources":["deploy/compose.dev.yml"]},
-          {"id":"5.1.2","label":"后端与商家生产组合","tech":"Docker Compose 生产配置","sources":["deploy/compose.production.yml"]}
+          {"id":"5.1.2","label":"后端、商家与管理端生产组合","tech":"Docker Compose 生产配置","sources":["deploy/compose.production.yml"]}
         ]},
         {"id":"5.2","label":"环境变量与首位店主","leaves":[
-          {"id":"5.2.1","label":"云账号和模型变量示例","tech":"环境变量示例文件；无真实密钥","sources":["deploy/ai.env.example","deploy/production.env.example"]},
+          {"id":"5.2.1","label":"云账号和模型变量示例","tech":"环境变量示例文件；无真实密钥","sources":["deploy/ai.env.example","deploy/production.env.example","deploy/customer-agent.local.env.example"]},
           {"id":"5.2.2","label":"首位店主初始化","tech":"PostgreSQL bootstrap SQL","sources":["deploy/bootstrap-owner.sql"]}
         ]}
       ]
@@ -131,14 +143,27 @@
         {"id":"6.1","label":"持续集成与本地脚本","leaves":[
           {"id":"6.1.1","label":"跨端检查、评测、绘图、打包与启动","tech":"Node.js / Python / PowerShell","sources":["scripts/"]},
           {"id":"6.1.2","label":"自动构建与验证工作流","tech":"GitHub Actions","sources":[".github/"]},
-          {"id":"6.1.3","label":"根目录测试依赖与忽略规则","tech":"npm / gitignore / gitattributes","sources":["package.json","package-lock.json",".gitignore",".gitattributes"]}
+          {"id":"6.1.3","label":"根目录测试依赖与忽略规则","tech":"npm / gitignore / gitattributes","sources":["package.json","package-lock.json",".gitignore",".gitattributes"]},
+          {"id":"6.1.4","label":"商家会话与转人工回复回归","tech":"Node.js test runner","sources":["merchant-web/tests/"]}
         ]},
         {"id":"6.2","label":"评测资料与报告","leaves":[
           {"id":"6.2.1","label":"合成用例与图片样本","tech":"JSONL / PNG","sources":["evaluations/cases/","evaluations/fixtures/"]},
           {"id":"6.2.2","label":"评测清单与本地结果","tech":"JSON / 自动化报告","sources":["evaluations/manifests/","evaluations/reports/"]}
         ]},
         {"id":"6.3","label":"项目文档","leaves":[
-          {"id":"6.3.1","label":"方案、状态、图表与验收说明","tech":"Markdown / SVG / PNG","sources":["docs/","README.md","CloudTea_茶商产业服务重构技术方案.md"]}
+          {"id":"6.3.1","label":"方案、状态、图表与验收说明","tech":"Markdown / SVG / PNG","sources":["docs/","README.md","CloudTea_茶商产业服务重构技术方案.md","wechat-miniprogram/SURFACE_BOUNDARY.md"]},
+          {"id":"6.3.2","label":"开发交接与阶段工作记录","tech":"Markdown / 历史验证边界","sources":["task_plan.md","work/","merchant-web/work/"]}
+        ]}
+      ]
+    },
+    {
+      "id":"7", "label":"独立管理后台 admin-web/", "modules":[
+        {"id":"7.1","label":"平台管理界面","leaves":[
+          {"id":"7.1.1","label":"概览、租户、门店、账号、知识与审计","tech":"Vue 3 / TypeScript / 独立管理会话","sources":["admin-web/src/"]}
+        ]},
+        {"id":"7.2","label":"构建与部署","leaves":[
+          {"id":"7.2.1","label":"类型检查与生产构建","tech":"Vite / vue-tsc / npm","sources":["admin-web/package.json","admin-web/package-lock.json","admin-web/index.html","admin-web/vite.config.ts","admin-web/tsconfig.json","admin-web/tsconfig.app.json"]},
+          {"id":"7.2.2","label":"独立站点与 API 代理","tech":"Docker / Nginx","sources":["admin-web/Dockerfile","admin-web/nginx.conf"]}
         ]}
       ]
     }

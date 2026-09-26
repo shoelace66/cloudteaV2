@@ -37,6 +37,7 @@ public class DevActorFilter extends OncePerRequestFilter {
                 case "owner" -> new ActorPrincipal("30000000-0000-0000-0000-000000000001", TENANT, STORE, Set.of("OWNER", "STAFF"));
                 case "staff" -> new ActorPrincipal("30000000-0000-0000-0000-000000000002", TENANT, STORE, Set.of("STAFF"));
                 case "customer" -> new ActorPrincipal("30000000-0000-0000-0000-000000000003", TENANT, STORE, Set.of("CUSTOMER"));
+                case "admin" -> new ActorPrincipal("30000000-0000-0000-0000-000000000099", "", "", Set.of("ADMIN"));
                 default -> null;
             };
             if (actor != null) {

@@ -8,8 +8,7 @@
     "pages/tasting-events/index",
     "pages/orders/index",
     "pages/preferences/index",
-    "pages/staff/index",
-    "pages/staff-join/index",
+    "pages/account-link/index",
     "pages/product/index",
     "pages/tickets/index"
   ],
@@ -45,6 +44,7 @@
     ]
   },
   "sitemapLocation": "sitemap.json",
+  "usingComponents": { "customer-agent": "/components/customer-agent/index" },
   "lazyCodeLoading": "requiredComponents",
   "permission": {
     "scope.record": {

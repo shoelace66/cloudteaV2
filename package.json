@@ -5,7 +5,9 @@
   "scripts": {
     "check": "node scripts/check-miniprogram.cjs",
     "test:e2e": "node scripts/e2e.cjs",
-    "preview": "node scripts/serve-merchant.mjs"
+    "preview": "node scripts/serve-merchant.mjs",
+    "preview:admin": "node scripts/serve-merchant.mjs --admin",
+    "build:web": "npm run build --prefix merchant-web && npm run build --prefix admin-web"
   },
   "devDependencies": { "playwright": "1.58.2" }
 }
