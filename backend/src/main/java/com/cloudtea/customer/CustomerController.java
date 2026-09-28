@@ -91,7 +91,14 @@ public class CustomerController {
     List<Map<String,Object>> tickets(){ActorPrincipal a=actors.requireCustomer();return jdbc.sql("SELECT id::text,subject,description,status,resolution_note,created_at,updated_at FROM service_ticket WHERE tenant_id=:t::uuid AND customer_id=:c::uuid ORDER BY created_at DESC").param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows();}
 
     @GetMapping("/membership")
-    Map<String,Object> membership(){ActorPrincipal a=actors.requireCustomer();return jdbc.sql("SELECT level,points_balance,status,joined_at FROM membership WHERE tenant_id=:t::uuid AND customer_id=:c::uuid").param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows().stream().findFirst().orElse(Map.of("level","TEA_FRIEND","points_balance",0,"status","NOT_JOINED"));}
+    Map<String,Object> membership(){ActorPrincipal a=actors.requireCustomer();return jdbc.sql("SELECT level,points_balance,points_balance AS \"pointsBalance\",points_adjustment_debt AS \"adjustmentDebt\",'NET_PAID_V1' AS \"ruleVersion\",status,joined_at FROM membership WHERE tenant_id=:t::uuid AND customer_id=:c::uuid").param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows().stream().findFirst().orElse(Map.of("level","TEA_FRIEND","points_balance",0,"pointsBalance",0,"adjustmentDebt",0,"ruleVersion","NET_PAID_V1","status","NOT_JOINED"));}
+
+    @GetMapping("/points-ledger")
+    List<Map<String,Object>> pointsLedger(@RequestParam(required=false)UUID cursor){
+        var a=actors.requireCustomer();
+        return jdbc.sql("SELECT id::text,points,reason,balance_after,debt_change,order_id::text,created_at FROM points_ledger WHERE tenant_id=:t::uuid AND customer_id=:c::uuid AND (:cursor::uuid IS NULL OR (created_at,id)<(SELECT created_at,id FROM points_ledger WHERE id=:cursor::uuid AND tenant_id=:t::uuid AND customer_id=:c::uuid)) ORDER BY created_at DESC,id DESC LIMIT 50")
+                .param("t",a.tenantId()).param("c",a.actorId()).param("cursor",cursor).query().listOfRows();
+    }
 
     private void upsertPreference(ActorPrincipal a,String key,Object value,String source,UUID sourceId,boolean confirmed){jdbc.sql("""
         INSERT INTO customer_preference(id,tenant_id,customer_id,source_store_id,preference_key,preference_value,source_type,source_id,confirmed,active)

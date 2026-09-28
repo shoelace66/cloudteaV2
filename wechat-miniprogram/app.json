@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/store/index",
+    "pages/promotion/index",
     "pages/guide/index",
     "pages/cabinet/index",
     "pages/profile/index",

@@ -1,0 +1,14 @@
+<view class="page promotion-page">
+  <view wx:if="{{loading}}" class="notice card">正在读取当前门店推广…</view>
+  <view wx:if="{{error}}" class="error card">{{error}}<button bindtap="load">重新读取</button><button bindtap="home">查看门店商品</button></view>
+  <view wx:if="{{promotion}}" class="promotion-content">
+    <image class="hero-image" src="{{promotion.imageUrl}}" mode="widthFix"/>
+    <view class="copy card"><text class="eyebrow">{{promotion.storeName}} · 新品推荐</text><text class="headline title">{{promotion.title}}</text><text class="subtitle">{{promotion.subtitle}}</text><text class="body">{{promotion.body}}</text>
+      <view class="point" wx:for="{{promotion.sellingPoints}}" wx:key="text">· {{item.text}}</view>
+      <view class="price-row"><text>¥{{promotion.priceText}}</text><text>{{promotion.availability==='SOLD_OUT'?'暂时售罄':'当前门店售价'}}</text></view>
+      <button class="primary" data-action="VIEW_PRODUCT" bindtap="go" disabled="{{busy||!promotion.purchaseEnabled}}" loading="{{busy}}">{{promotion.purchaseEnabled?'查看茶品并购买':'暂时售罄'}}</button>
+      <button data-action="BOOK_TASTING" bindtap="go" disabled="{{busy}}">预约到店试饮</button><button class="share" open-type="share">分享这款新品</button>
+    </view>
+  </view>
+</view>
+<customer-agent />

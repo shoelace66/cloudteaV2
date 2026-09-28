@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "merchant-marketing-copy.v1",
+  "description": "Proposed structured copy for one merchant marketing channel. Business fact and rendering validation are additional server responsibilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "channel", "title", "subtitle", "body", "sellingPoints", "hashtags", "cta", "missingFactKeys"],
+  "properties": {
+    "schemaVersion": { "const": "merchant-marketing-copy.v1" },
+    "channel": { "enum": ["MINIPROGRAM", "WECHAT_MOMENTS", "SOCIAL_GENERIC"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" },
+    "subtitle": { "type": "string", "maxLength": 60 },
+    "body": { "type": "string", "minLength": 1, "maxLength": 1200, "pattern": "\\S" },
+    "sellingPoints": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["text", "factKeys"],
+        "properties": {
+          "text": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S" },
+          "factKeys": { "type": "array", "minItems": 1, "maxItems": 7, "uniqueItems": true, "items": { "$ref": "#/$defs/factKey" } }
+        }
+      }
+    },
+    "hashtags": { "type": "array", "maxItems": 5, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 20, "pattern": "^[^\\s#<>:/]+$" } },
+    "cta": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type", "label"], "properties": { "type": { "const": "VIEW_PRODUCT" }, "label": { "const": "查看茶品" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "label"], "properties": { "type": { "const": "BOOK_TASTING" }, "label": { "const": "预约试饮" } } }
+      ]
+    },
+    "missingFactKeys": { "type": "array", "maxItems": 7, "uniqueItems": true, "items": { "$ref": "#/$defs/factKey" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "channel": { "const": "MINIPROGRAM" } }, "required": ["channel"] },
+      "then": { "properties": { "title": { "maxLength": 24 }, "subtitle": { "maxLength": 50 }, "body": { "maxLength": 240 }, "hashtags": { "maxItems": 0 } } }
+    },
+    {
+      "if": { "properties": { "channel": { "const": "WECHAT_MOMENTS" } }, "required": ["channel"] },
+      "then": { "properties": { "title": { "maxLength": 36 }, "body": { "maxLength": 500 }, "hashtags": { "maxItems": 3 } } }
+    }
+  ],
+  "$defs": {
+    "factKey": { "enum": ["productName", "teaType", "originClaim", "netContentGrams", "priceFen", "flavorDescription", "brewingSummary"] }
+  }
+}

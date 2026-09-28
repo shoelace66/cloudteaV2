@@ -21,8 +21,9 @@ import java.time.LocalDate;
 public class MerchantCatalogController {
     private final JdbcClient jdbc;
     private final ActorContext actors;
+    private final CatalogCommandService commands;
 
-    public MerchantCatalogController(JdbcClient jdbc, ActorContext actors) { this.jdbc = jdbc; this.actors = actors; }
+    public MerchantCatalogController(JdbcClient jdbc, ActorContext actors, CatalogCommandService commands) { this.jdbc = jdbc; this.actors = actors; this.commands = commands; }
 
     @GetMapping
     List<Map<String,Object>> list() {
@@ -40,70 +41,23 @@ public class MerchantCatalogController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Transactional
     Map<String,Object> create(@Valid @RequestBody ProductRequest request) {
-        ActorPrincipal actor=actors.requireMerchant();
-        UUID product=UUID.randomUUID(), sku=UUID.randomUUID();
-        String tags=String.join(",",request.flavorTags()==null?List.of():request.flavorTags());
-        jdbc.sql("""
-                INSERT INTO product(id,tenant_id,name,tea_type,flavor_tags,origin_claim,description,status)
-                VALUES (:id,:tenant::uuid,:name,:type,string_to_array(:tags,','),:origin,:description,'DRAFT')
-                """).param("id",product).param("tenant",actor.tenantId()).param("name",request.name())
-                .param("type",request.teaType()).param("tags",tags).param("origin",request.originClaim())
-                .param("description",request.description()==null?"":request.description()).update();
-        jdbc.sql("""
-                INSERT INTO sku(id,tenant_id,product_id,name,net_content_grams,price_fen,status)
-                VALUES (:id,:tenant::uuid,:product,:name,:grams,:price,'ACTIVE')
-                """).param("id",sku).param("tenant",actor.tenantId()).param("product",product)
-                .param("name",request.skuName()).param("grams",request.netContentGrams()).param("price",request.priceFen()).update();
-        jdbc.sql("INSERT INTO stock_balance(tenant_id,store_id,sku_id,on_hand) VALUES (:tenant::uuid,:store::uuid,:sku,:stock)")
-                .param("tenant",actor.tenantId()).param("store",actor.storeId()).param("sku",sku).param("stock",request.initialStock()).update();
-        jdbc.sql("INSERT INTO price_history(tenant_id,sku_id,price_fen,changed_by) VALUES (:tenant::uuid,:sku,:price,:actor::uuid)")
-                .param("tenant",actor.tenantId()).param("sku",sku).param("price",request.priceFen()).param("actor",actor.actorId()).update();
-        audit(actor,"PRODUCT_CREATED",product,Map.of("skuId",sku.toString()));
-        return Map.of("productId",product.toString(),"skuId",sku.toString(),"status","DRAFT");
+        return commands.create(actors.requireMerchant(), request);
     }
 
     @PatchMapping("/{productId}")
-    @Transactional
     Map<String,Object> update(@PathVariable UUID productId,@Valid @RequestBody UpdateProduct request) {
-        ActorPrincipal actor=actors.requireMerchant();
-        int changed=jdbc.sql("""
-                UPDATE product SET name=:name,tea_type=:type,origin_claim=:origin,description=:description,
-                    flavor_tags=string_to_array(:tags,','),revision=revision+1,updated_at=now()
-                WHERE id=:id AND tenant_id=:tenant::uuid AND revision=:revision
-                """).param("name",request.name()).param("type",request.teaType()).param("origin",request.originClaim())
-                .param("description",request.description()==null?"":request.description())
-                .param("tags",String.join(",",request.flavorTags()==null?List.of():request.flavorTags()))
-                .param("id",productId).param("tenant",actor.tenantId()).param("revision",request.revision()).update();
-        if(changed!=1) throw new ApiException(HttpStatus.CONFLICT,"REVISION_CONFLICT","商品已被其他人更新，请刷新后重试");
-        audit(actor,"PRODUCT_UPDATED",productId,Map.of());
-        return Map.of("productId",productId.toString(),"status","UPDATED");
+        return commands.update(actors.requireMerchant(), productId, request);
     }
 
     @PostMapping("/{productId}/publish")
-    @Transactional
     Map<String,Object> publish(@PathVariable UUID productId) {
-        ActorPrincipal actor=actors.requireOwner();
-        int changed=jdbc.sql("""
-                UPDATE product SET status='PUBLISHED',published_at=now(),revision=revision+1,updated_at=now()
-                WHERE id=:id AND tenant_id=:tenant::uuid AND status IN ('DRAFT','WITHDRAWN')
-                  AND EXISTS(SELECT 1 FROM sku WHERE tenant_id=:tenant::uuid AND product_id=:id AND status='ACTIVE')
-                """).param("id",productId).param("tenant",actor.tenantId()).update();
-        if(changed!=1) throw new ApiException(HttpStatus.CONFLICT,"PRODUCT_NOT_PUBLISHABLE","商品不存在、已发布或缺少可用规格");
-        audit(actor,"PRODUCT_PUBLISHED",productId,Map.of());
-        return Map.of("productId",productId.toString(),"status","PUBLISHED");
+        return commands.publish(actors.requireOwner(), productId);
     }
 
     @PostMapping("/{productId}/withdraw")
-    @Transactional
     Map<String,Object> withdraw(@PathVariable UUID productId) {
-        ActorPrincipal actor=actors.requireOwner();
-        int changed=jdbc.sql("UPDATE product SET status='WITHDRAWN',revision=revision+1,updated_at=now() WHERE id=:id AND tenant_id=:tenant::uuid AND status='PUBLISHED'")
-                .param("id",productId).param("tenant",actor.tenantId()).update();
-        if(changed!=1) throw new ApiException(HttpStatus.CONFLICT,"PRODUCT_NOT_PUBLISHED","商品不是已发布状态");
-        audit(actor,"PRODUCT_WITHDRAWN",productId,Map.of());
-        return Map.of("productId",productId.toString(),"status","WITHDRAWN");
+        return commands.withdraw(actors.requireOwner(), productId);
     }
 
     @PostMapping("/skus/{skuId}/stock")
@@ -164,7 +118,7 @@ public class MerchantCatalogController {
     public record ProductRequest(@NotBlank @Size(max=160) String name,@NotBlank @Size(max=40) String teaType,
        @Size(max=20) List<@Pattern(regexp="[a-z0-9_]{1,40}") String> flavorTags,@Size(max=200) String originClaim,
        @Size(max=2000) String description,@NotBlank @Size(max=180) String skuName,
-       @DecimalMin("0.01") @DecimalMax("100000") Double netContentGrams,@Min(0) @Max(10_000_000) long priceFen,
+       @NotNull @DecimalMin("0.01") @DecimalMax("100000") Double netContentGrams,@Min(0) @Max(10_000_000) long priceFen,
        @Min(0) @Max(1_000_000) int initialStock){}
     public record UpdateProduct(@NotBlank @Size(max=160) String name,@NotBlank @Size(max=40) String teaType,
        @Size(max=20) List<@Pattern(regexp="[a-z0-9_]{1,40}") String> flavorTags,@Size(max=200) String originClaim,

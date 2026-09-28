@@ -10,9 +10,11 @@ services:
     environment:
       CLOUDTEA_DEV_AUTH_ENABLED: "false"
       CLOUDTEA_FILE_DIRECTORY: /app/data/uploads
+      CLOUDTEA_MARKETING_ASSET_DIRECTORY: /app/data/marketing
+      CLOUDTEA_MARKETING_FONT_PATH: /app/fonts/NotoSansCJKsc-Regular.otf
       CLOUDTEA_MCP_ENABLED: "false"
     restart: unless-stopped
-    volumes: ["cloudtea_private_files:/app/data/uploads"]
+    volumes: ["cloudtea_private_files:/app/data/uploads","cloudtea_marketing_files:/app/data/marketing"]
     expose: ["8082"]
   merchant:
     build: {context: ../merchant-web}
@@ -21,3 +23,4 @@ services:
     restart: unless-stopped
 volumes:
   cloudtea_private_files:
+  cloudtea_marketing_files:

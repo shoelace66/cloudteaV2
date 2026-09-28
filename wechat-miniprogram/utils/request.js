@@ -6,6 +6,8 @@ function authHeaders(actor='customer') {
 function request({url,method='GET',data,actor='customer',header={}}) {
   const app=getApp()
   const tokenAtStart = app.globalData.accessToken
+  if(app.globalData.switchingStore && method!=='GET' && url!=='/api/v1/auth/store-switch')
+    return Promise.reject({code:'STORE_SWITCHING',message:'正在切换门店，请稍后重试'})
   return new Promise((resolve,reject)=>wx.request({
     url:`${app.globalData.apiBaseUrl}${url}`,method,data,timeout:15000,
     header:{'content-type':'application/json',...authHeaders(actor),...header},

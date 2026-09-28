@@ -19,9 +19,15 @@ import java.util.UUID;
 @RestControllerAdvice
 public class ApiExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
+    private final io.micrometer.core.instrument.MeterRegistry metrics;
+    public ApiExceptionHandler(io.micrometer.core.instrument.MeterRegistry metrics){this.metrics=metrics;}
 
     @ExceptionHandler(ApiException.class)
     ResponseEntity<Map<String, Object>> handleApi(ApiException ex, HttpServletRequest request) {
+        if(request.getRequestURI().startsWith("/api/v1/merchant/workflows/")&&request.getRequestURI().endsWith("/review")&&ex.status()==HttpStatus.CONFLICT)
+            metrics.counter("cloudtea.workflow.publish.conflicts","reason",ex.code()).increment();
+        if(request.getRequestURI().startsWith("/api/v1/public/promotions/")&&ex.status()==HttpStatus.NOT_FOUND)
+            metrics.counter("cloudtea.marketing.public.rejected","reason","NOT_AVAILABLE").increment();
         return response(ex.status(), ex.code(), ex.getMessage(), request);
     }
 
@@ -63,13 +69,20 @@ public class ApiExceptionHandler {
         return response(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", "服务暂时不可用，请稍后重试", traceId);
     }
 
+    @ExceptionHandler(org.springframework.dao.TransientDataAccessException.class)
+    ResponseEntity<Map<String,Object>> handleTransient(org.springframework.dao.TransientDataAccessException ex,HttpServletRequest request) {
+        return response(HttpStatus.CONFLICT,"TRANSIENT_TRANSACTION_CONFLICT","并发操作冲突，请使用相同幂等键稍后重试",request);
+    }
+
     private ResponseEntity<Map<String, Object>> response(HttpStatus status, String code, String message, HttpServletRequest request) {
         return response(status, code, message, traceId(request));
     }
 
     private ResponseEntity<Map<String, Object>> response(HttpStatus status, String code, String message, String traceId) {
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("error", Map.of("code", code, "message", message, "retryable", status.is5xxServerError()));
+        boolean retryable=status.is5xxServerError()||code.equals("TRANSIENT_TRANSACTION_CONFLICT");
+        if(java.util.Set.of("WORKFLOW_DISABLED","MEDIA_RENDERER_UNAVAILABLE","MARKETING_SIGNING_UNAVAILABLE","MODEL_CONFIGURATION_ERROR").contains(code))retryable=false;
+        body.put("error", Map.of("code", code, "message", message, "retryable", retryable));
         body.put("traceId", traceId);
         return ResponseEntity.status(status).body(body);
     }

@@ -30,7 +30,7 @@ export function setDemoActor(value: 'owner' | 'staff') { if(demoActor !== value)
 export function saveToken(token: string) { if(sessionStorage.getItem('cloudtea-token') !== token) { sessionStorage.setItem('cloudtea-token',token); announceSessionChange('TOKEN_CHANGED') } }
 export function clearToken() { sessionStorage.removeItem('cloudtea-token'); announceSessionChange('SESSION_CLEARED') }
 
-async function call<T>(url: string, options: RequestInit = {}): Promise<T> {
+export async function call<T>(url: string, options: RequestInit = {}, binary = false): Promise<T> {
   const token = sessionStorage.getItem('cloudtea-token')
   const baseHeaders: Record<string,string> = { 'Content-Type': 'application/json' }
   if (token) baseHeaders.Authorization = `Bearer ${token}`
@@ -44,7 +44,7 @@ async function call<T>(url: string, options: RequestInit = {}): Promise<T> {
     if (response.status === 401 && token && sessionStorage.getItem('cloudtea-token') === token) clearToken()
     throw new ApiError(message,response.status,code)
   }
-  return response.status === 204 ? undefined as T : response.json()
+  return response.status === 204 ? undefined as T : binary ? await response.blob() as T : response.json()
 }
 const json = (method: string, body?: unknown): RequestInit => ({ method, body: body === undefined ? undefined : JSON.stringify(body) })
 export const runtime = () => call<Row>('/api/v1/public/runtime')

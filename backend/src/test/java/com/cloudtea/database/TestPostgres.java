@@ -19,6 +19,7 @@ public final class TestPostgres implements AutoCloseable {
             String schema="cloudtea_verify_"+UUID.randomUUID().toString().replace("-","");
             try(var c=DriverManager.getConnection(supplied,username,password);var s=c.createStatement()){
                 s.execute("CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public");
+                s.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public");
                 s.execute("CREATE SCHEMA "+schema);
             }catch(Exception e){throw new IllegalStateException("Cannot prepare isolated verification schema",e);}
             jdbcUrl=supplied+(supplied.contains("?")?"&":"?")+"currentSchema="+schema+",public";

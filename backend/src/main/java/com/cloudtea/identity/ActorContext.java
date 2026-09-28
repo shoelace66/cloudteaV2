@@ -7,10 +7,16 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class ActorContext {
+    private AuthenticatedSessionContext sessions;
+    @org.springframework.beans.factory.annotation.Autowired
+    void sessionContext(AuthenticatedSessionContext sessions){this.sessions=sessions;}
     public ActorPrincipal require() {
         var authentication = SecurityContextHolder.getContext().getAuthentication();
         Object principal = authentication == null ? null : authentication.getPrincipal();
-        if (principal instanceof ActorPrincipal actor) return actor;
+        if (principal instanceof ActorPrincipal actor) {
+            if(sessions!=null)sessions.lockIfTransactional();
+            return actor;
+        }
         throw new ApiException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "请先登录");
     }
 

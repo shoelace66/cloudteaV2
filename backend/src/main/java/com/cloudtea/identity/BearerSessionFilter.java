@@ -35,7 +35,7 @@ public class BearerSessionFilter extends OncePerRequestFilter {
                             actor,"N/A",List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))));
                 } else {
                 var row=jdbc.sql("""
-                    SELECT s.user_id::text,s.tenant_id::text,s.store_id::text,
+                    SELECT s.id,s.client_type,s.app_id,s.scope_version,s.user_id::text,s.tenant_id::text,s.store_id::text,
                            coalesce(array_agg(m.role) FILTER(WHERE m.role IS NOT NULL),'{}') roles
                     FROM business_session s JOIN platform_user u ON u.id=s.user_id AND u.status='ACTIVE'
                     JOIN tenant t ON t.id=s.tenant_id AND t.status='ACTIVE'
@@ -44,9 +44,11 @@ public class BearerSessionFilter extends OncePerRequestFilter {
                     WHERE s.token_hash=:hash AND s.expires_at>now() AND s.revoked_at IS NULL
                     GROUP BY s.id
                     """).param("hash",sha(token)).query((rs,n)->{
-                        Set<String> roles=new HashSet<>();java.sql.Array arr=rs.getArray("roles");if(arr!=null)roles.addAll(Arrays.asList((String[])arr.getArray()));roles.add("CUSTOMER");return new ActorPrincipal(rs.getString("user_id"),rs.getString("tenant_id"),rs.getString("store_id"),Set.copyOf(roles));
+                        Set<String> roles=new HashSet<>();java.sql.Array arr=rs.getArray("roles");if(arr!=null)roles.addAll(Arrays.asList((String[])arr.getArray()));roles.add("CUSTOMER");
+                        return Map.entry(new ActorPrincipal(rs.getString("user_id"),rs.getString("tenant_id"),rs.getString("store_id"),Set.copyOf(roles)),
+                                new AuthenticatedSessionContext.Session(rs.getObject("id",UUID.class),rs.getString("client_type"),rs.getString("app_id"),rs.getLong("scope_version")));
                     }).optional();
-                row.ifPresent(actor->{var grants=actor.roles().stream().map(x->new SimpleGrantedAuthority("ROLE_"+x)).toList();SecurityContextHolder.getContext().setAuthentication(UsernamePasswordAuthenticationToken.authenticated(actor,"N/A",grants));});
+                row.ifPresent(entry->{var actor=entry.getKey();var grants=actor.roles().stream().map(x->new SimpleGrantedAuthority("ROLE_"+x)).toList();var authentication=UsernamePasswordAuthenticationToken.authenticated(actor,"N/A",grants);authentication.setDetails(entry.getValue());SecurityContextHolder.getContext().setAuthentication(authentication);});
                 }
             }
         }

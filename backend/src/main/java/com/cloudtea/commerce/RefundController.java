@@ -16,11 +16,15 @@ import java.util.*;
 @RestController
 @RequestMapping("/api/v1")
 public class RefundController {
+    private final PointsService points;
+    private final InventoryService inventory;
     private final JdbcClient jdbc;
     private final ActorContext actors;
     private final WechatPaymentGateway wechat;
 
-    public RefundController(JdbcClient jdbc, ActorContext actors, WechatPaymentGateway wechat) {
+    public RefundController(JdbcClient jdbc, ActorContext actors, WechatPaymentGateway wechat, PointsService points, InventoryService inventory) {
+        this.points=points;
+        this.inventory=inventory;
         this.jdbc = jdbc;
         this.actors = actors;
         this.wechat = wechat;
@@ -79,7 +83,7 @@ public class RefundController {
     @PostMapping("/refunds/{id}/approve")
     @Transactional
     Map<String, Object> approve(@PathVariable UUID id) {
-        ActorPrincipal a = actors.requireMerchant();
+        ActorPrincipal a = actors.requireOwner();
         var refund = merchantRefund(id, a, true);
         if (!"REQUESTED".equals(refund.get("status"))) throw stateConflict();
         String mode = Objects.toString(refund.get("payment_mode"));
@@ -102,8 +106,10 @@ public class RefundController {
     @PostMapping("/refunds/{id}/complete")
     @Transactional
     Map<String, Object> complete(@PathVariable UUID id, @Valid @RequestBody CompleteRefund request) {
-        ActorPrincipal a = actors.requireMerchant();
+        ActorPrincipal a = actors.requireOwner();
         var refund = merchantRefund(id, a, true);
+        if ("WECHAT".equals(refund.get("payment_mode")))
+            throw new ApiException(HttpStatus.CONFLICT, "WECHAT_REFUND_REQUIRES_VERIFICATION", "Online refunds require provider verification");
         if (!"PROCESSING".equals(refund.get("status"))) throw stateConflict();
         String next = request.succeeded() ? "SUCCEEDED" : "FAILED";
         jdbc.sql("UPDATE refund_record SET status=:status,channel_reference=:ref,processing_note=:note,processed_by=:actor::uuid,revision=revision+1,updated_at=now() WHERE id=:id")
@@ -117,6 +123,15 @@ public class RefundController {
         } else orderPayment = Objects.toString(refund.get("previous_payment_status"));
         jdbc.sql("UPDATE customer_order SET payment_status=:status,revision=revision+1,updated_at=now() WHERE id=:o::uuid")
                 .param("status", orderPayment).param("o", refund.get("order_id")).update();
+        if(request.succeeded()) {
+            UUID orderId=UUID.fromString(refund.get("order_id").toString());
+            points.reconcile(a.tenantId(),orderId,"REFUND:"+id,null);
+            if("REFUNDED".equals(orderPayment)) {
+                inventory.release(a.tenantId(),orderId,a.actorId(),false);
+                jdbc.sql("UPDATE customer_order SET fulfillment_status='CANCELLED' WHERE id=:id AND fulfillment_status IN ('PENDING','READY')")
+                        .param("id",orderId).update();
+            }
+        }
         audit(a, request.succeeded() ? "REFUND_SUCCEEDED" : "REFUND_FAILED", id, "{\"orderPaymentStatus\":\"" + orderPayment + "\"}");
         return Map.of("id", id.toString(), "status", next, "orderPaymentStatus", orderPayment,
                 "inventoryRestored", false, "notice", "退款与退货入库分离，库存不会自动增加");

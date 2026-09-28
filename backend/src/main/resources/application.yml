@@ -42,6 +42,18 @@ management:
       exposure:
         include: health,info,metrics
 cloudtea:
+  merchant-workflow:
+    enabled: ${CLOUDTEA_MERCHANT_WORKFLOW_ENABLED:false}
+    worker-enabled: ${CLOUDTEA_MERCHANT_WORKFLOW_WORKER_ENABLED:false}
+  marketing:
+    public-enabled: ${CLOUDTEA_MARKETING_PUBLIC_ENABLED:false}
+    copy-enabled: ${CLOUDTEA_MARKETING_COPY_ENABLED:false}
+    worker-concurrency: ${CLOUDTEA_MARKETING_WORKER_CONCURRENCY:2}
+    model-timeout-ms: ${CLOUDTEA_MARKETING_MODEL_TIMEOUT_MS:30000}
+    model-calls-per-store-hour: ${CLOUDTEA_MARKETING_MODEL_CALLS_PER_STORE_HOUR:30}
+    font-path: ${CLOUDTEA_MARKETING_FONT_PATH:./fonts/NotoSansCJKsc-Regular.otf}
+    asset-directory: ${CLOUDTEA_MARKETING_ASSET_DIRECTORY:./data/marketing}
+    event-signing-key: ${CLOUDTEA_MARKETING_EVENT_SIGNING_KEY:}
   admin:
     bootstrap-username: ${CLOUDTEA_ADMIN_BOOTSTRAP_USERNAME:}
     bootstrap-password-hash: ${CLOUDTEA_ADMIN_BOOTSTRAP_PASSWORD_HASH:}

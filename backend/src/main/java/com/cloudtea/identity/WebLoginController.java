@@ -70,6 +70,7 @@ public class WebLoginController {
         return Map.of("status","APPROVED","accessToken",token,"expiresAt",expires);
     }
     @PostMapping("/auth/logout")
+    @Transactional
     void logout(@RequestHeader("Authorization") String authorization) {
         actors.require();
         jdbc.sql("UPDATE business_session SET revoked_at=now() WHERE token_hash=:hash")

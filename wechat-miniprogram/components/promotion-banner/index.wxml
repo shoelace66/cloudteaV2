@@ -1,0 +1,6 @@
+<view class="promotion {{compact?'compact':''}}" bindtap="open" role="button" aria-label="{{promotion.title}}">
+  <image wx:if="{{!failed}}" src="{{promotion.imageUrl}}" mode="{{compact?'aspectFit':'widthFix'}}" binderror="imageError"/>
+  <view wx:else class="fallback"><text>云茶社 · 门店上新</text><text>{{promotion.title}}</text></view>
+  <view class="caption"><view><text class="title">{{promotion.title}}</text><text class="subtitle">{{promotion.subtitle}}</text></view><text class="arrow">›</text></view>
+  <text wx:if="{{compact}}" class="price">¥{{promotion.priceText}} <text>查看新品</text></text>
+</view>

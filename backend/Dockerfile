@@ -5,10 +5,11 @@ RUN mvn -B -q dependency:go-offline
 COPY src src
 RUN mvn -B -q clean package -DskipTests
 FROM eclipse-temurin:21-jre@sha256:49e21e16e3c86eb7816a44a67549910ed090fbeb40c29c525d58bf5e02e91b0f
-RUN useradd --system --uid 10001 cloudtea
+RUN apt-get update && apt-get install -y --no-install-recommends fontconfig libfreetype6 && rm -rf /var/lib/apt/lists/* && useradd --system --uid 10001 cloudtea
 WORKDIR /app
 COPY --from=build /workspace/target/cloudtea-backend-*.jar app.jar
-RUN mkdir -p /app/data/uploads && chown -R cloudtea:cloudtea /app/data
+COPY fonts /app/fonts
+RUN mkdir -p /app/data/uploads /app/data/marketing && chown -R cloudtea:cloudtea /app/data
 USER cloudtea
 EXPOSE 8082
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-Djava.awt.headless=true", "-jar", "/app/app.jar"]

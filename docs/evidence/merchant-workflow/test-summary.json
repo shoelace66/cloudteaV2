@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-09-27T18:17:49.917884+00:00",
+  "status": "PASS",
+  "java": {
+    "totals": {
+      "tests": 153,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "suite": "com.cloudtea.admin.AdministrationIntegrationTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.admin.AdministrationPermissionTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.assistant.api.AssistantRunIntegrationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.assistant.api.AssistantRunRequestValidationTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.assistant.api.CloudGatewayTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.assistant.api.SubmissionIntegrationTest",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.customeragent.AgentModelGatewayTest",
+        "tests": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.customeragent.AgentToolPolicyTest",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.customeragent.CustomerAgentIntegrationTest",
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.database.MigrationIntegrationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.knowledgegraph.CompatibleEmbeddingGatewayTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.knowledgegraph.CustomerKnowledgeGraphIntegrationTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.knowledgegraph.GraphMemoryUnitTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.merchantworkflow.MarketingCopyPolicyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "com.cloudtea.merchantworkflow.MerchantWorkflowIntegrationTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "jdk": "21",
+    "database": "PostgreSQL 17.8, isolated schemas, port 55439"
+  },
+  "node": {
+    "miniProgram": {
+      "tests": 38,
+      "pass": 38,
+      "fail": 0,
+      "skipped": 0
+    },
+    "merchant": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "checks": {
+    "merchantBuild": "PASS",
+    "adminBuild": "PASS",
+    "contractSchemas": 8,
+    "miniProgramPages": 12,
+    "miniProgramJavaScriptFiles": 22,
+    "containerBuild": "PASS",
+    "containerImage": "sha256:32218abad727e6fa3c7ae294abbdd3fa57a2ff2df9abfd76b9d7b328763bb8a0",
+    "containerHealth": "UP",
+    "browserE2E": "PASS",
+    "socialExportManifest": "PASS"
+  },
+  "limitations": [
+    "Paid model disabled; template mode and injected model failures tested",
+    "Mini-program controllers use simulated wx shell; native rendering and real login not verified",
+    "No production deployment or external social publishing"
+  ],
+  "sha256": {
+    "backend/target/cloudtea-backend-2.0.0-SNAPSHOT.jar": "0f7422ea01288948062613bed364a20e108db1cf306cf5eea98d56dda4e9f7de",
+    "backend/fonts/NotoSansCJKsc-Regular.otf": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+    "merchant-web/dist/index.html": "7f885241f512554ec1789b6152953cdef647cec1dd67c6586cbbae4fa4f2f6ff",
+    "admin-web/dist/index.html": "bb7ff16bfb3592549a4d7e8f3de99b3f0762834b741ea2ac59cedbe18fc8df92",
+    "docs/evidence/merchant-workflow/merchant-mobile.png": "b0b7f4ed26fee8925c6c891f00ddfe41ada9b4cb2c978646200c46d131c04bf8",
+    "docs/evidence/merchant-workflow/merchant-preview-detail.png": "aecc00b02eb9f93f0ccd0591a040851dd400e30d967b2de0899c93e4bc00018a",
+    "docs/evidence/merchant-workflow/merchant-result.png": "bab3edb25a7864fc0c808f8c9f0a62f58d5d29a83b0c841926318834c76ca9b6",
+    "docs/evidence/merchant-workflow/merchant-review.png": "7dcadd8c8a07eb89bc732ccc9a7278149c31572de2169d745d3d599515fa721c",
+    "docs/evidence/merchant-workflow/published-banner.png": "e53f613fa4902d141a1d686e767c4d497a6f634eac4863db0812485b323abfb9",
+    "docs/evidence/merchant-workflow/synthetic-product-fixture.png": "6384c406e3fe88571230310f056e013ccfab73aa0fa9658c0f6a065821b485ca",
+    "docs/evidence/merchant-workflow/moments-materials.zip": "34e1af87fbae710ab9e4850cb77a019083f74eaa6c8d8f0d722e421255c6b3d9",
+    "docs/evidence/merchant-workflow/verification.json": "327ea37f160e52340bca4f29145ba28bed4c3e001bbbf5e4a4fdd68678474ba9"
+  }
+}

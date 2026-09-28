@@ -2,6 +2,7 @@ package com.cloudtea.booking;
 
 import com.cloudtea.identity.ActorContext;
 import com.cloudtea.identity.ActorPrincipal;
+import com.cloudtea.marketing.MarketingAttributionService;
 import com.cloudtea.shared.api.ApiException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -26,8 +27,9 @@ import java.util.HexFormat;
 public class BookingController {
     private final JdbcClient jdbc;
     private final ActorContext actors;
+    private final MarketingAttributionService attribution;
 
-    public BookingController(JdbcClient jdbc, ActorContext actors) { this.jdbc = jdbc; this.actors = actors; }
+    public BookingController(JdbcClient jdbc, ActorContext actors,MarketingAttributionService attribution) { this.jdbc = jdbc; this.actors = actors;this.attribution=attribution; }
 
     @GetMapping("/slots")
     List<Map<String, Object>> slots() {
@@ -46,7 +48,7 @@ public class BookingController {
                                @Valid @RequestBody CreateBooking request) {
         ActorPrincipal actor = actors.require();
         UUID slotId = parseUuid(request.slotId());
-        String requestHash = sha256(slotId + ":" + request.partySize());
+        String requestHash = sha256(slotId + ":" + request.partySize()+(request.marketingTouchId()==null?"":":"+request.marketingTouchId()));
         jdbc.sql("SELECT 1 AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(:key))) lock")
                 .param("key", actor.tenantId() + ":" + actor.actorId() + ":booking:" + idempotencyKey)
                 .query(Integer.class).single();
@@ -60,6 +62,7 @@ public class BookingController {
             return Map.of("id", existing.get().get("id"), "status", existing.get().get("status"));
         }
 
+        attribution.validate(actor,request.marketingTouchId(),"BOOKING",List.of());
         int changed = jdbc.sql("""
                 UPDATE booking_slot SET reserved=reserved+:size, revision=revision+1
                 WHERE id=:slot::uuid AND tenant_id=:tenant::uuid AND store_id=:store::uuid
@@ -75,6 +78,7 @@ public class BookingController {
                 """).param("id", id).param("tenant", actor.tenantId()).param("store", actor.storeId())
                 .param("slot", slotId).param("actor", actor.actorId()).param("size", request.partySize())
                 .param("key", idempotencyKey).param("hash", requestHash).update();
+        attribution.conversion(actor,request.marketingTouchId(),"BOOKING",id);
         return Map.of("id", id.toString(), "status", "CONFIRMED");
     }
 
@@ -121,7 +125,7 @@ public class BookingController {
     }
 
     public record CreateBooking(@NotBlank @Pattern(regexp = "[0-9a-fA-F-]{36}") String slotId,
-                                @Min(1) @Max(8) int partySize) {}
+                                @Min(1) @Max(8) int partySize,UUID marketingTouchId) {}
 
     @PostMapping("/slots")
     @ResponseStatus(HttpStatus.CREATED)

@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-09-28T03:18:21.129086+00:00",
+  "status": "IN_PROGRESS",
+  "G1": "NOT_COMPLETE",
+  "backendFullVerify": {
+    "tests": 160,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "subsequentMigrationSuite": {
+    "tests": 2,
+    "includesV18Upgrade": true,
+    "status": "PASS"
+  },
+  "miniProgramTests": {
+    "tests": 42,
+    "status": "PASS",
+    "nativeDeviceTested": false
+  },
+  "merchantTests": {
+    "tests": 16,
+    "status": "PASS"
+  },
+  "merchantBuild": "PASS",
+  "browserInventory": "PASS",
+  "currentMigration": 23,
+  "jarSha256": "ab193e01e30dad40d9726dc37103e16a2f197d18207d91570b378158d5a4086c",
+  "notVerified": [
+    "real_wechat",
+    "real_model_quality",
+    "native_ios_android",
+    "full_37_case_gate",
+    "scale_recovery"
+  ],
+  "implementationStatus": "../../../release-closure/implementation-status.md"
+}

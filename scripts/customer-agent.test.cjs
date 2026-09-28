@@ -131,8 +131,8 @@ test('product page consumes approved quantity but still requires ordinary quote 
   vm.runInNewContext(fs.readFileSync(path.join(root, 'pages/product/index.js'), 'utf8'), {
     Page: value => { page = value; page.setData = data => Object.assign(page.data, data) }, getApp: () => app,
     wx: { navigateTo() {} },
-    require: name => name.endsWith('customer-agent-store') ? { store: { takeOrderDraft: (token, sku) => token === 'valid' && sku === SKU ? { quantity: 4 } : null } } : name.endsWith('format') ? { confirm: async () => { confirmations++; return { confirm: false } } } : { uuid: () => 'key', request: async input => {
-      if (input.url.includes('/public/products')) return [{ skuId: SKU, name: '茶', available: 9 }]
+    require: name => name.endsWith('marketing') ? {marketing:{sync:()=> 'test-scope',getTouch:()=>null}} : name.endsWith('customer-agent-store') ? { store: { takeOrderDraft: (token, sku) => token === 'valid' && sku === SKU ? { quantity: 4 } : null } } : name.endsWith('format') ? { confirm: async () => { confirmations++; return { confirm: false } } } : { uuid: () => 'key', request: async input => {
+      if (input.url.includes('/public/products/')) return { skuId: SKU, name: '茶', available: 9 }
       if (input.url.endsWith('/quote')) { quoteCalls++; assert.equal(input.data.items[0].quantity, 4); return { quoteId: 'q', totalFen: 4000 } }
       if (input.url.endsWith('/orders')) orderCalls++
     } }

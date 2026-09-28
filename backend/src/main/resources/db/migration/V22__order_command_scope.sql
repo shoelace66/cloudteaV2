@@ -1,0 +1,2 @@
+ALTER TABLE customer_order DROP CONSTRAINT customer_order_tenant_id_customer_id_idempotency_key_key;
+ALTER TABLE customer_order ADD CONSTRAINT uq_order_store_idempotency UNIQUE(tenant_id,store_id,customer_id,idempotency_key);

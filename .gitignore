@@ -99,3 +99,5 @@ releases/
 runtime/
 project.private.config.json
 wechat-miniprogram/project.private.config.json
+work/merchant-workflow/demo-media/
+work/merchant-workflow/demo-sources/

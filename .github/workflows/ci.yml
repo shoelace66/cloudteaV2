@@ -22,7 +22,7 @@ jobs:
       - run: npm ci && npm ci --prefix merchant-web && npm ci --prefix admin-web
       - run: npx playwright install --with-deps chromium
       - run: python scripts/draw_architecture.py --check
-      - run: python scripts/check-contracts.py && npm run check && node --test scripts/customer-surface.test.cjs scripts/customer-agent.test.cjs
+      - run: python scripts/check-contracts.py && npm run check && node --test scripts/customer-surface.test.cjs scripts/customer-agent.test.cjs scripts/marketing.test.cjs scripts/release-closure-scope.test.cjs
       - run: mvn -B verify -Dcloudtea.test.jdbc-url=jdbc:postgresql://127.0.0.1:5432/cloudtea -Dcloudtea.test.jdbc-username=cloudtea -Dcloudtea.test.jdbc-password=cloudtea_dev_only
         working-directory: backend
       - run: npm run build:web && npm test --prefix merchant-web
@@ -31,6 +31,12 @@ jobs:
           DB_URL: jdbc:postgresql://127.0.0.1:5432/cloudtea
           CLOUDTEA_DEV_AUTH_ENABLED: 'true'
           CLOUDTEA_AI_ENABLED: 'false'
+          CLOUDTEA_MERCHANT_WORKFLOW_ENABLED: 'true'
+          CLOUDTEA_MERCHANT_WORKFLOW_WORKER_ENABLED: 'true'
+          CLOUDTEA_MARKETING_PUBLIC_ENABLED: 'true'
+          CLOUDTEA_MARKETING_COPY_ENABLED: 'false'
+          CLOUDTEA_MARKETING_FONT_PATH: backend/fonts/NotoSansCJKsc-Regular.otf
+          CLOUDTEA_MARKETING_EVENT_SIGNING_KEY: ci-only-ephemeral-test-signing-key-never-use-in-production
           DEBUG: 'false'
         run: |
           java -jar backend/target/cloudtea-backend-2.0.0-SNAPSHOT.jar --debug=false > backend.log 2>&1 &
@@ -51,6 +57,16 @@ jobs:
           CLOUDTEA_TEST_API: http://127.0.0.1:8082
           CLOUDTEA_TEST_WEB: http://127.0.0.1:8080
         run: npm run test:e2e
+      - name: Verify merchant launch and mini-program attribution
+        env:
+          CLOUDTEA_TEST_API: http://127.0.0.1:8082
+          CLOUDTEA_TEST_WEB: http://127.0.0.1:8080
+        run: node scripts/merchant-workflow-e2e.cjs
+      - name: Verify inventory replay and stocktake closure foundation
+        env:
+          CLOUDTEA_TEST_API: http://127.0.0.1:8082
+          CLOUDTEA_TEST_WEB: http://127.0.0.1:8080
+        run: node scripts/release-closure-inventory-e2e.cjs
       - if: always()
         run: python scripts/test-summary.py
       - uses: actions/upload-artifact@v4
