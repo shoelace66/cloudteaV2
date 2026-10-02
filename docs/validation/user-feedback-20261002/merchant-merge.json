@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "2b56a72114046f3b86fa2bce20dfc5dcdaea35cf",
+  "scope": "Existing remote main merchant fixes preserved and merged without changing their seven files",
+  "tests": { "command": "npm test --prefix merchant-web", "total": 20, "passed": 20, "failed": 0, "skipped": 0, "exitCode": 0 },
+  "build": { "command": "npm run build --prefix merchant-web", "typecheckPassed": true, "vitePassed": true, "exitCode": 0 },
+  "artifacts": ["merchant-web/dist/index.html", "merchant-web/dist/assets/index-CEv8qxtD.js", "merchant-web/dist/assets/index-DI9m2Os8.css"],
+  "cloudVerification": "cloud-public.json and cloud-browser.json are refreshed after this upload",
+  "backendVersion": "cloudtea-api-031"
+}

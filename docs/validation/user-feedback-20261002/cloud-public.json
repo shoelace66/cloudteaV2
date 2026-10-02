@@ -1,23 +1,23 @@
 {
-  "at": "2026-10-02T14:22:57.018195+00:00",
+  "at": "2026-10-02T14:31:35.729824+00:00",
   "passed": true,
   "files": [
     {
-      "file": "merchant-web/dist/assets/index-B92XqpnU.css",
-      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-B92XqpnU.css",
-      "sha256": "d61f763a46c961a4660334785e1c245d5e5b5b39877621287593b4d9b8df1127",
+      "file": "merchant-web/dist/assets/index-CEv8qxtD.js",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-CEv8qxtD.js",
+      "sha256": "72e413983eaa4e62e80011115754be733a88bca9cc498ed2da079a13706b291a",
       "matches": true
     },
     {
-      "file": "merchant-web/dist/assets/index-co-Oy-Yl.js",
-      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-co-Oy-Yl.js",
-      "sha256": "3c4a3b9bf65b96171f73f1cf48b5e2eb459240bb58d6ab378bb12272b65a17fd",
+      "file": "merchant-web/dist/assets/index-DI9m2Os8.css",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-DI9m2Os8.css",
+      "sha256": "a724c77f9129fa83e10f856f66160150a8c74eb51d82ea64a3e4491101337b32",
       "matches": true
     },
     {
       "file": "merchant-web/dist/index.html",
       "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/",
-      "sha256": "4844bc44e523a742ef1ec91cffe599faa657b56640fcb74520676cedbf348ed7",
+      "sha256": "ddda2416da38bf833e3049eeefe82580a7c5c45ceffa4916ff0e8dff7bdc10d0",
       "matches": true
     },
     {

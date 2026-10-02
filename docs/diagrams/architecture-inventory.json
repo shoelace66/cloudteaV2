@@ -938,10 +938,11 @@
             },
             {
               "id": "6.1.4",
-              "label": "商家会话与转人工回复回归",
-              "tech": "Node.js test runner",
+              "label": "商家会话、运营与回复回归",
+              "tech": "Node.js test runner / Playwright",
               "sources": [
-                "merchant-web/tests/"
+                "merchant-web/tests/",
+                "merchant-web/BUGFIX-2026-10-02.md"
               ]
             }
           ]

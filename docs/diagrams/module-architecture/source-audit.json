@@ -154,7 +154,7 @@
     {
       "path": "merchant-web/src/App.vue",
       "files": 1,
-      "sha256": "2309b117201b19c7925b770ca748a531d0d3022c119db6b4d5d1b8698ca049f7"
+      "sha256": "0db435c88bb038ea2cc4450cc2823a93d681a632f51659e8136fe8c13e5180f4"
     },
     {
       "path": "merchant-web/src/InventoryWorkspace.vue",
@@ -169,7 +169,7 @@
     {
       "path": "merchant-web/src/api.ts",
       "files": 1,
-      "sha256": "e755f51c73487611710854813bcc76e9b94f236bd79f88c9f384f31ba7a8eb5c"
+      "sha256": "c7f0e31ec01b32436dea46f70c52e0eff5b690fd32ff3caa738af80bcf067a1d"
     },
     {
       "path": "merchant-web/src/handoffReplyState.ts",
