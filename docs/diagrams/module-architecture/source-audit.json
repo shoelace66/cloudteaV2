@@ -14,17 +14,17 @@
     {
       "path": "admin-web/src/App.vue",
       "files": 1,
-      "sha256": "5165f335539d8d75717daf70354b9489ab3e027297fd5812b4d618dc5462338e"
+      "sha256": "483992b10cdcd9e31c0ac1027c95af09f57ff8a681ca08a64b02e0d71601c44a"
     },
     {
       "path": "admin-web/src/api.ts",
       "files": 1,
-      "sha256": "e7f7d2abf5cc0d8e45004eb8dc19a363f7cf37d86564b6c9c090cf0a80e80854"
+      "sha256": "fe808df806e1e5e48c1d0d8cd7105180e4837e5d1b8f576957f84063391f3e3f"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/admin/",
       "files": 3,
-      "sha256": "68a4bcb64ef83a25361e808e054ab75aa35dbb9c916e3c811b0703ad164a077d"
+      "sha256": "a5a8fd36f81eceb5e7a79a1399a5dd11e8fddc0aae8626701757692920fe8b6a"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/admin/AdministrationController.java",
@@ -34,42 +34,42 @@
     {
       "path": "backend/src/main/java/com/cloudtea/assistant/",
       "files": 9,
-      "sha256": "39e1a73742ee9452c3f85b8f4a56cbd7feca7122beec196f4949f0f06a6bd174"
+      "sha256": "f8b98a138ab47edc8e5c719587f00d0ba0efb147db13bfb37df638265c2e3f56"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/booking/",
       "files": 1,
-      "sha256": "2720728b1f88bd996d7eeaa8fb4e138360f63f5afa884fcbd6e075029ac06799"
+      "sha256": "65da83443dcdae2857928f6c98f94c0012e0a5fe6ba54799e3298edd7af50f71"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/catalog/",
       "files": 7,
-      "sha256": "23082bd35dfa154c6fab4c06a98861139185f0220704ef2eedd39c37a2cff38c"
+      "sha256": "c62f96c6826a517e22bb6e8405449e32fb9ab0d47414ee87a0a6db30f6452a0b"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/commerce/",
       "files": 12,
-      "sha256": "c0f9993865fe0c5990cfa7ef261a28fb0c8bc0a30388fe1d46d6d02639eee77f"
+      "sha256": "4c41ddc7af3a4feecf68fe5b08500dec7b09d54dc41b34592ed250e3ec58e484"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/customer/",
       "files": 6,
-      "sha256": "412aeb8c801f3916a2ae6eb894df48f6f128f7f0a0ec30d77bfd06750303b298"
+      "sha256": "823f4d7e16442c4f30735a637dd33e62067f25f8ab6e0529fa08542961dfa0ec"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/customeragent/",
       "files": 12,
-      "sha256": "34b0dfa0837dbaf0577717f58ecfbd16b7e36f8fb0686b85e46d4446b6140665"
+      "sha256": "e43b7f851b137c6e60cc5fe67dfa13ff44c5bdd4e826c89c65109728f755b9d8"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/identity/",
       "files": 17,
-      "sha256": "10acec8d777f8e50d054c83cd8c9bdaedf16ff10810d4482d7b62ad7b1352517"
+      "sha256": "c18b2811321d21360bc2798cfb64a1c5a777490768ccf3ee97f0dba173a8eb29"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/identity/ActorContext.java",
       "files": 1,
-      "sha256": "5a47c9b0c7e34a1eba5f0ddc295a59e02aaf1271adea196d0680a460b67f9a43"
+      "sha256": "587251631b81d62f90a9011e7c455f686dc3eb0223bc7db205470fb28c51ae2f"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/identity/SecurityConfiguration.java",
@@ -84,37 +84,37 @@
     {
       "path": "backend/src/main/java/com/cloudtea/integration/",
       "files": 17,
-      "sha256": "ad8396a6a39b9c4f0fe07a5661fb75c8db9eecafb0a7edf579c8ad589274c2c7"
+      "sha256": "13333e9c035944ac368e8292e7d418f091bf27c04ef166d1501a533a2ef78298"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/knowledge/",
       "files": 3,
-      "sha256": "f6a19469772f6b261965f5680c67cc1be7531eb9ebb172cf23de9afd7e746baa"
+      "sha256": "d9a02c12bc60083e3ced6b49563bf2f161b9c730577de67bf72bb6d548fbc3f1"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/knowledgegraph/",
       "files": 4,
-      "sha256": "b31b435f1a4d4d2a4a6ff78cae5cf5bdc86434408a0969b93faac3f65824a859"
+      "sha256": "d0b45ea9d366af52d09b9b442be6184b4dbd2c9744f01466fd65c97c0ca1a3ce"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/marketing/",
       "files": 15,
-      "sha256": "9de32ddf6a1b0d14ec44aabfc9323f5d10d54f750aac2c9c968b0c1bf0ab2ec1"
+      "sha256": "cb7218934c2d39648863b527c4548e5da49e682866d3241716fe15b4ed7c4f69"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/merchantworkflow/",
       "files": 11,
-      "sha256": "b017032c55d56a0fb1407ec67810e82c7bb7d48ddb5df6cc9c2ff8aad1fcd8d1"
+      "sha256": "c785c38810985656ddfbade21e608cc5624599697c12112a0b5d28645a5f45ea"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/operations/",
       "files": 10,
-      "sha256": "d81349974cdc15d094699344b0feda3e749c3141079d67cc082834f54f3df664"
+      "sha256": "2d64924b48a23eab128d74280681cfa35c8b45dd0853edc3b23510bcbfa6f0ab"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/shared/",
       "files": 3,
-      "sha256": "97fddc5365baf36f134d1b84abe5cbae2c86cf104d488f3a59fb6a069a2f225e"
+      "sha256": "5bf15d1164e64f46cd2bf8ebca086149b8f4b2bd9b12e165b7b52715d4b7f067"
     },
     {
       "path": "backend/src/main/resources/application.yml",
@@ -124,7 +124,7 @@
     {
       "path": "backend/src/main/resources/db/migration/",
       "files": 33,
-      "sha256": "66e17874952017e5017df5065706d02441ad513728613066082e1274874aef47"
+      "sha256": "fffd3037cec0e3c37d183ff9a42b958d8010f9b5df9645d0a9ff55d98c2d30bc"
     },
     {
       "path": "deploy/compose.production.yml",
@@ -159,7 +159,7 @@
     {
       "path": "merchant-web/src/InventoryWorkspace.vue",
       "files": 1,
-      "sha256": "5bd13a605c8daaf64c8b3c7aaba8e989ccf55219026c081bd4dcc5a45c02932e"
+      "sha256": "39c4fd272874b198fbb8aa0ab54b0edd174ebd5993a994069b2d95ade337a315"
     },
     {
       "path": "merchant-web/src/LoginGate.vue",
@@ -184,7 +184,7 @@
     {
       "path": "merchant-web/src/workflows/",
       "files": 3,
-      "sha256": "c7a705b01b23e752742720b184df67c724c5e62d85e758ad2e0473d9585d0866"
+      "sha256": "0c0d05446472dec0175990ab8ada51378313500cee0047c823404550f7106707"
     },
     {
       "path": "project.config.json",
@@ -194,12 +194,12 @@
     {
       "path": "wechat-miniprogram/app.js",
       "files": 1,
-      "sha256": "fb85a1188550b550ef274c04aa07f10a6f205a009ec097d967e460858b7d779d"
+      "sha256": "0aa67d3cefccf6e87aba2ef8a366d362a5b63c8b2ad4cde4c310b414245ac1d2"
     },
     {
       "path": "wechat-miniprogram/app.json",
       "files": 1,
-      "sha256": "fddbc2aacbe0f04a3bc9d8568a511fb3214dce8f5e48c0bb540b782058c60905"
+      "sha256": "c5ad5dabe8d71cf97b161d67c1fa42e97febd5459ad4dece98f42ea5014a6dd1"
     },
     {
       "path": "wechat-miniprogram/assets/",
@@ -209,22 +209,22 @@
     {
       "path": "wechat-miniprogram/components/",
       "files": 12,
-      "sha256": "edefa812581436b6d3c3187cc826cfd6ab510ea4e370d71405049013a7a074c5"
+      "sha256": "b6883b1cfdd7e34a2922179fa0e8edc0c523857f2b496a90da3b2b274d16f124"
     },
     {
       "path": "wechat-miniprogram/components/customer-agent/",
       "files": 4,
-      "sha256": "d3746d7aa51ffbb5cdbf6155e83c2d4ebca37dee17ce7682da21d148ec354e47"
+      "sha256": "828eb4e43237b561707f48c7c1f2022d73ef670211a3be8aa2fda9652724ee6c"
     },
     {
       "path": "wechat-miniprogram/config.js",
       "files": 1,
-      "sha256": "69aa70ff5286813e452d52f2d6d28120ccadc3b1399e8b2c65610cfea6479795"
+      "sha256": "4761290e7914e1c1c8bd4f85cef198eaaa284873b4547ae12aa10b9a4eaad918"
     },
     {
       "path": "wechat-miniprogram/custom-tab-bar/",
       "files": 4,
-      "sha256": "49843d4e76af928044792c69503022af1c6a9ae9a372a3871bb1bd4e7da92b02"
+      "sha256": "690d3334b8ad3e2f99d635750d021e8c8df9e3cea5ca75006a317024f5e7d749"
     },
     {
       "path": "wechat-miniprogram/pages/account-link/",
@@ -234,102 +234,102 @@
     {
       "path": "wechat-miniprogram/pages/addresses/",
       "files": 4,
-      "sha256": "108d80d320f54759c72e8e1de62eed320b3ef23786660ee681368811cb6e67aa"
+      "sha256": "39a3c2a0554ba3b18d98e31ca13da791e89e10b27bf8afc099767b060165a0d6"
     },
     {
       "path": "wechat-miniprogram/pages/booking/",
       "files": 4,
-      "sha256": "5cd8685f2c79272551c9751130a2470057ba1dc74c68d14736547961d4229703"
+      "sha256": "5dcb89ae94d7809b141683241c86660135b0f14e0499ed9753ffa2ea7e042af7"
     },
     {
       "path": "wechat-miniprogram/pages/cabinet/",
       "files": 4,
-      "sha256": "fd3c9ae697c481bea2fea150be17f0427d83197428431095e1bf16cd78101c2c"
+      "sha256": "689543776635807a51bd97735a46291d55cdc30548ce352bcd4be2f2a30f7c10"
     },
     {
       "path": "wechat-miniprogram/pages/cart/",
       "files": 4,
-      "sha256": "3f332226224fd9850c58b4f07c91f33b1cc693f979dbc925c7b6c8574ba6cb09"
+      "sha256": "9b466f9c4e87f6cad92c5866a09cbe11b6119eb15f2438e30c7373379f8a7a68"
     },
     {
       "path": "wechat-miniprogram/pages/complaints/",
       "files": 4,
-      "sha256": "8c85d3ce4d8f8e86de8a5057775d76896e1869c06d6d17199c0a6052acf2f892"
+      "sha256": "176180e4e947d10be4f4284b0c09e7055d16c79e36db78aa4cfae1d7173996fc"
     },
     {
       "path": "wechat-miniprogram/pages/coupons/",
       "files": 4,
-      "sha256": "93ebf8a9d706f4020895cb0388ccbc2aa148b65e711545ab02794d814231e443"
+      "sha256": "17d1744fd61f79435523e478ee0960453566c7cf57a431606d923d0703e602ea"
     },
     {
       "path": "wechat-miniprogram/pages/favorites/",
       "files": 4,
-      "sha256": "dddb609c080e35d9a0951762ea8976253c3acae29ffaa57ac6547a5de5c464db"
+      "sha256": "1e303ad7c30d5166590cea3f056dd58e4658eefd23d513182e074a703041f914"
     },
     {
       "path": "wechat-miniprogram/pages/gift/",
       "files": 4,
-      "sha256": "86e8139bc4fc28aeeb582a4302d8757daf8bce97338fa504a99226fd3610241a"
+      "sha256": "f9860397c6901983b14fb541ff64110b2ac0e589bbe2b7b0f4045b438797c3c0"
     },
     {
       "path": "wechat-miniprogram/pages/guide/",
       "files": 4,
-      "sha256": "fe3e246de476a5326ea760cbc350e45666cb6d0abd976adf3124655fac58e698"
+      "sha256": "be82830385a02db7dd9dc5e253ae8ccdef5aa69ecee6cd1f7e8020b21e852c60"
     },
     {
       "path": "wechat-miniprogram/pages/history/",
       "files": 4,
-      "sha256": "e3b3ea4052f9245bd7a57395cfde564a2989757b2f4f1d56944df1206b2b2c64"
+      "sha256": "383b0dbefa8636a253f22b27fa9655d0a7c573d226118d5b1aa0845f114b56fc"
     },
     {
       "path": "wechat-miniprogram/pages/home/",
       "files": 4,
-      "sha256": "f1a6bd8dd0838b5f674e49f603fbac4f57ebfc1adeef8316e75856091e4846fa"
+      "sha256": "93cf0d1ca752d4aed6fee4c364cbe05d376b952e1589372ca656fbd120d281f5"
     },
     {
       "path": "wechat-miniprogram/pages/membership/",
       "files": 4,
-      "sha256": "e8e119b1fa1d7566ec8d9628230ad63ed6047695b9bd75207fdf1a73d71ec40c"
+      "sha256": "429a406fede6845e376734cd932a6061c0ae976818d242092953fd9c8f201a35"
     },
     {
       "path": "wechat-miniprogram/pages/orders/",
       "files": 4,
-      "sha256": "f76a6704320cc1bb85e05ebcda9f1b841070dc68f305ddfb9e441d71e54d7349"
+      "sha256": "1537fec2d250e7e891b7e97eab243ac5806c6a2ccf1050503ee107d0495490bf"
     },
     {
       "path": "wechat-miniprogram/pages/personal/",
       "files": 4,
-      "sha256": "e23e4f1de2f4f68bf35c28cf25e06e62ac723f0e1b730c45c2d6550b231b8e26"
+      "sha256": "ca1e331524180637883a32b6101982616b567970d191f1eefd65321251a496fa"
     },
     {
       "path": "wechat-miniprogram/pages/points/",
       "files": 4,
-      "sha256": "3a5a9b60617d706d8a5adaa4db3ace3b6d3cc0b3d201b3af1d0b45f0628948d4"
+      "sha256": "6673e4307a263c03bc4a651617b57bacfbbf00fc31e00d5d4e7147517a591724"
     },
     {
       "path": "wechat-miniprogram/pages/preferences/",
       "files": 4,
-      "sha256": "0ee5c49dc899aa18aa030b34f77a48299dd5ac40f44242a2453a65ff0122af92"
+      "sha256": "2a46793453292d201f993725a8bd5affacccdb194449f1fae52f938291e8a1a6"
     },
     {
       "path": "wechat-miniprogram/pages/product/",
       "files": 4,
-      "sha256": "fa5667615029cd19f7dedf98d4502e32d295106134edbdf24ab8ce88489c99ab"
+      "sha256": "44cca0bd2cedd6de0f5b6a61eb9dc3d68f38832718f7f81f6fe2b9a4f3c4f7a2"
     },
     {
       "path": "wechat-miniprogram/pages/profile/",
       "files": 4,
-      "sha256": "d03a4a11915e686414a1b6cf413161f2203419ed8bf1ef694d9cd77288ca7ef1"
+      "sha256": "44f06d8d1f73a15d58d1e42e4f0afbadfa09e0f25bb434cc99a5c49bea77f76f"
     },
     {
       "path": "wechat-miniprogram/pages/promotion/",
       "files": 4,
-      "sha256": "bdcc9e4844b7e53d0f257e3a6aece41e8ae0fd683632a86e34778a13fd14a83f"
+      "sha256": "7be91d25f0a6022dd3bf6f206fe5dc66fc2811c3ede9baa2b4c8419660baaa18"
     },
     {
       "path": "wechat-miniprogram/pages/recognize/",
       "files": 4,
-      "sha256": "bdd71b4c7628d92a7e5cdb23e149cab0a800938ea595a49d4aee94d28a22f4d5"
+      "sha256": "fe11d90a6811348d55ed69d6550c57e0457642afbf83f68abb54be4afc121efa"
     },
     {
       "path": "wechat-miniprogram/pages/store/",
@@ -349,17 +349,17 @@
     {
       "path": "wechat-miniprogram/refined.wxss",
       "files": 1,
-      "sha256": "3e9573318415b78a4e23f12c845283cd5d475b9ace18f4eb83c08d7341c2669e"
+      "sha256": "61ba89dd11514c35e5e21eff301e3274327c90cfe505f28ec6d2a90222220c65"
     },
     {
       "path": "wechat-miniprogram/utils/customer-agent-store.js",
       "files": 1,
-      "sha256": "067c7f05d6939fdcdf2572167b57e16dde47563f1cfbc47d8a9eb9d17c4cfd2b"
+      "sha256": "f500cfb3005e910a9978338ed049158072f18bd57ca834faff83d00586794c98"
     },
     {
       "path": "wechat-miniprogram/utils/request.js",
       "files": 1,
-      "sha256": "f9e64fe4d725733361e2edc60d37c998262a6569a9f38d28f7c27ccbea02d750"
+      "sha256": "c94875efaca5ec7a826b408937de23233e5378591557f4258421c2934d1e1849"
     }
   ],
   "registeredCustomerPages": 24,
