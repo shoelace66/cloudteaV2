@@ -88,6 +88,7 @@ async function main() {
           item.productId === fixture.productId && item.documentId === fixture.documentId && item.versionId === fixture.versionId &&
           item.title === fixture.title && !!item.chunkId && !!item.contentHash && /90/.test(item.excerpt) && /20秒/.test(item.excerpt))
         report.checks.teaMatchesBrewFacts = /5\s*克/.test(record.answer) && /110\s*(毫升|ml)/i.test(record.answer) && /90/.test(record.answer) && /20\s*秒/.test(record.answer)
+        report.checks.teaDoesNotRepeatEarlierPlatformQuestion = !/积分中心|优惠券中心|头像|会员等级|个人资料/.test(record.answer)
       } else {
         report.checks[`${query.name}NoTeaSources`] = record.evidence.length === 0 && record.citationKeys.length === 0
         report.checks[`${query.name}NoKnowledgeSearch`] = !record.steps.some(item => item.tool === 'search_knowledge')

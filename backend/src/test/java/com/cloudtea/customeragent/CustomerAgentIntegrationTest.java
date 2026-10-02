@@ -283,6 +283,57 @@ class CustomerAgentIntegrationTest {
     }
 
     @Test
+    void completedQuestionsStayHistoricalWhenCurrentTurnChangesFromTeaToPlatformHelp() throws Exception {
+        String conversation=conversation();var rounds=new AtomicInteger();
+        String first="平台有哪些功能？",second="请介绍这款乌龙茶怎么冲泡",third="现在只说明会员等级规则，不要重复冲泡内容";
+        when(model.next(anyList(),anyList())).thenAnswer(invocation -> {
+            JsonNode messages=json.valueToTree(invocation.getArgument(0));
+            var currentQuestions=new ArrayList<String>();
+            for(var message:messages)if(message.path("role").asText().equals("user"))currentQuestions.add(message.path("content").asText());
+            return switch(rounds.incrementAndGet()) {
+                case 1 -> {
+                    assertThat(currentQuestions).containsExactly(first);
+                    yield answer("平台有积分中心、优惠券和个人资料。");
+                }
+                case 2 -> {
+                    assertThat(currentQuestions).containsExactly(second);
+                    assertThat(messages.toString()).contains("已经结束的历史顾客发言",first);
+                    yield calls(call("this-turn-tea","search_knowledge",Map.of("query","怎么泡","productIds",List.of(OOLONG))));
+                }
+                case 3 -> {
+                    assertThat(currentQuestions).containsExactly(second);
+                    var source=toolObservation(messages,"this-turn-tea").path("evidence").get(0);
+                    yield answer("乌龙茶首泡15秒。["+source.path("key").asText()+"]");
+                }
+                case 4 -> {
+                    assertThat(currentQuestions).containsExactly(third);
+                    assertThat(messages.toString()).contains("已经结束的历史顾客发言",first,second)
+                            .doesNotContain("首泡15秒","this-turn-tea");
+                    yield answer("茶友 0 元、知茶客 500 元、雅集会员 2000 元，按已核验履约净消费成长。");
+                }
+                default -> throw new AssertionError("Historical questions were treated as new work");
+            };
+        });
+        String firstRun=start(conversation,first).path("id").asText();worker.execute(UUID.fromString(firstRun));
+        String teaRun=start(conversation,second).path("id").asText();worker.execute(UUID.fromString(teaRun));
+        assertThat(run(teaRun).path("evidence").size()).isEqualTo(1);
+        String membershipRun=start(conversation,third).path("id").asText();worker.execute(UUID.fromString(membershipRun));
+        var result=run(membershipRun);
+        assertThat(result.path("status").asText()).isEqualTo("SUCCEEDED");
+        assertThat(result.path("evidence").isEmpty()).isTrue();
+        assertThat(result.path("steps").isEmpty()).isTrue();
+        assertThat(result.path("answer").asText()).doesNotContain("冲泡","首泡");
+        // This rollback fixture wraps all HTTP calls in one transaction, so PostgreSQL now()
+        // gives every run the same created_at. Real HTTP turns commit in separate transactions.
+        jdbc.sql("UPDATE customer_agent_run SET created_at=now()-CASE WHEN id=:first::uuid THEN interval '2 seconds' ELSE interval '1 second' END WHERE id IN (:first::uuid,:tea::uuid)")
+                .param("first",firstRun).param("tea",teaRun).update();
+        var restored=getJson(BASE+"/conversations/"+conversation,token,200).path("lastRun");
+        assertThat(restored.path("id").asText()).isEqualTo(membershipRun);
+        assertThat(restored.path("evidence").isEmpty()).isTrue();
+        assertThat(rounds.get()).isEqualTo(4);
+    }
+
+    @Test
     void answerUsesOnlyOneOfTwoRetrievedSourcesAndIgnoresWithdrawalOfUnusedSource() throws Exception {
         String conversation=conversation();var rounds=new AtomicInteger();var selected=new JsonNode[2];
         when(model.next(anyList(),anyList())).thenAnswer(invocation -> {

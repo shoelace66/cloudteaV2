@@ -1,4 +1,4 @@
-# Customer Agent contract (implemented; live provider/native verification pending)
+# Customer Agent contract
 
 All customer endpoints require CUSTOMER identity, current tenant/store and owner scope. Bodies and responses use camelCase. No SSE; POST returns quickly, polling resumes after page navigation. Existing fixed-scene /assistant APIs remain compatible.
 
@@ -14,11 +14,13 @@ All customer endpoints require CUSTOMER identity, current tenant/store and owner
 
 Run: `{id,conversationId,status,phase,answer,errorCode,revision,steps,actions,evidence,warnings}`. Status QUEUED/RUNNING/WAITING_CONFIRMATION/SUCCEEDED/HANDOFF/FAILED/CANCELLED. Steps contain `{tool,status}` only, not hidden reasoning. Evidence `{key,documentId,versionId,chunkId,title,excerpt}` plus optional graph path. Model disabled/missing credentials is an explicit FAILED/MODEL_DISABLED, never a fake model answer.
 
+Evidence contains only valid `[E…]` source markers actually used in the final answer, not every retrieval candidate. Pending/running results expose no candidate evidence. Restored conversations revalidate cited versions and clear stale references. Platform functionality is explained from source-maintained help; tea knowledge requires explicit search and is not automatically attached to every question.
+
 ## Proposed actions and confirmation
 
 Action: `{id,type,status,payload,expiresAt,result}`. Status PENDING/CONFIRMED/DISMISSED/EXPIRED. Types/payloads:
 
-- NAVIGATE: `{page}`; page in store,guide,cabinet,profile,booking,tasting-events,orders,preferences,tickets.
+- NAVIGATE: `{page}`; allowlisted customer pages include favorites,history,points,membership alongside the existing store,guide,cabinet,profile,booking,tasting-events,orders,preferences,tickets and storefront pages. The server validates every route before confirmation.
 - ORDER_PREFILL: `{page:'product',skuId,quantity,name,priceFen}` (server validates published/live SKU and stock). Confirmation does NOT place an order. Client navigates to product with validated draft; ordinary quote and purchase confirmation still required.
 - CREATE_TICKET: `{subject,description}`; customer checks before submitting.
 - REQUEST_HANDOFF: `{subject,description,reason,context:[{role,text}]}`; confirmation shares only this frozen preview (last 8 messages, at most 4000 characters) with this store's merchant.
@@ -44,3 +46,5 @@ Action: `{id,type,status,payload,expiresAt,result}`. Status PENDING/CONFIRMED/DI
 ## Runtime contract
 
 Persistent run transcript stores provider assistant tool_calls and tool observations. Genuine repeated model calls choose allowlisted tools dynamically; max rounds, tool calls, deadline, cancellation, worker fencing and proposal idempotency bound effects. Retrieval evidence is treated as untrusted data, not executable instructions; model never accepts tenant/customer identifiers or arbitrary URLs as tool parameters.
+
+Only the current request is sent as the active user question. Authorized earlier customer messages are quoted historical context for resolving references, not unfinished instructions. Previous assistant answers and old tool observations are not replayed as fresh knowledge. Corrected or forgotten preference history remains suppressed. Current live-model and native checks, with their scope and limitations, are recorded in `docs/validation/user-feedback-20261002/README.md`.
