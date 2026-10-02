@@ -8,12 +8,12 @@ import java.util.*;
 /** Model output is untrusted. Schemas help the model; these checks enforce the boundary. */
 public final class AgentToolPolicy {
     private AgentToolPolicy(){}
-    public static final Set<String> PAGES=Set.of("home","store","guide","cabinet","profile","booking","tasting-events","orders","preferences","tickets","cart","recognize","addresses","coupons","personal");
+    public static final Set<String> PAGES=Set.of("home","store","guide","cabinet","profile","booking","tasting-events","orders","preferences","tickets","cart","recognize","addresses","coupons","personal","favorites","history","points","membership");
     public static final Set<String> NAMES=Set.of("search_products","search_knowledge","get_customer_context","navigate_page","prepare_order","draft_ticket","request_handoff","add_to_cart","save_address","update_profile");
     public static List<Map<String,Object>> definitions(){return List.of(
         tool("search_products","查询本店实时在售茶品价格库存。预算以分计；不能编造商品或价格。",Map.of("budgetMaxFen",integer(0,10000000),"quantity",integer(1,99),"avoidTags",strings(),"teaTypes",strings()),List.of()),
-        tool("search_knowledge","检索已发布茶知识、顾客知识图谱及对话上下文；返回可引用来源。",Map.of("query",string(),"productIds",strings()),List.of("query")),
-        tool("get_customer_context","读取顾客授权的图谱记忆与对话上下文。",Map.of(),List.of()),
+        tool("search_knowledge","仅检索已发布茶品/门店知识，返回候选来源；只在回答实际使用相关摘录时引用其key。平台功能、积分会员、头像或页面入口请直接使用平台功能说明，不调用此工具。",Map.of("query",string(),"productIds",strings()),List.of("query")),
+        tool("get_customer_context","只读取顾客授权的偏好记忆，不自动检索或返回茶品知识。",Map.of(),List.of()),
         tool("navigate_page","提出前往一个顾客页面的操作卡，由顾客点击确认后跳转。",Map.of("page",Map.of("type","string","enum",PAGES.stream().sorted().toList())),List.of("page")),
         tool("prepare_order","为顾客预填一款茶的sku和数量，需要先查询真实商品。只生成确认卡，不下单、不支付。",Map.of("skuId",string(),"quantity",integer(1,99)),List.of("skuId","quantity")),
         tool("add_to_cart","提议将已查询的在售商品加入当前门店购物车，必须由顾客确认。",Map.of("skuId",string(),"quantity",integer(1,99)),List.of("skuId","quantity")),

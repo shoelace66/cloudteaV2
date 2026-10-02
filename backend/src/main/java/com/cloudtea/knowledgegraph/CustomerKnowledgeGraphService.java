@@ -34,6 +34,17 @@ public class CustomerKnowledgeGraphService {
         this.jdbc=jdbc;this.json=json;this.embeddings=embeddings;this.indexBudget=Math.max(0,Math.min(12,indexBudget));
     }
 
+    /** Base context is preference-only; unrelated turns must not receive default tea documents. */
+    @Transactional
+    public RagContext prepareCustomerContext(ActorPrincipal actor,UUID conversationId) {
+        authorize(actor);lock(actor);assertConversation(actor,conversationId);
+        boolean enabled=policy(actor);
+        if(enabled)syncPreferences(actor);
+        List<GraphFact> facts=enabled?memories(actor,"CONFIRMED").stream()
+                .map(f->new GraphFact(f.key(),f.value(),f.source(),f.id())).toList():List.of();
+        return new RagContext("CUSTOMER_CONTEXT",List.of(),facts,List.of());
+    }
+
     @Transactional
     public RagContext prepareContext(ActorPrincipal actor,UUID conversationId,String query,List<String> productIds,int limit) {
         authorize(actor); lock(actor); assertConversation(actor,conversationId);

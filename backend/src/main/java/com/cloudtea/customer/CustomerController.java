@@ -1,6 +1,7 @@
 package com.cloudtea.customer;
 
 import com.cloudtea.identity.ActorContext;
+import com.cloudtea.commerce.MembershipService;
 import com.cloudtea.identity.ActorPrincipal;
 import com.cloudtea.shared.api.ApiException;
 import com.cloudtea.shared.safety.ContentSafetyService;
@@ -20,8 +21,8 @@ import java.util.*;
 @RestController
 @RequestMapping("/api/v1/me")
 public class CustomerController {
-    private final JdbcClient jdbc;private final ActorContext actors;private final ObjectMapper json;private final ContentSafetyService safety;
-    public CustomerController(JdbcClient jdbc,ActorContext actors,ObjectMapper json,ContentSafetyService safety){this.jdbc=jdbc;this.actors=actors;this.json=json;this.safety=safety;}
+    private final JdbcClient jdbc;private final ActorContext actors;private final ObjectMapper json;private final ContentSafetyService safety;private final MembershipService memberships;
+    public CustomerController(JdbcClient jdbc,ActorContext actors,ObjectMapper json,ContentSafetyService safety,MembershipService memberships){this.jdbc=jdbc;this.actors=actors;this.json=json;this.safety=safety;this.memberships=memberships;}
 
     @GetMapping("/cabinet")
     List<Map<String,Object>> cabinet(){ActorPrincipal a=actors.requireCustomer();return jdbc.sql("""
@@ -97,7 +98,10 @@ public class CustomerController {
     List<Map<String,Object>> tickets(){ActorPrincipal a=actors.requireCustomer();return jdbc.sql("SELECT id::text,subject,description,status,resolution_note,created_at,updated_at FROM service_ticket WHERE tenant_id=:t::uuid AND customer_id=:c::uuid ORDER BY created_at DESC").param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows();}
 
     @GetMapping("/membership")
-    Map<String,Object> membership(){ActorPrincipal a=actors.requireCustomer();return jdbc.sql("SELECT level,points_balance,points_balance AS \"pointsBalance\",points_adjustment_debt AS \"adjustmentDebt\",'NET_PAID_V1' AS \"ruleVersion\",status,joined_at FROM membership WHERE tenant_id=:t::uuid AND customer_id=:c::uuid").param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows().stream().findFirst().orElse(Map.of("level","TEA_FRIEND","points_balance",0,"pointsBalance",0,"adjustmentDebt",0,"ruleVersion","NET_PAID_V1","status","NOT_JOINED"));}
+    Map<String,Object> membership(){ActorPrincipal a=actors.requireCustomer();return memberships.summary(a.tenantId(),a.actorId());}
+
+    @PostMapping("/points/check-in")
+    Map<String,Object> checkIn(){var a=actors.requireCustomer();return memberships.checkIn(a.tenantId(),a.actorId());}
 
     @GetMapping("/points-ledger")
     List<Map<String,Object>> pointsLedger(@RequestParam(required=false)UUID cursor){

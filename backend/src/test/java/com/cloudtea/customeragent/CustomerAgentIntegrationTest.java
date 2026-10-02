@@ -185,7 +185,7 @@ class CustomerAgentIntegrationTest {
             observed.add(messages);
             return switch (observed.size()) {
                 case 1 -> {
-                    assertThat(messages.toString()).contains("兰花香", "首泡15秒", "cabinet", "3 跳");
+                    assertThat(messages.toString()).contains("兰花香", "cabinet", "平台功能说明").doesNotContain("首泡15秒");
                     assertThat(json.valueToTree(invocation.getArgument(1)).toString()).contains("search_products", "prepare_order").doesNotContain("pay_order", "execute_sql");
                     yield calls(call("products-1", "search_products", Map.of("budgetMaxFen", 50000, "quantity", 2, "teaTypes", List.of("乌龙茶"))));
                 }
@@ -221,7 +221,7 @@ class CustomerAgentIntegrationTest {
         JsonNode waiting = run(id);
         assertThat(waiting.path("status").asText()).isEqualTo("WAITING_CONFIRMATION");
         assertThat(waiting.path("steps").size()).isEqualTo(3);
-        assertThat(waiting.path("evidence").isEmpty()).isFalse();
+        assertThat(waiting.path("evidence").isEmpty()).isTrue();
         assertThat(observed).hasSize(3);
         worker.execute(UUID.fromString(id));
         assertThat(observed).hasSize(3);
@@ -241,6 +241,87 @@ class CustomerAgentIntegrationTest {
         assertThat(observed).hasSize(4);
         assertThat(scopedCount("customer_order")).isEqualTo(ordersBefore);
         assertThat(getJson(BASE + "/conversations/" + conversation, token, 200).path("messages").toString()).contains("商品页确认");
+    }
+
+    @Test
+    void platformHelpDoesNotRetrieveTeaEvenWithConfirmedTeaPreferences() throws Exception {
+        rememberOrchidInSeparateConversation();
+        String conversation=conversation();
+        when(model.next(anyList(),anyList())).thenAnswer(invocation -> {
+            String messages=json.valueToTree(invocation.getArgument(0)).toString();
+            assertThat(messages).contains("兰花香","平台功能说明","签到奖励 5 积分","500 元起为知茶客","2000 元起为雅集会员",
+                    "我的收藏、最近浏览","头像支持微信头像选择、拍照或从相册选择","没有重播品牌动画入口");
+            assertThat(messages).doesNotContain("首泡15秒","首泡10秒","GRAPH_LEXICAL","GRAPH_HYBRID");
+            return answer("在我的页面可分别进入积分中心、优惠券中心、我的收藏、最近浏览和会员等级。签到每天一次得 5 积分，个人资料可确认昵称并选择头像。");
+        });
+        String id=start(conversation,"平台有什么功能？积分优惠券在哪里，怎么修改头像和查看收藏浏览？").path("id").asText();
+        worker.execute(UUID.fromString(id));
+        JsonNode result=run(id);
+        assertThat(result.path("status").asText()).isEqualTo("SUCCEEDED");
+        assertThat(result.path("evidence").isEmpty()).isTrue();
+        assertThat(result.path("steps").isEmpty()).isTrue();
+        assertThat(result.path("warnings").isEmpty()).isTrue();
+        assertThat(getJson(BASE+"/conversations/"+conversation,token,200).path("lastRun").path("evidence").isEmpty()).isTrue();
+        verify(model,times(1)).next(anyList(),anyList());
+    }
+
+    @Test
+    void customerContextToolReturnsPreferencesWithoutImplicitTeaSources() throws Exception {
+        rememberOrchidInSeparateConversation();String conversation=conversation();
+        var rounds=new AtomicInteger();
+        when(model.next(anyList(),anyList())).thenAnswer(invocation -> {
+            if(rounds.incrementAndGet()==1)return calls(call("context","get_customer_context",Map.of()));
+            var context=toolObservation(json.valueToTree(invocation.getArgument(0)),"context");
+            assertThat(context.path("graphFacts").toString()).contains("兰花香");
+            assertThat(context.path("evidence").isEmpty()).isTrue();
+            assertThat(context.path("mode").asText()).isEqualTo("CUSTOMER_CONTEXT");
+            return answer("您已确认喜欢兰花香；可在记忆面板查看或修改。");
+        });
+        String id=start(conversation,"我保存过什么偏好？").path("id").asText();worker.execute(UUID.fromString(id));
+        assertThat(run(id).path("status").asText()).isEqualTo("SUCCEEDED");
+        assertThat(run(id).path("evidence").isEmpty()).isTrue();
+    }
+
+    @Test
+    void answerUsesOnlyOneOfTwoRetrievedSourcesAndIgnoresWithdrawalOfUnusedSource() throws Exception {
+        String conversation=conversation();var rounds=new AtomicInteger();var selected=new JsonNode[2];
+        when(model.next(anyList(),anyList())).thenAnswer(invocation -> {
+            if(rounds.incrementAndGet()==1)return calls(call("both","search_knowledge",Map.of("query","冲泡",
+                    "productIds",List.of("40000000-0000-0000-0000-000000000001",OOLONG))));
+            var evidence=toolObservation(json.valueToTree(invocation.getArgument(0)),"both").path("evidence");
+            assertThat(evidence.size()).isEqualTo(2);
+            for(var item:evidence)selected[item.path("productId").asText().equals(OOLONG)?0:1]=item;
+            return answer("这款乌龙茶首泡15秒。["+selected[0].path("key").asText()+"]");
+        });
+        String id=start(conversation,"查看两款茶的资料，只说明这款乌龙茶怎么泡").path("id").asText();worker.execute(UUID.fromString(id));
+        var result=run(id);
+        assertThat(result.path("status").asText()).isEqualTo("SUCCEEDED");
+        assertThat(result.path("evidence").size()).isEqualTo(1);
+        assertThat(result.path("evidence").get(0).path("key").asText()).isEqualTo(selected[0].path("key").asText());
+        assertThat(result.path("evidence").get(0).path("versionId").asText()).isNotBlank();
+        assertThat(jdbc.sql("SELECT jsonb_array_length(evidence) FROM customer_agent_run WHERE id=:id::uuid").param("id",id).query(Integer.class).single()).isEqualTo(1);
+        jdbc.sql("UPDATE document SET withdrawn_at=now() WHERE id=:id::uuid").param("id",selected[1].path("documentId").asText()).update();
+        assertThat(run(id).path("answer").asText()).isEqualTo(result.path("answer").asText());
+        var restored=getJson(BASE+"/conversations/"+conversation,token,200);
+        assertThat(restored.path("lastRun").path("evidence").size()).isEqualTo(1);
+        assertThat(restored.path("messages").toString()).contains("首泡15秒");
+        jdbc.sql("UPDATE document SET withdrawn_at=now() WHERE id=:id::uuid").param("id",selected[0].path("documentId").asText()).update();
+        assertThat(run(id).path("answer").asText()).contains("撤回").doesNotContain("首泡15秒");
+        assertThat(run(id).path("evidence").isEmpty()).isTrue();
+        assertThat(getJson(BASE+"/conversations/"+conversation,token,200).path("messages").toString()).doesNotContain("首泡15秒");
+    }
+
+    @Test
+    void knowledgeCandidatesNotUsedByFinalAnswerAreDiscarded() throws Exception {
+        String conversation=conversation();
+        when(model.next(anyList(),anyList())).thenReturn(
+                calls(call("unused","search_knowledge",Map.of("query","怎么泡","productIds",List.of(OOLONG)))),
+                answer("请先确认具体茶品和茶具，我再解释对应方法。"));
+        String id=start(conversation,"茶应该怎么泡？").path("id").asText();worker.execute(UUID.fromString(id));
+        assertThat(run(id).path("status").asText()).isEqualTo("SUCCEEDED");
+        assertThat(run(id).path("steps").size()).isEqualTo(1);
+        assertThat(run(id).path("evidence").isEmpty()).isTrue();
+        assertThat(jdbc.sql("SELECT jsonb_array_length(evidence) FROM customer_agent_run WHERE id=:id::uuid").param("id",id).query(Integer.class).single()).isZero();
     }
 
     @Test
@@ -515,7 +596,12 @@ class CustomerAgentIntegrationTest {
     @Test
     void withdrawnKnowledgeIsMaskedInBothRunAndConversationHistory() throws Exception {
         String conversation=conversation();
-        when(model.next(anyList(),anyList())).thenReturn(calls(call("retrieve","search_knowledge",Map.of("query","怎么泡","productIds",List.of(OOLONG)))),answer("旧资料答复：首泡15秒。"));
+        var rounds=new AtomicInteger();
+        when(model.next(anyList(),anyList())).thenAnswer(invocation -> {
+            if(rounds.incrementAndGet()==1)return calls(call("retrieve","search_knowledge",Map.of("query","怎么泡","productIds",List.of(OOLONG))));
+            String key=toolObservation(json.valueToTree(invocation.getArgument(0)),"retrieve").path("evidence").get(0).path("key").asText();
+            return answer("旧资料答复：首泡15秒。["+key+"]");
+        });
         String run=start(conversation,"怎么泡这款茶").path("id").asText();worker.execute(UUID.fromString(run));
         assertThat(run(run).path("status").asText()).isEqualTo("SUCCEEDED");
         var evidence=run(run).path("evidence").get(0);

@@ -67,7 +67,7 @@ class AgentToolPolicyTest {
     }
 
     @Test void navigationTargetsContainCustomerPagesOnly() {
-        assertThat(AgentToolPolicy.PAGES).containsExactlyInAnyOrder("home","store","guide","cabinet","profile","booking","tasting-events","orders","preferences","tickets","cart","recognize","addresses","coupons","personal");
+        assertThat(AgentToolPolicy.PAGES).containsExactlyInAnyOrder("home","store","guide","cabinet","profile","booking","tasting-events","orders","preferences","tickets","cart","recognize","addresses","coupons","personal","favorites","history","points","membership");
         assertThat(AgentToolPolicy.PAGES).doesNotContain("admin","merchant","staff","https://example.com","../admin","javascript:alert(1)");
     }
 

@@ -26,7 +26,7 @@ class MigrationIntegrationTest {
                 try(var rows=statement.executeQuery("SELECT count(*) FROM product")){rows.next();products=rows.getLong(1);}
                 try(var rows=statement.executeQuery("SELECT count(*) FROM customer_order")){rows.next();orders=rows.getLong(1);}
             }
-            assertThat(Flyway.configure().dataSource(old.getJdbcUrl(),old.getUsername(),old.getPassword()).load().migrate().targetSchemaVersion).isEqualTo("31");
+            assertThat(Flyway.configure().dataSource(old.getJdbcUrl(),old.getUsername(),old.getPassword()).load().migrate().targetSchemaVersion).isEqualTo("33");
             try(var connection=DriverManager.getConnection(old.getJdbcUrl(),old.getUsername(),old.getPassword());var statement=connection.createStatement()){
                 try(var rows=statement.executeQuery("SELECT count(*) FROM product WHERE product_type='TEA'")){rows.next();assertThat(rows.getLong(1)).isEqualTo(products);}
                 try(var rows=statement.executeQuery("SELECT count(*) FROM customer_order WHERE delivery_mode='PICKUP'")){rows.next();assertThat(rows.getLong(1)).isEqualTo(orders);}
@@ -49,7 +49,7 @@ class MigrationIntegrationTest {
                 statement.executeUpdate("UPDATE platform_user SET wechat_openid='unmapped-demo-alias' WHERE id='"+customer+"'");
             }
             var result=Flyway.configure().dataSource(old.getJdbcUrl(),old.getUsername(),old.getPassword()).load().migrate();
-            assertThat(result.targetSchemaVersion).isEqualTo("31");
+            assertThat(result.targetSchemaVersion).isEqualTo("33");
             try(var connection=DriverManager.getConnection(old.getJdbcUrl(),old.getUsername(),old.getPassword());var statement=connection.createStatement()){
                 try(var rows=statement.executeQuery("SELECT net_points FROM points_order_projection WHERE order_id='"+order+"'")){assertThat(rows.next()).isTrue();assertThat(rows.getLong(1)).isEqualTo(128);}
                 try(var rows=statement.executeQuery("SELECT points_balance,points_adjustment_debt FROM membership WHERE customer_id='"+customer+"'")){assertThat(rows.next()).isTrue();assertThat(rows.getLong(1)).isEqualTo(128);assertThat(rows.getLong(2)).isZero();}
@@ -63,7 +63,7 @@ class MigrationIntegrationTest {
         var result = Flyway.configure().dataSource(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword())
                 .locations("classpath:db/migration").load().migrate();
         assertThat(result.success).isTrue();
-        assertThat(result.targetSchemaVersion).isEqualTo("31");
+        assertThat(result.targetSchemaVersion).isEqualTo("33");
         try (var connection = DriverManager.getConnection(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
              var statement = connection.createStatement();
              var rows = statement.executeQuery("select name from tenant where id='10000000-0000-0000-0000-000000000001'")) {
@@ -106,7 +106,7 @@ class MigrationIntegrationTest {
             var inventory=jdbc.sql("SELECT sku_id::text,on_hand,reserved FROM stock_balance ORDER BY sku_id").query().listOfRows();
             var points=jdbc.sql("SELECT customer_id::text,points_balance FROM membership ORDER BY customer_id").query().listOfRows();
             var upgraded=Flyway.configure().dataSource(old.getJdbcUrl(),old.getUsername(),old.getPassword()).load().migrate();
-            assertThat(upgraded.targetSchemaVersion).isEqualTo("31");
+            assertThat(upgraded.targetSchemaVersion).isEqualTo("33");
             assertThat(jdbc.sql("SELECT fulfillment_status FROM customer_order WHERE id=:id::uuid").param("id",refunded).query(String.class).single()).isEqualTo("CANCELLED");
             assertThat(jdbc.sql("SELECT status FROM owned_tea WHERE id=:id::uuid").param("id",tea).query(String.class).single()).isEqualTo("ARCHIVED");
             assertThat(jdbc.sql("SELECT remaining_grams FROM owned_tea WHERE id=:id::uuid").param("id",tea).query(java.math.BigDecimal.class).single()).isZero();

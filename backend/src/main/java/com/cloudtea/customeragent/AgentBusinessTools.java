@@ -28,7 +28,7 @@ public class AgentBusinessTools {
                 try{ids.forEach(UUID::fromString);}catch(IllegalArgumentException ex){throw bad("商品编号无效");}
                 yield graph.prepareContext(actor,conversation,text(a,"query",1000),ids,6);
             }
-            case "get_customer_context" -> {fields(a);yield graph.prepareContext(actor,conversation,"",List.of(),4);}
+            case "get_customer_context" -> {fields(a);yield graph.prepareCustomerContext(actor,conversation);}
             case "navigate_page" -> {
                 fields(a,"page");String page=text(a,"page",30);if(!PAGES.contains(page))throw bad("不能跳转到这个页面");
                 yield db.propose(actor,conversation,run,call.id(),"NAVIGATE",Map.of("page",page));

@@ -58,8 +58,15 @@ public class StorefrontController {
     public record CartQuantity(@Min(1) @Max(99) int quantity){}
 
     @GetMapping("/me/favorites")
-    List<Map<String,Object>> favorites(){var a=actors.requireCustomer();return jdbc.sql("SELECT f.product_id::text,p.name,p.product_type,f.created_at FROM customer_favorite f JOIN product p ON p.id=f.product_id AND p.tenant_id=f.tenant_id WHERE f.tenant_id=:t::uuid AND f.customer_id=:c::uuid ORDER BY f.created_at DESC")
-            .param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows();}
+    List<Map<String,Object>> favorites(){var a=actors.requireCustomer();return jdbc.sql("""
+            SELECT f.product_id::text,p.name,p.product_type,p.tea_type,p.status product_status,f.created_at,
+                   s.id::text sku_id,s.name sku_name,s.price_fen,(s.id IS NOT NULL) can_view
+            FROM customer_favorite f JOIN product p ON p.id=f.product_id AND p.tenant_id=f.tenant_id
+            LEFT JOIN LATERAL (SELECT s.id,s.name,s.price_fen FROM sku s JOIN stock_balance b ON b.sku_id=s.id AND b.tenant_id=s.tenant_id
+                WHERE s.product_id=p.id AND s.tenant_id=p.tenant_id AND s.status='ACTIVE' AND p.status='PUBLISHED'
+                  AND b.store_id=:s::uuid ORDER BY s.price_fen,s.id LIMIT 1) s ON true
+            WHERE f.tenant_id=:t::uuid AND f.customer_id=:c::uuid ORDER BY f.created_at DESC
+            """).param("t",a.tenantId()).param("s",a.storeId()).param("c",a.actorId()).query().listOfRows();}
     @PutMapping("/me/favorites/{product}")
     Map<String,Object> favorite(@PathVariable UUID product){var a=actors.requireCustomer();jdbc.sql("INSERT INTO customer_favorite(tenant_id,customer_id,product_id) SELECT :t::uuid,:c::uuid,id FROM product WHERE id=:p AND tenant_id=:t::uuid AND status='PUBLISHED' ON CONFLICT DO NOTHING")
             .param("t",a.tenantId()).param("c",a.actorId()).param("p",product).update();return Map.of("productId",product.toString());}
@@ -67,18 +74,25 @@ public class StorefrontController {
     Map<String,Object> unfavorite(@PathVariable UUID product){var a=actors.requireCustomer();jdbc.sql("DELETE FROM customer_favorite WHERE tenant_id=:t::uuid AND customer_id=:c::uuid AND product_id=:p")
             .param("t",a.tenantId()).param("c",a.actorId()).param("p",product).update();return Map.of("productId",product.toString());}
     @GetMapping("/me/browse-history")
-    List<Map<String,Object>> history(){var a=actors.requireCustomer();return jdbc.sql("SELECT b.product_id::text,p.name,p.product_type,b.viewed_at FROM customer_browse b JOIN product p ON p.id=b.product_id AND p.tenant_id=b.tenant_id WHERE b.tenant_id=:t::uuid AND b.customer_id=:c::uuid ORDER BY b.viewed_at DESC LIMIT 100")
-            .param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows();}
+    List<Map<String,Object>> history(){var a=actors.requireCustomer();return jdbc.sql("""
+            SELECT b.product_id::text,p.name,p.product_type,p.tea_type,p.status product_status,b.viewed_at,
+                   s.id::text sku_id,s.name sku_name,s.price_fen,(s.id IS NOT NULL) can_view
+            FROM customer_browse b JOIN product p ON p.id=b.product_id AND p.tenant_id=b.tenant_id
+            LEFT JOIN LATERAL (SELECT s.id,s.name,s.price_fen FROM sku s JOIN stock_balance stock ON stock.sku_id=s.id AND stock.tenant_id=s.tenant_id
+                WHERE s.product_id=p.id AND s.tenant_id=p.tenant_id AND s.status='ACTIVE' AND p.status='PUBLISHED'
+                  AND stock.store_id=:s::uuid ORDER BY s.price_fen,s.id LIMIT 1) s ON true
+            WHERE b.tenant_id=:t::uuid AND b.customer_id=:c::uuid ORDER BY b.viewed_at DESC LIMIT 100
+            """).param("t",a.tenantId()).param("s",a.storeId()).param("c",a.actorId()).query().listOfRows();}
     @PostMapping("/me/browse-history/{product}")
     Map<String,Object> viewed(@PathVariable UUID product){var a=actors.requireCustomer();jdbc.sql("INSERT INTO customer_browse(tenant_id,customer_id,product_id) SELECT :t::uuid,:c::uuid,id FROM product WHERE id=:p AND tenant_id=:t::uuid AND status='PUBLISHED' ON CONFLICT(tenant_id,customer_id,product_id) DO UPDATE SET viewed_at=now()")
             .param("t",a.tenantId()).param("c",a.actorId()).param("p",product).update();return Map.of("productId",product.toString());}
 
     @GetMapping("/me/coupons")
-    List<Map<String,Object>> coupons(){var a=actors.requireCustomer();return jdbc.sql("SELECT cc.id::text,cc.status,c.name,c.threshold_fen,c.discount_fen,c.ends_at FROM customer_coupon cc JOIN coupon_campaign c ON c.id=cc.campaign_id WHERE cc.tenant_id=:t::uuid AND cc.store_id=:s::uuid AND cc.customer_id=:c::uuid ORDER BY cc.issued_at DESC")
+    List<Map<String,Object>> coupons(){var a=actors.requireCustomer();return jdbc.sql("SELECT cc.id::text,cc.campaign_id::text,cc.status,c.name,c.threshold_fen,c.discount_fen,c.points_cost,c.starts_at,c.ends_at,c.status campaign_status,cc.issued_at,cc.used_at FROM customer_coupon cc JOIN coupon_campaign c ON c.id=cc.campaign_id WHERE cc.tenant_id=:t::uuid AND cc.store_id=:s::uuid AND cc.customer_id=:c::uuid ORDER BY cc.issued_at DESC")
             .param("t",a.tenantId()).param("s",a.storeId()).param("c",a.actorId()).query().listOfRows();}
     @GetMapping("/public/coupons")
-    List<Map<String,Object>> availableCoupons(@RequestParam UUID storeId){var a=actors.requireCustomer();if(!a.storeId().equals(storeId.toString()))throw bad("STORE_SCOPE","请先切换到该门店");return jdbc.sql("SELECT id::text,name,threshold_fen,discount_fen,points_cost,ends_at FROM coupon_campaign WHERE tenant_id=:t::uuid AND store_id=:s AND status='ACTIVE' AND starts_at<=now() AND ends_at>now() AND issued<total_limit ORDER BY ends_at")
-            .param("t",a.tenantId()).param("s",storeId).query().listOfRows();}
+    List<Map<String,Object>> availableCoupons(@RequestParam UUID storeId){var a=actors.requireCustomer();if(!a.storeId().equals(storeId.toString()))throw bad("STORE_SCOPE","请先切换到该门店");return jdbc.sql("SELECT c.id::text,c.name,c.threshold_fen,c.discount_fen,c.points_cost,c.starts_at,c.ends_at,c.total_limit-c.issued remaining,cc.id::text owned_coupon_id,cc.status owned_status FROM coupon_campaign c LEFT JOIN customer_coupon cc ON cc.campaign_id=c.id AND cc.customer_id=:customer::uuid WHERE c.tenant_id=:t::uuid AND c.store_id=:s AND c.status='ACTIVE' AND c.starts_at<=now() AND c.ends_at>now() AND (c.issued<c.total_limit OR cc.id IS NOT NULL) ORDER BY c.ends_at")
+            .param("t",a.tenantId()).param("s",storeId).param("customer",a.actorId()).query().listOfRows();}
     @PostMapping("/me/coupons/{campaignId}/claim") @Transactional
     Map<String,Object> claim(@PathVariable UUID campaignId){ActorPrincipal a=actors.requireCustomer();var replay=jdbc.sql("SELECT cc.id::text,c.points_cost FROM customer_coupon cc JOIN coupon_campaign c ON c.id=cc.campaign_id WHERE cc.campaign_id=:id AND cc.tenant_id=:t::uuid AND cc.store_id=:s::uuid AND cc.customer_id=:c::uuid").param("id",campaignId).param("t",a.tenantId()).param("s",a.storeId()).param("c",a.actorId()).query().listOfRows();if(!replay.isEmpty())return Map.of("id",replay.getFirst().get("id"),"pointsCost",replay.getFirst().get("points_cost"),"replayed",true);
         var c=jdbc.sql("SELECT points_cost,issued,total_limit FROM coupon_campaign WHERE id=:id AND tenant_id=:t::uuid AND store_id=:s::uuid AND status='ACTIVE' AND starts_at<=now() AND ends_at>now() FOR UPDATE")
@@ -86,8 +100,8 @@ public class StorefrontController {
         var owned=jdbc.sql("SELECT id::text FROM customer_coupon WHERE campaign_id=:id AND customer_id=:c::uuid")
                 .param("id",campaignId).param("c",a.actorId()).query(String.class).list();if(!owned.isEmpty())return Map.of("id",owned.getFirst(),"pointsCost",c.get("points_cost"),"replayed",true);
         if(((Number)c.get("issued")).intValue()>=((Number)c.get("total_limit")).intValue())throw bad("COUPON_SOLD_OUT","优惠券已领完");
-        long cost=((Number)c.get("points_cost")).longValue();if(cost>0){int changed=jdbc.sql("UPDATE membership SET points_balance=points_balance-:cost,revision=revision+1 WHERE tenant_id=:t::uuid AND customer_id=:c::uuid AND points_balance>=:cost RETURNING points_balance")
-                .param("cost",cost).param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows().size();if(changed!=1)throw bad("POINTS_INSUFFICIENT","积分不足");
+        long cost=((Number)c.get("points_cost")).longValue();if(cost>0){int changed=jdbc.sql("UPDATE membership SET points_balance=points_balance-:cost,revision=revision+1 WHERE tenant_id=:t::uuid AND customer_id=:c::uuid AND status='ACTIVE' AND points_adjustment_debt=0 AND points_balance>=:cost RETURNING points_balance")
+                .param("cost",cost).param("t",a.tenantId()).param("c",a.actorId()).query().listOfRows().size();if(changed!=1)throw bad("POINTS_INSUFFICIENT","积分不足、存在待补扣积分或会员账户不可用，请刷新积分账户");
             long balance=jdbc.sql("SELECT points_balance FROM membership WHERE tenant_id=:t::uuid AND customer_id=:c::uuid")
                     .param("t",a.tenantId()).param("c",a.actorId()).query(Long.class).single();
             jdbc.sql("INSERT INTO points_ledger(tenant_id,customer_id,points,reason,balance_after) VALUES (:t::uuid,:c::uuid,:points,'COUPON_EXCHANGE',:balance)")

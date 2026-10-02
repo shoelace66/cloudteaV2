@@ -66,7 +66,7 @@ class ContestStorefrontIntegrationTest {
         String tea=ownedTea(order);
         String plan=postJson("/api/v1/me/cabinet/"+tea+"/brew-plan","customer",Map.of(),200).path("planId").asText();
         String session=postJson("/api/v1/me/brew-sessions","customer",Map.of("ownedTeaId",tea,"planId",plan),201).path("sessionId").asText();
-        assertThat(jdbc.sql("SELECT points_balance FROM membership WHERE customer_id=(SELECT customer_id FROM customer_order WHERE id=:id::uuid)").param("id",order).query(Long.class).single()).isEqualTo(initialPoints+90);
+        assertThat(jdbc.sql("SELECT points_balance FROM membership WHERE customer_id=(SELECT customer_id FROM customer_order WHERE id=:id::uuid)").param("id",order).query(Long.class).single()).isEqualTo(initialPoints); // Simulated payment never earns real points.
         assertThat(postJson("/api/v1/orders/"+order+"/review-draft","customer",Map.of("feeling","茶香清晰，包装完整"),200).path("source").asText()).isEqualTo("RULE_FALLBACK");
         postJson("/api/v1/orders/"+order+"/review","customer",Map.of("rating",5,"content","茶香清晰，包装完整"),200);
         String refund=postJson("/api/v1/orders/"+order+"/refunds","customer",Map.of("reason","验收退货"),201).path("id").asText();

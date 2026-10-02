@@ -52,6 +52,21 @@ class CustomerKnowledgeGraphIntegrationTest {
             .param("id",id).param("t",TENANT).param("conv",conversation).param("text",text).update();return id;}
     private CustomerKnowledgeGraphService.MemoryCandidate remember(UUID conversation,String text){UUID msg=message(conversation,text);return graph.observeUserMessage(actor,conversation,msg,text,true).getFirst();}
 
+    @Test void baseCustomerContextContainsOnlyAuthorizedMemoryAndNeverRetrievesTea(){rollback(()->{
+        UUID conv=conversation();graph.setPolicy(actor,true);
+        var candidate=remember(conv,"请记住：我喜欢兰花香");
+        graph.confirmMemory(actor,UUID.fromString(candidate.id()),candidate.value(),candidate.revision());
+        when(embeddings.configured()).thenReturn(true);
+        var context=graph.prepareCustomerContext(actor,conversation());
+        assertThat(context.mode()).isEqualTo("CUSTOMER_CONTEXT");
+        assertThat(context.graphFacts()).isNotEmpty();
+        assertThat(context.toModelContext()).contains("兰花香").doesNotContain("首泡15秒");
+        assertThat(context.evidence()).isEmpty();assertThat(context.warnings()).isEmpty();
+        verify(embeddings,never()).embed(anyString());
+        graph.setPolicy(actor,false);
+        assertThat(graph.prepareCustomerContext(actor,conv).graphFacts()).isEmpty();
+    });}
+
     @Test void graphThreeHopPathChangesRetrievalAndDisabledMemoryDoesNotFeedModel(){rollback(()->{
         UUID conversation=conversation();graph.setPolicy(actor,true);
         var candidate=remember(conversation,"请记住：我喜欢兰花香");
