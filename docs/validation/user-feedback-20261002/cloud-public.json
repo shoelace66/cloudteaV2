@@ -1,23 +1,23 @@
 {
-  "at": "2026-10-02T14:31:35.729824+00:00",
+  "at": "2026-10-02T15:20:38.204400+00:00",
   "passed": true,
   "files": [
     {
-      "file": "merchant-web/dist/assets/index-CEv8qxtD.js",
-      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-CEv8qxtD.js",
-      "sha256": "72e413983eaa4e62e80011115754be733a88bca9cc498ed2da079a13706b291a",
+      "file": "merchant-web/dist/assets/index-B4tgEjlV.css",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-B4tgEjlV.css",
+      "sha256": "a1d05a00348f864c864ad146cf24e1c2ce5a579c7e57e6bbf5f1078a5dc1cf70",
       "matches": true
     },
     {
-      "file": "merchant-web/dist/assets/index-DI9m2Os8.css",
-      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-DI9m2Os8.css",
-      "sha256": "a724c77f9129fa83e10f856f66160150a8c74eb51d82ea64a3e4491101337b32",
+      "file": "merchant-web/dist/assets/index-BJpWVLJF.js",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-BJpWVLJF.js",
+      "sha256": "1f121da74d4dc7530bca66895847cf15f82870e7007105122bce9f43251f4580",
       "matches": true
     },
     {
       "file": "merchant-web/dist/index.html",
       "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/",
-      "sha256": "ddda2416da38bf833e3049eeefe82580a7c5c45ceffa4916ff0e8dff7bdc10d0",
+      "sha256": "42406ae59ab4c91c835e07e4101cb97937733d4f16fca2469068b18149963c37",
       "matches": true
     },
     {
@@ -47,18 +47,18 @@
     ]
   },
   "runtime": {
-    "loginMethod": "MERCHANT_PASSWORD",
-    "demoMode": true,
+    "version": "2.0.0",
     "surfaces": [
       "CUSTOMER_MINIPROGRAM",
       "MERCHANT_WEB",
       "ADMIN_WEB"
     ],
-    "version": "2.0.0"
+    "demoMode": true,
+    "loginMethod": "MERCHANT_PASSWORD"
   },
   "authCapabilities": {
-    "flow": "WX_LOGIN_CODE_EXCHANGE",
+    "wechatConfigured": true,
     "reason": "READY",
-    "wechatConfigured": true
+    "flow": "WX_LOGIN_CODE_EXCHANGE"
   }
 }

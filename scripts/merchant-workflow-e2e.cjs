@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm'),{createRequire}=require('node:module')
 const {chromium}=require('playwright')
 const base=process.env.CLOUDTEA_TEST_API||'http://127.0.0.1:18082',web=process.env.CLOUDTEA_TEST_WEB||'http://127.0.0.1:18080'
-const output=path.resolve(__dirname,'../docs/evidence/merchant-workflow');fs.mkdirSync(output,{recursive:true})
+const output=process.env.CLOUDTEA_WORKFLOW_EVIDENCE_OUTPUT?path.resolve(process.env.CLOUDTEA_WORKFLOW_EVIDENCE_OUTPUT):path.resolve(__dirname,'../docs/evidence/merchant-workflow');fs.mkdirSync(output,{recursive:true})
 const STORE='20000000-0000-0000-0000-000000000001',TENANT='10000000-0000-0000-0000-000000000001'
 const result={startedAt:new Date().toISOString(),model:'DISABLED: template fallback',miniProgram:'Simulated wx shell; native rendering not verified',checks:[],screenshots:[]}
 async function api(url,method='GET',body,actor='owner'){const r=await fetch(base+url,{method,headers:{'Content-Type':'application/json','X-Dev-Actor':actor,'Idempotency-Key':crypto.randomUUID()},body:body===undefined?undefined:JSON.stringify(body)});const data=await r.json();assert(r.ok,method+' '+url+': '+JSON.stringify(data));return data}

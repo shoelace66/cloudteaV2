@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-10-02T15:14:12.165Z",
+  "model": "DISABLED: template fallback",
+  "miniProgram": "Simulated wx shell; native rendering not verified",
+  "checks": [
+    "Lost draft-save response preserves input and retries the exact idempotent command",
+    "Staff browser form → persisted drafts → three template channels and images",
+    "Owner browser approval freezes and publishes the reviewed product, knowledge and release",
+    "Authenticated browser downloads reviewed social ZIP",
+    "Actual mini-program homepage/promotion/product/cart controllers → attributed quote/order and demo payment (wx shell simulated)",
+    "Attributed order appears in real merchant metrics; no invented revenue",
+    "Responsive merchant layout at 1440/1024/768/375 with no browser exceptions"
+  ],
+  "screenshots": [
+    "merchant-review.png",
+    "published-banner.png",
+    "merchant-result.png",
+    "merchant-preview-detail.png",
+    "merchant-mobile.png"
+  ],
+  "runId": "bad708ec-fbce-450e-8b9d-8a1e0ba47818",
+  "campaignId": "e844633c-a8ce-429b-8a2c-ff1c029296f2",
+  "releaseId": "e8b642b7-4d80-4ec1-bd14-0f1fffa25fc4",
+  "status": "PASS",
+  "finishedAt": "2026-10-02T15:14:23.576Z"
+}

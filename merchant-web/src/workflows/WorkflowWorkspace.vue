@@ -18,7 +18,7 @@ const can=(action:string)=>!!run.value?.allowedActions.includes(action)
 const editable=computed(()=>can('EDIT')&&!busy.value)
 const sourceReadOnly=computed(()=>run.value?.mode==='REFRESH_MARKETING')
 const price=computed({get:()=>((draft.value.product.priceFen||0)/100).toFixed(2),set:(value:string)=>{if(/^\d+(\.\d{0,2})?$/.test(value)){const [yuan,cents='']=value.split('.');draft.value.product.priceFen=Number(yuan)*100+Number(cents.padEnd(2,'0'));markDirty()}}})
-let alive=true,epoch=0,poll:ReturnType<typeof setTimeout>|undefined,autosave:ReturnType<typeof setTimeout>|undefined,request:AbortController|undefined
+let alive=true,epoch=0,listSequence=0,poll:ReturnType<typeof setTimeout>|undefined,autosave:ReturnType<typeof setTimeout>|undefined,request:AbortController|undefined
 const clone=<T,>(value:T):T=>JSON.parse(JSON.stringify(value))
 function message(e:unknown){return e instanceof Error?e.message:'操作失败，请稍后重试'}
 function accept(value:Run,replace=false){run.value=value;const latest=new Set(channels.map(channel=>value.creatives.find(c=>c.channel===channel&&c.state==='READY')?.id));selected.value=selected.value.filter(id=>latest.has(id));if(replace||!dirty.value){draft.value=clone(value.draft);baseRevision.value=value.revision;dirty.value=false}schedule()}
@@ -26,19 +26,20 @@ function schedule(){clearTimeout(poll);if(alive&&!document.hidden&&run.value?.st
 function visible(){if(document.hidden)clearTimeout(poll);else if(run.value)void refresh(false)}
 async function refresh(replace=false){if(!run.value)return;const id=run.value.id,stamp=epoch;request?.abort();const controller=new AbortController();request=controller
   try{const value=await api.get(id,controller.signal);if(alive&&stamp===epoch&&run.value?.id===id)accept(value,replace)}catch(e){if(!controller.signal.aborted){error.value=message(e);schedule()}}}
-async function load(more=false){const stamp=epoch;loading.value=true
-  try{const result=await api.list(filter.value,more?cursor.value||'':'');if(alive&&stamp===epoch){runs.value=more?[...runs.value,...result.items]:result.items;cursor.value=result.nextCursor}}
-  catch(e){if(stamp===epoch)error.value=message(e)}finally{if(stamp===epoch)loading.value=false}}
-async function open(id:string){if(dirty.value){error.value='请先保存当前修改，再切换流程。';return}epoch++;const stamp=epoch;clearTimeout(poll);request?.abort();error.value='';notice.value='';conflict.value=false;editing.value=null;report.value=null
+async function load(more=false){const stamp=epoch,sequence=++listSequence;loading.value=true
+  try{const result=await api.list(filter.value,more?cursor.value||'':'');if(alive&&stamp===epoch&&sequence===listSequence){runs.value=more?[...runs.value,...result.items]:result.items;cursor.value=result.nextCursor}}
+  catch(e){if(alive&&stamp===epoch&&sequence===listSequence)error.value=message(e)}finally{if(stamp===epoch&&sequence===listSequence)loading.value=false}}
+async function open(id:string){if(busy.value)return;if(dirty.value){error.value='请先保存当前修改，再切换流程。';return}epoch++;listSequence++;loading.value=false;const stamp=epoch;clearTimeout(poll);request?.abort();error.value='';notice.value='';conflict.value=false;editing.value=null;report.value=null
   try{const value=await api.get(id);if(alive&&stamp===epoch){accept(value,true);selected.value=[];site.value=false;sessionStorage.setItem('cloudtea-workflow-last-'+currentSessionRevision(),id)}}catch(e){if(stamp===epoch)error.value=message(e)}}
-async function perform(task:()=>Promise<Run>,success:string,replace=true){if(busy.value)return;busy.value=true;error.value='';const stamp=epoch
-  try{const value=await task();if(alive&&stamp===epoch){accept(value,replace);notice.value=success;conflict.value=false;await load()}}
+// A confirmed command must not keep editing locked while its sidebar list refresh waits.
+async function perform(task:()=>Promise<Run>,success:string,replace=true){if(busy.value)return false;busy.value=true;error.value='';const stamp=epoch
+  try{const value=await task();if(alive&&stamp===epoch){accept(value,replace);notice.value=success;conflict.value=false;void load();return true}}
   catch(e){if(alive&&stamp===epoch){error.value=message(e);if(e instanceof ApiError&&['REVISION_CONFLICT','RESOURCE_CHANGED'].includes(e.code)){conflict.value=true;await refresh(false)}}}
-  finally{if(stamp===epoch)busy.value=false}}
+  finally{if(stamp===epoch)busy.value=false}return false}
 function markDirty(){dirty.value=true;notice.value='有修改待保存';clearTimeout(autosave);autosave=setTimeout(()=>{if(!busy.value&&!conflict.value)save()},900)}
 async function save(){if(!run.value||!dirty.value||busy.value||conflict.value)return;clearTimeout(autosave);const payload=clone(draft.value),before=JSON.stringify(payload)
-  await perform(()=>api.action(run.value!.id,'draft',baseRevision.value,{draft:payload},'PATCH'),'草稿已保存',false)
-  if(JSON.stringify(draft.value)===before&&!error.value){dirty.value=false;baseRevision.value=run.value!.revision;notice.value='草稿已保存'}else if(!error.value)markDirty()}
+  const saved=await perform(()=>api.action(run.value!.id,'draft',baseRevision.value,{draft:payload},'PATCH'),'草稿已保存',false)
+  if(saved){if(JSON.stringify(draft.value)===before){dirty.value=false;baseRevision.value=run.value!.revision;notice.value='草稿已保存'}else markDirty()}}
 async function execute(route:string,fields:Row={},text='操作已保存'){await save();if(dirty.value||!run.value)return;await perform(()=>api.action(run.value!.id,route,run.value!.revision,fields),text)}
 async function create(){if(dirty.value){error.value='请先保存当前修改';return}await perform(()=>api.create(api.emptyDraft()),'已创建上新草稿');selected.value=[];site.value=false}
 async function upload(event:Event,image:boolean){const target=event.target as HTMLInputElement,file=target.files?.[0];target.value='';if(!file||busy.value)return;const stamp=epoch;busy.value=true;error.value=''
@@ -60,7 +61,7 @@ async function exportCopy(channel:Channel,format:'zip'|'txt'){if(!run.value?.res
 async function copy(c:Creative){try{const verified=await api.exportFile(run.value!.result.releaseId,c.channel,'txt');await navigator.clipboard.writeText(await verified.text());notice.value='文案已复制，请自行发布到社媒'}catch(e){error.value=message(e)}}
 async function readMetrics(){if(!run.value?.artifacts.campaignId)return;const stamp=epoch;try{const value=await api.metrics(run.value.artifacts.campaignId);if(stamp===epoch)report.value=value}catch(e){error.value=message(e)}}
 async function end(){if(!run.value||!report.value)return;busy.value=true;try{await api.end(run.value.artifacts.campaignId,report.value.campaignRevision);notice.value='站内推广已停止';await readMetrics()}catch(e){error.value=message(e)}finally{busy.value=false}}
-function reset(){epoch++;request?.abort();clearTimeout(poll);clearTimeout(autosave);run.value=null;runs.value=[];draft.value=api.emptyDraft();dirty.value=false;busy.value=false;report.value=null;editing.value=null;error.value='';selected.value=[];site.value=false}
+function reset(){epoch++;listSequence++;loading.value=false;request?.abort();clearTimeout(poll);clearTimeout(autosave);run.value=null;runs.value=[];draft.value=api.emptyDraft();dirty.value=false;busy.value=false;report.value=null;editing.value=null;error.value='';selected.value=[];site.value=false}
 const unsubscribe=onSessionChange(reset)
 watch(filter,()=>load())
 onMounted(async()=>{document.addEventListener('visibilitychange',visible);await load();const last=sessionStorage.getItem('cloudtea-workflow-last-'+currentSessionRevision());if(last)await open(last)})
@@ -76,7 +77,7 @@ const date=(v:string)=>new Date(v).toLocaleString('zh-CN',{timeZone:'Asia/Shangh
     <div class="workflow-layout">
       <aside class="workflow-list"><div class="list-filter"><select v-model="filter" aria-label="流程状态"><option value="">全部流程</option><option v-for="s in ['DRAFT','RUNNING','WAITING_INPUT','WAITING_REVIEW','SUCCEEDED','FAILED','CANCELLED']" :value="s">{{labels[s]}}</option></select><button @click="load()" :disabled="loading">刷新</button></div>
         <p v-if="!runs.length">{{loading?'正在读取流程…':'还没有上新记录'}}</p>
-        <button v-for="item in runs" :key="item.id" class="run-row" :class="{selected:run?.id===item.id}" @click="open(item.id)"><b>{{item.name||'未命名上新'}}</b><span>{{labels[item.status]||item.status}}</span><small>{{date(item.updatedAt)}}</small></button>
+        <button v-for="item in runs" :key="item.id" class="run-row" :class="{selected:run?.id===item.id}" :disabled="busy" @click="open(item.id)"><b>{{item.name||'未命名上新'}}</b><span>{{labels[item.status]||item.status}}</span><small>{{date(item.updatedAt)}}</small></button>
         <button v-if="cursor" @click="load(true)">加载更多</button>
       </aside>
       <section v-if="!run" class="workflow-empty"><span>茶</span><h3>从一款新茶开始</h3><p>录入真实资料，系统帮你准备三个渠道的上新内容。</p><p>可以先保存不完整的草稿，稍后回来继续。</p></section>

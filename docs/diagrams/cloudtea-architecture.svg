@@ -1431,11 +1431,12 @@ merchant-web/tests/handoff-api-session.test.mjs
 merchant-web/tests/handoff-reply-state.test.mjs
 merchant-web/tests/merchant-operations-api.test.mjs
 merchant-web/tests/merchant_browser_test.py
-merchant-web/tests/workflow-api.test.mjs</title>
+merchant-web/tests/workflow-api.test.mjs
+merchant-web/tests/workflow-workspace.test.mjs</title>
 <rect x="916" y="6446" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="6468" font-size="16" fill="#193f36" font-weight="700">6.1.4  商家会话、运营与回复回归</text>
 <text x="931" y="6489" font-size="13" fill="#2c6854" font-weight="400">技术：Node.js test runner / Playwright</text>
-<text x="931" y="6507" font-size="12" fill="#52675e" font-weight="400">位置：merchant-web/tests/  等 6 个文件</text>
+<text x="931" y="6507" font-size="12" fill="#52675e" font-weight="400">位置：merchant-web/tests/  等 7 个文件</text>
 </g>
 <path class="branch" d="M888 6603 H902 V6562 H916"/>
 <g>
@@ -1774,6 +1775,13 @@ docs/validation/user-feedback-20261002/cloud-release.json
 docs/validation/user-feedback-20261002/frontend-tests.json
 docs/validation/user-feedback-20261002/knowledge-restored.json
 docs/validation/user-feedback-20261002/merchant-merge.json
+docs/validation/user-feedback-20261002/merchant-workflow/merchant-mobile.png
+docs/validation/user-feedback-20261002/merchant-workflow/merchant-preview-detail.png
+docs/validation/user-feedback-20261002/merchant-workflow/merchant-result.png
+docs/validation/user-feedback-20261002/merchant-workflow/merchant-review.png
+docs/validation/user-feedback-20261002/merchant-workflow/published-banner.png
+docs/validation/user-feedback-20261002/merchant-workflow/synthetic-product-fixture.png
+docs/validation/user-feedback-20261002/merchant-workflow/verification.json
 docs/validation/user-feedback-20261002/package-startup.json
 docs/validation/user-feedback-20261002/preview-info.json
 docs/validation/user-feedback-20261002/profile-native-ui.json
@@ -1790,7 +1798,7 @@ wechat-miniprogram/SURFACE_BOUNDARY.md</title>
 <rect x="916" y="6692" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="6714" font-size="16" fill="#193f36" font-weight="700">6.3.1  方案、状态、图表与验收说明</text>
 <text x="931" y="6735" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / SVG / PNG</text>
-<text x="931" y="6753" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 305 个文件</text>
+<text x="931" y="6753" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 312 个文件</text>
 </g>
 <path class="branch" d="M888 6767 H902 V6808 H916"/>
 <g>
