@@ -35,7 +35,7 @@ public class CustomerController {
     @PostMapping("/cabinet/{id}/brew-plan")
     @Transactional
     Map<String,Object> brewPlan(@PathVariable UUID id,@Valid @RequestBody BrewPlanRequest request){
-        ActorPrincipal a=actors.requireCustomer();var tea=jdbc.sql("""
+        ActorPrincipal a=actors.requireCustomer();requireActiveTea(id,a);var tea=jdbc.sql("""
             SELECT o.product_id::text,p.tea_type,v.reviewed_facts::text,v.id::text version_id,d.id::text document_id
             FROM owned_tea o JOIN product p ON p.id=o.product_id AND p.tenant_id=o.tenant_id
             LEFT JOIN document d ON d.product_id=p.id AND d.withdrawn_at IS NULL AND d.visibility='CUSTOMER_PUBLIC'
@@ -62,7 +62,13 @@ public class CustomerController {
     @PostMapping("/brew-sessions")
     @ResponseStatus(HttpStatus.CREATED)
     @Transactional
-    Map<String,Object> start(@Valid @RequestBody SessionRequest r){ActorPrincipal a=actors.requireCustomer();UUID tea=parse(r.ownedTeaId(),"ownedTeaId"),plan=parse(r.planId(),"planId");boolean allowed=jdbc.sql("SELECT count(*) FROM brew_plan p JOIN owned_tea o ON o.id=p.owned_tea_id AND o.tenant_id=p.tenant_id WHERE p.id=:p AND o.id=:o AND o.customer_id=:c::uuid AND o.tenant_id=:t::uuid").param("p",plan).param("o",tea).param("c",a.actorId()).param("t",a.tenantId()).query(Integer.class).single()==1;if(!allowed)throw new ApiException(HttpStatus.NOT_FOUND,"BREW_PLAN_NOT_FOUND","冲泡方案不存在或不可见");UUID id=UUID.randomUUID();Instant started=Instant.now();jdbc.sql("INSERT INTO brew_session(id,tenant_id,customer_id,owned_tea_id,plan_id,started_at,status) VALUES (:id,:t::uuid,:c::uuid,:o,:p,:started,'RUNNING')").param("id",id).param("t",a.tenantId()).param("c",a.actorId()).param("o",tea).param("p",plan).param("started",java.sql.Timestamp.from(started)).update();return Map.of("sessionId",id.toString(),"startedAt",started,"status","RUNNING");}
+    Map<String,Object> start(@Valid @RequestBody SessionRequest r){ActorPrincipal a=actors.requireCustomer();UUID tea=parse(r.ownedTeaId(),"ownedTeaId"),plan=parse(r.planId(),"planId");requireActiveTea(tea,a);boolean allowed=jdbc.sql("SELECT count(*) FROM brew_plan p JOIN owned_tea o ON o.id=p.owned_tea_id AND o.tenant_id=p.tenant_id WHERE p.id=:p AND o.id=:o AND o.customer_id=:c::uuid AND o.tenant_id=:t::uuid AND p.status='ACTIVE'").param("p",plan).param("o",tea).param("c",a.actorId()).param("t",a.tenantId()).query(Integer.class).single()==1;if(!allowed)throw new ApiException(HttpStatus.NOT_FOUND,"BREW_PLAN_NOT_FOUND","冲泡方案不存在或不可见");UUID id=UUID.randomUUID();Instant started=Instant.now();jdbc.sql("INSERT INTO brew_session(id,tenant_id,customer_id,owned_tea_id,plan_id,started_at,status) VALUES (:id,:t::uuid,:c::uuid,:o,:p,:started,'RUNNING')").param("id",id).param("t",a.tenantId()).param("c",a.actorId()).param("o",tea).param("p",plan).param("started",java.sql.Timestamp.from(started)).update();return Map.of("sessionId",id.toString(),"startedAt",started,"status","RUNNING");}
+
+    private void requireActiveTea(UUID id,ActorPrincipal actor){
+        if(jdbc.sql("SELECT id FROM owned_tea WHERE id=:id AND tenant_id=:t::uuid AND customer_id=:c::uuid AND status='ACTIVE' FOR UPDATE")
+                .param("id",id).param("t",actor.tenantId()).param("c",actor.actorId()).query(UUID.class).optional().isEmpty())
+            throw new ApiException(HttpStatus.NOT_FOUND,"OWNED_TEA_NOT_FOUND","茶品不存在、已归档或不属于当前用户");
+    }
 
     @PostMapping("/brew-sessions/{id}/complete")
     @Transactional

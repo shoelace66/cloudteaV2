@@ -1,0 +1,392 @@
+{
+  "basis": "2026-10-02 当前参赛源码；同一 Spring Boot 进程，20 个顾客页面；运行状态以验收索引为准",
+  "sourceRefs": [
+    {
+      "path": "admin-web/Dockerfile",
+      "files": 1,
+      "sha256": "703e6aaea88f7aa9fa878889b7831707949234aeeed5698644193b4564454ea1"
+    },
+    {
+      "path": "admin-web/nginx.conf",
+      "files": 1,
+      "sha256": "38537b53a50b0bd54d5d1e63dd957e66f25607aed9dc68f37455b9070b34b338"
+    },
+    {
+      "path": "admin-web/src/App.vue",
+      "files": 1,
+      "sha256": "5165f335539d8d75717daf70354b9489ab3e027297fd5812b4d618dc5462338e"
+    },
+    {
+      "path": "admin-web/src/api.ts",
+      "files": 1,
+      "sha256": "e7f7d2abf5cc0d8e45004eb8dc19a363f7cf37d86564b6c9c090cf0a80e80854"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/admin/",
+      "files": 3,
+      "sha256": "68a4bcb64ef83a25361e808e054ab75aa35dbb9c916e3c811b0703ad164a077d"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/admin/AdministrationController.java",
+      "files": 1,
+      "sha256": "f5bedde800b8dfee5edb5e1323d96fcf736776b572b991a935f2ea441abc1258"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/assistant/",
+      "files": 9,
+      "sha256": "39e1a73742ee9452c3f85b8f4a56cbd7feca7122beec196f4949f0f06a6bd174"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/booking/",
+      "files": 1,
+      "sha256": "2720728b1f88bd996d7eeaa8fb4e138360f63f5afa884fcbd6e075029ac06799"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/catalog/",
+      "files": 7,
+      "sha256": "23082bd35dfa154c6fab4c06a98861139185f0220704ef2eedd39c37a2cff38c"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/commerce/",
+      "files": 11,
+      "sha256": "307052ffb99650f92f6be868bb8781d4e8e4110d263afdb35075ae814b42d65d"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/customer/",
+      "files": 4,
+      "sha256": "dc866718885efe59c6294e228324abd0d3dcdfd69490a1cd2ef70e104d5a40df"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/customeragent/",
+      "files": 10,
+      "sha256": "0c773d1b8b9a6f7a25329231cd3e285835cd1f46241e1d58674b7d2c7c89110a"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/identity/",
+      "files": 17,
+      "sha256": "10acec8d777f8e50d054c83cd8c9bdaedf16ff10810d4482d7b62ad7b1352517"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/identity/ActorContext.java",
+      "files": 1,
+      "sha256": "5a47c9b0c7e34a1eba5f0ddc295a59e02aaf1271adea196d0680a460b67f9a43"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/identity/SecurityConfiguration.java",
+      "files": 1,
+      "sha256": "12c4d3e960626c4cfc5e5ae3d375c9bc0f4fc3ab79046f63807394ad9c9a93a0"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/identity/SurfaceLoginController.java",
+      "files": 1,
+      "sha256": "4052d1499852e4f81ade994a6acd51179cc371ad106aa35ed0b0b240e7ae177d"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/integration/",
+      "files": 17,
+      "sha256": "ad8396a6a39b9c4f0fe07a5661fb75c8db9eecafb0a7edf579c8ad589274c2c7"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/knowledge/",
+      "files": 3,
+      "sha256": "f6a19469772f6b261965f5680c67cc1be7531eb9ebb172cf23de9afd7e746baa"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/knowledgegraph/",
+      "files": 4,
+      "sha256": "a76de372cc207e7703f4d73a722b190f054ff2cdf6343338d8fd7dedc18c9d97"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/marketing/",
+      "files": 15,
+      "sha256": "9de32ddf6a1b0d14ec44aabfc9323f5d10d54f750aac2c9c968b0c1bf0ab2ec1"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/merchantworkflow/",
+      "files": 11,
+      "sha256": "b017032c55d56a0fb1407ec67810e82c7bb7d48ddb5df6cc9c2ff8aad1fcd8d1"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/operations/",
+      "files": 10,
+      "sha256": "d81349974cdc15d094699344b0feda3e749c3141079d67cc082834f54f3df664"
+    },
+    {
+      "path": "backend/src/main/java/com/cloudtea/shared/",
+      "files": 3,
+      "sha256": "97fddc5365baf36f134d1b84abe5cbae2c86cf104d488f3a59fb6a069a2f225e"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "files": 1,
+      "sha256": "9f85af2a5acb1c1b4334778d3e8b29a7d733bff3460ef4c36cae8562c249da3c"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/",
+      "files": 31,
+      "sha256": "7a22f2d46139f07947265c7b87bfb17258841d16c521848309581308b7cf1903"
+    },
+    {
+      "path": "deploy/compose.production.yml",
+      "files": 1,
+      "sha256": "d91ca0e529ca00dcd134afb5352f593095dd9ae2c5472be3a44308b2f974878c"
+    },
+    {
+      "path": "merchant-web/Dockerfile",
+      "files": 1,
+      "sha256": "f8286c92d68362a89de25528d99f321087b72f0814419e196a039d9af7abe93b"
+    },
+    {
+      "path": "merchant-web/nginx.conf",
+      "files": 1,
+      "sha256": "80c94eb1df8d445c84989860ecd7fb471db495ca3efcbc9290278d19612a122a"
+    },
+    {
+      "path": "merchant-web/src/AccountAccess.vue",
+      "files": 1,
+      "sha256": "be7ad13babec7dbb76fae0b354f235f0c9545509a22ce650671fe42325b7f1d8"
+    },
+    {
+      "path": "merchant-web/src/AgentHandoffs.vue",
+      "files": 1,
+      "sha256": "143712e13046680975689c45e709db2460b542ca7657dc075879f10588331794"
+    },
+    {
+      "path": "merchant-web/src/App.vue",
+      "files": 1,
+      "sha256": "2309b117201b19c7925b770ca748a531d0d3022c119db6b4d5d1b8698ca049f7"
+    },
+    {
+      "path": "merchant-web/src/InventoryWorkspace.vue",
+      "files": 1,
+      "sha256": "5bd13a605c8daaf64c8b3c7aaba8e989ccf55219026c081bd4dcc5a45c02932e"
+    },
+    {
+      "path": "merchant-web/src/LoginGate.vue",
+      "files": 1,
+      "sha256": "af0ff2ebc9b630368505ab0f480fc9c5026fa04fac85334248e67aac7f561745"
+    },
+    {
+      "path": "merchant-web/src/api.ts",
+      "files": 1,
+      "sha256": "e755f51c73487611710854813bcc76e9b94f236bd79f88c9f384f31ba7a8eb5c"
+    },
+    {
+      "path": "merchant-web/src/handoffReplyState.ts",
+      "files": 1,
+      "sha256": "567d32368a3d81a0588c9ef6c6111b8e8ed34cc015924296277a30e73b1bfa82"
+    },
+    {
+      "path": "merchant-web/src/handoffSession.ts",
+      "files": 1,
+      "sha256": "1452fbfd4f7381c3f607ee30ee661c8c613e3a0b071dd6d99e697566f5089e17"
+    },
+    {
+      "path": "merchant-web/src/workflows/",
+      "files": 3,
+      "sha256": "c7a705b01b23e752742720b184df67c724c5e62d85e758ad2e0473d9585d0866"
+    },
+    {
+      "path": "project.config.json",
+      "files": 1,
+      "sha256": "35a3a2cba90e38818ba398a59d9383a520f4161df8c3c8d69ea671b363dc7c90"
+    },
+    {
+      "path": "wechat-miniprogram/app.js",
+      "files": 1,
+      "sha256": "a2261a4ffd6ad243c1c8fd0b28249c4a77e65a802639f6b1694fe6860d81a9aa"
+    },
+    {
+      "path": "wechat-miniprogram/app.json",
+      "files": 1,
+      "sha256": "95b35f30cff814b33dd6b3325afe3fe3e27204b879ca2060d869aa55d0b7ccd2"
+    },
+    {
+      "path": "wechat-miniprogram/assets/",
+      "files": 190,
+      "sha256": "5fb638f423f4d685be171e6fcbc029225b659be9d16f9382903133fdc78c8e63"
+    },
+    {
+      "path": "wechat-miniprogram/components/",
+      "files": 12,
+      "sha256": "edefa812581436b6d3c3187cc826cfd6ab510ea4e370d71405049013a7a074c5"
+    },
+    {
+      "path": "wechat-miniprogram/components/customer-agent/",
+      "files": 4,
+      "sha256": "d3746d7aa51ffbb5cdbf6155e83c2d4ebca37dee17ce7682da21d148ec354e47"
+    },
+    {
+      "path": "wechat-miniprogram/config.js",
+      "files": 1,
+      "sha256": "69aa70ff5286813e452d52f2d6d28120ccadc3b1399e8b2c65610cfea6479795"
+    },
+    {
+      "path": "wechat-miniprogram/custom-tab-bar/",
+      "files": 4,
+      "sha256": "49843d4e76af928044792c69503022af1c6a9ae9a372a3871bb1bd4e7da92b02"
+    },
+    {
+      "path": "wechat-miniprogram/pages/account-link/",
+      "files": 4,
+      "sha256": "420d601e0df47700ed2691b7539dd00e80c1f105f51b7e281342a6b826809e18"
+    },
+    {
+      "path": "wechat-miniprogram/pages/addresses/",
+      "files": 4,
+      "sha256": "108d80d320f54759c72e8e1de62eed320b3ef23786660ee681368811cb6e67aa"
+    },
+    {
+      "path": "wechat-miniprogram/pages/booking/",
+      "files": 4,
+      "sha256": "5cd8685f2c79272551c9751130a2470057ba1dc74c68d14736547961d4229703"
+    },
+    {
+      "path": "wechat-miniprogram/pages/cabinet/",
+      "files": 4,
+      "sha256": "fd3c9ae697c481bea2fea150be17f0427d83197428431095e1bf16cd78101c2c"
+    },
+    {
+      "path": "wechat-miniprogram/pages/cart/",
+      "files": 4,
+      "sha256": "f4efb764e3e50262da215d46eeab0edc36a4e22c53b57e7acadfba5a80c8fc4a"
+    },
+    {
+      "path": "wechat-miniprogram/pages/complaints/",
+      "files": 4,
+      "sha256": "8c85d3ce4d8f8e86de8a5057775d76896e1869c06d6d17199c0a6052acf2f892"
+    },
+    {
+      "path": "wechat-miniprogram/pages/coupons/",
+      "files": 4,
+      "sha256": "3c8848a5ba39a5c4b4c97ed7d9d45317b4b195327ea42252e13bbac81a00bc37"
+    },
+    {
+      "path": "wechat-miniprogram/pages/gift/",
+      "files": 4,
+      "sha256": "86e8139bc4fc28aeeb582a4302d8757daf8bce97338fa504a99226fd3610241a"
+    },
+    {
+      "path": "wechat-miniprogram/pages/guide/",
+      "files": 4,
+      "sha256": "fe3e246de476a5326ea760cbc350e45666cb6d0abd976adf3124655fac58e698"
+    },
+    {
+      "path": "wechat-miniprogram/pages/home/",
+      "files": 4,
+      "sha256": "501789059629a52fd8deb9febcf039bb864e778c0dd75f0661e2e9ce4f02aed2"
+    },
+    {
+      "path": "wechat-miniprogram/pages/orders/",
+      "files": 4,
+      "sha256": "f76a6704320cc1bb85e05ebcda9f1b841070dc68f305ddfb9e441d71e54d7349"
+    },
+    {
+      "path": "wechat-miniprogram/pages/personal/",
+      "files": 4,
+      "sha256": "b0353c8ee9c27158c453c6c92712f2aaca50f6d6dec37c6044156cf1df1adbdb"
+    },
+    {
+      "path": "wechat-miniprogram/pages/preferences/",
+      "files": 4,
+      "sha256": "56c40aefbb1fdadfe9cd8df9fb1264a4fd2686b3de637a986e830c421445d13e"
+    },
+    {
+      "path": "wechat-miniprogram/pages/product/",
+      "files": 4,
+      "sha256": "831637db2182301263567297fb662b205d28c1e6bfd03a2e637d5ddec6ef8420"
+    },
+    {
+      "path": "wechat-miniprogram/pages/profile/",
+      "files": 4,
+      "sha256": "f8132892bbf88967e012846b5dc56159236ad6e2a697402426215665d8120046"
+    },
+    {
+      "path": "wechat-miniprogram/pages/promotion/",
+      "files": 4,
+      "sha256": "bdcc9e4844b7e53d0f257e3a6aece41e8ae0fd683632a86e34778a13fd14a83f"
+    },
+    {
+      "path": "wechat-miniprogram/pages/recognize/",
+      "files": 4,
+      "sha256": "bdd71b4c7628d92a7e5cdb23e149cab0a800938ea595a49d4aee94d28a22f4d5"
+    },
+    {
+      "path": "wechat-miniprogram/pages/store/",
+      "files": 4,
+      "sha256": "71800c96fe3c5d3c527f2eec34878235a0031da53fece3f90390b28753f01f86"
+    },
+    {
+      "path": "wechat-miniprogram/pages/tasting-events/",
+      "files": 4,
+      "sha256": "b0721824c94bd2cb72244bc6116aeebcdba218189be1fd050953004567dfe20e"
+    },
+    {
+      "path": "wechat-miniprogram/pages/tickets/",
+      "files": 4,
+      "sha256": "1fc326e16e0f0c929f1e1a4ebd50f0f33ff3ea10425aabc43a15064d652589b2"
+    },
+    {
+      "path": "wechat-miniprogram/refined.wxss",
+      "files": 1,
+      "sha256": "3e9573318415b78a4e23f12c845283cd5d475b9ace18f4eb83c08d7341c2669e"
+    },
+    {
+      "path": "wechat-miniprogram/utils/customer-agent-store.js",
+      "files": 1,
+      "sha256": "2b015f510b8dddaa39abf4b85d8948edc88300b9a455f7b71935ba5ed772ae56"
+    },
+    {
+      "path": "wechat-miniprogram/utils/request.js",
+      "files": 1,
+      "sha256": "f9e64fe4d725733361e2edc60d37c998262a6569a9f38d28f7c27ccbea02d750"
+    }
+  ],
+  "registeredCustomerPages": 20,
+  "databaseMigrationRange": "V1–V31",
+  "pages": [
+    {
+      "name": "01-云茶社模块架构总图",
+      "width": 1920,
+      "height": 1570,
+      "nodes": 38,
+      "edges": 10
+    },
+    {
+      "name": "02-顾客端模块细化图",
+      "width": 1600,
+      "height": 1312,
+      "nodes": 22,
+      "edges": 17
+    },
+    {
+      "name": "03-商家端模块细化图",
+      "width": 1600,
+      "height": 1287,
+      "nodes": 22,
+      "edges": 17
+    },
+    {
+      "name": "04-平台管理端模块细化图",
+      "width": 1600,
+      "height": 903,
+      "nodes": 15,
+      "edges": 10
+    },
+    {
+      "name": "05-统一后端模块细化图",
+      "width": 1600,
+      "height": 1312,
+      "nodes": 22,
+      "edges": 17
+    }
+  ],
+  "checks": [
+    "all referenced paths exist",
+    "20 registered pages all mapped and exclude legacy staff pages",
+    "all labels fit their nodes",
+    "all nodes fit page bounds",
+    "SVG and draw.io XML parse"
+  ],
+  "scope": "Static source and diagram validation only. Runtime and real-provider evidence is linked separately in the release acceptance index."
+}

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.Map;
 import java.util.Comparator;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/v1/public")
@@ -49,6 +50,35 @@ public class PublicCatalogController {
         return org.springframework.http.ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.noStore())
                 .body(catalog.detail(scope.validate(tenantId),storeId,skuId));
     }
+
+    @GetMapping("/gift-recommendations")
+    List<Map<String,Object>> gifts(@RequestParam String tenantId,@RequestParam String storeId,@RequestParam(defaultValue="1000000") @Min(0) @Max(10_000_000) long budgetMaxFen,
+                                   @RequestParam(defaultValue="") String taste,@RequestParam(defaultValue="") String recipient){
+        String tenant=scope.validate(tenantId);
+        return jdbc.sql("""
+                SELECT p.id::text product_id,s.id::text sku_id,p.name,s.price_fen,array_to_string(p.flavor_tags,',') flavor_tags,
+                    (b.on_hand-b.reserved) available,'RULE' source
+                FROM product p JOIN sku s ON s.product_id=p.id AND s.tenant_id=p.tenant_id
+                JOIN stock_balance b ON b.sku_id=s.id AND b.tenant_id=s.tenant_id
+                WHERE p.tenant_id=:t::uuid AND b.store_id=:s::uuid AND p.product_type='GIFT'
+                  AND p.status='PUBLISHED' AND s.status='ACTIVE' AND b.on_hand>b.reserved AND s.price_fen<=:budget
+                  AND (:taste='' OR :taste=ANY(p.flavor_tags))
+                ORDER BY CASE WHEN :recipient='' OR p.name ILIKE :recipient_pattern THEN 0 ELSE 1 END,s.price_fen,s.id LIMIT 12
+                """).param("t",tenant).param("s",storeId).param("budget",budgetMaxFen).param("taste",Objects.requireNonNullElse(taste,""))
+                .param("recipient",recipient.strip()).param("recipient_pattern","%"+recipient.strip().replace("%","\\%").replace("_","\\_")+"%").query().listOfRows();
+    }
+
+    @GetMapping("/discounts")
+    List<Map<String,Object>> discounts(@RequestParam String tenantId,@RequestParam String storeId){String tenant=scope.validate(tenantId);return jdbc.sql("""
+            SELECT p.id::text product_id,s.id::text sku_id,p.name,s.price_fen,max(d.percent_off) percent_off,
+                   s.price_fen*(100-max(d.percent_off))/100 discount_price_fen,b.on_hand-b.reserved available
+            FROM product_discount d JOIN product p ON p.id=d.product_id AND p.tenant_id=d.tenant_id
+            JOIN sku s ON s.product_id=p.id AND s.tenant_id=p.tenant_id
+            JOIN stock_balance b ON b.sku_id=s.id AND b.tenant_id=s.tenant_id AND b.store_id=d.store_id
+            WHERE d.tenant_id=:t::uuid AND d.store_id=:s::uuid AND d.status='ACTIVE' AND d.starts_at<=now() AND d.ends_at>now()
+              AND p.status='PUBLISHED' AND s.status='ACTIVE' AND b.on_hand>b.reserved
+            GROUP BY p.id,s.id,b.on_hand,b.reserved ORDER BY percent_off DESC,p.name LIMIT 20
+            """).param("t",tenant).param("s",storeId).query().listOfRows();}
 
     private double distance(double lat1,double lon1,double lat2,double lon2){double r=6371000,phi1=Math.toRadians(lat1),phi2=Math.toRadians(lat2),dPhi=Math.toRadians(lat2-lat1),dLambda=Math.toRadians(lon2-lon1);double a=Math.sin(dPhi/2)*Math.sin(dPhi/2)+Math.cos(phi1)*Math.cos(phi2)*Math.sin(dLambda/2)*Math.sin(dLambda/2);return r*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
 }

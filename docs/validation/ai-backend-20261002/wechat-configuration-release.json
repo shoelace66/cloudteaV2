@@ -1,0 +1,24 @@
+{
+  "envId": "envofcloudtea-d5gzdwmw52e1d5aeb",
+  "service": "cloudtea-api",
+  "appId": "wxca3548f79a645bd1",
+  "secretStorage": "SERVER_ENVIRONMENT_ONLY",
+  "updatedKeys": ["WECHAT_APP_SECRET"],
+  "replaceAllEnvironment": false,
+  "configRelease": {
+    "version": "cloudtea-api-024",
+    "taskId": 2273614,
+    "taskStatus": "finished",
+    "runId": "multi_tenant_1xCSOb871NN8y2",
+    "buildId": 0,
+    "status": "normal",
+    "flowRatio": 100
+  },
+  "initialReadiness": {"wechatConfigured": true, "reason": "READY"},
+  "initialLogin": {
+    "status": 502,
+    "errorCode": "WECHAT_PROVIDER_UNAVAILABLE",
+    "diagnosis": "WeChat returns JSON with text/plain Content-Type; explicit JSON text parsing is required."
+  },
+  "resourceConfiguration": {"cpu": 1, "memoryGb": 2, "minInstances": 0, "maxInstances": 1}
+}

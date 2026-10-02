@@ -1,21 +1,7 @@
-<view class="page">
-  <view class="profile card">
-    <view class="avatar">茶</view>
-    <view>
-      <text class="name">{{demo?'演示茶友':loggedIn?'已登录茶友':'欢迎来到云茶社'}}</text>
-      <text class="muted">{{demo?'本地演示 · 虚构门店数据':'预约、购买与偏好使用微信身份'}}</text>
-    </view>
-  </view>
-  <button wx:if="{{!loggedIn}}" bindtap="login">微信登录</button>
-  <button wx:else bindtap="logout">退出登录</button>
-  <view wx:if="{{error}}" class="error card">{{error}}</view>
-  <view class="menu card">
-    <view bindtap="goBookings">我的预约<text>{{bookings}} 笔 ›</text></view>
-    <view bindtap="goOrders">订单与售后<text>{{orders}} 笔 ›</text></view>
-    <view bindtap="goPreferences">偏好与隐私<text>{{preferences}} 条 ›</text></view>
-    <view bindtap="goTickets">联系店员与服务记录<text>›</text></view>
-    <view wx:if="{{loggedIn || demo}}" bindtap="goAccountLink">账号与登录授权<text>›</text></view>
-  </view>
-  <view class="privacy">这里是顾客服务端。门店经营与店员工作请在商家 Web 工作台处理。偏好仅保存你明确确认的选择，可随时更正或关闭。</view>
-</view>
-<customer-agent />
+<view class="page ui-page tab-page member-page {{reduced?'reduce-motion':''}}"><view class="member-header"><view class="member-avatar {{loginSuccess?'login-success':''}}"><image wx:if="{{profile.avatar_url}}" src="{{profile.avatar_url}}" mode="aspectFill"/><image wx:else class="member-brand" src="/assets/icons/tea-cream.png"/></view><view class="member-identity"><text class="member-name">{{profile.display_name || (demo?'演示茶友':loggedIn?'云茶茶友':'欢迎来到云茶社')}}</text><text class="member-caption">{{demo?'参赛演示 · 一起遇见好茶':loggedIn?'今天，也为自己泡一杯好茶':'登录后开启你的专属茶生活'}}</text></view><view class="member-setting" bindtap="goPreferences"><image src="/assets/icons/settings-green.png"/></view></view>
+  <view wx:if="{{!loggedIn}}" class="member-login ui-card"><button class="ui-primary" loading="{{loginBusy}}" disabled="{{loginBusy}}" bindtap="login">微信登录</button><text class="other-login" bindtap="togglePassword">{{passwordOpen?'收起账号登录':'其他登录方式 ›'}}</text><view wx:if="{{passwordOpen}}"><input placeholder="已有账号登录名" value="{{username}}" bindinput="inputUsername"/><input password placeholder="密码" value="{{password}}" bindinput="inputPassword"/><button class="ui-secondary" disabled="{{loginBusy}}" bindtap="passwordLogin">账号密码登录</button></view></view>
+  <view class="member-assets ui-card"><view bindtap="goCoupons"><text class="member-value">{{membership?membership.pointsBalance:'—'}}</text><text>茶友积分</text></view><view bindtap="goCoupons"><text class="member-value">{{loggedIn||demo?couponCount:'—'}}</text><text>优惠券</text></view><view bindtap="goCabinet"><text class="member-value">茶柜</text><text>我的好茶</text></view></view>
+  <view wx:if="{{error}}" class="ui-error">{{error}}</view><view class="member-orders ui-card"><view class="ui-section"><text class="ui-section-title">我的订单</text><text class="ui-link" bindtap="goOrders">全部订单 {{orders}} ›</text></view><view class="member-order-grid"><view data-filter="PENDING" bindtap="goOrders"><image class="member-order-icon" src="/assets/icons/clock-green.png"/><text>待付款 {{pendingOrders||''}}</text></view><view data-filter="SHIPPED" bindtap="goOrders"><image class="member-order-icon" src="/assets/icons/truck-green.png"/><text>待收货 {{shippingOrders||''}}</text></view><view data-filter="FULFILLED" bindtap="goOrders"><image class="member-order-icon" src="/assets/icons/review-green.png"/><text>评价晒单</text></view><view bindtap="goCart"><image class="member-order-icon" src="/assets/icons/cart-green.png"/><text>购物车</text></view></view></view>
+  <view class="member-tea-card" bindtap="goCabinet"><view><text>我的数字茶柜</text><text>冲泡方案 · 茶汤计时 · 口感记录</text></view><image class="member-cabinet-icon" src="/assets/icons/tea-cream.png"/></view>
+  <view class="member-services ui-card"><view class="member-menu" bindtap="goPersonal"><text>个人资料与密码</text><text>›</text></view><view class="member-menu" bindtap="goAddresses"><text>收货地址</text><text>›</text></view><view class="member-menu" bindtap="goBookings"><text>我的预约</text><text>{{bookings}} 笔 ›</text></view><view class="member-menu" bindtap="goTickets"><text>联系店员与服务记录</text><text>›</text></view><view class="member-menu" bindtap="goComplaints"><text>投诉与建议</text><text>›</text></view><view class="member-menu" bindtap="goPreferences"><text>偏好、隐私与动效设置</text><text>›</text></view><view wx:if="{{loggedIn||demo}}" class="member-menu" bindtap="goAccountLink"><text>账号与登录授权</text><text>›</text></view></view><button wx:if="{{loggedIn}}" class="member-logout" bindtap="logout">退出登录</button><text class="member-foot">云茶社 · 非商用参赛作品</text>
+</view><customer-agent />

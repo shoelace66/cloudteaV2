@@ -13,6 +13,7 @@ public class CompatibleAgentModelGateway implements AgentModelGateway {
     private final AiProperties properties;
     private final ObjectMapper json;
     private final RestClient client;
+    private com.cloudtea.integration.ExternalAiService services;
     public CompatibleAgentModelGateway(AiProperties properties,ObjectMapper json) {
         this.properties=properties;this.json=json;
         var factory=new SimpleClientHttpRequestFactory();
@@ -20,16 +21,20 @@ public class CompatibleAgentModelGateway implements AgentModelGateway {
         factory.setReadTimeout(properties.chat().responseTimeoutMs());
         client=RestClient.builder().requestFactory(factory).build();
     }
-    public boolean available(){return properties.enabled() && properties.chat().apiKey()!=null && !properties.chat().apiKey().isBlank();}
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    void services(com.cloudtea.integration.ExternalAiService value){this.services=value;}
+    private com.cloudtea.integration.ExternalAiService.Config config(){return services==null?new com.cloudtea.integration.ExternalAiService.Config(properties.enabled(),properties.chat().compatibleBaseUrl(),properties.chat().model(),properties.chat().apiKey()):services.text(properties);}
+    public boolean available(){return config().available();}
     public Reply next(List<Map<String,Object>> messages,List<Map<String,Object>> tools) {
         if(!available())throw new ModelFailure("MODEL_DISABLED");
         try {
+            var selected=config();
             var body=new LinkedHashMap<String,Object>();
-            body.put("model",properties.chat().model());body.put("messages",messages);body.put("tools",tools);
+            body.put("model",selected.model());body.put("messages",messages);body.put("tools",tools);
             body.put("tool_choice","auto");body.put("enable_thinking",false);
             body.put("max_tokens",Math.max(1024,properties.chat().maxOutputTokens()));
-            JsonNode result=client.post().uri(properties.chat().compatibleBaseUrl().replaceAll("/+$","")+"/chat/completions")
-                    .header("Authorization","Bearer "+properties.chat().apiKey()).body(body).retrieve().body(JsonNode.class);
+            JsonNode result=client.post().uri(selected.baseUrl().replaceAll("/+$","")+"/chat/completions")
+                    .header("Authorization","Bearer "+selected.apiKey()).body(body).retrieve().body(JsonNode.class);
             if(result==null)throw new ModelFailure("MODEL_INVALID_RESPONSE");
             JsonNode choice=result.path("choices").path(0),message=choice.path("message");
             if("length".equals(choice.path("finish_reason").asText()))throw new ModelFailure("MODEL_TRUNCATED");

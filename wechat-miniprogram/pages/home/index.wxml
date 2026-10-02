@@ -1,0 +1,28 @@
+<view class="page ui-page home-page tab-page {{reduced||!visible?'reduce-motion':''}}">
+  <view class="home-top">
+    <view class="home-identity"><image class="home-brand-mark" src="/assets/icons/tea-green.png"/><view><text class="home-brand">云茶社</text><text class="home-tagline">一杯好茶，一份日常</text></view></view>
+    <view class="home-store" bindtap="chooseStore"><image src="/assets/icons/pin-green.png"/><view><text>{{store.name || '选择门店'}}</text><text class="home-store-change">切换门店 ›</text></view></view>
+  </view>
+  <swiper class="home-carousel" current="{{current}}" autoplay="{{visible && !intro && !reduced && slides.length>1}}" interval="5000" duration="350" circular bindchange="slideChange">
+    <swiper-item wx:for="{{slides}}" wx:key="id"><view class="home-banner {{item.tone}}" data-index="{{index}}" bindtap="openSlide"><image class="banner-image" src="{{item.image}}" mode="aspectFill" data-index="{{index}}" binderror="bannerError"/><view class="banner-shade"/><view class="banner-copy"><text class="banner-kicker">{{item.kicker}}</text><text class="banner-title">{{item.title}}</text><text class="banner-sub">{{item.subtitle}}</text><view class="banner-cta"><text>{{item.cta}}</text><image src="/assets/icons/arrow-cream.png"/></view></view><text wx:if="{{!item.live}}" class="banner-note">场景示意</text></view></swiper-item>
+  </swiper>
+  <view class="home-carousel-foot"><text>寻一味好茶 · 留一刻闲暇</text><view class="home-dots"><view wx:for="{{slides}}" wx:key="id" class="home-dot {{current===index?'active':''}}" /></view></view>
+  <view class="home-shortcuts">
+    <view class="home-shortcut" data-route="store" bindtap="go"><view class="shortcut-art"><image src="/assets/icons/leaf-green.png"/></view><text>门店好茶</text></view>
+    <view class="home-shortcut" data-route="gift" bindtap="go"><view class="shortcut-art"><image src="/assets/icons/gift-green.png"/></view><text>以茶为礼</text></view>
+    <view class="home-shortcut" data-route="booking" bindtap="go"><view class="shortcut-art"><image src="/assets/icons/cup-green.png"/></view><text>预约试饮</text></view>
+    <view class="home-shortcut" data-route="cabinet" bindtap="go"><view class="shortcut-art"><image src="/assets/icons/tea-green.png"/></view><text>我的茶柜</text></view>
+  </view>
+  <view wx:if="{{error}}" class="ui-error">{{error}}<button class="ui-secondary" bindtap="load">重新加载</button></view>
+  <view class="ui-section home-section"><view><text class="section-kicker">THE DAILY SELECTION</text><text class="ui-section-title">今日，喝点好茶</text></view><text class="ui-link" data-route="store" bindtap="go">全部好物 ›</text></view>
+  <view wx:if="{{loading}}" class="home-loading"><view class="ui-skeleton"/><view class="ui-skeleton"/></view>
+  <view class="home-product-grid"><view wx:for="{{products}}" wx:key="skuId" class="home-product" data-sku="{{item.skuId}}" bindtap="product"><view class="home-product-art"><image src="{{item.image}}" mode="aspectFill" data-index="{{index}}" binderror="imageError"/><text class="product-image-note">商品插画</text><text class="home-product-kind">{{item.typeText}}</text></view><view class="home-product-copy"><text class="home-product-name">{{item.name}}</text><text class="home-product-flavor">{{item.flavorSummary || item.specText}}</text><view class="home-product-foot"><text class="ui-price">¥<text>{{item.priceText}}</text></text><image src="/assets/icons/arrow-green.png"/></view></view></view></view>
+  <view wx:if="{{!loading&&!error&&!products.length}}" class="ui-empty">门店正在准备好茶，稍后再来看看。</view>
+  <view class="home-adviser" data-route="guide" bindtap="go"><view class="home-adviser-icon"><image src="/assets/icons/tea-cream.png"/></view><view class="home-adviser-copy"><text>把选茶的小纠结，交给茶顾问</text><text>聊聊口味与预算，找到适合你的那一杯</text></view><image class="home-adviser-arrow" src="/assets/icons/arrow-cream.png"/></view>
+  <view wx:if="{{discounts.length}}" class="home-offers"><view class="ui-section"><text class="ui-section-title">好茶，也有好价</text><text class="ui-muted">门店优惠</text></view><view class="discount-strip" wx:for="{{discounts}}" wx:key="sku_id" data-sku="{{item.sku_id}}" bindtap="product"><view><text class="discount-title">{{item.name}}</text><text class="ui-muted">{{item.percent_off}}% 优惠 · 查看当前库存</text></view><text class="ui-price">¥{{item.priceText}}</text></view></view>
+  <view class="home-member-strip"><view data-route="coupons" bindtap="go"><image src="/assets/icons/gift-gold.png"/><text>{{membership ? coupons+' 张优惠券' : '领取好茶礼遇'}}</text></view><view data-route="coupons" bindtap="go"><text>{{membership ? membership.pointsBalance+' 茶友积分' : '发现积分好礼'}}</text><text>›</text></view></view>
+  <view class="home-visit" data-route="tasting-events" bindtap="go"><image class="home-visit-photo" src="/assets/visual/tea-set.jpg" mode="aspectFill"/><view><text class="section-kicker">MEET OVER TEA</text><text class="home-visit-title">相聚，从一盏茶开始</text><text class="ui-muted">茶友品鉴会 · 到店共品一席好茶</text><text class="home-visit-link">看看近期活动 →</text></view></view>
+  <text class="home-foot">云茶社 · 非商用参赛演示作品</text>
+</view>
+<customer-agent />
+<brand-intro id="brandIntro" active="{{intro}}" bind:done="introDone" />

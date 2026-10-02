@@ -101,6 +101,32 @@ class MerchantWorkflowIntegrationTest {
         return post("/runs/"+r.path("id").asText()+"/submit",staff,UUID.randomUUID().toString(),Map.of("expectedRevision",r.path("revision").asLong(),"selectedCreativeIds",selected,"publication",pub),200);
     }
     Map<String,Object> reviewBody(JsonNode r){return Map.of("expectedRevision",r.path("revision").asLong(),"reviewId",r.path("review").path("id").asText(),"snapshotHash",r.path("review").path("snapshotHash").asText(),"decision","APPROVE","reason","");}
+    @Test void homeHeroReturnsThreeSortedLivePromotionsAndSkipsExpiredOnes()throws Exception{
+        BufferedImage image=new BufferedImage(400,500,BufferedImage.TYPE_INT_RGB);
+        var graphics=image.createGraphics();graphics.setColor(new Color(220,230,210));graphics.fillRect(0,0,400,500);graphics.dispose();
+        var bytes=new ByteArrayOutputStream();ImageIO.write(image,"png",bytes);
+        var actor=new ActorPrincipal(STAFF,TENANT,STORE,Set.of("STAFF"));
+        var upload=media.uploadImage(actor,"carousel-"+UUID.randomUUID(),new MockMultipartFile("file","carousel-fixture.png","image/png",bytes.toByteArray()));
+        List<String> campaigns=new ArrayList<>(),releaseIds=new ArrayList<>();
+        for(int index=0;index<4;index++){
+            var d=draft(true);d.withArray("imageAssetIds").add(upload.body().get("id").toString());
+            d.withObject("marketing").putArray("channels").add("MINIPROGRAM");
+            var run=submit(prepare(create(d)),true);
+            var approved=post("/runs/"+run.path("id").asText()+"/review",owner,UUID.randomUUID().toString(),reviewBody(run),200);
+            campaigns.add(approved.path("artifacts").path("campaignId").asText());
+            String release=approved.path("result").path("releaseId").asText();releaseIds.add(release);
+            jdbc.sql("UPDATE campaign_placement SET priority=:priority WHERE release_id=:id::uuid AND slot='HOME_HERO'")
+                .param("priority",90+index).param("id",release).update();
+        }
+        JsonNode first=json.valueToTree(promotions.list(UUID.fromString(STORE),"HOME_HERO")).path("items");
+        assertThat(first.size()).isEqualTo(3);
+        assertThat(first.findValuesAsText("campaignId")).containsExactly(campaigns.get(3),campaigns.get(2),campaigns.get(1));
+        for(var item:first){assertThat(item.path("slot").asText()).isEqualTo("HOME_HERO");assertThat(item.path("displayToken").asText()).isNotBlank();}
+        jdbc.sql("UPDATE campaign_placement SET starts_at=now()-interval '2 days',ends_at=now()-interval '1 day' WHERE release_id=:id::uuid")
+            .param("id",releaseIds.get(3)).update();
+        JsonNode afterExpiry=json.valueToTree(promotions.list(UUID.fromString(STORE),"HOME_HERO")).path("items");
+        assertThat(afterExpiry.findValuesAsText("campaignId")).containsExactly(campaigns.get(2),campaigns.get(1),campaigns.get(0));
+    }
     @Test void productOnlyAtomicPublishIdempotencyAndStaffBoundary()throws Exception{
         var r=prepare(create(draft(false)));String id=r.path("id").asText(),product=r.path("artifacts").path("productId").asText();
         assertThat(jdbc.sql("SELECT status FROM product WHERE id=:id::uuid").param("id",product).query(String.class).single()).isEqualTo("DRAFT");

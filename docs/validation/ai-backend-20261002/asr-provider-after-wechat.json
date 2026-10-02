@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-02T02:41:46.340Z",
+  "results": [
+    {
+      "model": "Qwen/Qwen3-ASR-1.7B",
+      "transportStatus": 0,
+      "status": 200,
+      "ms": 3686,
+      "body": {
+        "text": "请推荐一款适合日常喝的红茶。",
+        "usage": {
+          "type": "duration",
+          "seconds": 4
+        },
+        "language": "Chinese"
+      }
+    },
+    {
+      "model": "XingChenAGI/XingChenASR-V3.2-Ultra",
+      "transportStatus": 0,
+      "status": 200,
+      "ms": 4764,
+      "body": {
+        "duration": 4.032,
+        "text": "请推荐一款适合日常喝的红茶。",
+        "usage": {
+          "type": "duration",
+          "seconds": 4
+        }
+      }
+    }
+  ]
+}

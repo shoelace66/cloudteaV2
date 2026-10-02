@@ -27,7 +27,7 @@ function createMarketing(deps) {
     if(stamp!==sync())throw {code:'STORE_CHANGED',message:'登录或门店已变化，请重新打开推广'}
     touches.set(result.id,{...result,scope:stamp,action});return result.id
   }
-  function getTouch(id,action,sku){sync();const value=touches.get(id);if(!value||value.scope!==scope||value.action!==action||Date.parse(value.expiresAt)<=Date.now()||(sku&&value.skuId!==sku))return null;return value.id}
+  function getTouch(id,action,sku){sync();const value=touches.get(id),expiresAt=Date.parse(value?.expiresAt);if(!value||value.scope!==scope||value.action!==action||!Number.isFinite(expiresAt)||expiresAt<=Date.now()||(sku&&value.skuId!==sku))return null;return value.id}
   function removeTouch(id){touches.delete(id)}
   return {sync,list,detail,event,touch,getTouch,removeTouch,absolute,reset(){scope='';sync()}}
 }

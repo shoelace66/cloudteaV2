@@ -1,0 +1,963 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="CloudTea module architecture generator" version="24.7.17" type="device">
+  <diagram id="01-云茶社模块架构总图" name="云茶社当前模块架构">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1570" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="system" target="customer">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="960" y="301" />
+              <mxPoint x="340" y="301" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="system" target="merchant">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="960" y="301" />
+              <mxPoint x="960" y="301" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="system" target="admin">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="960" y="301" />
+              <mxPoint x="1580" y="301" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#285F91;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="customer" target="api">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="340" y="490" />
+              <mxPoint x="960" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#226453;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="merchant" target="api">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="960" y="490" />
+              <mxPoint x="960" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#775493;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="admin" target="api">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1580" y="490" />
+              <mxPoint x="960" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#226453;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="api" target="business">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="960" y="700" />
+              <mxPoint x="354" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#285F91;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="api" target="ai">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="960" y="700" />
+              <mxPoint x="960" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#775493;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="api" target="platform">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="960" y="700" />
+              <mxPoint x="1566" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="backend-panel" target="database">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="kicker" value="CLOUDTEA V2  /  当前源码" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="28" width="1824" height="36" />
+        </mxCell>
+        <mxCell id="heading" value="云茶社当前模块架构" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=40;fontColor=#233631;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="72" width="1824" height="65" />
+        </mxCell>
+        <mxCell id="subtitle" value="三端 → 同一 Spring Boot 后端 → PostgreSQL；连接线表示调用和数据依赖。" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="147" width="1824" height="40" />
+        </mxCell>
+        <mxCell id="system" value="CloudTea V2 云茶社" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#233631;strokeColor=#233631;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=30;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="710" y="206" width="500" height="67" />
+        </mxCell>
+        <mxCell id="customer" value="顾客端&#10;微信小程序" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#285F91;strokeColor=#285F91;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="45" y="329" width="590" height="104" />
+        </mxCell>
+        <mxCell id="customer-path" value="wechat-miniprogram/" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#65736D;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="45" y="437" width="590" height="34" />
+        </mxCell>
+        <mxCell id="merchant" value="商家端&#10;店主与店员共用 Web" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#226453;strokeColor=#226453;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="665" y="329" width="590" height="104" />
+        </mxCell>
+        <mxCell id="merchant-path" value="merchant-web/" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#65736D;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="665" y="437" width="590" height="34" />
+        </mxCell>
+        <mxCell id="admin" value="平台管理端&#10;独立 Web" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#775493;strokeColor=#775493;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1285" y="329" width="590" height="104" />
+        </mxCell>
+        <mxCell id="admin-path" value="admin-web/" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#65736D;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1285" y="437" width="590" height="34" />
+        </mxCell>
+        <mxCell id="api" value="统一 HTTP API  /  Spring MVC + Spring Security" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EAF3ED;strokeColor=#A9C5B1;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#233631;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="520" width="1500" height="74" />
+        </mxCell>
+        <mxCell id="backend-panel" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=#B8CABC;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=1;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="43" y="642" width="1834" height="624" />
+        </mxCell>
+        <mxCell id="backend-title" value="统一后端 · 一个 Spring Boot 模块化单体" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#233631;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="69" y="655" width="780" height="45" />
+        </mxCell>
+        <mxCell id="backend-path" value="backend/src/main/java/com/cloudtea/" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1260" y="655" width="585" height="45" />
+        </mxCell>
+        <mxCell id="business-panel" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF5F0;strokeColor=#D7E2DB;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=1;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="68" y="716" width="572" height="514" />
+        </mxCell>
+        <mxCell id="business" value="业务与上新推广" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#226453;strokeColor=#226453;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=26;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="85" y="731" width="538" height="57" />
+        </mxCell>
+        <mxCell id="business-0" value="catalog/  商品、SKU、库存与导入" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="86" y="807" width="536" height="53" />
+        </mxCell>
+        <mxCell id="business-1" value="knowledge/  知识版本、审核、发布、检索" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="86" y="874" width="536" height="53" />
+        </mxCell>
+        <mxCell id="business-2" value="commerce/  报价、订单、履约、退款" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="86" y="941" width="536" height="53" />
+        </mxCell>
+        <mxCell id="business-3" value="customer/  茶柜、冲泡、偏好、分享" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="86" y="1008" width="536" height="53" />
+        </mxCell>
+        <mxCell id="business-4" value="booking/、operations/  预约、运营" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="86" y="1075" width="536" height="53" />
+        </mxCell>
+        <mxCell id="business-5" value="marketing/、merchantworkflow/  上新推广" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="86" y="1142" width="536" height="53" />
+        </mxCell>
+        <mxCell id="ai-panel" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF4FA;strokeColor=#D7E2DB;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=1;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="674" y="716" width="572" height="514" />
+        </mxCell>
+        <mxCell id="ai" value="AI 与知识扩展" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#285F91;strokeColor=#285F91;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=26;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="691" y="731" width="538" height="57" />
+        </mxCell>
+        <mxCell id="ai-0" value="customeragent/  顾客智能体、操作卡与转人工" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="692" y="807" width="536" height="53" />
+        </mxCell>
+        <mxCell id="ai-1" value="knowledgegraph/  图谱、授权记忆、语义向量" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="692" y="874" width="536" height="53" />
+        </mxCell>
+        <mxCell id="ai-2" value="assistant/  原有场景助手" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="692" y="941" width="536" height="53" />
+        </mxCell>
+        <mxCell id="platform-panel" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#F4EDF9;strokeColor=#D7E2DB;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=1;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1280" y="716" width="572" height="514" />
+        </mxCell>
+        <mxCell id="platform" value="平台与共享能力" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#775493;strokeColor=#775493;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=26;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1297" y="731" width="538" height="57" />
+        </mxCell>
+        <mxCell id="platform-0" value="identity/  三端身份、会话与权限" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1298" y="807" width="536" height="53" />
+        </mxCell>
+        <mxCell id="platform-1" value="admin/  平台管理 API" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1298" y="874" width="536" height="53" />
+        </mxCell>
+        <mxCell id="platform-2" value="integration/  OCR、ASR、微信网关、MCP" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1298" y="941" width="536" height="53" />
+        </mxCell>
+        <mxCell id="platform-3" value="shared/  异常映射与内容安全" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#D8E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1298" y="1008" width="536" height="53" />
+        </mxCell>
+        <mxCell id="dependency-1" value="智能体 → catalog + knowledgegraph" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="695" y="1050" width="530" height="33" />
+        </mxCell>
+        <mxCell id="dependency-2" value="场景助手 → catalog + knowledge" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="695" y="1089" width="530" height="33" />
+        </mxCell>
+        <mxCell id="database" value="PostgreSQL + pgvector  /  Flyway V1–V31" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EAF1EA;strokeColor=#AAC0AC;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=28;fontColor=#233631;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="460" y="1370" width="1000" height="76" />
+        </mxCell>
+        <mxCell id="db-note" value="生产 Compose 不创建数据库；由 DB_URL 指向数据库实例。" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="245" y="1458" width="1430" height="35" />
+        </mxCell>
+        <mxCell id="boundary" value="文本/视觉/ASR/向量与微信原生登录已有证据；真机待验收；支付为演示；OCR/自动通知未接通。" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=19;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="1511" width="1815" height="37" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="02-顾客端模块细化图" name="顾客端模块细化图">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1312" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#285F91;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="703.5" />
+              <mxPoint x="349" y="400.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="400.0" />
+              <mxPoint x="759" y="296.6666666666667" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="400.0" />
+              <mxPoint x="759" y="348.3333333333333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="400.0" />
+              <mxPoint x="759" y="400.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-4">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="400.0" />
+              <mxPoint x="759" y="451.66666666666663" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-5">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="400.0" />
+              <mxPoint x="759" y="503.3333333333333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#285F91;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="703.5" />
+              <mxPoint x="349" y="685.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="685.0" />
+              <mxPoint x="759" y="638.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="685.0" />
+              <mxPoint x="759" y="685.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="685.0" />
+              <mxPoint x="759" y="731.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#285F91;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="703.5" />
+              <mxPoint x="349" y="908.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="908.0" />
+              <mxPoint x="759" y="861.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="908.0" />
+              <mxPoint x="759" y="908.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="908.0" />
+              <mxPoint x="759" y="954.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#285F91;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m4">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="703.5" />
+              <mxPoint x="349" y="1100.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m4" target="m4-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="1100.0" />
+              <mxPoint x="759" y="1079.3333333333333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m4" target="m4-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="1100.0" />
+              <mxPoint x="759" y="1120.6666666666667" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kicker" value="CLOUDTEA V2  /  当前源码" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="28" width="1504" height="36" />
+        </mxCell>
+        <mxCell id="heading" value="顾客端模块细化图" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=40;fontColor=#233631;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="72" width="1504" height="65" />
+        </mxCell>
+        <mxCell id="subtitle" value="wechat-miniprogram/  ·  当前可访问模块和实际代码归属" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="147" width="1504" height="40" />
+        </mxCell>
+        <mxCell id="root" value="顾客微信小程序" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#285F91;strokeColor=#285F91;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=28;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="641.5" width="270" height="124" />
+        </mxCell>
+        <mxCell id="m1" value="1  顾客业务页面" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF4FA;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#285F91;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="354.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m1-1" value="1.1  首页、门店、商品与礼盒" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="272.6666666666667" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m1-2" value="1.2  AI 茶顾问、识茶、推广活动" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="324.3333333333333" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m1-3" value="1.3  购物车、订单、地址与优惠券" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="376.0" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m1-4" value="1.4  茶柜、预约、品鉴与工单" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="427.66666666666663" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m1-5" value="1.5  个人页、资料、偏好、授权与建议" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="479.3333333333333" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2" value="2  跨页顾客智能体" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF4FA;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#285F91;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="639.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m2-1" value="2.1  20 个注册页面；共享智能体组件" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="614.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2-2" value="2.2  共享会话、轮询与确认卡状态" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="661.0" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2-3" value="2.3  记忆面板与转人工交互" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="707.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3" value="3  应用与网络" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF4FA;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#285F91;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="862.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m3-1" value="3.1  小程序启动、身份和接口地址" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="837.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3-2" value="3.2  云托管调用、HTTP 与音频传输" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="884.0" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3-3" value="3.3  旧店员页面未注册、未打包" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="930.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m4" value="4  导航与品牌素材" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF4FA;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#285F91;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="1054.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m4-1" value="4.1  五栏自定义导航与页面安全区" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="1055.3333333333333" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m4-2" value="4.2  统一图标、商品插画与品牌动效" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="1096.6666666666667" width="762" height="48" />
+        </mxCell>
+        <mxCell id="foot" value="连接线表示模块归属，不表示调用顺序；详细源码路径与可选能力边界见同目录说明。" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="1238" width="1498" height="38" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="03-商家端模块细化图" name="商家端模块细化图">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1287" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#226453;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="691.0" />
+              <mxPoint x="349" y="307.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="307.0" />
+              <mxPoint x="759" y="286.3333333333333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="307.0" />
+              <mxPoint x="759" y="327.6666666666667" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#226453;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="691.0" />
+              <mxPoint x="349" y="499.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="499.0" />
+              <mxPoint x="759" y="452.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="499.0" />
+              <mxPoint x="759" y="499.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="499.0" />
+              <mxPoint x="759" y="545.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#226453;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="691.0" />
+              <mxPoint x="349" y="722.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="722.0" />
+              <mxPoint x="759" y="675.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="722.0" />
+              <mxPoint x="759" y="722.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="722.0" />
+              <mxPoint x="759" y="768.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#226453;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m4">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="691.0" />
+              <mxPoint x="349" y="914.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m4" target="m4-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="914.0" />
+              <mxPoint x="759" y="893.3333333333334" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m4" target="m4-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="914.0" />
+              <mxPoint x="759" y="934.6666666666666" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#226453;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m5">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="691.0" />
+              <mxPoint x="349" y="1075.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m5" target="m5-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="1075.0" />
+              <mxPoint x="759" y="1054.3333333333333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m5" target="m5-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="1075.0" />
+              <mxPoint x="759" y="1095.6666666666667" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kicker" value="CLOUDTEA V2  /  当前源码" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="28" width="1504" height="36" />
+        </mxCell>
+        <mxCell id="heading" value="商家端模块细化图" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=40;fontColor=#233631;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="72" width="1504" height="65" />
+        </mxCell>
+        <mxCell id="subtitle" value="merchant-web/  ·  当前可访问模块和实际代码归属" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="147" width="1504" height="40" />
+        </mxCell>
+        <mxCell id="root" value="店主／店员 Web" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#226453;strokeColor=#226453;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=28;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="629.0" width="270" height="124" />
+        </mxCell>
+        <mxCell id="m1" value="1  商家身份与会话" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF5F0;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#226453;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="261.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m1-1" value="1.1  密码登录、扫码授权、邀请注册" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="262.3333333333333" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m1-2" value="1.2  店主与店员按后端角色授权" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="303.6666666666667" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2" value="2  经营工作台" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF5F0;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#226453;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="453.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m2-1" value="2.1  商品库存、知识、订单退款" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="428.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2-2" value="2.2  预约品鉴、工单、经营指标" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="475.0" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2-3" value="2.3  员工、设置、营销活动与实验" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="521.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3" value="3  商品上新与推广" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF5F0;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#226453;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="676.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m3-1" value="3.1  上新工作流、审核与发布" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="651.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3-2" value="3.2  推广素材、投放与归因" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="698.0" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3-3" value="3.3  库存盘点、调整与记录" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="744.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m4" value="4  智能体转人工" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF5F0;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#226453;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="868.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m4-1" value="4.1  门店请求列表、回复与解决" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="869.3333333333334" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m4-2" value="4.2  同一回复编号的重试状态" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="910.6666666666666" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m5" value="5  API 与部署" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EDF5F0;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#226453;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="1029.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m5-1" value="5.1  统一商家 API 与会话请求" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="1030.3333333333333" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m5-2" value="5.2  Nginx 静态站点与 /api/ 代理" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="1071.6666666666667" width="762" height="48" />
+        </mxCell>
+        <mxCell id="foot" value="连接线表示模块归属，不表示调用顺序；详细源码路径与可选能力边界见同目录说明。" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="1213" width="1498" height="38" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="04-平台管理端模块细化图" name="平台管理端模块细化图">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="903" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#775493;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="499.0" />
+              <mxPoint x="349" y="307.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="307.0" />
+              <mxPoint x="759" y="286.3333333333333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="307.0" />
+              <mxPoint x="759" y="327.6666666666667" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#775493;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="499.0" />
+              <mxPoint x="349" y="499.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="499.0" />
+              <mxPoint x="759" y="452.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="499.0" />
+              <mxPoint x="759" y="499.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="499.0" />
+              <mxPoint x="759" y="545.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#775493;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="499.0" />
+              <mxPoint x="349" y="691.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="691.0" />
+              <mxPoint x="759" y="670.3333333333334" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="691.0" />
+              <mxPoint x="759" y="711.6666666666666" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kicker" value="CLOUDTEA V2  /  当前源码" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="28" width="1504" height="36" />
+        </mxCell>
+        <mxCell id="heading" value="平台管理端模块细化图" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=40;fontColor=#233631;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="72" width="1504" height="65" />
+        </mxCell>
+        <mxCell id="subtitle" value="admin-web/  ·  当前可访问模块和实际代码归属" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="147" width="1504" height="40" />
+        </mxCell>
+        <mxCell id="root" value="独立管理 Web" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#775493;strokeColor=#775493;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=28;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="437.0" width="270" height="124" />
+        </mxCell>
+        <mxCell id="m1" value="1  管理身份" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#F4EDF9;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#775493;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="261.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m1-1" value="1.1  独立管理员登录与会话" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="262.3333333333333" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m1-2" value="1.2  管理员权限与商家会话隔离" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="303.6666666666667" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2" value="2  平台管理页面" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#F4EDF9;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#775493;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="453.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m2-1" value="2.1  账号、租户、门店与权限治理" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="428.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2-2" value="2.2  公共茶知识、发布与审核治理" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="475.0" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2-3" value="2.3  平台统计、服务配置、投诉与审计" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="521.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3" value="3  API 与部署" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#F4EDF9;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#775493;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="645.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m3-1" value="3.1  独立 /api/v1/admin/** 接口" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="646.3333333333334" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3-2" value="3.2  独立 Nginx 站点与 /api/ 代理" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="687.6666666666666" width="762" height="48" />
+        </mxCell>
+        <mxCell id="foot" value="连接线表示模块归属，不表示调用顺序；详细源码路径与可选能力边界见同目录说明。" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="829" width="1498" height="38" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="05-统一后端模块细化图" name="统一后端模块细化图">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1312" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#4C6659;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="703.5" />
+              <mxPoint x="349" y="338.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="338.0" />
+              <mxPoint x="759" y="291.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="338.0" />
+              <mxPoint x="759" y="338.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m1" target="m1-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="338.0" />
+              <mxPoint x="759" y="384.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#4C6659;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="703.5" />
+              <mxPoint x="349" y="592.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="592.0" />
+              <mxPoint x="759" y="517.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="592.0" />
+              <mxPoint x="759" y="567.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="592.0" />
+              <mxPoint x="759" y="616.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m2" target="m2-4">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="592.0" />
+              <mxPoint x="759" y="666.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#4C6659;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="703.5" />
+              <mxPoint x="349" y="846.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="846.0" />
+              <mxPoint x="759" y="799.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="846.0" />
+              <mxPoint x="759" y="846.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m3" target="m3-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="846.0" />
+              <mxPoint x="759" y="892.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#4C6659;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="root" target="m4">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="349" y="703.5" />
+              <mxPoint x="349" y="1069.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m4" target="m4-1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="1069.0" />
+              <mxPoint x="759" y="1022.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m4" target="m4-2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="1069.0" />
+              <mxPoint x="759" y="1069.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#A8B8B0;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="m4" target="m4-3">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="759" y="1069.0" />
+              <mxPoint x="759" y="1115.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kicker" value="CLOUDTEA V2  /  当前源码" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="28" width="1504" height="36" />
+        </mxCell>
+        <mxCell id="heading" value="统一后端模块细化图" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=40;fontColor=#233631;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="72" width="1504" height="65" />
+        </mxCell>
+        <mxCell id="subtitle" value="backend/  ·  当前可访问模块和实际代码归属" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="147" width="1504" height="40" />
+        </mxCell>
+        <mxCell id="root" value="Spring Boot 单体" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#4C6659;strokeColor=#4C6659;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=28;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="641.5" width="270" height="124" />
+        </mxCell>
+        <mxCell id="m1" value="1  身份与平台" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EFF4EF;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#4C6659;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="292.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m1-1" value="1.1  identity/：身份、会话、角色与门店" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="267.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m1-2" value="1.2  admin/：独立平台管理 API" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="314.0" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m1-3" value="1.3  shared/：异常映射与内容安全" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="360.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2" value="2  业务模块" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EFF4EF;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#4C6659;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="546.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m2-1" value="2.1  catalog/、knowledge/：商品与知识" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="493.6" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2-2" value="2.2  commerce/、customer/：交易与顾客" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="543.2" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2-3" value="2.3  booking/、operations/：预约与运营" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="592.8" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m2-4" value="2.4  marketing/、merchantworkflow/：上新推广" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="642.4" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3" value="3  两条 AI 路径" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EFF4EF;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#4C6659;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="800.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m3-1" value="3.1  customeragent/：任务循环与确认卡" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="775.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3-2" value="3.2  knowledgegraph/：图谱、记忆与语义向量" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="822.0" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m3-3" value="3.3  assistant/：原有场景助手" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="868.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m4" value="4  集成与持久化" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EFF4EF;strokeColor=#D5E2D8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#4C6659;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="385" y="1023.0" width="340" height="92" />
+        </mxCell>
+        <mxCell id="m4-1" value="4.1  integration/：OCR、ASR、微信、MCP" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="998.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m4-2" value="4.2  PostgreSQL、pgvector、Flyway V1–V31" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="1045.0" width="762" height="48" />
+        </mxCell>
+        <mxCell id="m4-3" value="4.3  生产 Compose 从 DB_URL 连接数据库" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#DDE5DF;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#233631;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="792" y="1091.5" width="762" height="48" />
+        </mxCell>
+        <mxCell id="foot" value="连接线表示模块归属，不表示调用顺序；详细源码路径与可选能力边界见同目录说明。" style="rounded=0;arcSize=8;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#65736D;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="1238" width="1498" height="38" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

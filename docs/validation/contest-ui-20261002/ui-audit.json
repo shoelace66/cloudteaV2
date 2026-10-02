@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-10-01T18:55:56.382Z",
+  "shots": [
+    {
+      "name": "01-home",
+      "page": "pages/home/index"
+    },
+    {
+      "name": "02-store",
+      "page": "pages/store/index"
+    },
+    {
+      "name": "03-product",
+      "page": "pages/product/index"
+    },
+    {
+      "name": "04-cart",
+      "page": "pages/cart/index"
+    },
+    {
+      "name": "05-orders",
+      "page": "pages/orders/index"
+    },
+    {
+      "name": "06-profile",
+      "page": "pages/profile/index"
+    },
+    {
+      "name": "07-ai-center",
+      "page": "pages/guide/index"
+    },
+    {
+      "name": "08-recognize",
+      "page": "pages/recognize/index"
+    },
+    {
+      "name": "09-motion-settings",
+      "page": "pages/preferences/index"
+    }
+  ],
+  "exceptions": []
+}

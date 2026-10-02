@@ -1,3 +1,24 @@
-<view class="page"><text class="eyebrow">TEA DETAIL</text><view class="error card" wx:if="{{error}}">{{error}}<button bindtap="load">刷新商品</button></view><view wx:if="{{product}}" class="card form"><view class="product-emblem">茶</view><text class="page-title title">{{product.name}}</text><text>{{product.teaType}}</text><text class="amount">¥{{product.priceFen/100}}</text><text>当前可售 {{product.available}} 件</text><text class="notice">{{product.originClaim}}</text><text class="label">购买数量</text><input type="number" value="{{quantity}}" bindinput="quantity"/><button class="primary" disabled="{{busy||quantity<1||quantity>product.available}}" loading="{{busy}}" bindtap="buy">确认价格并创建购买单</button><button open-type="share">分享这款茶</button></view></view>
+<view class="page ui-page detail-page {{reduced?'reduce-motion':''}}">
+  <view wx:if="{{error}}" class="ui-error">{{error}}<button class="ui-secondary" bindtap="load">刷新商品</button></view>
+  <view wx:if="{{product}}">
+    <view class="detail-image ui-card"><image src="{{product.image}}" mode="aspectFill" binderror="imageError"/><text class="image-note">商品设计插画</text></view>
+    <view class="detail-summary ui-card ui-enter">
+      <view class="detail-type"><text class="ui-chip">{{product.typeText}}</text><text class="ui-muted">{{product.specText}}</text></view>
+      <text class="detail-name">{{product.name}}</text>
+      <view class="detail-price"><text class="ui-price">¥{{product.priceText}}</text><text class="ui-muted">当前可售 {{product.available}} 件</text></view>
+      <view><text class="ui-chip" wx:for="{{product.flavorLabels}}" wx:key="*this">{{item}}</text></view>
+      <text class="ui-muted">{{product.originClaim || '商品资料以门店发布信息为准'}}</text>
+    </view>
+    <view class="detail-adviser" bindtap="askAdviser"><image src="/assets/icons/tea-green.png"/><view><text class="detail-adviser-title">这款适合我吗？问问茶顾问</text><text class="ui-muted">了解商品特点、适用场景与使用建议</text></view><text class="detail-adviser-arrow">›</text></view>
+    <view class="detail-options ui-card"><text class="detail-label">购买数量</text><view class="quantity-stepper"><button data-delta="-1" bindtap="step" disabled="{{busy||quantity<=1}}">−</button><input type="number" value="{{quantity}}" bindblur="quantity" disabled="{{busy}}"/><button data-delta="1" bindtap="step" disabled="{{busy||quantity>=product.available||quantity>=99}}">＋</button></view></view>
+    <view class="detail-service"><text>门店库存 · 快递配送</text><text class="ui-muted">结算前核对价格、优惠与收货地址</text><text class="detail-art-note">配图为商品插画，包装与细节以门店实际商品为准。</text></view>
+    <view wx:if="{{marketingInvalid}}" class="ui-error"><button bindtap="removeMarketing">移除过期推广来源，重新下单</button></view>
+    <view class="ui-bottom detail-bottom">
+      <button class="detail-icon-button" bindtap="favorite"><image src="/assets/icons/heart-green.png"/><text>收藏</text></button>
+      <button class="detail-icon-button" open-type="share"><image src="/assets/icons/share-green.png"/><text>分享</text></button>
+      <button class="detail-icon-button" bindtap="cart"><image src="/assets/icons/cart-green.png"/><text>购物车</text></button>
+      <button class="detail-add" loading="{{busy}}" disabled="{{busy||product.available<1}}" bindtap="addCart">{{product.available<1?'暂时缺货':'加入购物车'}}</button>
+    </view>
+  </view>
+</view>
 <customer-agent />
-<button wx:if="{{marketingInvalid}}" bindtap="removeMarketing">移除过期推广来源，重新下单</button>

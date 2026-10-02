@@ -1,0 +1,63 @@
+{
+  "at": "2026-10-01T20:02:26.841Z",
+  "checks": [
+    {
+      "name": "Brand replay uses Canvas and finishes",
+      "passed": true
+    },
+    {
+      "name": "Brand completes without blocking home",
+      "passed": true
+    },
+    {
+      "name": "Brand skip touch closes overlay before timer",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion reaches home",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion reaches floating AI",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion reaches embedded AI",
+      "passed": true
+    },
+    {
+      "name": "Existing conversation is present",
+      "passed": true
+    },
+    {
+      "name": "Embedded and floating share conversation",
+      "passed": true
+    },
+    {
+      "name": "Leaving AI center closes embedded overlay",
+      "passed": true
+    },
+    {
+      "name": "Hidden AI pauses breathing effect",
+      "passed": true
+    },
+    {
+      "name": "Visible floating AI resumes lifecycle",
+      "passed": true
+    },
+    {
+      "name": "Order shipped filter matches data",
+      "passed": true
+    },
+    {
+      "name": "Order all filter restores list",
+      "passed": true
+    },
+    {
+      "name": "No simulator runtime exceptions",
+      "passed": true
+    }
+  ],
+  "exceptions": [],
+  "environment": "WeChat devtools; physical-device checks pending"
+}

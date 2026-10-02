@@ -24,9 +24,10 @@ class CustomerKnowledgeGraphIntegrationTest {
     private static DriverManagerDataSource dataSource;
     private JdbcClient jdbc;private CustomerKnowledgeGraphService graph;private SemanticEmbeddingGateway embeddings;
     private TransactionTemplate transaction;
-    private static final String TENANT="10000000-0000-0000-0000-000000000001",STORE="20000000-0000-0000-0000-000000000001",CUSTOMER="30000000-0000-0000-0000-000000000003";
+    private static final String TENANT="10000000-0000-0000-0000-000000000001",STORE="20000000-0000-0000-0000-000000000001";
     private static final String RED="40000000-0000-0000-0000-000000000001",OOLONG="40000000-0000-0000-0000-000000000002";
-    private final ActorPrincipal actor=new ActorPrincipal(CUSTOMER,TENANT,STORE,Set.of("CUSTOMER"));
+    private String customer;
+    private ActorPrincipal actor;
     @BeforeAll static void migrate() {
         dataSource=new DriverManagerDataSource(System.getProperty("cloudtea.test.jdbc-url"),System.getProperty("cloudtea.test.jdbc-username","cloudtea"),System.getProperty("cloudtea.test.jdbc-password",""));
         Flyway.configure().dataSource(dataSource).locations(System.getProperty("cloudtea.test.migration-location","classpath:db/migration")).load().migrate();
@@ -37,9 +38,16 @@ class CustomerKnowledgeGraphIntegrationTest {
         when(embeddings.embed(anyString())).thenReturn(Optional.empty());
         graph=new CustomerKnowledgeGraphService(jdbc,new ObjectMapper(),embeddings,6);
     }
-    private void rollback(Runnable body){transaction.executeWithoutResult(s->{try{body.run();}finally{s.setRollbackOnly();}});}
+    private void rollback(Runnable body){transaction.executeWithoutResult(s->{try{
+        // Per-test identity prevents demo orders/preferences from influencing privacy assertions.
+        customer=UUID.randomUUID().toString();
+        jdbc.sql("INSERT INTO platform_user(id,display_name,status) VALUES (:id::uuid,'isolated graph test customer','ACTIVE')")
+                .param("id",customer).update();
+        actor=new ActorPrincipal(customer,TENANT,STORE,Set.of("CUSTOMER"));
+        body.run();
+    }finally{s.setRollbackOnly();}});}
     private UUID conversation(){UUID id=UUID.randomUUID();jdbc.sql("INSERT INTO conversation(id,tenant_id,store_id,owner_id,scene) VALUES (:id,:t::uuid,:s::uuid,:c::uuid,'GUIDE')")
-            .param("id",id).param("t",TENANT).param("s",STORE).param("c",CUSTOMER).update();return id;}
+            .param("id",id).param("t",TENANT).param("s",STORE).param("c",customer).update();return id;}
     private UUID message(UUID conversation,String text){UUID id=UUID.randomUUID();jdbc.sql("INSERT INTO conversation_message(id,tenant_id,conversation_id,seq,role,content,visibility) VALUES (:id,:t::uuid,:conv,(SELECT coalesce(max(seq),0)+1 FROM conversation_message WHERE conversation_id=:conv),'USER',jsonb_build_object('text',CAST(:text AS text)),'USER')")
             .param("id",id).param("t",TENANT).param("conv",conversation).param("text",text).update();return id;}
     private CustomerKnowledgeGraphService.MemoryCandidate remember(UUID conversation,String text){UUID msg=message(conversation,text);return graph.observeUserMessage(actor,conversation,msg,text,true).getFirst();}
@@ -89,9 +97,9 @@ class CustomerKnowledgeGraphIntegrationTest {
         assertThat(graph.revalidateEvidence(actor,context.evidence())).hasSize(1);
         var another=new ActorPrincipal("30000000-0000-0000-0000-000000000002",TENANT,STORE,Set.of("CUSTOMER"));
         assertThatThrownBy(()->graph.prepareContext(another,conv,"冲泡",List.of(),3)).isInstanceOf(ApiException.class);
-        var otherStore=new ActorPrincipal(CUSTOMER,TENANT,UUID.randomUUID().toString(),Set.of("CUSTOMER"));
+        var otherStore=new ActorPrincipal(customer,TENANT,UUID.randomUUID().toString(),Set.of("CUSTOMER"));
         assertThatThrownBy(()->graph.prepareContext(otherStore,conv,"冲泡",List.of(),3)).isInstanceOf(ApiException.class);
-        var otherTenant=new ActorPrincipal(CUSTOMER,UUID.randomUUID().toString(),STORE,Set.of("CUSTOMER"));
+        var otherTenant=new ActorPrincipal(customer,UUID.randomUUID().toString(),STORE,Set.of("CUSTOMER"));
         assertThatThrownBy(()->graph.prepareContext(otherTenant,conv,"冲泡",List.of(),3)).isInstanceOf(ApiException.class);
     });}
 
@@ -109,7 +117,7 @@ class CustomerKnowledgeGraphIntegrationTest {
 
     @Test void forgottenImportedPreferenceDoesNotReappearAndInactiveSourceIsInvalidated(){rollback(()->{
         UUID id=UUID.randomUUID();jdbc.sql("INSERT INTO customer_preference(id,tenant_id,customer_id,source_store_id,preference_key,preference_value,source_type,confirmed,active) VALUES (:id,:t::uuid,:c::uuid,:s::uuid,'likes.tea_type','\"红茶\"'::jsonb,'USER_CONFIRMED',true,true)")
-                .param("id",id).param("t",TENANT).param("c",CUSTOMER).param("s",STORE).update();
+                .param("id",id).param("t",TENANT).param("c",customer).param("s",STORE).update();
         graph.setPolicy(actor,true);var fact=graph.memoryView(actor).facts().getFirst();
         graph.forgetMemory(actor,UUID.fromString(fact.id()));assertThat(graph.memoryView(actor).facts()).isEmpty();
         jdbc.sql("UPDATE customer_preference SET revision=revision+1,preference_value='\"乌龙茶\"'::jsonb WHERE id=:id").param("id",id).update();
@@ -144,9 +152,9 @@ class CustomerKnowledgeGraphIntegrationTest {
         UUID anotherStore=UUID.randomUUID();jdbc.sql("INSERT INTO store(id,tenant_id,name,address,status) VALUES (:id,:t::uuid,'test second store','test','ACTIVE')")
                 .param("id",anotherStore).param("t",TENANT).update();
         jdbc.sql("INSERT INTO customer_preference(id,tenant_id,customer_id,source_store_id,preference_key,preference_value,source_type,confirmed,active) VALUES (:id,:t::uuid,:c::uuid,:s,'likes.tea_type','\"红茶\"'::jsonb,'USER_CONFIRMED',true,true)")
-                .param("id",UUID.randomUUID()).param("t",TENANT).param("c",CUSTOMER).param("s",anotherStore).update();
+                .param("id",UUID.randomUUID()).param("t",TENANT).param("c",customer).param("s",anotherStore).update();
         jdbc.sql("INSERT INTO customer_preference(id,tenant_id,customer_id,preference_key,preference_value,source_type,confirmed,active) VALUES (:id,:t::uuid,:c::uuid,'likes.flavor','\"兰花香\"'::jsonb,'USER_CONFIRMED',true,true)")
-                .param("id",UUID.randomUUID()).param("t",TENANT).param("c",CUSTOMER).update();
+                .param("id",UUID.randomUUID()).param("t",TENANT).param("c",customer).update();
         graph.setPolicy(actor,true);assertThat(graph.memoryView(actor).facts()).isEmpty();
     });}
 }

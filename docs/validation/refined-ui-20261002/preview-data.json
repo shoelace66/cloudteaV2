@@ -1,0 +1,517 @@
+{
+  "home": {
+    "store": {
+      "id": "20000000-0000-0000-0000-000000000001",
+      "tenant_id": "10000000-0000-0000-0000-000000000001",
+      "name": "云岭茶庄·春熙店",
+      "address": "成都市锦江区演示路 18 号",
+      "phone": null,
+      "business_hours": "10:00-20:00",
+      "latitude": 30.657,
+      "longitude": 104.08
+    },
+    "slides": [
+      {
+        "id": "brand",
+        "route": "store",
+        "image": "/assets/visual/tea-set.jpg",
+        "kicker": "一杯好茶 · 一份日常",
+        "title": "把生活，泡得慢一点",
+        "subtitle": "精选茶叶与茶器，发现适合你的那一杯",
+        "cta": "去选一款好茶",
+        "tone": "light"
+      },
+      {
+        "id": "ai",
+        "route": "guide",
+        "image": "/assets/visual/tea-mountain.jpg",
+        "kicker": "AI 茶顾问",
+        "title": "好茶，从一句话开始",
+        "subtitle": "说说口味与预算，让茶顾问陪你选",
+        "cta": "开启 AI 选茶",
+        "tone": "dark"
+      },
+      {
+        "id": "booking",
+        "route": "booking",
+        "image": "/assets/visual/tea-pot.jpg",
+        "kicker": "到店试饮",
+        "title": "先尝一口，再遇见喜欢",
+        "subtitle": "预约门店试饮，和懂茶的人聊一聊",
+        "cta": "预约试饮",
+        "tone": "dark"
+      }
+    ],
+    "current": 0,
+    "products": [
+      {
+        "productId": "40000000-0000-0000-0000-000000000001",
+        "skuId": "50000000-0000-0000-0000-000000000001",
+        "name": "云岭蜜香红茶 100g",
+        "teaType": "红茶",
+        "flavorTags": [
+          "sweet",
+          "floral",
+          "low_bitterness"
+        ],
+        "originClaim": "包装声明：云南凤庆",
+        "priceFen": 15800,
+        "currency": "CNY",
+        "available": 12,
+        "asOf": "2026-10-02T05:10:39.882004Z",
+        "productType": "TEA",
+        "image": "/assets/visual/black-tea.png",
+        "fallbackImage": "/assets/visual/tea-illustration.png",
+        "priceText": "158.00",
+        "flavorLabels": [
+          "甘甜",
+          "花香",
+          "柔和少苦"
+        ],
+        "flavorSummary": "甘甜 · 花香",
+        "typeText": "茶叶",
+        "specText": "100g"
+      },
+      {
+        "productId": "40000000-0000-0000-0000-000000000002",
+        "skuId": "50000000-0000-0000-0000-000000000002",
+        "name": "清香高山乌龙 80g",
+        "teaType": "乌龙茶",
+        "flavorTags": [
+          "fresh",
+          "orchid"
+        ],
+        "originClaim": "包装声明：福建安溪",
+        "priceFen": 19800,
+        "currency": "CNY",
+        "available": 7,
+        "asOf": "2026-10-02T05:10:39.882004Z",
+        "productType": "TEA",
+        "image": "/assets/visual/oolong-tea.png",
+        "fallbackImage": "/assets/visual/tea-illustration.png",
+        "priceText": "198.00",
+        "flavorLabels": [
+          "清爽",
+          "兰香"
+        ],
+        "flavorSummary": "清爽 · 兰香",
+        "typeText": "茶叶",
+        "specText": "80g"
+      },
+      {
+        "productId": "40000000-0000-0000-0000-000000000004",
+        "skuId": "50000000-0000-0000-0000-000000000004",
+        "name": "山水白瓷盖碗 110ml",
+        "teaType": "茶具",
+        "flavorTags": [
+          "minimal",
+          "porcelain"
+        ],
+        "originClaim": "材质说明：高温白瓷",
+        "priceFen": 8900,
+        "currency": "CNY",
+        "available": 9,
+        "asOf": "2026-10-02T05:10:41.113892Z",
+        "productType": "TEAWARE",
+        "image": "/assets/visual/porcelain-gaiwan.png",
+        "fallbackImage": "/assets/visual/teaware-illustration.png",
+        "priceText": "89.00",
+        "flavorLabels": [
+          "简约",
+          "白瓷"
+        ],
+        "flavorSummary": "简约 · 白瓷",
+        "typeText": "茶具",
+        "specText": "110ml"
+      },
+      {
+        "productId": "40000000-0000-0000-0000-000000000005",
+        "skuId": "50000000-0000-0000-0000-000000000005",
+        "name": "长辈雅致双茶礼盒",
+        "teaType": "组合礼盒",
+        "flavorTags": [
+          "mellow",
+          "sweet"
+        ],
+        "originClaim": "礼盒内容：红茶与熟普",
+        "priceFen": 29900,
+        "currency": "CNY",
+        "available": 6,
+        "asOf": "2026-10-02T05:10:41.113892Z",
+        "productType": "GIFT",
+        "image": "/assets/visual/tea-gift-box.png",
+        "fallbackImage": "/assets/visual/gift-illustration.png",
+        "priceText": "299.00",
+        "flavorLabels": [
+          "醇厚",
+          "甘甜"
+        ],
+        "flavorSummary": "醇厚 · 甘甜",
+        "typeText": "礼盒",
+        "specText": "详情见商品说明"
+      }
+    ],
+    "discounts": [
+      {
+        "product_id": "40000000-0000-0000-0000-000000000004",
+        "sku_id": "50000000-0000-0000-0000-000000000004",
+        "name": "山水白瓷盖碗",
+        "price_fen": 8900,
+        "percent_off": 15,
+        "discount_price_fen": 7565,
+        "available": 9,
+        "priceText": "75.65"
+      }
+    ],
+    "membership": {
+      "level": "TEA_FRIEND",
+      "points_balance": 600,
+      "pointsBalance": 600,
+      "adjustmentDebt": 0,
+      "ruleVersion": "NET_PAID_V1",
+      "status": "ACTIVE",
+      "joined_at": "2026-10-02T05:10:40.270+00:00"
+    },
+    "coupons": 0,
+    "loading": false,
+    "error": "",
+    "reduced": false,
+    "visible": true,
+    "intro": false
+  },
+  "store": {
+    "loading": false,
+    "store": {
+      "id": "20000000-0000-0000-0000-000000000001",
+      "tenant_id": "10000000-0000-0000-0000-000000000001",
+      "name": "云岭茶庄·春熙店",
+      "address": "成都市锦江区演示路 18 号",
+      "phone": null,
+      "business_hours": "10:00-20:00",
+      "latitude": 30.657,
+      "longitude": 104.08
+    },
+    "products": [
+      {
+        "productId": "40000000-0000-0000-0000-000000000004",
+        "skuId": "50000000-0000-0000-0000-000000000004",
+        "name": "山水白瓷盖碗 110ml",
+        "teaType": "茶具",
+        "flavorTags": [
+          "minimal",
+          "porcelain"
+        ],
+        "originClaim": "材质说明：高温白瓷",
+        "priceFen": 8900,
+        "currency": "CNY",
+        "available": 9,
+        "asOf": "2026-10-02T05:10:41.113892Z",
+        "productType": "TEAWARE",
+        "image": "/assets/visual/porcelain-gaiwan.png",
+        "fallbackImage": "/assets/visual/teaware-illustration.png",
+        "priceText": "89.00",
+        "flavorLabels": [
+          "简约",
+          "白瓷"
+        ],
+        "flavorSummary": "简约 · 白瓷",
+        "typeText": "茶具",
+        "specText": "110ml"
+      },
+      {
+        "productId": "40000000-0000-0000-0000-000000000001",
+        "skuId": "50000000-0000-0000-0000-000000000001",
+        "name": "云岭蜜香红茶 100g",
+        "teaType": "红茶",
+        "flavorTags": [
+          "sweet",
+          "floral",
+          "low_bitterness"
+        ],
+        "originClaim": "包装声明：云南凤庆",
+        "priceFen": 15800,
+        "currency": "CNY",
+        "available": 12,
+        "asOf": "2026-10-02T05:10:39.882004Z",
+        "productType": "TEA",
+        "image": "/assets/visual/black-tea.png",
+        "fallbackImage": "/assets/visual/tea-illustration.png",
+        "priceText": "158.00",
+        "flavorLabels": [
+          "甘甜",
+          "花香",
+          "柔和少苦"
+        ],
+        "flavorSummary": "甘甜 · 花香",
+        "typeText": "茶叶",
+        "specText": "100g"
+      },
+      {
+        "productId": "40000000-0000-0000-0000-000000000002",
+        "skuId": "50000000-0000-0000-0000-000000000002",
+        "name": "清香高山乌龙 80g",
+        "teaType": "乌龙茶",
+        "flavorTags": [
+          "fresh",
+          "orchid"
+        ],
+        "originClaim": "包装声明：福建安溪",
+        "priceFen": 19800,
+        "currency": "CNY",
+        "available": 7,
+        "asOf": "2026-10-02T05:10:39.882004Z",
+        "productType": "TEA",
+        "image": "/assets/visual/oolong-tea.png",
+        "fallbackImage": "/assets/visual/tea-illustration.png",
+        "priceText": "198.00",
+        "flavorLabels": [
+          "清爽",
+          "兰香"
+        ],
+        "flavorSummary": "清爽 · 兰香",
+        "typeText": "茶叶",
+        "specText": "80g"
+      },
+      {
+        "productId": "40000000-0000-0000-0000-000000000005",
+        "skuId": "50000000-0000-0000-0000-000000000005",
+        "name": "长辈雅致双茶礼盒",
+        "teaType": "组合礼盒",
+        "flavorTags": [
+          "mellow",
+          "sweet"
+        ],
+        "originClaim": "礼盒内容：红茶与熟普",
+        "priceFen": 29900,
+        "currency": "CNY",
+        "available": 6,
+        "asOf": "2026-10-02T05:10:41.113892Z",
+        "productType": "GIFT",
+        "image": "/assets/visual/tea-gift-box.png",
+        "fallbackImage": "/assets/visual/gift-illustration.png",
+        "priceText": "299.00",
+        "flavorLabels": [
+          "醇厚",
+          "甘甜"
+        ],
+        "flavorSummary": "醇厚 · 甘甜",
+        "typeText": "礼盒",
+        "specText": "详情见商品说明"
+      }
+    ],
+    "visibleProducts": [
+      {
+        "productId": "40000000-0000-0000-0000-000000000004",
+        "skuId": "50000000-0000-0000-0000-000000000004",
+        "name": "山水白瓷盖碗 110ml",
+        "teaType": "茶具",
+        "flavorTags": [
+          "minimal",
+          "porcelain"
+        ],
+        "originClaim": "材质说明：高温白瓷",
+        "priceFen": 8900,
+        "currency": "CNY",
+        "available": 9,
+        "asOf": "2026-10-02T05:10:41.113892Z",
+        "productType": "TEAWARE",
+        "image": "/assets/visual/porcelain-gaiwan.png",
+        "fallbackImage": "/assets/visual/teaware-illustration.png",
+        "priceText": "89.00",
+        "flavorLabels": [
+          "简约",
+          "白瓷"
+        ],
+        "flavorSummary": "简约 · 白瓷",
+        "typeText": "茶具",
+        "specText": "110ml"
+      },
+      {
+        "productId": "40000000-0000-0000-0000-000000000001",
+        "skuId": "50000000-0000-0000-0000-000000000001",
+        "name": "云岭蜜香红茶 100g",
+        "teaType": "红茶",
+        "flavorTags": [
+          "sweet",
+          "floral",
+          "low_bitterness"
+        ],
+        "originClaim": "包装声明：云南凤庆",
+        "priceFen": 15800,
+        "currency": "CNY",
+        "available": 12,
+        "asOf": "2026-10-02T05:10:39.882004Z",
+        "productType": "TEA",
+        "image": "/assets/visual/black-tea.png",
+        "fallbackImage": "/assets/visual/tea-illustration.png",
+        "priceText": "158.00",
+        "flavorLabels": [
+          "甘甜",
+          "花香",
+          "柔和少苦"
+        ],
+        "flavorSummary": "甘甜 · 花香",
+        "typeText": "茶叶",
+        "specText": "100g"
+      },
+      {
+        "productId": "40000000-0000-0000-0000-000000000002",
+        "skuId": "50000000-0000-0000-0000-000000000002",
+        "name": "清香高山乌龙 80g",
+        "teaType": "乌龙茶",
+        "flavorTags": [
+          "fresh",
+          "orchid"
+        ],
+        "originClaim": "包装声明：福建安溪",
+        "priceFen": 19800,
+        "currency": "CNY",
+        "available": 7,
+        "asOf": "2026-10-02T05:10:39.882004Z",
+        "productType": "TEA",
+        "image": "/assets/visual/oolong-tea.png",
+        "fallbackImage": "/assets/visual/tea-illustration.png",
+        "priceText": "198.00",
+        "flavorLabels": [
+          "清爽",
+          "兰香"
+        ],
+        "flavorSummary": "清爽 · 兰香",
+        "typeText": "茶叶",
+        "specText": "80g"
+      },
+      {
+        "productId": "40000000-0000-0000-0000-000000000005",
+        "skuId": "50000000-0000-0000-0000-000000000005",
+        "name": "长辈雅致双茶礼盒",
+        "teaType": "组合礼盒",
+        "flavorTags": [
+          "mellow",
+          "sweet"
+        ],
+        "originClaim": "礼盒内容：红茶与熟普",
+        "priceFen": 29900,
+        "currency": "CNY",
+        "available": 6,
+        "asOf": "2026-10-02T05:10:41.113892Z",
+        "productType": "GIFT",
+        "image": "/assets/visual/tea-gift-box.png",
+        "fallbackImage": "/assets/visual/gift-illustration.png",
+        "priceText": "299.00",
+        "flavorLabels": [
+          "醇厚",
+          "甘甜"
+        ],
+        "flavorSummary": "醇厚 · 甘甜",
+        "typeText": "礼盒",
+        "specText": "详情见商品说明"
+      }
+    ],
+    "discounts": [
+      {
+        "product_id": "40000000-0000-0000-0000-000000000004",
+        "sku_id": "50000000-0000-0000-0000-000000000004",
+        "name": "山水白瓷盖碗",
+        "price_fen": 8900,
+        "percent_off": 15,
+        "discount_price_fen": 7565,
+        "available": 9
+      }
+    ],
+    "query": "",
+    "category": "ALL",
+    "error": "",
+    "ordering": "",
+    "hero": null,
+    "newProducts": [],
+    "cartCount": 1,
+    "addedSku": "",
+    "reduced": false,
+    "visible": true
+  },
+  "product": {
+    "product": {
+      "productId": "40000000-0000-0000-0000-000000000004",
+      "skuId": "50000000-0000-0000-0000-000000000004",
+      "name": "山水白瓷盖碗 110ml",
+      "teaType": "茶具",
+      "flavorTags": [
+        "minimal",
+        "porcelain"
+      ],
+      "originClaim": "材质说明：高温白瓷",
+      "priceFen": 8900,
+      "currency": "CNY",
+      "available": 9,
+      "asOf": "2026-10-02T05:10:41.113892Z",
+      "productType": "TEAWARE",
+      "image": "/assets/visual/porcelain-gaiwan.png",
+      "fallbackImage": "/assets/visual/teaware-illustration.png",
+      "priceText": "89.00",
+      "flavorLabels": [
+        "简约",
+        "白瓷"
+      ],
+      "flavorSummary": "简约 · 白瓷",
+      "typeText": "茶具",
+      "specText": "110ml"
+    },
+    "quantity": 1,
+    "error": "",
+    "busy": false,
+    "marketingInvalid": false,
+    "reduced": false
+  },
+  "cabinet": {
+    "teas": [
+      {
+        "id": "88600000-0000-0000-0000-000000000001",
+        "sku_id": "50000000-0000-0000-0000-000000000002",
+        "product_id": "40000000-0000-0000-0000-000000000002",
+        "display_name": "清香高山乌龙 80g",
+        "remaining_grams": 72,
+        "acquired_at": "2026-09-29T05:10:41.181+00:00",
+        "status": "ACTIVE",
+        "revision": 1,
+        "product_name": "清香高山乌龙",
+        "tea_type": "乌龙茶",
+        "description": "清香与兰花香突出，适合盖碗多次冲泡。",
+        "plan_id": null,
+        "plan_version": null,
+        "vessel": null,
+        "water_ml": null,
+        "tea_grams": null,
+        "water_temp_c": null,
+        "steep_seconds": null,
+        "steps": null
+      }
+    ],
+    "selected": {
+      "id": "88600000-0000-0000-0000-000000000001",
+      "sku_id": "50000000-0000-0000-0000-000000000002",
+      "product_id": "40000000-0000-0000-0000-000000000002",
+      "display_name": "清香高山乌龙 80g",
+      "remaining_grams": 72,
+      "acquired_at": "2026-09-29T05:10:41.181+00:00",
+      "status": "ACTIVE",
+      "revision": 1,
+      "product_name": "清香高山乌龙",
+      "tea_type": "乌龙茶",
+      "description": "清香与兰花香突出，适合盖碗多次冲泡。",
+      "plan_id": null,
+      "plan_version": null,
+      "vessel": null,
+      "water_ml": null,
+      "tea_grams": null,
+      "water_temp_c": null,
+      "steep_seconds": null,
+      "steps": null
+    },
+    "plan": null,
+    "session": null,
+    "remaining": 0,
+    "loading": false,
+    "error": "",
+    "working": false
+  }
+}

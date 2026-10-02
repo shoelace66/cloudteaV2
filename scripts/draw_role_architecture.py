@@ -29,8 +29,9 @@ def font(size: int, bold: bool = False, scale: int = 1):
 
 
 class Canvas:
-    def __init__(self, name, title, w, h):
+    def __init__(self, name, title, w, h, out=OUT):
         self.name, self.title, self.w, self.h = name, title, w, h
+        self.out = out
         self.nodes, self.edges = [], []
 
     def node(self, key, label, x, y, w, h, fill="#FFFFFF", stroke="#D9E3DC", color=INK, size=24, bold=False, align="left", radius=6, pad=15):
@@ -72,13 +73,13 @@ class Canvas:
                 svg.append(f'<text x="{tx}" y="{ty}" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="{n["size"]}" font-weight="{700 if n["bold"] else 400}" fill="{n["color"]}" text-anchor="{anchor}" dominant-baseline="central">{escape(line)}</text>')
                 draw.text((round(tx*SCALE),round(ty*SCALE)), line, font=font(n["size"],n["bold"],SCALE), fill=n["color"], anchor="mm" if n["align"]=="center" else "lm")
         svg.append("</svg>\n")
-        svg_path = OUT / (self.name+".svg")
+        svg_path = self.out / (self.name+".svg")
         svg_path.write_text("\n".join(svg), encoding="utf-8")
         ET.parse(svg_path)
-        img.save(OUT / (self.name+".png"), dpi=(300,300), optimize=True)
+        img.save(self.out / (self.name+".png"), dpi=(300,300), optimize=True)
         preview = img.copy()
         preview.thumbnail((1500,1900), Image.Resampling.LANCZOS)
-        preview.save(OUT / (self.name+"-preview.png"), optimize=True)
+        preview.save(self.out / (self.name+"-preview.png"), optimize=True)
         return img
 
     def drawio(self, mxfile):

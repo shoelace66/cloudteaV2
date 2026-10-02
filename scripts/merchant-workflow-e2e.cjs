@@ -19,7 +19,7 @@ async function run(){
     await page.screenshot({path:fixture,clip:{x:0,y:0,width:600,height:720}})
     await page.goto(web);await page.getByRole('heading',{name:'经营总览',exact:true}).waitFor()
     await page.locator('.session-bar select').selectOption('staff')
-    await page.getByRole('button',{name:'上新工作流'}).click()
+    await page.getByRole('button',{name:'AI商品文案生成与发布'}).click()
     await page.getByRole('button',{name:'＋ 新建上新流程'}).click();await until(()=>runId)
     const name='浏览器验收乌龙 '+Date.now()
     for(const [label,value] of [['商品名称',name],['茶类','乌龙茶'],['规格名称','标准罐装'],['净含量（克）','100.00'],['售价（元）','128.00'],['初始库存（件）','30'],['商品介绍','日常饮茶的新选择。'],['知识标题',name+'说明'],['知识说明','本品为乌龙茶，按个人口味调整冲泡。所有信息均为合成验收数据。']])await page.locator('.wf-form').getByLabel(label,{exact:true}).fill(value)
@@ -42,7 +42,7 @@ async function run(){
     await page.getByLabel('结束时间',{exact:true}).fill(new Date(Date.now()+7*86400000).toISOString().slice(0,16))
     await page.getByRole('button',{name:'提交店主审核',exact:true}).click();await until(async()=> (await api('/api/v1/merchant/workflows/runs/'+runId)).status==='WAITING_REVIEW')
     assert.equal(await page.getByRole('button',{name:'确认以上版本并发布'}).count(),0)
-    await page.locator('.session-bar select').selectOption('owner');await page.getByRole('button',{name:'上新工作流'}).click()
+    await page.locator('.session-bar select').selectOption('owner');await page.getByRole('button',{name:'AI商品文案生成与发布'}).click()
     await page.locator('.run-row').filter({hasText:name}).click()
     await page.getByRole('button',{name:'确认以上版本并发布'}).waitFor()
     await page.screenshot({path:path.join(output,'merchant-review.png'),fullPage:true});result.screenshots.push('merchant-review.png')
@@ -56,14 +56,19 @@ async function run(){
     const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'下载图片与文案'}).first().click()])
     await download.saveAs(path.join(output,'moments-materials.zip'));result.checks.push('Authenticated browser downloads reviewed social ZIP')
     // Load actual native page controllers; the shell below supplies networking/navigation only.
-    let navigated='';const app={globalData:{apiBaseUrl:base,demoMode:true,tenantId:TENANT,storeId:STORE}}
-    global.getApp=()=>app;global.wx={request:async o=>{try{const response=await fetch(o.url,{method:o.method,headers:o.header,body:o.data===undefined?undefined:JSON.stringify(o.data)});o.success({statusCode:response.status,data:await response.json()})}catch{o.fail()}},showShareMenu(){},showToast(){},showModal:o=>o.success?.({confirm:true}),navigateTo:o=>{navigated=o.url;o.success?.()},navigateBack(){},switchTab:o=>{navigated=o.url},removeStorageSync(){},getStorageSync(){},stopPullDownRefresh(){}}
+    let navigated='',createdOrderId='';const app={globalData:{apiBaseUrl:base,demoMode:true,tenantId:TENANT,storeId:STORE}}
+    global.getApp=()=>app;global.wx={request:async o=>{try{const response=await fetch(o.url,{method:o.method,headers:o.header,body:o.data===undefined?undefined:JSON.stringify(o.data)});const data=await response.json();if(o.url.endsWith('/api/v1/orders')&&o.method==='POST'&&response.ok)createdOrderId=data.id;o.success({statusCode:response.status,data})}catch(error){o.fail(error)}},showShareMenu(){},showToast(){},showModal:o=>o.success?.({confirm:true}),navigateTo:o=>{navigated=o.url;o.success?.()},navigateBack(){},switchTab:o=>{navigated=o.url},removeStorageSync(){},getStorageSync(){},stopPullDownRefresh(){}}
     const native=name=>{const file=path.resolve(__dirname,'../wechat-miniprogram/pages/'+name+'/index.js');let definition;vm.runInNewContext(fs.readFileSync(file,'utf8'),{Page:p=>definition=p,require:createRequire(file),getApp:global.getApp,wx:global.wx,setTimeout,clearTimeout,Date,console});return {...definition,data:structuredClone(definition.data),setData(p){Object.assign(this.data,p)}}}
     const home=native('store');await home.load();assert.equal(home.data.store.id,STORE);assert(home.data.hero);assert(home.data.newProducts.some(p=>p.campaignId===campaign))
     const detail=native('promotion');detail.campaign=campaign;detail.store=STORE;await detail.load();assert.equal(detail.data.promotion.priceFen,12800)
     await detail.go({currentTarget:{dataset:{action:'VIEW_PRODUCT'}}});assert(navigated.includes('marketingTouchId='))
-    const options=Object.fromEntries(new URL('http://local'+navigated).searchParams),product=native('product');await product.onLoad(options);await product.buy();assert.equal(product.data.error,'');assert.equal(navigated,'/pages/orders/index')
-    result.checks.push('Actual mini-program homepage/promotion/product controllers → real quote/order + marketing touch (wx shell simulated)')
+    const options=Object.fromEntries(new URL('http://local'+navigated).searchParams);assert(options.marketingTouchId,'Promotion must create a real attribution touch')
+    for(const item of await api('/api/v1/me/cart','GET',undefined,'customer'))await api('/api/v1/me/cart/'+item.sku_id,'DELETE',undefined,'customer')
+    const address=await api('/api/v1/me/addresses','POST',{recipient:'推广验收顾客',phone:'13800000000',province:'四川',city:'成都',district:'锦江',detail:'合成推广验收地址',isDefault:false},'customer')
+    const product=native('product');await product.onLoad(options);await product.addCart();assert.equal(product.data.error,'');const cartLocation=new URL('http://local'+navigated);assert.equal(cartLocation.pathname,'/pages/cart/index');assert.equal(cartLocation.searchParams.get('marketingTouchId'),options.marketingTouchId)
+    const cart=native('cart');cart.onLoad(Object.fromEntries(cartLocation.searchParams));await cart.load();assert.equal(cart.data.items.length,1);cart.setData({addressId:address.id});await cart.refreshQuote();assert.equal(cart.data.error,'');assert.equal(cart.quoteInput().marketingTouchId,options.marketingTouchId);await cart.checkout();assert.equal(cart.data.error,'');assert.equal(navigated,'/pages/orders/index')
+    assert(createdOrderId);const order=(await api('/api/v1/orders','GET',undefined,'customer')).find(item=>item.id===createdOrderId);assert(order);assert.equal(order.delivery_mode,'EXPRESS');assert.equal(order.payment_status,'EXTERNAL_CONFIRMED');assert.equal(order.payment_mode,'DEMO')
+    result.checks.push('Actual mini-program homepage/promotion/product/cart controllers → attributed quote/order and demo payment (wx shell simulated)')
     await page.getByRole('button',{name:'查看近七日效果',exact:true}).click();await page.getByRole('heading',{name:'站内推广效果 · 近七日'}).waitFor()
     const report=await api('/api/v1/merchant/marketing/campaigns/'+campaign+'/metrics?from='+encodeURIComponent(new Date(Date.now()-86400000).toISOString())+'&to='+encodeURIComponent(new Date().toISOString()))
     assert.equal(report.values.createdOrders,1);assert.equal(report.values.grossRevenueFen,0);result.checks.push('Attributed order appears in real merchant metrics; no invented revenue')

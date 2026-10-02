@@ -1,0 +1,267 @@
+{
+  "mode": "NEW_PRODUCT",
+  "phase": "PREVIEW",
+  "revision": 8,
+  "parentRunId": null,
+  "draftRevision": 1,
+  "id": "e00b7017-f540-4dd5-856d-2b2494eb7e80",
+  "status": "WAITING_INPUT",
+  "templateKey": "PRODUCT_LAUNCH_V1",
+  "templateVersion": 1,
+  "createdBy": "30000000-0000-0000-0000-000000000001",
+  "createdAt": "2026-10-01T16:42:29.886847Z",
+  "updatedAt": "2026-10-01T16:42:34.901202Z",
+  "name": "AI验收演示红茶",
+  "artifacts": {
+    "productId": "45603e46-fd12-4864-8410-e6b2c761939e",
+    "skuId": "3201ee50-0e73-4297-98be-e2d5de9404c0",
+    "documentId": "482197ca-43ce-4b6e-be04-20b591691137",
+    "documentVersionId": "b38aad20-84b7-4780-9d8c-4676f40e0c56",
+    "campaignId": "ad9d570b-19cd-49b2-a6c9-921ca3fb616e",
+    "releaseId": null
+  },
+  "draft": {
+    "product": {
+      "name": "AI验收演示红茶",
+      "skuName": "演示100g装",
+      "teaType": "红茶",
+      "priceFen": 12800,
+      "flavorTags": [],
+      "description": "商家确认的演示红茶",
+      "originClaim": null,
+      "initialStock": 3,
+      "netContentGrams": "100.00"
+    },
+    "knowledge": {
+      "facts": {},
+      "title": "AI验收演示红茶资料",
+      "content": "演示商品仅供接入测试，非真实销售。"
+    },
+    "marketing": {
+      "goal": "演示新品介绍",
+      "tone": "温和",
+      "channels": [
+        "MINIPROGRAM"
+      ]
+    },
+    "sourceText": "AI接入验收用演示商品，不是真实销售资料。",
+    "imageAssetIds": [
+      "938c0538-d7bc-4900-85b1-b224f0e1c2d1"
+    ],
+    "sourceFileIds": [],
+    "confirmedFactKeys": [
+      "productName",
+      "teaType",
+      "netContentGrams",
+      "priceFen"
+    ]
+  },
+  "steps": [
+    {
+      "id": "601d14fa-5249-4b76-91e9-fdae2c6f7848",
+      "key": "SAVE_DRAFTS",
+      "generation": 1,
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "errorCode": null,
+      "errorMessage": null,
+      "retryable": false,
+      "startedAt": "2026-10-01T16:42:30.228023Z",
+      "finishedAt": "2026-10-01T16:42:30.236928Z"
+    },
+    {
+      "id": "05232297-1c12-4904-8609-fad2774a2833",
+      "key": "GENERATE_COPY:MINIPROGRAM",
+      "generation": 1,
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "errorCode": null,
+      "errorMessage": null,
+      "retryable": false,
+      "startedAt": "2026-10-01T16:42:30.736345Z",
+      "finishedAt": "2026-10-01T16:42:31.876040Z"
+    },
+    {
+      "id": "3b7b6f18-f933-480b-bf26-ebb1cfd342a7",
+      "key": "RENDER_ASSETS:MINIPROGRAM",
+      "generation": 1,
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "errorCode": null,
+      "errorMessage": null,
+      "retryable": false,
+      "startedAt": "2026-10-01T16:42:32.247223Z",
+      "finishedAt": "2026-10-01T16:42:32.626145Z"
+    },
+    {
+      "id": "698de543-e510-4eae-bf9d-a088e006e58b",
+      "key": "GENERATE_COPY:MINIPROGRAM",
+      "generation": 2,
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "errorCode": null,
+      "errorMessage": null,
+      "retryable": false,
+      "startedAt": "2026-10-01T16:42:33.755932Z",
+      "finishedAt": "2026-10-01T16:42:34.617880Z"
+    },
+    {
+      "id": "10f68407-b2e8-42d3-9ed3-5b7efd7b4962",
+      "key": "RENDER_ASSETS:MINIPROGRAM",
+      "generation": 2,
+      "status": "SUCCEEDED",
+      "attempt": 1,
+      "errorCode": null,
+      "errorMessage": null,
+      "retryable": false,
+      "startedAt": "2026-10-01T16:42:34.762128Z",
+      "finishedAt": "2026-10-01T16:42:34.901202Z"
+    }
+  ],
+  "creatives": [
+    {
+      "id": "2efdf881-3fb5-44f3-99cb-2407aaaf24fe",
+      "channel": "MINIPROGRAM",
+      "version": 2,
+      "state": "READY",
+      "generationMode": "MODEL",
+      "sourceFingerprint": "631ce7395752be4becd25ecdcbf9a3dde83a4877491b4fb1186a99e7ed13aadd",
+      "content": {
+        "cta": {
+          "type": "VIEW_PRODUCT",
+          "label": "查看茶品"
+        },
+        "body": "{{productName}}，{{teaType}}，{{netContentGrams}}。以温和气质呈现，适合日常品饮。点击查看茶品详情。",
+        "title": "{{productName}}新品上架",
+        "channel": "MINIPROGRAM",
+        "hashtags": [],
+        "subtitle": "{{teaType}} · {{netContentGrams}}",
+        "schemaVersion": "merchant-marketing-copy.v1",
+        "sellingPoints": [
+          {
+            "text": "{{teaType}}茶品",
+            "factKeys": [
+              "teaType"
+            ]
+          },
+          {
+            "text": "{{productName}}规格{{netContentGrams}}",
+            "factKeys": [
+              "productName",
+              "netContentGrams"
+            ]
+          }
+        ],
+        "missingFactKeys": [
+          "originClaim"
+        ]
+      },
+      "renderedContent": {
+        "cta": {
+          "type": "VIEW_PRODUCT",
+          "label": "查看茶品"
+        },
+        "body": "AI验收演示红茶，红茶，100.00。以温和气质呈现，适合日常品饮。点击查看茶品详情。",
+        "title": "AI验收演示红茶新品上架",
+        "channel": "MINIPROGRAM",
+        "hashtags": [],
+        "subtitle": "红茶 · 100.00",
+        "schemaVersion": "merchant-marketing-copy.v1",
+        "sellingPoints": [
+          {
+            "text": "红茶茶品",
+            "factKeys": [
+              "teaType"
+            ]
+          },
+          {
+            "text": "AI验收演示红茶规格100.00",
+            "factKeys": [
+              "productName",
+              "netContentGrams"
+            ]
+          }
+        ],
+        "missingFactKeys": [
+          "originClaim"
+        ]
+      },
+      "assetIds": {
+        "CARD": "9cd9ed5e-66ab-4b93-afc2-e3d724c06312",
+        "BANNER": "642f7a18-5c66-413b-861e-c4344312c1fd"
+      },
+      "warnings": []
+    },
+    {
+      "id": "e70011da-265b-49be-b72a-0f48391f6fc9",
+      "channel": "MINIPROGRAM",
+      "version": 1,
+      "state": "READY",
+      "generationMode": "TEMPLATE",
+      "sourceFingerprint": "631ce7395752be4becd25ecdcbf9a3dde83a4877491b4fb1186a99e7ed13aadd",
+      "content": {
+        "cta": {
+          "type": "VIEW_PRODUCT",
+          "label": "查看茶品"
+        },
+        "body": "本次上新{{productName}}，{{netContentGrams}}克装，售价¥{{priceYuan}}。欢迎查看茶品，或到店预约试饮。",
+        "title": "新茶上架，来店里尝尝",
+        "channel": "MINIPROGRAM",
+        "hashtags": [],
+        "subtitle": "给日常留一段喝茶的时间",
+        "schemaVersion": "merchant-marketing-copy.v1",
+        "sellingPoints": [
+          {
+            "text": "这次上新的是{{teaType}}",
+            "factKeys": [
+              "teaType"
+            ]
+          }
+        ],
+        "missingFactKeys": []
+      },
+      "renderedContent": {
+        "cta": {
+          "type": "VIEW_PRODUCT",
+          "label": "查看茶品"
+        },
+        "body": "本次上新AI验收演示红茶，100.00克装，售价¥128.00。欢迎查看茶品，或到店预约试饮。",
+        "title": "新茶上架，来店里尝尝",
+        "channel": "MINIPROGRAM",
+        "hashtags": [],
+        "subtitle": "给日常留一段喝茶的时间",
+        "schemaVersion": "merchant-marketing-copy.v1",
+        "sellingPoints": [
+          {
+            "text": "这次上新的是红茶",
+            "factKeys": [
+              "teaType"
+            ]
+          }
+        ],
+        "missingFactKeys": []
+      },
+      "assetIds": {
+        "CARD": "589834fa-ef4d-4985-adee-95952e8f610d",
+        "BANNER": "648a870d-c812-401c-9d1b-e6bf99327f88"
+      },
+      "warnings": [
+        "COPY_POLICY_REJECTED"
+      ]
+    }
+  ],
+  "review": null,
+  "result": {},
+  "warnings": [],
+  "validationIssues": [],
+  "allowedActions": [
+    "CANCEL",
+    "EDIT",
+    "EXTRACT",
+    "PREPARE",
+    "REFRESH_SOURCE",
+    "GENERATE",
+    "EDIT_CREATIVE",
+    "SUBMIT"
+  ]
+}

@@ -1,34 +1,39 @@
-<view class="agent-launcher" wx:if="{{!vm.open}}">
+<view class="agent-launcher {{vm.pageContext.page==='store'||vm.pageContext.page==='cart'||vm.pageContext.page==='product'?'above-actions':''}} {{reduced||motionPaused?'reduce-motion':''}}" wx:if="{{!vm.open && presentation!=='embedded' && !isTabPage && vm.pageContext.page!=='product' && vm.pageContext.page!=='cart'}}">
   <button class="agent-launch-button" bindtap="open" aria-label="呼出云茶顾问">
-    <text class="agent-seal">茶</text><view><text class="agent-launch-title">云茶顾问</text><text class="agent-launch-sub">{{vm.isRunning?'任务进行中':'随时问 · 随处用'}}</text></view><text class="agent-dot" wx:if="{{vm.isRunning}}"></text>
+    <image class="agent-brand-icon" src="/assets/icons/tea-cream.png" mode="aspectFit" aria-hidden="true"/>
+    <view class="agent-launch-copy"><text class="agent-launch-title">云茶顾问</text><text class="agent-launch-sub">{{vm.isRunning?'任务进行中':'随时问 · 随处用'}}</text></view><text class="agent-dot" wx:if="{{vm.isRunning}}"></text>
   </button>
 </view>
-<view wx:if="{{vm.open}}" class="agent-overlay" catchtouchmove="noop">
-  <view class="agent-scrim" bindtap="close"></view>
+<view wx:if="{{vm.open || presentation==='embedded'}}" class="agent-overlay {{presentation==='embedded'?'embedded':''}} {{reduced||motionPaused?'reduce-motion':''}}">
+  <view wx:if="{{presentation!=='embedded'}}" class="agent-scrim" bindtap="close" catchtouchmove="noop"></view>
   <view class="agent-panel">
-    <view class="agent-header"><view><text class="agent-eyebrow">CLOUDTEA CONCIERGE</text><text class="agent-title">随身茶顾问</text></view><button class="agent-close" bindtap="close" aria-label="收起茶顾问">收起 ×</button></view>
-    <view class="agent-tabs"><button class="{{vm.mode==='chat'?'selected':''}}" bindtap="chatMode">对话与任务</button><button class="{{vm.mode==='memory'?'selected':''}}" bindtap="memoryMode">我的记忆</button></view>
+    <view wx:if="{{presentation!=='embedded'}}" class="agent-header"><view><text class="agent-eyebrow">一芽一盏 · 陪你选茶</text><text class="agent-title">云茶顾问</text></view><button wx:if="{{presentation!=='embedded'}}" class="agent-close" bindtap="close" aria-label="收起茶顾问">收起 ×</button></view>
+    <view class="agent-tabs"><button class="{{vm.mode==='chat'?'selected':''}}" bindtap="chatMode">聊聊选茶</button><button class="{{vm.mode==='memory'?'selected':''}}" bindtap="memoryMode">口味记忆</button></view>
     <view class="agent-toolbar" wx:if="{{vm.mode==='chat'}}">
-      <picker range="{{vm.historyOptions}}" range-key="label" bindchange="switchHistory" disabled="{{vm.sending || vm.loading || vm.actionBusy}}"><view>历史对话 ▾</view></picker>
-      <button bindtap="newConversation" disabled="{{vm.sending || vm.loading || vm.isRunning || vm.actionBusy}}">新对话</button>
-      <button bindtap="deleteConversation" disabled="{{!vm.conversationId || vm.sending || vm.actionBusy}}">删除</button>
+      <picker range="{{vm.historyOptions}}" range-key="label" bindchange="switchHistory" disabled="{{vm.sending || vm.loading || vm.actionBusy}}"><view>会话记录 ▾</view></picker>
+      <button class="agent-new" bindtap="newConversation" disabled="{{vm.sending || vm.loading || vm.isRunning || vm.actionBusy}}">＋ 新对话</button>
+      <button wx:if="{{vm.conversationId}}" class="agent-delete" bindtap="deleteConversation" disabled="{{!vm.conversationId || vm.sending || vm.actionBusy}}">删除</button>
     </view>
-    <scroll-view class="agent-scroll" scroll-y="true" scroll-into-view="{{vm.lastMessageId}}">
+    <scroll-view class="agent-scroll" scroll-y="true" scroll-into-view="{{evidenceOpen?'agent-evidence':vm.lastMessageId}}">
       <view class="agent-error" wx:if="{{vm.error}}"><text>{{vm.error}}</text><button bindtap="retry" disabled="{{vm.sending}}">{{vm.retrySubmission?'重试同一条消息':'重新同步'}}</button></view>
       <view class="agent-notice" wx:if="{{vm.notice}}">{{vm.notice}}</view>
       <view class="agent-loading" wx:if="{{vm.loading}}">正在读取您自己的对话…</view>
       <block wx:if="{{vm.mode==='chat'}}">
-        <view class="agent-welcome" wx:if="{{!vm.messages.length && !vm.loading}}"><text class="agent-welcome-title">一杯好茶，从聊聊开始</text><text>告诉我您的口味、预算或当前问题。我可以查询资料、准备选购参数和服务请求；任何操作都先由您确认。</text><text class="agent-boundary">购买仍需商品页确认；人工转接会先展示共享内容。</text></view>
+        <view class="agent-welcome" wx:if="{{!vm.messages.length && !vm.loading}}"><view class="agent-ai-orb"><image src="/assets/icons/tea-green.png"/></view><text class="agent-welcome-title">今天，想喝什么茶？</text><text class="agent-welcome-sub">聊聊口味与预算，找到适合你的那一杯</text><view class="agent-prompt-grid"><button data-text="预算 200 元，推荐一款适合日常喝、不要太苦的茶。" bindtap="prompt">200 元内，日常好茶</button><button data-text="请查询我最近的订单状态。" bindtap="prompt">看看我的订单</button><button data-text="请根据已发布茶知识，介绍在售红茶的冲泡方式。" bindtap="prompt">红茶怎样泡更好喝</button><button data-text="推荐适合送礼的在售礼盒，请先询问我的预算和送礼对象。" bindtap="prompt">挑一份送人的茶礼</button></view><text class="agent-welcome-note">推荐依据可查看，每一项操作都由你确认。</text></view>
         <view wx:for="{{vm.messages}}" wx:key="id" id="agent-message-{{index}}" class="agent-message {{item.role==='USER'?'from-user':'from-assistant'}}"><text class="agent-message-role">{{item.role==='USER'?'您':'云茶顾问'}}</text><text class="agent-message-text" selectable="true">{{item.text}}</text></view>
-        <view class="agent-run" wx:if="{{vm.run}}"><view class="agent-run-head"><text>{{vm.runStatus}}</text><button wx:if="{{vm.isRunning}}" bindtap="cancel" disabled="{{vm.actionBusy}}">停止任务</button><button wx:else bindtap="refresh">刷新</button></view><text class="agent-phase" wx:if="{{vm.phaseText}}">{{vm.phaseText}}</text><view class="agent-step" wx:for="{{vm.steps}}" wx:key="id"><text>· {{item.label}}</text><text>{{item.status}}</text></view><text class="agent-error" wx:if="{{vm.errorHint}}">{{vm.errorHint}}</text><text class="agent-warning" wx:for="{{vm.run.warnings}}" wx:key="*this">{{item}}</text></view>
-        <view class="agent-action" wx:for="{{vm.actions}}" wx:key="id"><view class="agent-action-head"><text>{{item.title}}</text><text class="agent-badge">{{item.statusText}}</text></view>
+        <view class="agent-run {{vm.isRunning?'working':''}}" wx:if="{{vm.run}}"><view class="agent-progress-line"><view class="agent-progress-dot"/><text>AI 服务进度 · {{vm.runStatus}}</text></view><view class="agent-run-head"><text>{{vm.runStatus}}</text><button wx:if="{{vm.isRunning}}" bindtap="cancel" disabled="{{vm.actionBusy}}">停止任务</button><button wx:else bindtap="refresh">刷新</button></view><text class="agent-phase" wx:if="{{vm.phaseText}}">{{vm.phaseText}}</text><view class="agent-step" wx:for="{{vm.steps}}" wx:key="id"><text>· {{item.label}}</text><text>{{item.statusText}}</text></view><view class="agent-error" wx:if="{{vm.errorHint}}"><text>{{vm.errorHint}}</text><button wx:if="{{vm.run.status==='FAILED'}}" bindtap="reuseQuestion" disabled="{{vm.sending||vm.retrySubmission}}">重新填写本次需求</button></view><text class="agent-warning" wx:for="{{vm.run.warnings}}" wx:key="*this">{{item}}</text></view>
+        <view class="agent-action" id="agent-action-{{item.id}}" wx:for="{{vm.actions}}" wx:key="id"><view class="agent-action-head"><text>{{item.title}}</text><text class="agent-badge">{{item.statusText}}</text></view>
           <text wx:if="{{item.isNavigate}}">目标：{{item.payload.page}}</text>
-          <view wx:if="{{item.isOrder}}"><text>{{item.payload.name}} × {{item.payload.quantity}}</text><text wx:if="{{item.payload.priceFen}}">参考单价 ¥{{item.payload.priceFen/100}}</text><text class="agent-boundary">仅填入商品和数量，不会自动下单或支付。商品页会重新核价并请您确认。</text></view>
+          <view wx:if="{{item.isCart || item.isOrder}}" class="agent-product-preview"><view class="agent-product-art"><image src="{{item.productVisual.image}}" mode="aspectFill" data-id="{{item.id}}" binderror="productImageError"/><text>插画</text></view><view><text class="agent-product-name">{{item.payload.name}}</text><text class="agent-product-price">参考单价 ¥{{item.productVisual.priceText}}</text><text class="agent-source-meta">数量 {{item.payload.quantity}} · 以结算核价为准</text></view></view>
+          <view wx:if="{{item.isCart}}"><text class="agent-boundary">确认后加入当前门店购物车，结算时重新核价。</text></view>
+          <view wx:if="{{item.isAddress}}"><text>{{item.payload.recipient}} · {{item.payload.phone}}</text><text>{{item.payload.province}}{{item.payload.city}}{{item.payload.district}} {{item.payload.detail}}</text></view>
+          <view wx:if="{{item.isProfile}}"><text>新昵称：{{item.payload.displayName}}</text></view>
+          <view wx:if="{{item.isOrder}}"><text class="agent-boundary">仅填入商品和数量，不会自动下单或支付。商品页会重新核价并请您确认。</text></view>
           <view wx:if="{{item.isTicket || item.isShare}}"><text class="agent-action-subject">{{item.payload.subject}}</text><text selectable="true">{{item.payload.description}}</text></view>
           <view wx:if="{{item.isShare}}"><text class="agent-share-warning">确认后，上述内容和以下对话快照将共享给本门店工作人员，不包含私人长期记忆。</text><text wx:if="{{item.payload.reason}}">转接原因：{{item.payload.reason}}</text><view class="agent-shared-context" wx:for="{{item.payload.context}}" wx:for-item="shared" wx:key="index"><text>{{shared.role==='USER'?'您':'茶顾问'}}：{{shared.text}}</text></view></view>
-          <view class="agent-action-buttons" wx:if="{{item.canConfirm}}"><button class="agent-primary" data-id="{{item.id}}" bindtap="confirmAction" disabled="{{vm.actionBusy}}">{{item.isShare?'确认共享并申请':item.isOrder?'确认预填并打开':'确认执行'}}</button><button data-id="{{item.id}}" bindtap="dismissAction" disabled="{{vm.actionBusy}}">不执行</button></view>
+          <view class="agent-action-buttons" wx:if="{{item.canConfirm}}"><button class="agent-primary" data-id="{{item.id}}" bindtap="confirmAction" disabled="{{vm.actionBusy}}">{{item.isShare?'确认共享并申请':item.isOrder?'确认预填并打开':item.isCart?'确认加购':'确认执行'}}</button><button data-id="{{item.id}}" bindtap="dismissAction" disabled="{{vm.actionBusy}}">不执行</button></view>
         </view>
-        <view class="agent-evidence" wx:if="{{vm.run.evidence.length}}"><text class="agent-section-title">本次回答的资料依据</text><view wx:for="{{vm.run.evidence}}" wx:key="key"><text class="agent-source-title">[{{item.key}}] {{item.title}}</text><text selectable="true">{{item.excerpt}}</text><text class="agent-source-meta">版本 {{item.versionId}}</text></view></view>
+        <view id="agent-evidence" class="agent-evidence" wx:if="{{vm.run.evidence.length}}"><view class="agent-evidence-toggle" bindtap="toggleEvidence"><text class="agent-section-title">本次回答的资料依据 · {{vm.run.evidence.length}} 条</text><text>{{evidenceOpen?'收起 −':'展开 ＋'}}</text></view><view wx:if="{{evidenceOpen}}" wx:for="{{vm.run.evidence}}" wx:key="key"><text class="agent-source-title">{{index+1}}. {{item.title}}</text><text selectable="true">{{item.excerpt}}</text></view></view>
         <view class="agent-handoff" wx:for="{{vm.handoffs}}" wx:key="id"><view class="agent-action-head"><text>门店人工服务</text><text class="agent-badge">{{item.statusText}}</text></view><text>{{item.subject}}</text><text class="agent-source-meta">工单 {{item.ticketId}}</text><view class="agent-merchant-message" wx:for="{{item.messages}}" wx:for-item="reply" wx:key="id"><text class="agent-message-role">门店回复</text><text selectable="true">{{reply.text}}</text></view><text class="agent-boundary" wx:if="{{!item.messages.length}}">已提交，等待门店人员处理。此处将同步回复。</text></view>
       </block>
       <block wx:else>
@@ -39,9 +44,9 @@
       <view class="agent-scroll-end"></view>
     </scroll-view>
     <view class="agent-composer" wx:if="{{vm.mode==='chat'}}">
-      <textarea value="{{vm.draft}}" bindinput="input" maxlength="2000" auto-height="true" disabled="{{vm.sending || vm.retrySubmission}}" placeholder="说说您的需求，或当前遇到的问题…" adjust-position="true" cursor-spacing="20"/>
+      <textarea value="{{vm.draft}}" bindinput="input" maxlength="2000" auto-height="true" disabled="{{vm.sending || vm.retrySubmission}}" placeholder="例如：200 元以内，花香、不要太苦…" adjust-position="true" cursor-spacing="20"/>
       <view class="agent-remember" wx:if="{{vm.memory.policy.enabled}}"><switch checked="{{vm.rememberRequested}}" bindchange="remember" color="#246248"/><text>从本条提取记忆候选，之后再由我确认</text></view>
-      <view class="agent-compose-actions"><button bindtap="handoff" disabled="{{vm.actionBusy || vm.sending}}">联系人工</button><button class="agent-primary" bindtap="send" loading="{{vm.sending}}" disabled="{{vm.sending || vm.isRunning || vm.actionBusy}}">{{vm.retrySubmission?'重试发送':'发送需求'}}</button></view>
+      <text wx:if="{{voiceError}}" class="agent-voice-note">{{voiceError}}</text><view class="agent-compose-actions"><button class="agent-voice" bindtap="record" loading="{{transcribing}}" disabled="{{vm.sending || vm.retrySubmission || vm.isRunning}}">{{recording?'结束录音':'语音输入'}}</button><button bindtap="handoff" disabled="{{vm.actionBusy || vm.sending}}">联系人工</button><button class="agent-primary" bindtap="send" loading="{{vm.sending}}" disabled="{{vm.sending || vm.isRunning || vm.actionBusy || recording || transcribing}}">{{vm.retrySubmission?'重试发送':'发送'}}</button></view>
       <text class="agent-footer-note">AI 可能出错，请核对资料与每一项操作。</text>
     </view>
   </view>

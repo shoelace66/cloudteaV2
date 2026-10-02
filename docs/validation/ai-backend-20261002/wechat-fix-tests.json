@@ -1,0 +1,37 @@
+[
+    {
+        "name":  "com.cloudtea.identity.WechatCodeGatewayTest",
+        "tests":  5,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "name":  "com.cloudtea.identity.WechatLoginIntegrationTest",
+        "tests":  4,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "name":  "com.cloudtea.integration.asr.MultipartAsrGatewayTest",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "name":  "com.cloudtea.integration.asr.QwenAsrGatewayTest",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "name":  "com.cloudtea.integration.asr.JsonAudioTransportTest",
+        "tests":  3,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    }
+]

@@ -1,0 +1,126 @@
+{
+  "at": "2026-10-02T02:34:00.926Z",
+  "demoOnly": true,
+  "backendVersion": "cloudtea-api-026",
+  "transport": "WECHAT_NATIVE_CLOUD_CONTAINER",
+  "services": {
+    "status": 200,
+    "data": [
+      {
+        "service_key": "ASR",
+        "enabled": true,
+        "base_url": "https://api.siliconflow.cn/v1",
+        "model": "Qwen/Qwen3-ASR-1.7B",
+        "credential_env": "SILICONFLOW_API_KEY",
+        "updated_at": "2026-10-02T02:24:04.218+00:00",
+        "credential_configured": true,
+        "usage_calls": 0
+      },
+      {
+        "service_key": "TEXT_AI",
+        "enabled": true,
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-chat",
+        "credential_env": "DEEPSEEK_API_KEY",
+        "updated_at": "2026-10-02T02:24:04.218+00:00",
+        "credential_configured": true,
+        "usage_calls": 0
+      },
+      {
+        "service_key": "VISION_AI",
+        "enabled": true,
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "model": "qwen3-vl-flash",
+        "credential_env": "BAILIAN_API_KEY",
+        "updated_at": "2026-10-02T02:24:04.218+00:00",
+        "credential_configured": true,
+        "usage_calls": 0
+      }
+    ]
+  },
+  "wechat": {
+    "status": 200,
+    "data": {
+      "wechatConfigured": true,
+      "flow": "WX_LOGIN_CODE_EXCHANGE",
+      "reason": "READY"
+    }
+  },
+  "wechatCodeCheck": {
+    "status": 401,
+    "data": {
+      "error": {
+        "message": "微信登录凭证无效或已过期，请重新登录",
+        "code": "WECHAT_CODE_INVALID",
+        "retryable": false
+      },
+      "traceId": "9f345b7c-0cd5-47e1-8415-00ab2350e221"
+    }
+  },
+  "asr": {
+    "status": 0,
+    "nativeErrorCode": -606001,
+    "nativeErrorMessage": "cloud.callContainer:fail -606001 . cloud.callContainer:fail system error. code: -606001"
+  },
+  "agent": {
+    "actions": [],
+    "conversationId": "f4bc8425-cb9e-406a-bf9a-e3cb7df5b7fb",
+    "revision": 4,
+    "evidence": [
+      {
+        "key": "E_45cdf5e055fc41739a0d64e041c75473",
+        "documentId": "3a3e6499-cdd7-4ec4-a28c-3b9b3561e209",
+        "versionId": "493e40df-9ef1-4d13-872b-67d3459620c9",
+        "chunkId": "45cdf5e0-55fc-4173-9a0d-64e041c75473",
+        "title": "霁月杯测演示服务版本验收",
+        "excerpt": "霁月杯测是本店的演示到店服务，不是上架商品。规则 B（替代规则 A）：用水温度17摄氏度，浸泡29分钟，服务口令为竹影。本说明仅用于知识版本验收，不构成实际茶品冲泡建议。",
+        "contentHash": "359a2a1a087579169a6f5c1f69f796880eea3290a909bd142769d4ba34594296",
+        "locator": "{\"ordinal\": 1, \"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": null
+      },
+      {
+        "key": "E_73000000000000000000000000000001",
+        "documentId": "71000000-0000-0000-0000-000000000001",
+        "versionId": "72000000-0000-0000-0000-000000000001",
+        "chunkId": "73000000-0000-0000-0000-000000000001",
+        "title": "云岭蜜香红茶商品与冲泡说明",
+        "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "locator": "{\"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": "40000000-0000-0000-0000-000000000001"
+      },
+      {
+        "key": "E_73000000000000000000000000000002",
+        "documentId": "71000000-0000-0000-0000-000000000002",
+        "versionId": "72000000-0000-0000-0000-000000000002",
+        "chunkId": "73000000-0000-0000-0000-000000000002",
+        "title": "清香高山乌龙商品与冲泡说明",
+        "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "contentHash": "4444444444444444444444444444444444444444444444444444444444444444",
+        "locator": "{\"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": "40000000-0000-0000-0000-000000000002"
+      }
+    ],
+    "warnings": [],
+    "phase": "SUCCEEDED",
+    "id": "45a4e9e7-3a93-4046-867c-d640c39be11a",
+    "answer": "霁月杯测演示服务说明（以最新版本为准）：\n\n- 水温：**17 摄氏度**\n- 浸泡时长：**29 分钟**\n- 服务口令：**竹影**\n\n依据：E_45cdf5e055fc41739a0d64e041c75473（该说明为版本验收用途，规则 B 替代规则 A，不构成实际茶品冲泡建议）。\n\n如需预约到店，我可以生成预约页面的确认卡，需要您点击确认后才会跳转。",
+    "errorCode": "",
+    "status": "SUCCEEDED",
+    "steps": []
+  },
+  "checks": {
+    "asrReal": false,
+    "asrText": false,
+    "asrSelected": true,
+    "knowledgeTargeted": true,
+    "embeddingAvailable": true
+  },
+  "complete": false
+}

@@ -1,64 +1,64 @@
 {
-  "recordedAt": "2026-09-22T06:07:42.466Z",
+  "recordedAt": "2026-10-02T07:12:39.891Z",
   "environment": {
-    "api": "http://127.0.0.1:18082",
-    "web": "http://127.0.0.1:18080"
+    "api": "http://127.0.0.1:19082",
+    "web": "http://127.0.0.1:19080"
   },
   "results": [
     {
-      "name": "Merchant desktop: all 8 navigation pages load",
+      "name": "Merchant desktop: 9 contest modules and supporting service pages load",
       "status": "PASS",
-      "elapsedMs": 1392
+      "elapsedMs": 1853
     },
     {
       "name": "Merchant UI creates and publishes product and knowledge",
       "status": "PASS",
-      "elapsedMs": 1102
+      "elapsedMs": 939
     },
     {
-      "name": "Customer page -> staff page -> customer cabinet",
+      "name": "Customer cart + coupon + demo payment -> merchant shipment -> receipt and cabinet",
       "status": "PASS",
-      "elapsedMs": 432
+      "elapsedMs": 886
     },
     {
       "name": "Customer refund -> merchant UI approval -> customer progress",
       "status": "PASS",
-      "elapsedMs": 561
+      "elapsedMs": 720
     },
     {
-      "name": "Customer service request -> staff response -> customer history",
+      "name": "Customer service request -> merchant API response -> customer history",
       "status": "PASS",
-      "elapsedMs": 46
+      "elapsedMs": 54
     },
     {
       "name": "Merchant slot -> customer booking -> staff check-in",
       "status": "PASS",
-      "elapsedMs": 48
+      "elapsedMs": 63
     },
     {
       "name": "Customer guide has live citations and preference changes are reversible",
       "status": "PASS",
-      "elapsedMs": 1200
+      "elapsedMs": 1193
     },
     {
       "name": "Merchant settings and campaign draft-review-activate-end",
       "status": "PASS",
-      "elapsedMs": 324
+      "elapsedMs": 548
     },
     {
       "name": "Merchant experiment lifecycle and staff invitation acceptance",
       "status": "PASS",
-      "elapsedMs": 284
+      "elapsedMs": 716
     },
     {
       "name": "Merchant responsive UI: 1440, 1024, 768, 375, 320 px",
       "status": "PASS",
-      "elapsedMs": 5088
+      "elapsedMs": 7639
     },
     {
       "name": "Browser has no unhandled JS errors",
       "status": "PASS",
-      "elapsedMs": 0
+      "elapsedMs": 1
     }
   ],
   "screens": [

@@ -4,12 +4,18 @@ COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
 COPY src src
 RUN mvn -B -q clean package -DskipTests
-FROM eclipse-temurin:21-jre@sha256:49e21e16e3c86eb7816a44a67549910ed090fbeb40c29c525d58bf5e02e91b0f
-RUN apt-get update && apt-get install -y --no-install-recommends fontconfig libfreetype6 && rm -rf /var/lib/apt/lists/* && useradd --system --uid 10001 cloudtea
+
+FROM eclipse-temurin:21-jre@sha256:49e21e16e3c86eb7816a44a67549910ed090fbeb40c29c525d58bf5e02e91b0f AS jre
+
+FROM pgvector/pgvector:pg17-bookworm
+COPY --from=jre /opt/java/openjdk /opt/java/openjdk
+ENV JAVA_HOME=/opt/java/openjdk
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+RUN apt-get update && apt-get install -y --no-install-recommends fontconfig libfreetype6 socat && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /workspace/target/cloudtea-backend-*.jar app.jar
 COPY fonts /app/fonts
-RUN mkdir -p /app/data/uploads /app/data/marketing && chown -R cloudtea:cloudtea /app/data
-USER cloudtea
+COPY cloud-demo-entrypoint.sh /app/cloud-demo-entrypoint.sh
+RUN chmod 755 /app/cloud-demo-entrypoint.sh && mkdir -p /app/data/uploads /app/data/marketing && chown -R postgres:postgres /app
 EXPOSE 8082
-ENTRYPOINT ["java", "-Djava.awt.headless=true", "-jar", "/app/app.jar"]
+ENTRYPOINT ["/app/cloud-demo-entrypoint.sh"]

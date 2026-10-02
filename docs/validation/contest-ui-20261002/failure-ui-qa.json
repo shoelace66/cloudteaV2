@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-01T20:02:37.521Z",
+  "status": "FAILED",
+  "errorHint": "AI 服务暂时未能响应，请稍后再试，或联系门店。",
+  "draftMatchesQuestion": true,
+  "existingRunPreserved": true,
+  "requestWasNotAutomaticallyResent": true
+}

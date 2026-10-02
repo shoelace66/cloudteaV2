@@ -14,9 +14,9 @@ public class PointsService {
 
     @Transactional(propagation=Propagation.MANDATORY)
     public void reconcile(String tenant, UUID orderId, String adjustmentKey, UUID event) {
-        var order=jdbc.sql("SELECT customer_id::text,total_fen,payment_mode,fulfillment_status FROM customer_order WHERE tenant_id=:t::uuid AND id=:o FOR UPDATE")
+        var order=jdbc.sql("SELECT customer_id::text,total_fen,payment_mode,delivery_mode,fulfillment_status FROM customer_order WHERE tenant_id=:t::uuid AND id=:o FOR UPDATE")
                 .param("t",tenant).param("o",orderId).query().singleRow();
-        if ("DEMO".equals(order.get("payment_mode"))) return;
+        if ("DEMO".equals(order.get("payment_mode")) && !"EXPRESS".equals(order.get("delivery_mode"))) return;
         String customer=(String)order.get("customer_id");
         jdbc.sql("INSERT INTO points_order_projection(tenant_id,order_id,customer_id) VALUES (:t::uuid,:o,:c::uuid) ON CONFLICT DO NOTHING")
                 .param("t",tenant).param("o",orderId).param("c",customer).update();

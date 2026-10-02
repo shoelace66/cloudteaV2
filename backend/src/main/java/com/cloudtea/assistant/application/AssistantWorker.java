@@ -112,7 +112,9 @@ public class AssistantWorker {
         int quantity=Math.max(1,request.explicitDemand().quantity()==null?1:request.explicitDemand().quantity());
         recordStep(item,"READ_FACTS","STARTED",Map.of("budgetFen",itemBudget,"quantity",quantity));
         long started=System.nanoTime();
-        List<ProductView> products = catalog.search(item.tenantId(), item.storeId(), itemBudget, request.explicitDemand().avoidTags(),request.explicitDemand().preferredTeaTypes(),quantity);
+        List<ProductView> products = request.explicitDemand().purpose()==AssistantRunRequest.Purpose.GIFT
+                ?catalog.searchGifts(item.tenantId(),item.storeId(),itemBudget,request.explicitDemand().avoidTags(),quantity)
+                :catalog.search(item.tenantId(), item.storeId(), itemBudget, request.explicitDemand().avoidTags(),request.explicitDemand().preferredTeaTypes(),quantity);
         recordTool(item,"search_products",Map.of("budgetFen",itemBudget,"quantity",quantity),Map.of("candidateCount",products.size()),started);
         if (products.isEmpty()) {
             handoff(item, "当前门店没有同时满足预算与库存条件的商品，请让店员帮你确认替代选择。", "NO_MATCHING_PRODUCT");
@@ -129,6 +131,9 @@ public class AssistantWorker {
         if(products.isEmpty()){handoff(item,"找到了符合库存与预算的商品，但缺少已发布的说明依据，请让店员补充资料后再推荐。","KNOWLEDGE_NOT_READY");return;}
         persistEvidence(item,allEvidence);
         String trustedFacts = products.stream().map(p -> p.skuId() + "|" + p.name() + "|" + p.priceFen() + "分|库存" + p.available()).reduce((a,b) -> a + "\n" + b).orElse("");
+        trustedFacts += "\n已发布的茶知识：\n" + allEvidence.stream()
+                .map(e -> e.sourceTitle() + "：" + e.excerpt()).distinct()
+                .collect(java.util.stream.Collectors.joining("\n"));
         Optional<ChatGateway.ChatResult> aiSummary = chat.summarize(trustedFacts, request.input().text() == null ? "" : request.input().text());
         String summary = aiSummary.map(ChatGateway.ChatResult::text).orElse("已按当前门店的预算、在售状态和库存筛选出以下选择。口味说明来自门店已审核资料。");
         List<Map<String, Object>> items = products.stream().map(p -> {

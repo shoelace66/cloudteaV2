@@ -1,0 +1,39 @@
+{
+  "at": "2026-10-01T20:01:53.383028+00:00",
+  "frontend": {
+    "tests": 71,
+    "pass": 71,
+    "fail": 0,
+    "skipped": 0
+  },
+  "backend": [
+    {
+      "name": "com.cloudtea.customeragent.PageContextValidationTest",
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.cloudtea.customeragent.AgentToolPolicyTest",
+      "tests": "27",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.cloudtea.merchantworkflow.MerchantWorkflowIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "assets": {
+    "fileCount": 18,
+    "bytes": 363054,
+    "photoSourceHashesMatch": true
+  },
+  "physicalDeviceVerified": false,
+  "backendDeployed": false
+}

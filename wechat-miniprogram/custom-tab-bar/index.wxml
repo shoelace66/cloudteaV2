@@ -1,0 +1,12 @@
+<view wx:if="{{!keyboard}}" class="tea-nav">
+  <image class="nav-surface" src="/assets/icons/nav-surface.png" mode="scaleToFill" aria-hidden="true" />
+  <view class="nav-safe" />
+  <view class="nav-items">
+    <button wx:for="{{tabs}}" wx:key="page" class="nav-item {{item.page==='guide'?'nav-adviser':''}} {{selected===item.page?'is-selected':''}}" data-page="{{item.page}}" bindtap="switchTab" aria-label="{{item.label}}{{selected===item.page?'，当前页面':''}}">
+      <view wx:if="{{item.page==='guide'}}" class="nav-adviser-mark"><image src="/assets/icons/tea-cream.png" mode="aspectFit" /></view>
+      <image wx:else class="nav-icon" src="/assets/icons/{{item.icon}}-{{selected===item.page?'green':'muted'}}.png" mode="aspectFit" />
+      <text class="nav-label">{{item.label}}</text>
+      <view wx:if="{{selected===item.page}}" class="nav-active-dot" />
+    </button>
+  </view>
+</view>

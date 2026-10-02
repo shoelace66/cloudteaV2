@@ -1,0 +1,3 @@
+const {request}=require('../../utils/request')
+const {decorate}=require('../../utils/format')
+Page({data:{items:[],kind:'SUGGESTION',content:'',error:''},onShow(){this.load()},async load(){try{this.setData({items:decorate(await request({url:'/api/v1/me/complaints'})),error:''})}catch(e){this.setData({error:e.message})}},kind(e){this.setData({kind:e.detail.value?'COMPLAINT':'SUGGESTION'})},text(e){this.setData({content:e.detail.value})},async submit(){if(!this.data.content.trim())return;try{await request({url:'/api/v1/me/complaints',method:'POST',data:{kind:this.data.kind,content:this.data.content.trim()}});this.setData({content:''});await this.load()}catch(e){this.setData({error:e.message})}}})

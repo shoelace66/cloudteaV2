@@ -1,0 +1,127 @@
+{
+  "at": "2026-10-01T18:07:19.721Z",
+  "demoOnly": true,
+  "services": {
+    "status": 200,
+    "data": [
+      {
+        "service_key": "ASR",
+        "enabled": true,
+        "base_url": "https://api.siliconflow.cn/v1",
+        "model": "Qwen/Qwen3-ASR-1.7B",
+        "credential_env": "SILICONFLOW_API_KEY",
+        "updated_at": "2026-10-01T18:06:06.542+00:00",
+        "credential_configured": true,
+        "usage_calls": 0
+      },
+      {
+        "service_key": "TEXT_AI",
+        "enabled": true,
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-chat",
+        "credential_env": "DEEPSEEK_API_KEY",
+        "updated_at": "2026-10-01T18:06:06.542+00:00",
+        "credential_configured": true,
+        "usage_calls": 0
+      },
+      {
+        "service_key": "VISION_AI",
+        "enabled": true,
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "model": "qwen3-vl-flash",
+        "credential_env": "BAILIAN_API_KEY",
+        "updated_at": "2026-10-01T18:06:06.542+00:00",
+        "credential_configured": true,
+        "usage_calls": 0
+      }
+    ]
+  },
+  "wechat": {
+    "status": 200,
+    "data": {
+      "reason": "WECHAT_NOT_CONFIGURED",
+      "flow": "WX_LOGIN_CODE_EXCHANGE",
+      "wechatConfigured": false
+    }
+  },
+  "wechatCodeCheck": {
+    "status": 503,
+    "data": {
+      "error": {
+        "code": "WECHAT_NOT_CONFIGURED",
+        "message": "微信登录需要后端配置小程序 AppID、AppSecret 与默认门店",
+        "retryable": true
+      },
+      "traceId": "336d9828-0758-4958-aa85-c14b5c53ab4b"
+    }
+  },
+  "asr": {
+    "status": 200,
+    "data": {
+      "source": "REAL_MODEL",
+      "providerRequestId": "ti_lw6hjj9pb4xq3n6yf0",
+      "requiresUserConfirmation": true,
+      "transcript": "请推荐一款适合日常喝的红茶。"
+    }
+  },
+  "agent": {
+    "errorCode": "",
+    "answer": "根据已发布资料，霁月杯测演示服务的说明为：\n\n- **水温**：17 摄氏度\n- **浸泡时间**：29 分钟\n- **服务口令**：竹影\n\n依据：[E_dbd1734c40d548f0809cc0ce52d4ed1c]\n\n补充说明：该资料注明这是本店演示到店服务（非上架商品），且该版本仅用于知识版本验收，不构成实际茶品冲泡建议。如需到店体验，我可以为你生成预约页面的待确认卡（需你点击确认后才跳转）。",
+    "id": "5b93f35a-6be6-4db9-9f40-26c922a1b0a7",
+    "phase": "SUCCEEDED",
+    "warnings": [],
+    "evidence": [
+      {
+        "key": "E_dbd1734c40d548f0809cc0ce52d4ed1c",
+        "documentId": "7213508c-3f74-4bf3-b854-8eb259e35a62",
+        "versionId": "f78584da-7306-4ec3-b057-45b2d6cafdeb",
+        "chunkId": "dbd1734c-40d5-48f0-809c-c0ce52d4ed1c",
+        "title": "霁月杯测演示服务版本验收",
+        "excerpt": "霁月杯测是本店的演示到店服务，不是上架商品。规则 B（替代规则 A）：用水温度17摄氏度，浸泡29分钟，服务口令为竹影。本说明仅用于知识版本验收，不构成实际茶品冲泡建议。",
+        "contentHash": "359a2a1a087579169a6f5c1f69f796880eea3290a909bd142769d4ba34594296",
+        "locator": "{\"ordinal\": 1, \"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": null
+      },
+      {
+        "key": "E_73000000000000000000000000000001",
+        "documentId": "71000000-0000-0000-0000-000000000001",
+        "versionId": "72000000-0000-0000-0000-000000000001",
+        "chunkId": "73000000-0000-0000-0000-000000000001",
+        "title": "云岭蜜香红茶商品与冲泡说明",
+        "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "locator": "{\"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": "40000000-0000-0000-0000-000000000001"
+      },
+      {
+        "key": "E_73000000000000000000000000000002",
+        "documentId": "71000000-0000-0000-0000-000000000002",
+        "versionId": "72000000-0000-0000-0000-000000000002",
+        "chunkId": "73000000-0000-0000-0000-000000000002",
+        "title": "清香高山乌龙商品与冲泡说明",
+        "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "contentHash": "4444444444444444444444444444444444444444444444444444444444444444",
+        "locator": "{\"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": "40000000-0000-0000-0000-000000000002"
+      }
+    ],
+    "revision": 4,
+    "conversationId": "30268535-f951-41fe-9dc5-438686a8a01b",
+    "actions": [],
+    "steps": [],
+    "status": "SUCCEEDED"
+  },
+  "checks": {
+    "asrReal": true,
+    "asrText": true,
+    "asrSelected": true,
+    "knowledgeTargeted": true,
+    "embeddingAvailable": true
+  }
+}

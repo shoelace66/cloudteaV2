@@ -43,7 +43,7 @@ class AgentToolPolicyTest {
                 assertThat(parameters.path("properties").has(forbidden)).isFalse();
         }
         assertThat(names).containsExactlyInAnyOrderElementsOf(AgentToolPolicy.NAMES);
-        assertThat(names).containsExactlyInAnyOrder("search_products","search_knowledge","get_customer_context","navigate_page","prepare_order","draft_ticket","request_handoff");
+        assertThat(names).containsExactlyInAnyOrder("search_products","search_knowledge","get_customer_context","navigate_page","prepare_order","add_to_cart","save_address","update_profile","draft_ticket","request_handoff");
         assertThat(names).doesNotContain("pay","refund","create_order","set_price","sql","http_request");
     }
 
@@ -53,7 +53,7 @@ class AgentToolPolicyTest {
             var function = definition.path("function");
             String name = function.path("name").asText();
             var properties = function.path("parameters").path("properties");
-            if (name.equals("prepare_order") || name.equals("search_products")) {
+            if (name.equals("prepare_order") || name.equals("search_products") || name.equals("add_to_cart")) {
                 assertThat(properties.path("quantity").path("type").asText()).isEqualTo("integer");
                 assertThat(properties.path("quantity").path("minimum").asInt()).isEqualTo(1);
                 assertThat(properties.path("quantity").path("maximum").asInt()).isEqualTo(99);
@@ -67,7 +67,7 @@ class AgentToolPolicyTest {
     }
 
     @Test void navigationTargetsContainCustomerPagesOnly() {
-        assertThat(AgentToolPolicy.PAGES).containsExactlyInAnyOrder("store","guide","cabinet","profile","booking","tasting-events","orders","preferences","tickets");
+        assertThat(AgentToolPolicy.PAGES).containsExactlyInAnyOrder("home","store","guide","cabinet","profile","booking","tasting-events","orders","preferences","tickets","cart","recognize","addresses","coupons","personal");
         assertThat(AgentToolPolicy.PAGES).doesNotContain("admin","merchant","staff","https://example.com","../admin","javascript:alert(1)");
     }
 

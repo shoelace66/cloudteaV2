@@ -1,61 +1,70 @@
 # CloudTea V2 云茶社
 
-面向茶商的三端参赛项目：原生微信顾客小程序、Vue 商家工作台、独立 Vue 管理后台，由 Spring Boot 统一提供服务。商家员工业务统一在 Web 工作台办理，管理员使用独立身份，不能继承商家或顾客权限。
+面向茶商的三端参赛项目：原生微信顾客小程序、Vue 商家工作台、独立 Vue 管理后台，由同一 Spring Boot 服务提供业务接口。顾客端当前注册 **20 个页面**，五个底栏入口为首页、选购、AI 茶顾问、订单、我的。店主和店员使用商家 Web，平台管理员使用独立身份。
 
-三端、顾客智能体及商家商品上新工作流已实现。工作流支持资料确认、三渠道内容生成、店主审核、小程序推广与订单/预约归因。先读 [工作流交付与验收](docs/merchant-workflow/delivery.md) 和 [顾客智能体说明](docs/customer-agent-handoff.md)。本轮 153 项后端测试、38 项小程序行为测试、16 项商家测试及两个 Web 构建通过；真实百炼和微信原生渲染仍待外部环境验证。
+先读[七项参赛说明](docs/contest-submission.md)、[演示手册](docs/contest-demo.md)和[最终验收索引](docs/validation/release-closure-20261002/README.md)。索引区分本轮最终验收与既有证据，历史构建号不作为本轮发布结果。
 
-## 快速演示
+## 已验证范围与边界
 
-准备 Java 21、Node.js 22、Docker Desktop。交付包 `releases/CloudTeaV2-merchant-workflow-20260928.zip` 附逐文件构建清单和归档 SHA-256，含可启动的后端与两个 Web 构建。使用源码时先构建；运行全部集成测试需指定隔离 PostgreSQL 参数，详见交付文档：
+2026-10-02 已有真实文本、视觉、ASR、语义向量及知识发布生效的调用证据；微信开发者工具原生 SDK 的真实微信 code 换业务会话、重复登录和顾客权限隔离已通过。当前小程序视觉与导航已在模拟器核对，Chromium 样式预览单独标记。见[后端与知识验收](docs/validation/ai-backend-20261002/后端接入与知识生效验收.md)、[AI 接入](docs/validation/miniprogram-simulator-20261001/AI接入验收记录.md)、[模拟器操作与录屏](docs/validation/contest-ui-20261002/README.md)、[当前界面核对](docs/validation/refined-ui-20261002/README.md)。
 
-```powershell
-backend\mvnw.cmd -f backend\pom.xml verify
-npm.cmd ci --prefix merchant-web
-npm.cmd run build --prefix merchant-web
-npm.cmd ci --prefix admin-web
-npm.cmd run build --prefix admin-web
-```
+**真机仍待验收**，包括登录按钮、相机、相册、麦克风、录音校对发送与系统安全区。支付和退款为明确标注的演示交易；茶包装 OCR、自动微信通知及正式收款未接通。单次真实模型成功不能证明分类准确率或所有回答质量。云端使用临时演示数据库，容器重建可能恢复种子，不能承载真实经营数据。
 
-启动与停止：
+## 解压运行
+
+交付包包含三端源码、`runtime/cloudtea-backend.jar`、商家和管理 Web 构建、字体、部署配置与 SHA-256 清单。准备 Java 21、Node.js 22、Docker Desktop；本地一键演示默认关闭真实模型，不需要密钥。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1
-powershell -ExecutionPolicy Bypass -File scripts/stop-demo.ps1
+# 在解压后的 cloudteaV2 根目录执行；Python 3.11+ 用于可选清单校验
+python scripts/package-contest.py --verify-dir .
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-demo.ps1
+# 结束演示
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-demo.ps1
 ```
 
-商家端 `http://127.0.0.1:8080`，管理后台 `http://127.0.0.1:8081`，后端 `http://127.0.0.1:8082`。微信开发者工具导入根目录 `project.config.json`，接口地址在 `wechat-miniprogram/config.js`。演示身份与模拟收款有明确标记，发布版关闭开发身份。正式管理账号通过 `CLOUDTEA_ADMIN_BOOTSTRAP_USERNAME` 和 BCrypt 格式的 `CLOUDTEA_ADMIN_BOOTSTRAP_PASSWORD_HASH` 初始化，没有内置生产密码。
+商家端 `http://127.0.0.1:8080`，管理端 `http://127.0.0.1:8081`，后端 `http://127.0.0.1:8082`。首次运行需能下载 PostgreSQL 容器。微信开发者工具导入根目录 `project.config.json`；云端模式沿用已有配置，连接本地后端时按[演示手册](docs/contest-demo.md)设置传输方式和地址。
 
-## 交付文档
+开发身份与模拟收款均有标记。正式部署关闭开发身份；管理员通过 `CLOUDTEA_ADMIN_BOOTSTRAP_USERNAME` 和 BCrypt 格式的 `CLOUDTEA_ADMIN_BOOTSTRAP_PASSWORD_HASH` 初始化，没有内置生产密码。真实凭据只在后端环境中设置，不随交付包分发。
 
-- [下一轮：上线测试前收口技术文档（待实施，含接口与验收计划）](docs/release-closure/README.md)
-- [本轮交付：商品上新工作流、配置、测试证据与使用说明](docs/merchant-workflow/delivery.md)
-- [商品上新工作流：实现方案、技术设计与接口契约](docs/merchant-workflow-design.md)
-- [本轮：顾客智能体实现、配置与验收](docs/customer-agent-handoff.md)
-- [实际系统架构树与三端流程图（SVG）](docs/diagrams/README.md)
-- [人工操作表：微信、腾讯云、真机与参赛提交](docs/manual-actions.md)
-- [功能状态与边界](docs/implementation-status.md)
-- [部署与回退](docs/deployment.md)
-- [来源与 AI 辅助说明](docs/history-and-ai-use.md)
-- [原始技术方案](CloudTea_茶商产业服务重构技术方案.md)
+## 源码构建与验证
 
-`backend/` 为 Java 服务；`merchant-web/` 为商家 UI；`admin-web/` 为独立管理后台；`wechat-miniprogram/` 为顾客小程序；`contracts/` 为接口契约；`evaluations/` 为合成评测及报告；`scripts/` 为启动、验证和打包工具。
-
-## 验证
+准备 Java 21、Node.js 22、Python 3.11+ 与 Docker Desktop，安装依赖后执行收口验证脚本。脚本用隔离数据库运行后端完整回归，再验证前端并构建两个 Web；实际结果以验收索引链接的报告为准。
 
 ```powershell
 python -m pip install -r scripts/requirements.txt
 npm.cmd ci
+npm.cmd ci --prefix merchant-web
+npm.cmd ci --prefix admin-web
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1
+# 单独复查前端及契约
 npm.cmd run check
+npm.cmd run test:frontend
 python scripts/check-contracts.py
-backend\mvnw.cmd -f backend\pom.xml clean verify
-npm.cmd run build --prefix merchant-web
-# 启动演示后运行；Windows 可指定本机 Edge
-$env:CLOUDTEA_BROWSER_CHANNEL='msedge'
-npm.cmd run test:e2e
-# 工作流验收默认连接 18080/18082；可按交付文档指定实际端口
-node scripts/merchant-workflow-e2e.cjs
 ```
 
-GitHub Actions 执行后端、契约、小程序静态检查、120 条评测与三端流程，并上传证据。评测须使用全新演示数据库：100 条本地规则用例通过，20 条 OCR 等待真实云账号；不代表真实模型准确率。
+合成评测、模拟供应商协议测试、真实云端调用与手机验收是不同范围；历史 120 条评测含 OCR 待验证项，不是模型准确率指标。CI 配置不代表未经运行的当前远端流水线已通过。
 
-真实微信登录、模型、腾讯 OCR/ASR 已有适配入口，需配置并实测。自动微信交易、自动订阅发送、真实向量重排、视觉识别等未启用能力详列于人工操作表，不作为已实现云效果展示。
+## 打包与提交
+
+先完成构建与验收，再执行：
+
+```powershell
+python scripts/package-contest.py --date 20261002 --check-only
+python scripts/package-contest.py --date 20261002 --output releases/CloudTeaV2-contest-20261002.zip
+python scripts/package-contest.py --verify releases/CloudTeaV2-contest-20261002.zip
+```
+
+脚本检查启动必需项、常见凭据特征，逐文件核对包内 SHA-256；`.zip.sha256` 记录整包摘要。包不含依赖缓存、Git 历史、临时 `work/`、私有环境文件或旧压缩包；旧角色图大位图不收录，保留矢量与源数据。提交时采用赛事要求的“第九届传智杯-AI小程序赛道-云茶社.zip”；最终文件名、大小及摘要以[验收索引](docs/validation/release-closure-20261002/README.md)为准。
+
+## 交付文档
+
+- [七项参赛说明与待填写信息](docs/contest-submission.md)
+- [当前模块架构图与源码依据](docs/diagrams/module-architecture/使用说明与核对依据.md)
+- [参赛版架构与接口](docs/contest-architecture.md) · [功能编号对应表](docs/contest-function-mapping.md)
+- [顾客与商城接口契约](contracts/contest-storefront.md)
+- [商家上新工作流交付](docs/merchant-workflow/delivery.md)
+- [顾客智能体实现说明](docs/customer-agent-handoff.md)
+- [人工操作表](docs/manual-actions.md) · [部署与回退](docs/deployment.md)
+- [来源、历史与 AI 辅助说明](docs/history-and-ai-use.md)
+
+`docs/release-closure/` 和较早交付文档是阶段设计与历史记录；其测试数字、页面数量或待验证状态与当前索引不同时，应结合文件日期阅读，不覆盖后续已留证结果。

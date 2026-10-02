@@ -1,0 +1,435 @@
+{
+  "title": "云茶社当前模块架构",
+  "basis": "2026-10-02 当前参赛源码；同一 Spring Boot 进程，20 个顾客页面；运行状态以验收索引为准",
+  "pages": [
+    {
+      "name": "顾客端模块细化图",
+      "prefix": "02",
+      "color": "#285F91",
+      "light": "#EDF4FA",
+      "root": "顾客微信小程序",
+      "rootPath": "wechat-miniprogram/",
+      "modules": [
+        {
+          "name": "顾客业务页面",
+          "items": [
+            {
+              "label": "首页、门店、商品与礼盒",
+              "sources": [
+                "wechat-miniprogram/pages/home/",
+                "wechat-miniprogram/pages/store/",
+                "wechat-miniprogram/pages/product/",
+                "wechat-miniprogram/pages/gift/"
+              ]
+            },
+            {
+              "label": "AI 茶顾问、识茶、推广活动",
+              "sources": [
+                "wechat-miniprogram/pages/guide/",
+                "wechat-miniprogram/pages/recognize/",
+                "wechat-miniprogram/pages/promotion/"
+              ]
+            },
+            {
+              "label": "购物车、订单、地址与优惠券",
+              "sources": [
+                "wechat-miniprogram/pages/cart/",
+                "wechat-miniprogram/pages/orders/",
+                "wechat-miniprogram/pages/addresses/",
+                "wechat-miniprogram/pages/coupons/"
+              ]
+            },
+            {
+              "label": "茶柜、预约、品鉴与工单",
+              "sources": [
+                "wechat-miniprogram/pages/cabinet/",
+                "wechat-miniprogram/pages/booking/",
+                "wechat-miniprogram/pages/tasting-events/",
+                "wechat-miniprogram/pages/tickets/"
+              ]
+            },
+            {
+              "label": "个人页、资料、偏好、授权与建议",
+              "sources": [
+                "wechat-miniprogram/pages/profile/",
+                "wechat-miniprogram/pages/personal/",
+                "wechat-miniprogram/pages/preferences/",
+                "wechat-miniprogram/pages/account-link/",
+                "wechat-miniprogram/pages/complaints/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "跨页顾客智能体",
+          "items": [
+            {
+              "label": "20 个注册页面；共享智能体组件",
+              "sources": [
+                "wechat-miniprogram/app.json",
+                "wechat-miniprogram/components/customer-agent/"
+              ]
+            },
+            {
+              "label": "共享会话、轮询与确认卡状态",
+              "sources": [
+                "wechat-miniprogram/utils/customer-agent-store.js"
+              ]
+            },
+            {
+              "label": "记忆面板与转人工交互",
+              "sources": [
+                "wechat-miniprogram/components/customer-agent/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "应用与网络",
+          "items": [
+            {
+              "label": "小程序启动、身份和接口地址",
+              "sources": [
+                "wechat-miniprogram/app.js",
+                "wechat-miniprogram/config.js"
+              ]
+            },
+            {
+              "label": "云托管调用、HTTP 与音频传输",
+              "sources": [
+                "wechat-miniprogram/utils/request.js"
+              ]
+            },
+            {
+              "label": "旧店员页面未注册、未打包",
+              "sources": [
+                "wechat-miniprogram/app.json",
+                "project.config.json"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "导航与品牌素材",
+          "items": [
+            {
+              "label": "五栏自定义导航与页面安全区",
+              "sources": [
+                "wechat-miniprogram/custom-tab-bar/",
+                "wechat-miniprogram/refined.wxss"
+              ]
+            },
+            {
+              "label": "统一图标、商品插画与品牌动效",
+              "sources": [
+                "wechat-miniprogram/assets/",
+                "wechat-miniprogram/components/"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "商家端模块细化图",
+      "prefix": "03",
+      "color": "#226453",
+      "light": "#EDF5F0",
+      "root": "店主／店员 Web",
+      "rootPath": "merchant-web/",
+      "modules": [
+        {
+          "name": "商家身份与会话",
+          "items": [
+            {
+              "label": "密码登录、扫码授权、邀请注册",
+              "sources": [
+                "merchant-web/src/LoginGate.vue",
+                "merchant-web/src/AccountAccess.vue"
+              ]
+            },
+            {
+              "label": "店主与店员按后端角色授权",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/identity/ActorContext.java",
+                "merchant-web/src/App.vue"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "经营工作台",
+          "items": [
+            {
+              "label": "商品库存、知识、订单退款",
+              "sources": [
+                "merchant-web/src/App.vue",
+                "merchant-web/src/api.ts"
+              ]
+            },
+            {
+              "label": "预约品鉴、工单、经营指标",
+              "sources": [
+                "merchant-web/src/App.vue",
+                "merchant-web/src/api.ts"
+              ]
+            },
+            {
+              "label": "员工、设置、营销活动与实验",
+              "sources": [
+                "merchant-web/src/App.vue",
+                "merchant-web/src/api.ts"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "商品上新与推广",
+          "items": [
+            {
+              "label": "上新工作流、审核与发布",
+              "sources": [
+                "merchant-web/src/workflows/",
+                "backend/src/main/java/com/cloudtea/merchantworkflow/"
+              ]
+            },
+            {
+              "label": "推广素材、投放与归因",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/marketing/"
+              ]
+            },
+            {
+              "label": "库存盘点、调整与记录",
+              "sources": [
+                "merchant-web/src/InventoryWorkspace.vue"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "智能体转人工",
+          "items": [
+            {
+              "label": "门店请求列表、回复与解决",
+              "sources": [
+                "merchant-web/src/AgentHandoffs.vue"
+              ]
+            },
+            {
+              "label": "同一回复编号的重试状态",
+              "sources": [
+                "merchant-web/src/handoffReplyState.ts",
+                "merchant-web/src/handoffSession.ts"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "API 与部署",
+          "items": [
+            {
+              "label": "统一商家 API 与会话请求",
+              "sources": [
+                "merchant-web/src/api.ts"
+              ]
+            },
+            {
+              "label": "Nginx 静态站点与 /api/ 代理",
+              "sources": [
+                "merchant-web/nginx.conf",
+                "merchant-web/Dockerfile"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "平台管理端模块细化图",
+      "prefix": "04",
+      "color": "#775493",
+      "light": "#F4EDF9",
+      "root": "独立管理 Web",
+      "rootPath": "admin-web/",
+      "modules": [
+        {
+          "name": "管理身份",
+          "items": [
+            {
+              "label": "独立管理员登录与会话",
+              "sources": [
+                "admin-web/src/api.ts",
+                "backend/src/main/java/com/cloudtea/identity/SurfaceLoginController.java"
+              ]
+            },
+            {
+              "label": "管理员权限与商家会话隔离",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/identity/SecurityConfiguration.java",
+                "backend/src/main/java/com/cloudtea/identity/ActorContext.java"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "平台管理页面",
+          "items": [
+            {
+              "label": "账号、租户、门店与权限治理",
+              "sources": [
+                "admin-web/src/App.vue",
+                "backend/src/main/java/com/cloudtea/admin/"
+              ]
+            },
+            {
+              "label": "公共茶知识、发布与审核治理",
+              "sources": [
+                "admin-web/src/App.vue",
+                "backend/src/main/java/com/cloudtea/knowledge/"
+              ]
+            },
+            {
+              "label": "平台统计、服务配置、投诉与审计",
+              "sources": [
+                "admin-web/src/App.vue",
+                "admin-web/src/api.ts"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "API 与部署",
+          "items": [
+            {
+              "label": "独立 /api/v1/admin/** 接口",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/admin/AdministrationController.java"
+              ]
+            },
+            {
+              "label": "独立 Nginx 站点与 /api/ 代理",
+              "sources": [
+                "admin-web/nginx.conf",
+                "admin-web/Dockerfile"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "统一后端模块细化图",
+      "prefix": "05",
+      "color": "#4C6659",
+      "light": "#EFF4EF",
+      "root": "Spring Boot 单体",
+      "rootPath": "backend/",
+      "modules": [
+        {
+          "name": "身份与平台",
+          "items": [
+            {
+              "label": "identity/：身份、会话、角色与门店",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/identity/"
+              ]
+            },
+            {
+              "label": "admin/：独立平台管理 API",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/admin/"
+              ]
+            },
+            {
+              "label": "shared/：异常映射与内容安全",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/shared/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "业务模块",
+          "items": [
+            {
+              "label": "catalog/、knowledge/：商品与知识",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/catalog/",
+                "backend/src/main/java/com/cloudtea/knowledge/"
+              ]
+            },
+            {
+              "label": "commerce/、customer/：交易与顾客",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/commerce/",
+                "backend/src/main/java/com/cloudtea/customer/"
+              ]
+            },
+            {
+              "label": "booking/、operations/：预约与运营",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/booking/",
+                "backend/src/main/java/com/cloudtea/operations/"
+              ]
+            },
+            {
+              "label": "marketing/、merchantworkflow/：上新推广",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/marketing/",
+                "backend/src/main/java/com/cloudtea/merchantworkflow/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "两条 AI 路径",
+          "items": [
+            {
+              "label": "customeragent/：任务循环与确认卡",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/customeragent/"
+              ]
+            },
+            {
+              "label": "knowledgegraph/：图谱、记忆与语义向量",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/knowledgegraph/"
+              ]
+            },
+            {
+              "label": "assistant/：原有场景助手",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/assistant/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "集成与持久化",
+          "items": [
+            {
+              "label": "integration/：OCR、ASR、微信、MCP",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/integration/"
+              ]
+            },
+            {
+              "label": "PostgreSQL、pgvector、Flyway {migration_range}",
+              "sources": [
+                "backend/src/main/resources/db/migration/",
+                "backend/src/main/resources/application.yml"
+              ]
+            },
+            {
+              "label": "生产 Compose 从 DB_URL 连接数据库",
+              "sources": [
+                "deploy/compose.production.yml"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -43,6 +43,21 @@ public class AgentActionService {
                     UUID sku=AgentToolPolicy.uuid(p,"skuId");int qty=AgentToolPolicy.number(p,"quantity",1,1,99);
                     tools.liveSku(a,sku,qty);result=Map.of("page","product","skuId",sku.toString(),"quantity",qty);
                 }
+                case "CART_ADD" -> {
+                    UUID sku=AgentToolPolicy.uuid(p,"skuId");int qty=AgentToolPolicy.number(p,"quantity",1,1,99);tools.liveSku(a,sku,qty);
+                    db.scoped("INSERT INTO cart_item(tenant_id,store_id,customer_id,sku_id,quantity) VALUES (:tenant::uuid,:store::uuid,:customer::uuid,:sku,:qty) ON CONFLICT(tenant_id,store_id,customer_id,sku_id) DO UPDATE SET quantity=:qty,updated_at=now()",a)
+                            .param("sku",sku).param("qty",qty).update();result=Map.of("skuId",sku.toString(),"quantity",qty);
+                }
+                case "ADDRESS_SAVE" -> {
+                    UUID address=UUID.randomUUID();db.scoped("INSERT INTO customer_address(id,tenant_id,customer_id,recipient,phone,province,city,district,detail) VALUES (:id,:tenant::uuid,:customer::uuid,:recipient,:phone,:province,:city,:district,:detail)",a)
+                            .param("id",address).param("recipient",AgentToolPolicy.text(p,"recipient",80)).param("phone",AgentToolPolicy.text(p,"phone",30))
+                            .param("province",AgentToolPolicy.text(p,"province",80)).param("city",AgentToolPolicy.text(p,"city",80))
+                            .param("district",p.path("district").asText("")).param("detail",AgentToolPolicy.text(p,"detail",300)).update();result=Map.of("addressId",address.toString());
+                }
+                case "PROFILE_UPDATE" -> {
+                    String name=AgentToolPolicy.text(p,"displayName",80);db.jdbc().sql("UPDATE platform_user SET display_name=:name WHERE id=:actor::uuid")
+                            .param("name",name).param("actor",a.actorId()).update();result=Map.of("displayName",name);
+                }
                 case "CREATE_TICKET","REQUEST_HANDOFF" -> {
                     UUID ticket=UUID.randomUUID();String subject=AgentToolPolicy.text(p,"subject",160),description=AgentToolPolicy.text(p,"description",2000);
                     db.scoped("""

@@ -2,8 +2,14 @@
   "description": "云茶社小程序",
   "packOptions": {
     "ignore": [
-      { "type": "folder", "value": "pages/staff" },
-      { "type": "folder", "value": "pages/staff-join" }
+      {
+        "type": "folder",
+        "value": "pages/staff"
+      },
+      {
+        "type": "folder",
+        "value": "pages/staff-join"
+      }
     ],
     "include": []
   },
@@ -50,7 +56,7 @@
     }
   },
   "compileType": "miniprogram",
-  "libVersion": "2.32.0",
+  "libVersion": "3.15.2",
   "appid": "wxca3548f79a645bd1",
   "projectname": "cloud-tea",
   "condition": {},

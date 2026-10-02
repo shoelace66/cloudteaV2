@@ -2,6 +2,7 @@
 
 | 图表 | 文件 | 内容 |
 | --- | --- | --- |
+| [当前模块架构图](module-architecture/使用说明与核对依据.md) | `module-architecture/` | 总图、四张细化图、PNG/SVG、可编辑 draw.io 与源码核对记录 |
 | [真实项目架构树](cloudtea-architecture.svg) | `cloudtea-architecture.svg` | 仓库根分区 → 实际目录/模块 → 叶节点；每片叶子列技术与代码路径 |
 | [架构与流程总览 JPG](cloudtea-overview.jpg) | `cloudtea-overview.jpg` | 架构树和业务流程上下拼接的单张 1900 × 7120 像素图片 |
 | [三端业务总流程](cloudtea-workflow.svg) | `cloudtea-workflow.svg` | 商家、顾客、店员的主链、取消和失败分支 |

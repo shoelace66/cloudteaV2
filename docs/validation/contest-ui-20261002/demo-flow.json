@@ -1,0 +1,113 @@
+{
+  "at": "2026-10-01T19:21:15.720Z",
+  "environment": "WeChat simulator + actual CloudBase APIs",
+  "voiceInput": "prerecorded asr-demo.mp3 transcoded from asr-demo.wav; recorder callback stub; actual HTTP upload and ASR; simulatorUploadTransport=http; phones retain native cloud transport",
+  "steps": [
+    {
+      "step": "brand-replay",
+      "seconds": 5
+    },
+    {
+      "step": "home",
+      "seconds": 7,
+      "products": 4
+    },
+    {
+      "step": "voice-transcript",
+      "seconds": 20,
+      "transcript": "请推荐一款适合日常喝的红茶。",
+      "notice": "转写已填入，请校对后发送。",
+      "result": {
+        "transcript": "请推荐一款适合日常喝的红茶。",
+        "requiresUserConfirmation": true,
+        "providerRequestId": "ti_r1uh8jw57h1kofl3vo",
+        "source": "REAL_MODEL"
+      }
+    },
+    {
+      "step": "ai-result",
+      "seconds": 30,
+      "status": "WAITING_CONFIRMATION",
+      "tools": [
+        {
+          "tool": "search_knowledge",
+          "status": "SUCCEEDED",
+          "id": "0:search_knowledge",
+          "label": "检索茶知识",
+          "statusText": "已完成"
+        },
+        {
+          "tool": "search_products",
+          "status": "SUCCEEDED",
+          "id": "1:search_products",
+          "label": "查询在售茶品",
+          "statusText": "已完成"
+        },
+        {
+          "tool": "add_to_cart",
+          "status": "SUCCEEDED",
+          "id": "2:add_to_cart",
+          "label": "准备加入购物车",
+          "statusText": "已完成"
+        }
+      ],
+      "evidenceCount": 2,
+      "actions": [
+        {
+          "type": "CART_ADD",
+          "status": "PENDING"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "step": "confirmed-cart",
+      "seconds": 39,
+      "skuId": "50000000-0000-0000-0000-000000000001"
+    },
+    {
+      "step": "cart-quote",
+      "seconds": 45,
+      "items": 1,
+      "total": "158.00"
+    },
+    {
+      "step": "demo-checkout",
+      "seconds": 50,
+      "page": "pages/orders/index",
+      "error": ""
+    },
+    {
+      "step": "vision-preset",
+      "seconds": 55,
+      "source": "DEMO_PRESET"
+    },
+    {
+      "step": "vision-real",
+      "seconds": 62,
+      "result": {
+        "confidence": "MEDIUM",
+        "source": "REAL_MODEL",
+        "candidate": "乌龙茶",
+        "features": [
+          "干茶呈深褐色至黑褐色，部分叶缘略带焦黄或金黄色",
+          "茶叶条索紧结、卷曲，部分为半球形或颗粒状（如包揉工艺）",
+          "可见较多茶梗及少量芽头，整体形态较粗壮",
+          "叶片完整度较高，无明显碎末，属中等以上发酵程度特征"
+        ],
+        "uncertainty": "无法确认具体品种（如铁观音、大红袍、凤凰单丛等），因缺乏叶底冲泡后形态、汤色、香气等关键信息；亦无法排除部分重焙火绿茶或黑茶（如普洱熟茶）的干茶外观相似性，但结合条索卷曲与色泽综合判断更倾向乌龙茶。"
+      },
+      "error": ""
+    },
+    {
+      "step": "vision-confirmed-draft",
+      "seconds": 63
+    },
+    {
+      "step": "cabinet",
+      "seconds": 70,
+      "teas": 1
+    }
+  ],
+  "exceptions": []
+}

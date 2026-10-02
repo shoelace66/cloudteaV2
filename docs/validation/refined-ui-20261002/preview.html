@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云茶社 · 界面改版预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeefe7;color:#294a3a;font-family:"Microsoft YaHei",sans-serif}main{display:flex;justify-content:center;align-items:flex-start;gap:60px;padding:44px 28px}aside{width:300px;padding-top:26px}h1{font-family:serif;font-size:37px;font-weight:500;margin:12px 0}p{line-height:1.9;font-size:14px;color:#74816a}.kicker{letter-spacing:4px;font-size:11px;color:#9b835b}.pages{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0}button{cursor:pointer;background:#f9faf4;border:1px solid #d8dfcc;border-radius:10px;padding:13px 8px;color:#456341;font:inherit;font-size:14px}button.active{background:#285344;color:#fff;border-color:#285344}.sizes{display:flex;gap:9px}.sizes button{flex:1;font-size:12px}.phone{padding:10px;background:#fffdf8;border:1px solid #d5ddcc;border-radius:30px;box-shadow:0 16px 40px #294a3a15}.phone-top{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;font-size:13px;color:#435e46}.capsule{border:1px solid #d9dfd0;border-radius:20px;padding:1px 12px;letter-spacing:5px}iframe{display:block;width:390px;height:753px;border:0;border-radius:0 0 21px 21px;background:#f7f6f0}a{color:#46653e}.note{border-top:1px solid #d6dccd;padding-top:22px;font-size:12px}@media(max-width:780px){main{flex-direction:column;align-items:center;gap:25px;padding:20px 12px}aside{width:min(430px,100%);padding:0}.pages{margin:18px 0}.phone{max-width:100%;padding:5px}iframe{max-width:calc(100vw - 40px)}h1{font-size:29px}.note{margin-bottom:0}}
+</style>
+<main>
+ <aside><span class="kicker">CLOUDTEA · UI REVIEW</span><h1>一芽一盏，<br>回到茶的日常。</h1><p>中间隆起的五栏导航，配合统一的茶芽茶杯图标。茶绿、米白和柔和金色贯穿主要页面。</p>
+  <nav class="pages" aria-label="预览页面"><button class="active" data-page="home">首页</button><button data-page="store">选购</button><button data-page="guide">AI 茶顾问</button><button data-page="profile">我的</button><button data-page="product">商品详情</button><button data-page="cabinet">茶柜</button></nav>
+  <div class="sizes" aria-label="预览宽度"><button data-width="320">320 px</button><button class="active" data-width="390">390 px</button><button data-width="430">430 px</button></div>
+  <p class="note">这是从当前页面源码生成的静态样式预览，使用门店演示数据。业务按钮请在微信开发者工具中操作。字体、原生键盘和安全区以微信实际显示为准。</p><p><a href="home-full-preview.png">查看首页长图</a> · <a href="README.md">改动与验证记录</a></p>
+ </aside>
+ <section class="phone"><div class="phone-top"><span>云茶社 · 样式预览</span><span class="capsule">··· ○</span></div><iframe id="screen" title="云茶社页面样式预览" src="home-preview.html"></iframe></section>
+</main>
+<script>
+const frame=document.getElementById('screen');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));frame.src=b.dataset.page+'-preview.html'});document.querySelectorAll('[data-width]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-width]').forEach(x=>x.classList.toggle('active',x===b));const width=Number(b.dataset.width);frame.style.width=width+'px';frame.style.height=({320:620,390:753,430:850}[width])+'px'});
+</script>
+</html>

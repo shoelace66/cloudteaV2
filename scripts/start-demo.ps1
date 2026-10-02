@@ -1,4 +1,4 @@
-param([int]$BackendPort=8082,[int]$MerchantPort=8080,[int]$AdminPort=8081,[int]$DatabasePort=55432,[switch]$DisableMerchantWorkflow)
+param([int]$BackendPort=8082,[int]$MerchantPort=8080,[int]$AdminPort=8081,[int]$DatabasePort=55432,[string]$ComposeProject='cloudtea-local',[switch]$DisableMerchantWorkflow)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $projectRoot
@@ -6,7 +6,7 @@ $env:POSTGRES_PORT="$DatabasePort"
 $env:BACKEND_PORT="$BackendPort"
 $env:MERCHANT_PORT="$MerchantPort"
 $env:ADMIN_PORT="$AdminPort"
-docker compose -p cloudtea-local -f deploy/compose.dev.yml up -d postgres
+docker compose -p $ComposeProject -f deploy/compose.dev.yml up -d postgres
 if($LASTEXITCODE -ne 0){throw 'PostgreSQL could not start. Start Docker Desktop and retry.'}
 $jar=Join-Path $projectRoot 'backend/target/cloudtea-backend-2.0.0-SNAPSHOT.jar'
 if(!(Test-Path -LiteralPath $jar)){$jar=Join-Path $projectRoot 'runtime/cloudtea-backend.jar'}

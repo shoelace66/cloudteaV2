@@ -1,0 +1,23 @@
+/* Shared surface and spacing for the custom navigation. */
+page{background:#f7f6f0;color:#294537}
+.ui-page{background:#f7f6f0;color:#294537}
+.ui-page .ui-card,.card{border-color:#e5e7dc;border-radius:18rpx;box-shadow:none}
+.ui-page .ui-muted{color:#6e7d6c}.ui-page .ui-chip{color:#506746;background:#ecefe4}
+.ui-page .ui-primary,.ui-bottom button{background:#285344;border-radius:13rpx;box-shadow:none}
+.ui-page .ui-title{font:600 40rpx "Songti SC",STSong,serif;letter-spacing:2rpx}
+.tab-page{padding-bottom:calc(210rpx + env(safe-area-inset-bottom))!important}
+.shop-page{padding-bottom:calc(345rpx + env(safe-area-inset-bottom))!important}
+.shop-page .shop-cart-bar{bottom:calc(164rpx + env(safe-area-inset-bottom));border-radius:17rpx;box-shadow:0 6rpx 24rpx #25462b0b}
+.shop-page .shop-search{border-radius:13rpx}.shop-search-icon{width:35rpx;height:35rpx;flex-shrink:0}
+.shop-page .shop-ai{padding:17rpx 20rpx;background:#eaf0e3;border-radius:12rpx;margin:20rpx 0 25rpx}.shop-ai-copy{display:flex;align-items:center;gap:13rpx}.shop-ai-copy image{width:37rpx;height:37rpx}
+.shop-page .shop-category{font-size:24rpx}.shop-page .shop-category.selected{box-shadow:none;background:#285344}
+.shop-page .shop-product{padding:17rpx;grid-template-columns:145rpx minmax(0,1fr);gap:17rpx;border-color:#e4e7db}
+.shop-page .shop-art{height:184rpx;border-radius:10rpx}.shop-page .shop-art>text{font-size:18rpx;background:#fff9}.shop-page .shop-name{font-size:27rpx}.shop-page .shop-spec{font-size:22rpx}.shop-page .shop-tags .ui-chip{font-size:21rpx}
+.cart-circle{display:flex;align-items:center;justify-content:center}.cart-circle image{width:44rpx;height:44rpx}
+.member-page .member-avatar{border:1rpx solid #b5c2a7;background:#285344}.member-avatar .member-brand{width:69rpx;height:69rpx;border-radius:0}.member-setting image{width:37rpx;height:37rpx}.member-order-grid .member-order-icon{width:45rpx;height:45rpx}.member-cabinet-icon{width:68rpx;height:68rpx;flex-shrink:0}
+.member-page .member-tea-card{border-radius:18rpx;background:#285344}.member-page .member-assets{padding:25rpx 0}.member-page .member-value{font-size:37rpx;font-weight:500}.member-page .member-name{font-size:34rpx}
+.orders-page .heading .title{font:500 41rpx "Songti SC",STSong,serif}.orders-page .order{border-radius:18rpx}.orders-page .order-head{gap:13rpx}.orders-page .actions button{min-height:80rpx;background:#f2f4ed}.orders-page .actions .order-primary{background:#285344;color:#fff;border-color:#285344}.orders-page .order-filter{border-radius:12rpx}
+.detail-page .detail-image{height:450rpx;border-radius:15rpx}.detail-page .detail-summary{margin-top:18rpx}.detail-page .detail-name{font:600 35rpx/1.5 "Songti SC",STSong,serif}.detail-page .detail-price .ui-price{font-size:42rpx;font-weight:500}.detail-icon-button image{width:35rpx;height:35rpx}
+.detail-adviser{display:flex;align-items:center;gap:20rpx;padding:25rpx;margin-top:20rpx;background:#eaf0e3;border-radius:18rpx}.detail-adviser>image{width:51rpx;height:51rpx;flex-shrink:0}.detail-adviser>view{flex:1}.detail-adviser-title{display:block;font-size:27rpx;font-weight:600}.detail-adviser .ui-muted{display:block;margin-top:7rpx;font-size:23rpx}.detail-adviser-arrow{font-size:32rpx;color:#57734c}
+.detail-story{padding:27rpx;margin-top:20rpx}.detail-story-title{display:block;font-size:29rpx;font-family:"Songti SC",STSong,serif;margin-bottom:18rpx}.detail-fact{display:flex;gap:28rpx;font-size:25rpx;line-height:1.8;padding:10rpx 0}.detail-fact>text:first-child{color:#728069;min-width:90rpx}.detail-fact>text:last-child{flex:1}.detail-story .ui-muted{display:block;font-size:22rpx;margin-top:16rpx}
+.recognition-page .recognize-upload{border-radius:18rpx}.recognition-page .recognize-title{display:block}

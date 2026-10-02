@@ -36,9 +36,19 @@ function harness(respond, globalData = {}) {
   return { store, app, calls, navigation, timers, deps }
 }
 
+test('app onShow before getApp is available does not abort startup', () => {
+  const h = harness()
+  let initialized = false
+  h.deps.getApp = () => initialized ? h.app : undefined
+  assert.doesNotThrow(() => h.store.setBackground(false))
+  assert.equal(h.store.getState().authenticated, false)
+  initialized = true
+  assert.equal(h.store.getState().authenticated, true)
+})
+
 test('every registered customer page mounts one globally registered agent', () => {
   const config = JSON.parse(fs.readFileSync(path.join(root, 'app.json')))
-  assert.equal(config.usingComponents['customer-agent'], '/components/customer-agent/index')
+  assert.equal(config.usingComponents['customer-agent'], './components/customer-agent/index')
   assert.match(fs.readFileSync(path.join(root, 'components/customer-agent/index.wxml'), 'utf8'), /class="agent-phase"[^>]*>\{\{vm\.phaseText\}\}/)
   for (const route of config.pages) {
     assert.equal((fs.readFileSync(path.join(root, `${route}.wxml`), 'utf8').match(/<customer-agent\b/g) || []).length, 1, route)
@@ -131,7 +141,7 @@ test('product page consumes approved quantity but still requires ordinary quote 
   vm.runInNewContext(fs.readFileSync(path.join(root, 'pages/product/index.js'), 'utf8'), {
     Page: value => { page = value; page.setData = data => Object.assign(page.data, data) }, getApp: () => app,
     wx: { navigateTo() {} },
-    require: name => name.endsWith('marketing') ? {marketing:{sync:()=> 'test-scope',getTouch:()=>null}} : name.endsWith('customer-agent-store') ? { store: { takeOrderDraft: (token, sku) => token === 'valid' && sku === SKU ? { quantity: 4 } : null } } : name.endsWith('format') ? { confirm: async () => { confirmations++; return { confirm: false } } } : { uuid: () => 'key', request: async input => {
+    require: name => name.endsWith('presentation') ? require('../wechat-miniprogram/utils/presentation') : name.endsWith('marketing') ? {marketing:{sync:()=> 'test-scope',getTouch:()=>null}} : name.endsWith('customer-agent-store') ? { store: { takeOrderDraft: (token, sku) => token === 'valid' && sku === SKU ? { quantity: 4 } : null } } : name.endsWith('format') ? { confirm: async () => { confirmations++; return { confirm: false } } } : { uuid: () => 'key', request: async input => {
       if (input.url.includes('/public/products/')) return { skuId: SKU, name: '茶', available: 9 }
       if (input.url.endsWith('/quote')) { quoteCalls++; assert.equal(input.data.items[0].quantity, 4); return { quoteId: 'q', totalFen: 4000 } }
       if (input.url.endsWith('/orders')) orderCalls++
@@ -279,7 +289,7 @@ test('actual component attaches across pages, hides polling, and clears edited p
   const h = harness(input => input.url.endsWith('/conversations/conversation-1') ? snapshot({ activeRun: run({ status: 'RUNNING' }) }) : undefined)
   let definition, pages = [{ route: 'pages/store/index', options: {} }]
   vm.runInNewContext(fs.readFileSync(path.join(root, 'components/customer-agent/index.js'), 'utf8'), {
-    require: () => ({ store: h.store }), Component: value => { definition = value },
+    require: name => name.endsWith('presentation') ? require('../wechat-miniprogram/utils/presentation') : name.endsWith('voice-input') ? {voice:{cancel(){}}} : ({store:h.store}), Component: value => { definition = value },
     getCurrentPages: () => pages, wx: { showModal() {} }
   })
   const mountComponent = () => {

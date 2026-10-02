@@ -1,0 +1,1 @@
+.page{padding:32rpx}.card{display:flex;flex-direction:column;gap:16rpx;padding:24rpx;margin:20rpx 0}input{padding:16rpx;border-bottom:1rpx solid #ddd}.error{color:#a33}

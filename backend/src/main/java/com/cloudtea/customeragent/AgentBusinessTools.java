@@ -39,6 +39,19 @@ public class AgentBusinessTools {
                 payload.put("page","product");payload.put("quantity",qty);
                 yield db.propose(actor,conversation,run,call.id(),"ORDER_PREFILL",payload);
             }
+            case "add_to_cart" -> {
+                fields(a,"skuId","quantity");UUID sku=uuid(a,"skuId");int qty=number(a,"quantity",1,1,99);
+                var product=liveSku(actor,sku,qty);var payload=new LinkedHashMap<String,Object>(product);payload.put("quantity",qty);
+                yield db.propose(actor,conversation,run,call.id(),"CART_ADD",payload);
+            }
+            case "save_address" -> {
+                fields(a,"recipient","phone","province","city","district","detail");
+                yield db.propose(actor,conversation,run,call.id(),"ADDRESS_SAVE",Map.of("recipient",text(a,"recipient",80),"phone",text(a,"phone",30),
+                        "province",text(a,"province",80),"city",text(a,"city",80),"district",a.path("district").asText("").substring(0,Math.min(80,a.path("district").asText("").length())),"detail",text(a,"detail",300)));
+            }
+            case "update_profile" -> {
+                fields(a,"displayName");yield db.propose(actor,conversation,run,call.id(),"PROFILE_UPDATE",Map.of("displayName",text(a,"displayName",80)));
+            }
             case "draft_ticket" -> {
                 fields(a,"subject","description");yield db.propose(actor,conversation,run,call.id(),"CREATE_TICKET",
                         Map.of("subject",text(a,"subject",160),"description",text(a,"description",2000)));

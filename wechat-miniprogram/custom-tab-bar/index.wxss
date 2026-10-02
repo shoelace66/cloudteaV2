@@ -1,0 +1,17 @@
+:host{display:block}
+.tea-nav{position:fixed;left:0;right:0;bottom:0;height:calc(168rpx + env(safe-area-inset-bottom));z-index:800;pointer-events:none}
+.nav-surface{position:absolute;left:0;top:0;width:100%;height:168rpx}
+.nav-safe{position:absolute;top:167rpx;left:0;right:0;bottom:0;background:#fffdf8}
+.nav-items{position:relative;display:flex;height:168rpx;padding:0 12rpx}
+.nav-item{pointer-events:auto;width:20%;height:121rpx;min-height:0;box-sizing:border-box;align-self:flex-end;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7rpx;margin:0;padding:15rpx 0 0;border:0;border-radius:0;background:transparent;color:#7c897e;line-height:1.4;font-weight:400}
+.nav-item::after{border:0}
+.nav-icon{width:43rpx;height:43rpx}
+.nav-label{font-size:21rpx;letter-spacing:1rpx}
+.nav-item.is-selected{color:#285344;font-weight:600}
+.nav-active-dot{width:5rpx;height:5rpx;border-radius:50%;background:#a88a53;position:absolute;bottom:11rpx}
+.nav-adviser{height:163rpx;padding-top:9rpx;gap:10rpx}
+.nav-adviser-mark{display:flex;align-items:center;justify-content:center;width:87rpx;height:87rpx;border-radius:50%;background:#285344;border:1rpx solid #517361;box-shadow:0 5rpx 13rpx #21483514}
+.nav-adviser-mark image{width:59rpx;height:59rpx}
+.nav-adviser .nav-label{color:#285344;font-size:21rpx}
+.nav-adviser.is-selected .nav-adviser-mark{background:#173e30;box-shadow:0 0 0 6rpx #e6ecdf}
+.nav-item:active{opacity:.7}

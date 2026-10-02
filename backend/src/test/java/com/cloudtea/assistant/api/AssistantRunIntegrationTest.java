@@ -46,6 +46,8 @@ class AssistantRunIntegrationTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
     @Autowired AssistantWorker worker;
+    @org.springframework.test.context.bean.override.mockito.MockitoSpyBean
+    com.cloudtea.assistant.provider.ChatGateway chat;
 
     @Test
     void createsProcessesAndReplaysGuideRun() throws Exception {
@@ -96,6 +98,12 @@ class AssistantRunIntegrationTest {
         assertThat(completed.path("status").asText()).isEqualTo("SUCCEEDED");
         assertThat(completed.path("result").path("kind").asText()).isEqualTo("RECOMMENDATION");
         assertThat(completed.path("result").path("items").size()).isGreaterThan(0);
+        var facts = org.mockito.ArgumentCaptor.forClass(String.class);
+        org.mockito.Mockito.verify(chat, org.mockito.Mockito.atLeastOnce()).summarize(facts.capture(), org.mockito.ArgumentMatchers.anyString());
+        assertThat(facts.getValue()).contains("已发布的茶知识", "云岭蜜香红茶");
+        String excerpt=completed.path("result").path("citations").path(0).path("excerpt").asText();
+        assertThat(excerpt).isNotBlank();
+        assertThat(facts.getValue()).contains(excerpt);
 
         var replay = mvc.perform(post("/api/v1/assistant/runs")
                         .header("X-Dev-Actor", "customer")

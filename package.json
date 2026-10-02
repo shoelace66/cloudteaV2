@@ -4,6 +4,7 @@
   "version": "2.0.0",
   "scripts": {
     "check": "node scripts/check-miniprogram.cjs",
+    "test:frontend": "node --test scripts/customer-agent.test.cjs scripts/customer-surface.test.cjs scripts/miniprogram-commerce.test.cjs scripts/miniprogram-request.test.cjs scripts/marketing.test.cjs scripts/release-closure-scope.test.cjs scripts/contest-ui.test.cjs scripts/refined-ui.test.cjs scripts/restore-demo-knowledge.test.cjs",
     "test:e2e": "node scripts/e2e.cjs",
     "preview": "node scripts/serve-merchant.mjs",
     "preview:admin": "node scripts/serve-merchant.mjs --admin",

@@ -1,0 +1,294 @@
+{
+  "demoOnly": true,
+  "exportedAt": "2026-10-02T02:00:31.526Z",
+  "apiBaseUrl": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com",
+  "tenantId": "10000000-0000-0000-0000-000000000001",
+  "storeId": "20000000-0000-0000-0000-000000000001",
+  "stores": [
+    {
+      "id": "20000000-0000-0000-0000-000000000001",
+      "tenant_id": "10000000-0000-0000-0000-000000000001",
+      "name": "云岭茶庄·春熙店",
+      "address": "成都市锦江区演示路 18 号",
+      "phone": null,
+      "business_hours": "10:00-20:00",
+      "latitude": 30.657,
+      "longitude": 104.08
+    }
+  ],
+  "products": [
+    {
+      "productId": "40000000-0000-0000-0000-000000000004",
+      "skuId": "50000000-0000-0000-0000-000000000004",
+      "name": "山水白瓷盖碗 110ml",
+      "teaType": "茶具",
+      "flavorTags": [
+        "minimal",
+        "porcelain"
+      ],
+      "originClaim": "材质说明：高温白瓷",
+      "priceFen": 8900,
+      "currency": "CNY",
+      "available": 9,
+      "asOf": "2026-10-02T01:50:34.126678Z",
+      "productType": "TEAWARE"
+    },
+    {
+      "productId": "40000000-0000-0000-0000-000000000001",
+      "skuId": "50000000-0000-0000-0000-000000000001",
+      "name": "云岭蜜香红茶 100g",
+      "teaType": "红茶",
+      "flavorTags": [
+        "sweet",
+        "floral",
+        "low_bitterness"
+      ],
+      "originClaim": "包装声明：云南凤庆",
+      "priceFen": 15800,
+      "currency": "CNY",
+      "available": 12,
+      "asOf": "2026-10-02T01:50:33.014283Z",
+      "productType": "TEA"
+    },
+    {
+      "productId": "40000000-0000-0000-0000-000000000002",
+      "skuId": "50000000-0000-0000-0000-000000000002",
+      "name": "清香高山乌龙 80g",
+      "teaType": "乌龙茶",
+      "flavorTags": [
+        "fresh",
+        "orchid"
+      ],
+      "originClaim": "包装声明：福建安溪",
+      "priceFen": 19800,
+      "currency": "CNY",
+      "available": 7,
+      "asOf": "2026-10-02T01:50:33.014283Z",
+      "productType": "TEA"
+    },
+    {
+      "productId": "40000000-0000-0000-0000-000000000005",
+      "skuId": "50000000-0000-0000-0000-000000000005",
+      "name": "长辈雅致双茶礼盒",
+      "teaType": "组合礼盒",
+      "flavorTags": [
+        "mellow",
+        "sweet"
+      ],
+      "originClaim": "礼盒内容：红茶与熟普",
+      "priceFen": 29900,
+      "currency": "CNY",
+      "available": 6,
+      "asOf": "2026-10-02T01:50:34.126678Z",
+      "productType": "GIFT"
+    }
+  ],
+  "cart": [
+    {
+      "sku_id": "50000000-0000-0000-0000-000000000004",
+      "name": "山水白瓷盖碗 110ml",
+      "product_type": "TEAWARE",
+      "quantity": 1,
+      "price_fen": 8900,
+      "available": 9
+    }
+  ],
+  "addresses": [
+    {
+      "id": "86000000-0000-0000-0000-000000000001",
+      "recipient": "演示茶友",
+      "phone": "13800138000",
+      "province": "四川省",
+      "city": "成都市",
+      "district": "锦江区",
+      "detail": "云茶社演示路 18 号",
+      "is_default": false
+    }
+  ],
+  "coupons": [],
+  "membership": {
+    "level": "TEA_FRIEND",
+    "points_balance": 600,
+    "pointsBalance": 600,
+    "adjustmentDebt": 0,
+    "ruleVersion": "NET_PAID_V1",
+    "status": "ACTIVE",
+    "joined_at": "2026-10-02T01:50:33.306+00:00"
+  },
+  "points": [
+    {
+      "id": "87000000-0000-0000-0000-000000000001",
+      "points": 600,
+      "reason": "DEMO_SEED",
+      "balance_after": 600,
+      "debt_change": 0,
+      "order_id": null,
+      "created_at": "2026-10-02T01:50:34.126+00:00"
+    }
+  ],
+  "favorites": [
+    {
+      "product_id": "40000000-0000-0000-0000-000000000005",
+      "name": "长辈雅致双茶礼盒",
+      "product_type": "GIFT",
+      "created_at": "2026-10-02T01:50:34.126+00:00"
+    }
+  ],
+  "history": [
+    {
+      "product_id": "40000000-0000-0000-0000-000000000001",
+      "name": "云岭蜜香红茶",
+      "product_type": "TEA",
+      "viewed_at": "2026-10-02T01:50:34.126+00:00"
+    },
+    {
+      "product_id": "40000000-0000-0000-0000-000000000005",
+      "name": "长辈雅致双茶礼盒",
+      "product_type": "GIFT",
+      "viewed_at": "2026-10-02T01:50:34.126+00:00"
+    }
+  ],
+  "orders": [
+    {
+      "id": "88100000-0000-0000-0000-000000000001",
+      "order_no": "CT-DEMO-SHIPPED",
+      "payment_status": "EXTERNAL_CONFIRMED",
+      "fulfillment_status": "SHIPPED",
+      "delivery_mode": "EXPRESS",
+      "address_snapshot": "{\"city\": \"成都市\", \"phone\": \"13800138000\", \"detail\": \"云茶社演示路 18 号\", \"district\": \"锦江区\", \"province\": \"四川省\", \"recipient\": \"演示茶友\"}",
+      "discount_fen": 0,
+      "total_fen": 15800,
+      "currency": "CNY",
+      "payment_mode": "DEMO",
+      "external_trade_ref": null,
+      "created_at": "2026-09-30T01:50:34.151+00:00",
+      "items": [
+        {
+          "name": "云岭蜜香红茶 100g",
+          "quantity": 1,
+          "unitPriceFen": 15800
+        }
+      ]
+    },
+    {
+      "id": "88100000-0000-0000-0000-000000000002",
+      "order_no": "CT-DEMO-REFUNDED",
+      "payment_status": "REFUNDED",
+      "fulfillment_status": "FULFILLED",
+      "delivery_mode": "EXPRESS",
+      "address_snapshot": "{\"city\": \"成都市\", \"phone\": \"13800138000\", \"detail\": \"云茶社演示路 18 号\", \"district\": \"锦江区\", \"province\": \"四川省\", \"recipient\": \"演示茶友\"}",
+      "discount_fen": 0,
+      "total_fen": 19800,
+      "currency": "CNY",
+      "payment_mode": "DEMO",
+      "external_trade_ref": null,
+      "created_at": "2026-09-27T01:50:34.151+00:00",
+      "items": [
+        {
+          "name": "清香高山乌龙 80g",
+          "quantity": 1,
+          "unitPriceFen": 19800
+        }
+      ]
+    }
+  ],
+  "cabinet": [
+    {
+      "id": "88600000-0000-0000-0000-000000000001",
+      "sku_id": "50000000-0000-0000-0000-000000000002",
+      "product_id": "40000000-0000-0000-0000-000000000002",
+      "display_name": "清香高山乌龙 80g",
+      "remaining_grams": 72,
+      "acquired_at": "2026-09-29T01:50:34.151+00:00",
+      "status": "ACTIVE",
+      "revision": 1,
+      "product_name": "清香高山乌龙",
+      "tea_type": "乌龙茶",
+      "description": "清香与兰花香突出，适合盖碗多次冲泡。",
+      "plan_id": null,
+      "plan_version": null,
+      "vessel": null,
+      "water_ml": null,
+      "tea_grams": null,
+      "water_temp_c": null,
+      "steep_seconds": null,
+      "steps": null
+    }
+  ],
+  "bookings": [],
+  "events": [],
+  "complaints": [],
+  "orderDetails": [
+    {
+      "id": "88100000-0000-0000-0000-000000000001",
+      "review": [],
+      "refunds": [],
+      "shipment": {
+        "carrier": "云茶演示快递",
+        "tracking_no": "DEMO-SHIPPED-001",
+        "shipped_at": "2026-10-01T01:50:34.151+00:00",
+        "received_at": null,
+        "return_received_at": null,
+        "restocked": null,
+        "tracking_events": [
+          {
+            "time": "2026-09-29T09:00:00Z",
+            "detail": "商家已发货（演示轨迹）"
+          },
+          {
+            "time": "2026-09-29T11:00:00Z",
+            "detail": "成都演示仓已揽收"
+          },
+          {
+            "time": "2026-09-30T09:00:00Z",
+            "detail": "正在派送"
+          }
+        ]
+      }
+    },
+    {
+      "id": "88100000-0000-0000-0000-000000000002",
+      "review": [
+        {
+          "rating": 5,
+          "content": "兰花香清楚，入口柔和，包装完整。这是可复用的演示茶评。",
+          "created_at": "2026-09-29T01:50:34.151+00:00"
+        }
+      ],
+      "refunds": [
+        {
+          "id": "88500000-0000-0000-0000-000000000001",
+          "amount_fen": 19800,
+          "reason": "演示退货退款",
+          "status": "SUCCEEDED",
+          "channel_reference": "DEMO-REFUND-001",
+          "processing_note": "演示退款已完成",
+          "created_at": "2026-09-29T01:50:34.151+00:00",
+          "updated_at": "2026-09-30T01:50:34.151+00:00"
+        }
+      ],
+      "shipment": {
+        "carrier": "云茶演示快递",
+        "tracking_no": "DEMO-REFUNDED-001",
+        "shipped_at": "2026-09-28T01:50:34.151+00:00",
+        "received_at": "2026-09-29T01:50:34.151+00:00",
+        "return_received_at": "2026-09-30T01:50:34.151+00:00",
+        "restocked": true,
+        "tracking_events": [
+          {
+            "time": "2026-09-26T09:00:00Z",
+            "detail": "商家已发货（演示轨迹）"
+          },
+          {
+            "time": "2026-09-27T15:00:00Z",
+            "detail": "顾客已确认收货（演示轨迹）"
+          },
+          {
+            "time": "2026-09-28T10:00:00Z",
+            "detail": "商家已收到退货并回库"
+          }
+        ]
+      }
+    }
+  ]
+}

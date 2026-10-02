@@ -1,0 +1,27 @@
+{
+  "envId": "envofcloudtea-d5gzdwmw52e1d5aeb",
+  "service": "cloudtea-api",
+  "taskId": 2273984,
+  "taskStatus": "finished",
+  "version": "cloudtea-api-028",
+  "latestDeploy": {
+    "DeployId": "028",
+    "DeployTime": "2026-10-02 11:11:08",
+    "Status": "normal",
+    "RunId": "multi_tenant_1xCTfw4q3JsOHN",
+    "BuildId": 2607921816,
+    "FlowRatio": 100,
+    "ImageUrl": "ccr.ccs.tencentyun.com/tcb-100047415067-hghs/ca-utknzxxk_cloudtea-api:cloudtea-api-028-20261002111115",
+    "ScaleStatus": "",
+    "HasTraffic": true,
+    "TrafficType": "FLOW",
+    "IsReleasing": false
+  },
+  "resource": {
+    "cpu": 1,
+    "memoryGb": 2,
+    "minInstances": 0,
+    "maxInstances": 1
+  },
+  "localJarSha256": "E5071B5CCA03E898CF60D2E7051BB74F85A919B790173BC252BBDA28F1BE38A7"
+}

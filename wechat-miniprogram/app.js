@@ -4,7 +4,8 @@ App({
   onShow() { require('./utils/customer-agent-store').store.setBackground(false) },
   onHide() { require('./utils/customer-agent-store').store.setBackground(true) },
   resetCustomerAgent() { require('./utils/customer-agent-store').store.syncScope(true);require('./utils/marketing').marketing.reset() },
-  onLaunch() {
+  onLaunch(options = {}) {
+    this.globalData.uiLaunchPage = options.path || 'pages/home/index'
     const version = wx.getAccountInfoSync().miniProgram.envVersion
     this.globalData.demoMode = config.demoMode && version === 'develop'
     const session = wx.getStorageSync('cloudtea-session')

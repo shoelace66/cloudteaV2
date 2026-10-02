@@ -22,6 +22,13 @@ public class KnowledgeService {
     public KnowledgeService(JdbcClient jdbc,ObjectMapper json,ContentSafetyService safety){this.jdbc=jdbc;this.json=json;this.safety=safety;}
 
     public List<Map<String,Object>> documents(ActorPrincipal actor){
+        if(actor.hasRole("ADMIN"))return jdbc.sql("""
+            SELECT d.id::text,d.title,d.visibility,d.product_id::text,d.active_version_id::text,d.withdrawn_at,d.revision,
+                   v.id::text version_id,v.version_no,v.status,v.chunk_count,v.reviewed_at,v.created_at,v.source_text,v.reviewed_facts::text
+            FROM document d JOIN knowledge_scope s ON s.id=d.scope_id AND s.kind='PUBLIC'
+            LEFT JOIN LATERAL(SELECT * FROM document_version x WHERE x.document_id=d.id ORDER BY version_no DESC LIMIT 1)v ON true
+            ORDER BY d.created_at DESC
+            """).query().listOfRows();
         return jdbc.sql("""
             SELECT d.id::text,d.title,d.visibility,d.product_id::text,d.active_version_id::text,d.withdrawn_at,d.revision,
                    v.id::text version_id,v.version_no,v.status,v.chunk_count,v.reviewed_at,v.created_at,v.source_text,v.reviewed_facts::text
@@ -35,6 +42,7 @@ public class KnowledgeService {
     public Map<String,Object> create(ActorPrincipal actor,String title,String visibility,String productId,String content,Map<String,Object> facts){
         UUID scope=scope(actor), doc=UUID.randomUUID(), version=UUID.randomUUID();
         UUID product=parseOptional(productId,"productId");
+        if(actor.hasRole("ADMIN")&&product!=null)throw new ApiException(HttpStatus.BAD_REQUEST,"PUBLIC_PRODUCT_NOT_ALLOWED","平台公共知识不能关联商家商品");
         if(product!=null){
             boolean exists=jdbc.sql("SELECT count(*) FROM product WHERE id=:id AND tenant_id=:tenant::uuid")
                     .param("id",product).param("tenant",actor.tenantId()).query(Integer.class).single()==1;
@@ -91,7 +99,7 @@ public class KnowledgeService {
         jdbc.sql("""
             UPDATE document_version SET status='READY',reviewed_by=:actor::uuid,reviewed_at=now(),chunk_count=:count,revision=revision+1
             WHERE id=:v AND document_id=:d AND scope_id=:s
-            """).param("actor",actor.actorId()).param("count",chunks.size()).param("v",versionId).param("d",documentId).param("s",scope).update();
+            """).param("actor",actor.hasRole("ADMIN")?null:actor.actorId()).param("count",chunks.size()).param("v",versionId).param("d",documentId).param("s",scope).update();
         audit(actor,"DOCUMENT_APPROVED",documentId);
         return Map.of("documentId",documentId.toString(),"versionId",versionId.toString(),"status","READY","chunkCount",chunks.size());
     }
@@ -142,7 +150,7 @@ public class KnowledgeService {
                         rs.getString("locator"),rs.getLong("kb_revision"))).list();
     }
 
-    private UUID scope(ActorPrincipal a){return jdbc.sql("SELECT id FROM knowledge_scope WHERE kind='TENANT' AND owner_tenant_id=:tenant::uuid")
+    private UUID scope(ActorPrincipal a){if(a.hasRole("ADMIN"))return jdbc.sql("SELECT id FROM knowledge_scope WHERE kind='PUBLIC'").query(UUID.class).single();return jdbc.sql("SELECT id FROM knowledge_scope WHERE kind='TENANT' AND owner_tenant_id=:tenant::uuid")
             .param("tenant",a.tenantId()).query(UUID.class).optional().orElseThrow();}
     private List<String> chunks(String value){
         String clean=value.strip().replaceAll("\\r\\n?","\n"); if(clean.length()<=900)return List.of(clean);
@@ -154,7 +162,7 @@ public class KnowledgeService {
     private UUID parseOptional(String value,String field){if(value==null||value.isBlank())return null;try{return UUID.fromString(value);}catch(Exception e){throw new ApiException(HttpStatus.BAD_REQUEST,"INVALID_IDENTIFIER",field+" 必须是 UUID");}}
     private String sha256(String v){return HexFormat.of().formatHex(MessageDigestHolder.digest(v));}
     private String write(Object v){try{return json.writeValueAsString(v);}catch(JsonProcessingException e){throw new IllegalStateException(e);}}
-    private void audit(ActorPrincipal a,String action,UUID id){jdbc.sql("INSERT INTO audit_log(tenant_id,actor_id,action,resource_type,resource_id) VALUES (:t::uuid,:a::uuid,:action,'document',:id)").param("t",a.tenantId()).param("a",a.actorId()).param("action",action).param("id",id.toString()).update();}
+    private void audit(ActorPrincipal a,String action,UUID id){jdbc.sql("INSERT INTO audit_log(tenant_id,actor_id,action,resource_type,resource_id) VALUES (:t::uuid,:a::uuid,:action,'document',:id)").param("t",a.hasRole("ADMIN")?null:a.tenantId()).param("a",a.actorId()).param("action",action).param("id",id.toString()).update();}
     public record Evidence(String chunkId,String documentId,String versionId,int version,String sourceTitle,String excerpt,String contentHash,String locator,long scopeRevision){}
     private static final class MessageDigestHolder{static byte[] digest(String v){try{return MessageDigest.getInstance("SHA-256").digest(v.getBytes(StandardCharsets.UTF_8));}catch(Exception e){throw new IllegalStateException(e);}}}
 }

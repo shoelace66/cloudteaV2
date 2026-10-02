@@ -1,0 +1,56 @@
+[
+  {
+    "file": "tea-set.jpg",
+    "author": "ric perin",
+    "source": "https://www.pexels.com/photo/green-tea-with-dry-brew-and-teapot-4390022/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "purpose": "Contest illustration; not a photograph of the listed SKU",
+    "sha256": "e843c90e9150ecbda0df23b7f663e2a501e308bc728eced0cc45c5fd11ea6820"
+  },
+  {
+    "file": "tea-leaves.jpg",
+    "author": "Kseniya Budko",
+    "source": "https://www.pexels.com/photo/dry-tea-leaves-in-the-bowl-beside-the-tea-strainer-9025660/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "purpose": "Contest illustration; not a photograph of the listed SKU",
+    "sha256": "e3fdfd359cf500fcedf62f1dfbad9cce200610624842dc6a333ebbaee0cea7c4"
+  },
+  {
+    "file": "tea-pot.jpg",
+    "author": "Ivan S",
+    "source": "https://www.pexels.com/photo/tea-leaves-on-a-teapot-8952043/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "purpose": "Contest illustration; not a photograph of the listed SKU",
+    "sha256": "6339dbcb5b17b1104ffefc3927731361a9a124fe31e9f95dcebb03de3731436c"
+  },
+  {
+    "file": "tea-mountain.jpg",
+    "author": "Shirwan Sany",
+    "source": "https://www.pexels.com/photo/croplands-mountains-and-a-mountain-town-5061041/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "purpose": "Contest illustration; not a photograph of the listed SKU",
+    "sha256": "c869802e32c090668b777c34b432a9f71da2401ed25782c981daf5e35ed183a1"
+  },
+  {
+    "file": "tea-illustration.png",
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "purpose": "Fallback illustration"
+  },
+  {
+    "file": "teaware-illustration.png",
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "purpose": "Fallback illustration"
+  },
+  {
+    "file": "gift-illustration.png",
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "purpose": "Fallback illustration"
+  }
+]

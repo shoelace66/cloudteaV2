@@ -1,0 +1,1 @@
+.heading .title{display:block;font-size:44rpx;margin:12rpx 0}.heading>text:last-child{display:block;line-height:1.8;color:#68796f;font-size:25rpx}.card{display:flex;flex-direction:column;gap:16rpx;padding:28rpx;margin:24rpx 0}.card .title{font-size:32rpx}.error{color:#a33}

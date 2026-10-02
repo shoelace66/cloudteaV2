@@ -1,2 +1,21 @@
-<view class="page"><view class="cabinet-head"><text class="eyebrow">MY TEA SERVICE</text><text class="title">我的茶柜</text><text>已购茶品的冲泡说明、计时、反馈与店员服务都留在这里。</text></view><view class="error card" wx:if="{{error}}">{{error}}</view><scroll-view scroll-x class="tea-tabs" wx:if="{{teas.length}}"><view class="tea-tab {{selected.id===item.id?'active':''}}" wx:for="{{teas}}" wx:key="id" data-index="{{index}}" bindtap="selectTea"><text>{{item.display_name}}</text><text>{{item.remaining_grams}}g</text></view></scroll-view><view class="service card" wx:if="{{selected}}"><text class="eyebrow">BREW SERVICE</text><text class="tea-name title">{{selected.display_name}}</text><text class="tea-copy">{{selected.description}}</text><view class="plan" wx:if="{{plan}}"><view><text>器具</text><text class="strong">{{plan.vessel}}</text></view><view><text>投茶</text><text class="strong">{{plan.teaGrams}}g</text></view><view><text>水温</text><text class="strong">{{plan.waterTempC}}℃</text></view><view><text>首泡</text><text class="strong">{{plan.steepSeconds}}s</text></view></view><view class="timer" wx:if="{{session}}"><text>{{remaining}}</text><text>秒</text><text>{{remaining===0?'可以出汤了':'计时依据服务端开始时间'}}</text></view><text wx:if="{{plan.notice}}" class="notice">{{plan.notice}}</text><button wx:if="{{!plan}}" class="primary" loading="{{working}}" bindtap="createPlan">生成冲泡方案</button><button wx:elif="{{!session}}" class="primary" bindtap="start">开始首泡计时</button><button wx:else class="primary" bindtap="complete">完成本次冲泡</button><button class="soft" bindtap="feedback">记录口感反馈</button></view><view class="empty card" wx:if="{{!loading&&!error&&teas.length===0}}"><text class="empty-icon">茶</text><text class="empty-title title">还没有已购茶品</text><text class="muted">订单由店员确认收款并完成交付后，茶品与已审核冲泡服务会出现在这里。</text></view></view>
+<view class="page ui-page cabinet-page">
+  <view class="cabinet-head"><text class="eyebrow">MY TEA COLLECTION</text><text class="title">把好茶，泡成日常</text><text>你的茶柜，记得每一杯的滋味。</text></view>
+  <view class="error card" wx:if="{{error}}">{{error}}</view>
+  <view wx:if="{{loading}}" class="ui-skeleton"/>
+  <view wx:if="{{inactiveCount}}" class="notice">{{inactiveCount}} 款茶品已喝完或归档，不再提供冲泡操作。</view>
+  <scroll-view scroll-x class="tea-tabs" wx:if="{{teas.length}}"><view class="tea-tab {{selected.id===item.id?'active':''}}" wx:for="{{teas}}" wx:key="id" data-index="{{index}}" bindtap="selectTea"><text>{{item.display_name}}</text><text>余量 {{item.remaining_grams}}g</text></view></scroll-view>
+  <view class="service card" wx:if="{{selected}}">
+    <view class="cabinet-tea-intro"><view class="cabinet-tea-mark"><image src="/assets/icons/leaf-green.png"/></view><view><text class="eyebrow">这一杯，慢慢来</text><text class="tea-name title">{{selected.display_name}}</text></view></view>
+    <text class="tea-copy">{{selected.description}}</text>
+    <view class="brew-divider"><text>专属冲泡方案</text><text>{{plan?'已为这款茶准备':'生成后查看建议'}}</text></view>
+    <view class="plan" wx:if="{{plan}}"><view><text>器具</text><text class="strong">{{plan.vessel}}</text></view><view><text>投茶</text><text class="strong">{{plan.teaGrams}}<text class="brew-unit">g</text></text></view><view><text>水温</text><text class="strong">{{plan.waterTempC}}<text class="brew-unit">℃</text></text></view><view><text>首泡</text><text class="strong">{{plan.steepSeconds}}<text class="brew-unit">s</text></text></view></view>
+    <view class="brew-placeholder" wx:else><image src="/assets/icons/cup-gold.png"/><text>选好器具，把水温与时间交给茶柜。</text><text>根据这款茶的资料，为你准备冲泡建议。</text></view>
+    <view class="timer" wx:if="{{session}}"><text>{{remaining}}</text><text>秒</text><text>{{remaining===0?'可以出汤了，享受这一杯':'正在等待茶香慢慢舒展'}}</text></view>
+    <text wx:if="{{plan.notice}}" class="notice">{{plan.notice}}</text>
+    <button wx:if="{{!plan}}" class="primary" loading="{{working}}" bindtap="createPlan">准备我的冲泡方案</button><button wx:elif="{{!session}}" class="primary" bindtap="start">开始首泡计时</button><button wx:else class="primary" bindtap="complete">完成本次冲泡</button>
+    <button class="soft" bindtap="feedback">记下这一杯的滋味</button>
+  </view>
+  <view wx:if="{{selected}}" class="cabinet-footnote"><image src="/assets/icons/tea-green.png"/><text>喝过的好茶，也值得被记住</text><text>冲泡计时 · 口感反馈 · 店员服务</text></view>
+  <view class="empty card" wx:if="{{!loading&&!error&&teas.length===0}}"><image class="cabinet-empty-icon" src="/assets/icons/tea-green.png"/><text class="empty-title title">等你的第一款好茶</text><text class="muted">茶品订单确认收货后，茶品与已审核冲泡服务会出现在这里。</text></view>
+</view>
 <customer-agent />

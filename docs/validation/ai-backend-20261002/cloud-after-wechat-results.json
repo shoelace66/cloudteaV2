@@ -1,0 +1,130 @@
+{
+  "at": "2026-10-02T03:14:49.470Z",
+  "demoOnly": true,
+  "transport": "WECHAT_NATIVE_CLOUD_CONTAINER_JSON_AUDIO",
+  "services": {
+    "status": 200,
+    "data": [
+      {
+        "service_key": "ASR",
+        "enabled": true,
+        "base_url": "https://api.siliconflow.cn/v1",
+        "model": "Qwen/Qwen3-ASR-1.7B",
+        "credential_env": "SILICONFLOW_API_KEY",
+        "updated_at": "2026-10-02T03:13:50.034+00:00",
+        "credential_configured": true,
+        "usage_calls": 0
+      },
+      {
+        "service_key": "TEXT_AI",
+        "enabled": true,
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-chat",
+        "credential_env": "DEEPSEEK_API_KEY",
+        "updated_at": "2026-10-02T03:13:50.034+00:00",
+        "credential_configured": true,
+        "usage_calls": 0
+      },
+      {
+        "service_key": "VISION_AI",
+        "enabled": true,
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "model": "qwen3-vl-flash",
+        "credential_env": "BAILIAN_API_KEY",
+        "updated_at": "2026-10-02T03:13:50.034+00:00",
+        "credential_configured": true,
+        "usage_calls": 0
+      }
+    ]
+  },
+  "wechat": {
+    "status": 200,
+    "data": {
+      "wechatConfigured": true,
+      "reason": "READY",
+      "flow": "WX_LOGIN_CODE_EXCHANGE"
+    }
+  },
+  "wechatCodeCheck": {
+    "status": 401,
+    "data": {
+      "error": {
+        "retryable": false,
+        "code": "WECHAT_CODE_INVALID",
+        "message": "微信登录凭证无效或已过期，请重新登录"
+      },
+      "traceId": "1a41a436-cb13-4c3c-914e-79bc8e62e30e"
+    }
+  },
+  "asr": {
+    "status": 200,
+    "data": {
+      "requiresUserConfirmation": true,
+      "transcript": "请推荐一款适合日常喝的红茶。",
+      "source": "REAL_MODEL",
+      "providerRequestId": "ti_cgfef3y43j9chqa9zc"
+    }
+  },
+  "agent": {
+    "conversationId": "8e1bd366-3433-426d-93f0-922763ca18f6",
+    "actions": [],
+    "steps": [],
+    "status": "SUCCEEDED",
+    "errorCode": "",
+    "answer": "资料中确有该说明，摘录如下：\n\n- **用水温度**：17 摄氏度\n- **浸泡时长**：29 分钟\n- **服务口令**：竹影\n\n来源：霁月杯测演示服务版本验收 [证据key: E_d2606dd389cf4bd1a4543e6777fb9722]。\n\n需注意两点：该说明自称是**知识版本验收用途**，明确表示不构成实际茶品冲泡建议；且霁月杯测是到店演示服务，并非上架商品。如需按此参加服务，建议提前与门店确认实际安排。要我帮你发起转人工核实吗？",
+    "id": "8f16b433-2df5-4384-927e-322a8c337aa1",
+    "phase": "SUCCEEDED",
+    "warnings": [],
+    "evidence": [
+      {
+        "key": "E_d2606dd389cf4bd1a4543e6777fb9722",
+        "documentId": "2ef3bb25-5c8e-4c99-bc75-0d438b56bca6",
+        "versionId": "1b0270bd-e774-4f2e-bdea-0d68eb7defc6",
+        "chunkId": "d2606dd3-89cf-4bd1-a454-3e6777fb9722",
+        "title": "霁月杯测演示服务版本验收",
+        "excerpt": "霁月杯测是本店的演示到店服务，不是上架商品。规则 B（替代规则 A）：用水温度17摄氏度，浸泡29分钟，服务口令为竹影。本说明仅用于知识版本验收，不构成实际茶品冲泡建议。",
+        "contentHash": "359a2a1a087579169a6f5c1f69f796880eea3290a909bd142769d4ba34594296",
+        "locator": "{\"ordinal\": 1, \"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": null
+      },
+      {
+        "key": "E_73000000000000000000000000000001",
+        "documentId": "71000000-0000-0000-0000-000000000001",
+        "versionId": "72000000-0000-0000-0000-000000000001",
+        "chunkId": "73000000-0000-0000-0000-000000000001",
+        "title": "云岭蜜香红茶商品与冲泡说明",
+        "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "locator": "{\"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": "40000000-0000-0000-0000-000000000001"
+      },
+      {
+        "key": "E_73000000000000000000000000000002",
+        "documentId": "71000000-0000-0000-0000-000000000002",
+        "versionId": "72000000-0000-0000-0000-000000000002",
+        "chunkId": "73000000-0000-0000-0000-000000000002",
+        "title": "清香高山乌龙商品与冲泡说明",
+        "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "contentHash": "4444444444444444444444444444444444444444444444444444444444444444",
+        "locator": "{\"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": "40000000-0000-0000-0000-000000000002"
+      }
+    ],
+    "revision": 4
+  },
+  "checks": {
+    "asrReal": true,
+    "asrText": true,
+    "asrSelected": true,
+    "knowledgeTargeted": true,
+    "embeddingAvailable": true
+  },
+  "complete": true,
+  "backendVersion": "cloudtea-api-028"
+}

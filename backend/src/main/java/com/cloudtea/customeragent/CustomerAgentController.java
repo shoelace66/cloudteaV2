@@ -23,7 +23,7 @@ public class CustomerAgentController {
     @PostMapping("/actions/{id}/confirm") public Object confirm(@PathVariable UUID id){var result=actions.decide(actors.requireCustomer(),id,true);if(!"CONFIRMED".equals(result.get("status")))throw AgentRepository.conflict("ACTION_NOT_CONFIRMABLE","操作已取消或过期，请重新发起");return result;}
     @PostMapping("/actions/{id}/dismiss") public Object dismiss(@PathVariable UUID id){return actions.decide(actors.requireCustomer(),id,false);}
     @PostMapping("/conversations/{id}/handoff") public Object handoff(@PathVariable UUID id,@Valid @RequestBody HandoffRequest body){return actions.manualHandoff(actors.requireCustomer(),id,body.subject(),body.description());}
-    public record PageContext(@NotBlank @Pattern(regexp="(?:pages/)?(?:store|guide|cabinet|profile|booking|tasting-events|orders|preferences|tickets|product|account-link)(?:/index)?") String page,
+    public record PageContext(@NotBlank @Pattern(regexp="(?:pages/)?(?:home|store|gift|promotion|guide|cabinet|profile|booking|tasting-events|orders|preferences|tickets|product|account-link|cart|recognize|addresses|coupons|complaints|personal)(?:/index)?") String page,
                               @Pattern(regexp="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}") String skuId){}
     public record RunRequest(@NotNull UUID clientMessageId,@NotBlank @Size(max=2000) String text,@Valid PageContext pageContext,Boolean rememberRequested){}
     public record HandoffRequest(@NotBlank @Size(max=160) String subject,@NotBlank @Size(max=2000) String description){}

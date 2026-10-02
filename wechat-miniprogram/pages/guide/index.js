@@ -1,39 +1,39 @@
-const { request, uuid, uploadAudio } = require('../../utils/request')
+const { request, uuid } = require('../../utils/request')
+const {voice}=require('../../utils/voice-input')
+const {store:agentStore}=require('../../utils/customer-agent-store')
+const {reducedMotion,visual}=require('../../utils/presentation')
 
 Page({
   data: {
     budgets: [100, 200, 300, 500], budget: 200, purpose: 'SELF', avoidBitter: true,
-    recording: false, transcribing: false, text: '', running: false, run: null, error: '', statusPending: false, ticketSubmitting: false
+    mode:'chat',reduced:false,keyboardOpen:false,voiceNotice:'',recording: false, transcribing: false, text: '', running: false, run: null, error: '', statusPending: false, ticketSubmitting: false
   },
-  onLoad() {
-    this.recorder = wx.getRecorderManager()
-    this.recorder.onStop(async res => {
-      this.setData({recording:false,transcribing:true})
-      try { const result=await uploadAudio(res.tempFilePath);this.setData({text:result.transcript,error:'转写已填入输入框，请校对后点击获取推荐。'}) }
-      catch(e){this.setData({error:e.message})}finally{this.setData({transcribing:false})}
-    })
-    this.recorder.onError(() => this.setData({recording:false,error:'无法录音，请授权麦克风或继续文字输入'}))
-  },
-  record() {
-    if(this.data.transcribing || this.data.running)return
-    if(this.data.recording){this.recorder.stop();return}
-    this.setData({recording:true,error:''});this.recorder.start({duration:59000,sampleRate:16000,numberOfChannels:1,encodeBitRate:48000,format:'mp3'})
-  },
+  onLoad(){this.voiceId='finder-'+Date.now();this.keyboardListener=event=>{if(this.visible)this.setData({keyboardOpen:event.height>0})};if(wx.onKeyboardHeightChange)wx.onKeyboardHeightChange(this.keyboardListener)},
+  switchMode(event){this.setData({mode:event.currentTarget.dataset.mode})},
+  recognize(){wx.navigateTo({url:'/pages/recognize/index'})},
+  cabinet(){wx.navigateTo({url:'/pages/cabinet/index'})},
+  orders(){agentStore.setDraft('请查询我最近的订单状态。');this.setData({mode:'chat'})},
+  record(){if(this.data.transcribing||this.data.running)return;if(this.data.recording){voice.stop(this.voiceId);return}this.setData({voiceNotice:''});voice.start({id:this.voiceId,scope:()=>agentStore.getState().scopeVersion,recording:value=>this.setData({recording:value}),busy:value=>this.setData({transcribing:value}),error:text=>this.setData({error:text}),success:text=>this.setData({text,voiceNotice:'转写已填入，请校对后获取推荐。'})})},
   async showCitation(e) {
     try { const value=await request({url:`/api/v1/assistant/runs/${this.data.run.runId}/evidence/${e.currentTarget.dataset.key}`});wx.showModal({title:value.source_title,content:value.excerpt,showCancel:false}) }
     catch(e){wx.showModal({title:'引用不可用',content:e.message,showCancel:false})}
   },
-  onShow() {
+  onShow(){if(typeof this.getTabBar==='function')this.getTabBar()?.syncSelected();
     this.visible = true
+    const state=agentStore.getState()
+    if(this.guideScope!==undefined&&this.guideScope!==state.scopeVersion){this.pendingSubmission=null;this.pollGeneration=(this.pollGeneration||0)+1;this.stopPolling();this.setData({run:null,text:'',running:false,statusPending:false,error:''})}
+    this.guideScope=state.scopeVersion
+    this.setData({reduced:reducedMotion(),...(state.draft?{mode:'chat'}:{})})
     const run = this.data.run
     if (run && ['QUEUED', 'RUNNING'].includes(run.status)) {
       this.setData({ running: true, error: '', statusPending: false })
       this.poll(run.runId)
     }
   },
-  onHide() { if(this.data.recording)this.recorder.stop(); this.visible = false; this.pollGeneration = (this.pollGeneration || 0) + 1; this.stopPolling() },
-  onUnload() { this.onHide() },
+  onHide() { voice.cancel(this.voiceId);this.setData({recording:false,transcribing:false,keyboardOpen:false}); this.visible = false; this.pollGeneration = (this.pollGeneration || 0) + 1; this.stopPolling() },
+  onUnload() { this.onHide();if(wx.offKeyboardHeightChange)wx.offKeyboardHeightChange(this.keyboardListener) },
   stopPolling() { if (this.pollTimer) clearTimeout(this.pollTimer); this.pollTimer = null },
+  imageError(e){const index=Number(e.currentTarget.dataset.index),item=this.data.run?.result?.items[index];if(item)this.setData({[`run.result.items[${index}].image`]:item.fallbackImage})},
   viewProduct(e){wx.navigateTo({url:'/pages/product/index?sku='+e.currentTarget.dataset.sku})},
   chooseBudget(e) { this.setData({ budget: Number(e.currentTarget.dataset.value) }) },
   choosePurpose(e) { this.setData({ purpose: e.currentTarget.dataset.value }) },
@@ -41,6 +41,7 @@ Page({
   inputText(e) { this.setData({ text: e.detail.value }) },
   async submit() {
     if (this.data.running) return
+    const scope=agentStore.getState().scopeVersion
     const app = getApp(), id = this.pendingSubmission?.id || uuid()
     this.setData({ running: true, error: '', run: null, statusPending: false })
     const body = {
@@ -56,10 +57,12 @@ Page({
     const submission=this.pendingSubmission || {id,body};this.pendingSubmission=submission
     try {
       const run = await request({ url: '/api/v1/assistant/runs', method: 'POST', data: submission.body, header: { 'Idempotency-Key': id } })
+      if(scope!==agentStore.getState().scopeVersion)return
       this.pendingSubmission=null
       this.setData({ run })
       this.poll(run.runId)
     } catch (e) {
+      if(scope!==agentStore.getState().scopeVersion)return
       if(e.code!=='NETWORK_ERROR')this.pendingSubmission=null
       this.setData({ running: false, error: e.message + (this.pendingSubmission?'再次点击将重试同一请求，不重复创建。':'') })
     }
@@ -68,9 +71,11 @@ Page({
     this.stopPolling()
     if (!this.visible) return
     const generation = this.pollGeneration = (this.pollGeneration || 0) + 1
+    const scope=agentStore.getState().scopeVersion
     try {
       const run = await request({ url: `/api/v1/assistant/runs/${runId}` })
-      if (!this.visible || generation !== this.pollGeneration) return
+      if (!this.visible || generation !== this.pollGeneration || scope!==agentStore.getState().scopeVersion) return
+      if(run.result?.items)run.result.items=run.result.items.map(visual)
       this.setData({ run })
       if (!['QUEUED', 'RUNNING'].includes(run.status)) {
         this.setData({ running: false, statusPending: false })
@@ -83,7 +88,7 @@ Page({
       }
       this.pollTimer = setTimeout(() => this.poll(runId), run.pollAfterMs || 1000)
     } catch (e) {
-      if (!this.visible || generation !== this.pollGeneration) return
+      if (!this.visible || generation !== this.pollGeneration || scope!==agentStore.getState().scopeVersion) return
       this.setData({ running: false, statusPending: true, error: `${e.message}；不会重复创建任务，可刷新原任务` })
     }
   },

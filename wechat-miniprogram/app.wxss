@@ -1,2 +1,5 @@
 page{background:#f4f2eb;color:#183c34;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.page{min-height:100vh;padding:28rpx;box-sizing:border-box}.card{background:#fffef9;border:1rpx solid #e5e1d6;border-radius:24rpx;box-shadow:0 10rpx 28rpx rgba(25,63,54,.06)}.eyebrow{font-size:20rpx;letter-spacing:4rpx;color:#87968f}.title{font-family:serif;font-weight:700}.primary{background:#174b40!important;color:white!important;border-radius:999rpx!important;border:0!important}.primary::after{border:0}.muted{color:#829089}.tag{display:inline-block;background:#e8f0ea;color:#2b6656;border-radius:999rpx;padding:8rpx 16rpx;font-size:22rpx;margin:0 10rpx 10rpx 0}.money{font-weight:700;color:#a36924}.empty{text-align:center;padding:100rpx 40rpx}.empty-icon{display:block;font-size:72rpx;color:#ccb67b;margin-bottom:20rpx}
 @import "theme.wxss";
+
+@import "contest.wxss";
+@import "refined.wxss";

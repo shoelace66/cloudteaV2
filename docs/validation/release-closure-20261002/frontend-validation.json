@@ -1,0 +1,80 @@
+{
+  "at": "2026-10-02T07:13:36.095238+00:00",
+  "checks": {
+    "miniprogramBehaviorTests": {
+      "passed": 86,
+      "failed": 0
+    },
+    "requestTestsAfterFinalTypeGuard": {
+      "passed": 14,
+      "failed": 0
+    },
+    "restoreKnowledgeIsolatedTests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "miniprogramStatic": {
+      "pages": 20,
+      "javascriptFiles": 35,
+      "passed": true
+    }
+  },
+  "changes": [
+    "Audio uses JSON/Base64 through shared authenticated transport",
+    "Paid-and-shipped receipt controls exclude refunded orders",
+    "Only ACTIVE owned tea is selectable for brewing; stale archived selection is cleared",
+    "Demo knowledge restore refuses edited or unpublished same-title documents",
+    "Visible product add-to-cart carries only a valid same-scope promotion into single-SKU cart quotes; expired, malformed, forged or cross-scope/multi-SKU touches are dropped"
+  ],
+  "files": {
+    "wechat-miniprogram/utils/request.js": "c9e1812169f042f8c408879dd4b99aeecc0956dd4d4b419f9ca9f00509fb21c9",
+    "wechat-miniprogram/config.js": "ce977e120dae7dfaf46b28eaa565e933923a0b0aa006b335723e0f071086369c",
+    "wechat-miniprogram/pages/orders/index.js": "95e41ed39d521a1405c40d9f4c5a364d13278ea81570d3a9e135c3e717cad783",
+    "wechat-miniprogram/pages/orders/index.wxml": "72959d9be59cf312f25be419911e99be5392554f82e93587f6288407e92c7d36",
+    "wechat-miniprogram/pages/cabinet/index.js": "a4a2011ef351770821e9cbd8424919f25424eaf384799dd7bd46359d0e98bdb1",
+    "wechat-miniprogram/pages/cabinet/index.wxml": "baf1f3ee45f1f081b3442ee29014fa1e0ab8a0b973dbac3b131cd240d86fa81f",
+    "scripts/miniprogram-request.test.cjs": "6db3e61627d968bd3ccbc67f476c2d238b03d7185dfc9dc07f969a1bed43d5fc",
+    "scripts/miniprogram-commerce.test.cjs": "d7167e732f326cf1389082464bc01423400a9435881890b182c1d1da836a355a",
+    "scripts/refined-ui.test.cjs": "5f052551e5eb368f6addc2646b860a82f8265525be0dee898e6e971f8a73c682",
+    "scripts/restore-demo-knowledge.cjs": "47e6fba4b1b155c089719fb850c5d3dfb5186c62f772a4decc091146abf8c44b",
+    "scripts/restore-demo-knowledge.test.cjs": "87fe205f6e07248fefe37d34bf1ec8ed458ef165a123912daddf834df7b17173",
+    "wechat-miniprogram/pages/product/index.js": "94a55dd6ddca4ea80e895e8342a6e18bcbc473f78ff08cdb8031ca2bdadb15e3",
+    "wechat-miniprogram/pages/cart/index.js": "f541f6f0f8c1a4e3ca8bb41f2a201320db19c2292989b9468f4b482b0c96e1b3",
+    "wechat-miniprogram/utils/marketing.js": "0b75b03dce5a026c84986420daa0315b987b8a5f5ab4b4dfa9a4697d03aa2699",
+    "scripts/marketing.test.cjs": "084511be5e617561504513839cf5f1ced4bf722d72ddc74374082644316f8d7c",
+    "scripts/verify-wechat-release.cjs": "ef70050809c930f7be4c34eabad6914b3245569ef28a16e5a95fff013239c1cf"
+  },
+  "physicalDeviceVerified": false,
+  "submittedForReview": false,
+  "miniprogramPublished": false,
+  "previewSource": "Current root project via authenticated WeChat developer-tools preview CLI",
+  "preview": {
+    "completed": true,
+    "bytes": 1203252,
+    "qrFile": "phone-preview.png",
+    "qrSha256": "8d4afabd48d33cdb1b5a77b62e3dcb5f692a3f72fbf7fa0fbbb7e6aa67c6aa48",
+    "infoFile": "phone-preview-info.json",
+    "sourceHashesAtPreview": {
+      "wechat-miniprogram/utils/request.js": "c9e1812169f042f8c408879dd4b99aeecc0956dd4d4b419f9ca9f00509fb21c9",
+      "wechat-miniprogram/config.js": "ce977e120dae7dfaf46b28eaa565e933923a0b0aa006b335723e0f071086369c",
+      "wechat-miniprogram/pages/orders/index.js": "95e41ed39d521a1405c40d9f4c5a364d13278ea81570d3a9e135c3e717cad783",
+      "wechat-miniprogram/pages/orders/index.wxml": "72959d9be59cf312f25be419911e99be5392554f82e93587f6288407e92c7d36",
+      "wechat-miniprogram/pages/cabinet/index.js": "a4a2011ef351770821e9cbd8424919f25424eaf384799dd7bd46359d0e98bdb1",
+      "wechat-miniprogram/pages/cabinet/index.wxml": "baf1f3ee45f1f081b3442ee29014fa1e0ab8a0b973dbac3b131cd240d86fa81f",
+      "scripts/miniprogram-request.test.cjs": "6db3e61627d968bd3ccbc67f476c2d238b03d7185dfc9dc07f969a1bed43d5fc",
+      "scripts/miniprogram-commerce.test.cjs": "d7167e732f326cf1389082464bc01423400a9435881890b182c1d1da836a355a",
+      "scripts/refined-ui.test.cjs": "5f052551e5eb368f6addc2646b860a82f8265525be0dee898e6e971f8a73c682",
+      "scripts/restore-demo-knowledge.cjs": "47e6fba4b1b155c089719fb850c5d3dfb5186c62f772a4decc091146abf8c44b",
+      "scripts/restore-demo-knowledge.test.cjs": "87fe205f6e07248fefe37d34bf1ec8ed458ef165a123912daddf834df7b17173",
+      "wechat-miniprogram/pages/product/index.js": "94a55dd6ddca4ea80e895e8342a6e18bcbc473f78ff08cdb8031ca2bdadb15e3",
+      "wechat-miniprogram/pages/cart/index.js": "f541f6f0f8c1a4e3ca8bb41f2a201320db19c2292989b9468f4b482b0c96e1b3",
+      "wechat-miniprogram/utils/marketing.js": "0b75b03dce5a026c84986420daa0315b987b8a5f5ab4b4dfa9a4697d03aa2699",
+      "scripts/marketing.test.cjs": "084511be5e617561504513839cf5f1ced4bf722d72ddc74374082644316f8d7c"
+    }
+  },
+  "reproducibleNativeCheck": {
+    "script": "scripts/verify-wechat-release.cjs",
+    "syntaxChecked": true,
+    "executedAfterDeployment": false
+  }
+}

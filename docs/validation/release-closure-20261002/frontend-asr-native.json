@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-02T06:59:02.730Z",
+  "environment": "WeChat developer tools native SDK, existing CloudBase service",
+  "input": "Prerecorded MP3; native filesystem read plus current application uploadAudio through wx.cloud.callContainer; microphone and UI recording controls not verified",
+  "physicalDeviceVerified": false,
+  "uiLimitation": "Existing simulator accepted evaluation but did not complete requested tab navigation; no visual or microphone acceptance claimed",
+  "sampleSha256": "26332c67b620ca3bfb3496731abad6aca5efc7431dd5e444a413ce2b1f02e0cb",
+  "requestSourceSha256": "fd79098e5f0332c86540595aba4a908549724ffa05c372e22dceb6aa70292e07",
+  "complete": true,
+  "checks": {
+    "oneCloudRequest": true,
+    "jsonTransport": true,
+    "audioBytesPreserved": true,
+    "realModel": true,
+    "confirmationRequired": true,
+    "transcriptMatchesSample": true,
+    "providerTracePresent": true
+  },
+  "calls": [
+    {
+      "path": "/api/v1/transcriptions",
+      "method": "POST",
+      "contentType": "application/json",
+      "mediaType": "audio/mpeg",
+      "bytePreserving": true,
+      "authMode": "EXPLICIT_DEMO"
+    }
+  ],
+  "asr": {
+    "status": 200,
+    "data": {
+      "transcript": "请推荐一款适合日常喝的红茶。",
+      "requiresUserConfirmation": true,
+      "providerRequestId": "ti_grxa2fdxhddc77jmss",
+      "source": "REAL_MODEL"
+    }
+  }
+}

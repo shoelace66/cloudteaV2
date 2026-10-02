@@ -18,6 +18,7 @@ public class OrderExpiryWorker {
         for(var order:orders){
             inventory.release(order.get("tenant_id").toString(),(java.util.UUID)order.get("id"),null,true);
             jdbc.sql("UPDATE customer_order SET payment_status='CLOSED',fulfillment_status='CANCELLED',updated_at=now(),revision=revision+1 WHERE id=:id").param("id",order.get("id")).update();
+            jdbc.sql("UPDATE customer_coupon SET status='AVAILABLE',order_id=NULL WHERE order_id=:id AND status='LOCKED'").param("id",order.get("id")).update();
         }
     }
 }

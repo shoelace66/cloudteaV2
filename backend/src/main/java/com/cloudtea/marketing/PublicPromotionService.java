@@ -32,7 +32,7 @@ public class PublicPromotionService {
         if(slot!=null)query=query.param("slot",slot);
         List<Map<String,Object>> items=new ArrayList<>();Map<String,Integer> count=new HashMap<>();Set<String> seenSkus=new HashSet<>();
         for(var row:query.query().listOfRows()) {
-            String position=row.get("slot").toString();if(count.getOrDefault(position,0)>=(position.equals("HOME_HERO")?1:4))continue;
+            String position=row.get("slot").toString();if(count.getOrDefault(position,0)>=(position.equals("HOME_HERO")?3:4))continue;
             String scopedSku=position+":"+row.get("sku_id");if(seenSkus.contains(scopedSku))continue;
             try{Map<String,Object> item=view(row,false);items.add(item);seenSkus.add(scopedSku);count.merge(position,1,Integer::sum);}catch(ApiException ex){
                 if("MARKETING_SIGNING_UNAVAILABLE".equals(ex.code()))throw ex;

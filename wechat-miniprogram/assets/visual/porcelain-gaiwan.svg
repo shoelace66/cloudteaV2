@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><defs>
+ <linearGradient id="paper" x2="0.8" y2="1"><stop stop-color="#f4f1e7"/><stop offset="1" stop-color="#e6e5d9"/></linearGradient>
+ <linearGradient id="white" x2="1" y2="0.7"><stop stop-color="#fcfcf7"/><stop offset=".55" stop-color="#f7f6eb"/><stop offset="1" stop-color="#c8d2ca"/></linearGradient>
+ <linearGradient id="green" x2="1" y2="0"><stop stop-color="#163c31"/><stop offset=".4" stop-color="#3a6551"/><stop offset="1" stop-color="#234b3d"/></linearGradient>
+ <linearGradient id="red" x2="1" y2="0"><stop stop-color="#603e2d"/><stop offset=".4" stop-color="#956a4a"/><stop offset="1" stop-color="#6e4933"/></linearGradient>
+ </defs><rect width="600" height="600" fill="url(#paper)"/><circle cx="410" cy="180" r="210" fill="#ffffff" opacity=".22"/><path d="M0 500 600 440v160H0Z" fill="#d4d8c9" opacity=".3"/><ellipse cx="301" cy="456" rx="187" ry="26" fill="#536750" opacity=".10"/>
+ <ellipse cx="300" cy="416" rx="168" ry="31" fill="url(#white)" stroke="#c4cec3" stroke-width="2"/>
+ <ellipse cx="300" cy="410" rx="125" ry="20" fill="#ced7cb"/>
+ <path d="M162 275H438C422 365 373 408 300 408S177 365 162 275Z" fill="url(#white)" stroke="#c4cec3" stroke-width="2"/>
+ <path d="M184 307c44-24 70-10 104 7 52-37 91-16 127-35" fill="none" stroke="#728e8a" stroke-width="3" opacity=".65"/>
+ <path d="M197 320c51-11 63 4 83 8 45-18 67-4 113-17" fill="none" stroke="#a5b6a1" stroke-width="2"/>
+ <ellipse cx="300" cy="276" rx="140" ry="28" fill="#e1e8dc" stroke="#bdcbbf" stroke-width="2"/>
+ <path d="M154 259q31-63 146-65 115 2 146 65Z" fill="url(#white)" stroke="#c5cfc5" stroke-width="2"/>
+ <ellipse cx="300" cy="258" rx="146" ry="22" fill="url(#white)" stroke="#bbc8bc" stroke-width="2"/>
+ <path d="M281 195v-12q19-16 38 0v12" fill="url(#white)" stroke="#c4cec3" stroke-width="2"/>
+ <g transform="translate(134 429) rotate(-36) scale(.8)"><path d="M0 0C-14-35-8-59 7-75 27-38 22-15 0 0Z" fill="#658265"/><path d="M0 0 6-55" fill="none" stroke="#b9c6a0" stroke-width="2"/></g></svg>

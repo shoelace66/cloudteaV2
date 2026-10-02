@@ -1,11 +1,12 @@
 const { request, uuid } = require('./request')
 
 const ROUTES = Object.freeze({
-  store: '/pages/store/index', guide: '/pages/guide/index', cabinet: '/pages/cabinet/index',
+  home: '/pages/home/index', store: '/pages/store/index', guide: '/pages/guide/index', cabinet: '/pages/cabinet/index',
   profile: '/pages/profile/index', booking: '/pages/booking/index', 'tasting-events': '/pages/tasting-events/index',
-  orders: '/pages/orders/index', preferences: '/pages/preferences/index', tickets: '/pages/tickets/index'
+  orders: '/pages/orders/index', preferences: '/pages/preferences/index', tickets: '/pages/tickets/index',
+  cart: '/pages/cart/index',recognize:'/pages/recognize/index',addresses:'/pages/addresses/index',coupons:'/pages/coupons/index',personal:'/pages/personal/index'
 })
-const TAB_PAGES = new Set(['store', 'guide', 'cabinet', 'profile'])
+const TAB_PAGES = new Set(['home', 'store', 'guide', 'orders', 'profile'])
 const RUNNING = new Set(['QUEUED', 'RUNNING', 'WAITING_CONFIRMATION'])
 const safeId = value => encodeURIComponent(String(value))
 const displayValue = value => typeof value === 'string' ? value : JSON.stringify(value)
@@ -25,7 +26,7 @@ function createAgentStore(deps) {
   let pendingSubmission = null, initialization = null, refreshPromise = null, draftOrder = null
   const listeners = new Map(), visible = new Map(), navigationDone = new Set(), settledActions = new Map()
   const identity = () => {
-    const data = deps.getApp().globalData
+    const data = deps.getApp()?.globalData || {}
     return `${data.tenantId || ''}|${data.storeId || ''}|${data.accessToken || (data.demoMode ? 'DEMO_CUSTOMER' : 'ANONYMOUS')}`
   }
   const publish = () => { for (const listener of listeners.values()) listener(state) }
@@ -39,7 +40,7 @@ function createAgentStore(deps) {
     scope = next; generation++; stopTimer()
     pendingSubmission = null; initialization = null; refreshPromise = null; draftOrder = null
     navigationDone.clear(); settledActions.clear()
-    const data = deps.getApp().globalData
+    const data = deps.getApp()?.globalData || {}
     state = { ...emptyState(), authenticated: !!data.accessToken || !!data.demoMode, scopeVersion: generation }
     const contexts = [...visible.values()]
     if (contexts.length) state.pageContext = contexts[contexts.length - 1]
@@ -198,6 +199,7 @@ function createAgentStore(deps) {
       replaceAction(result)
       if (!dismiss && result.status === 'CONFIRMED') {
         if (result.type === 'CREATE_TICKET' || result.type === 'REQUEST_HANDOFF') update({ notice: `服务请求已提交${result.result?.ticketId ? ` · 工单 ${result.result.ticketId}` : ''}，可在本对话查看商家回复。` })
+        if (['CART_ADD','ADDRESS_SAVE','PROFILE_UPDATE'].includes(result.type)) update({notice:'已按确认卡执行，可在对应页面查看。'})
         await navigateAction(result)
       }
       if (alive(stamp)) await refresh()

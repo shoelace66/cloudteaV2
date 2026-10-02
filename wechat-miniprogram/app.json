@@ -1,6 +1,8 @@
 {
   "pages": [
+    "pages/home/index",
     "pages/store/index",
+    "pages/gift/index",
     "pages/promotion/index",
     "pages/guide/index",
     "pages/cabinet/index",
@@ -11,45 +13,63 @@
     "pages/preferences/index",
     "pages/account-link/index",
     "pages/product/index",
-    "pages/tickets/index"
+    "pages/tickets/index",
+    "pages/cart/index",
+    "pages/recognize/index",
+    "pages/addresses/index",
+    "pages/coupons/index",
+    "pages/complaints/index",
+    "pages/personal/index"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#143f36",
-    "navigationBarTextStyle": "white",
+    "navigationBarBackgroundColor": "#f7f6f0",
+    "navigationBarTextStyle": "black",
     "navigationBarTitleText": "云茶社",
     "backgroundColor": "#f4f2eb",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
+    "custom": true,
     "color": "#89928d",
     "selectedColor": "#17604e",
     "backgroundColor": "#fffef9",
     "borderStyle": "white",
     "list": [
       {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/tabs/home.png",
+        "selectedIconPath": "assets/tabs/home-selected.png"
+      },
+      {
         "pagePath": "pages/store/index",
-        "text": "门店"
+        "text": "选购",
+        "iconPath": "assets/tabs/store.png",
+        "selectedIconPath": "assets/tabs/store-selected.png"
       },
       {
         "pagePath": "pages/guide/index",
-        "text": "选茶"
+        "text": "AI 茶顾问",
+        "iconPath": "assets/tabs/guide.png",
+        "selectedIconPath": "assets/tabs/guide-selected.png"
       },
       {
-        "pagePath": "pages/cabinet/index",
-        "text": "我的茶柜"
+        "pagePath": "pages/orders/index",
+        "text": "订单",
+        "iconPath": "assets/tabs/orders.png",
+        "selectedIconPath": "assets/tabs/orders-selected.png"
       },
       {
         "pagePath": "pages/profile/index",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/tabs/profile.png",
+        "selectedIconPath": "assets/tabs/profile-selected.png"
       }
     ]
   },
   "sitemapLocation": "sitemap.json",
-  "usingComponents": { "customer-agent": "/components/customer-agent/index" },
-  "lazyCodeLoading": "requiredComponents",
-  "permission": {
-    "scope.record": {
-      "desc": "用于将您主动录制的选茶需求转写为文字，校对后再发送"
-    }
-  }
+  "usingComponents": {
+    "customer-agent": "./components/customer-agent/index"
+  },
+  "lazyCodeLoading": "requiredComponents"
 }

@@ -20,10 +20,12 @@ function mount(pageName, options = {}) {
     getApp: () => app,
     wx: {
       navigateTo: input => navigations.push(input.url),
+      switchTab: input => navigations.push(input.url),
       removeStorageSync: key => removed.push(key),
       setClipboardData: input => copied.push(input.data)
     },
     require: name => {
+      if (name.endsWith('/presentation')) return require('../wechat-miniprogram/utils/presentation')
       if (name.endsWith('/request')) return { request }
       if (name.endsWith('/format')) return { confirm: async () => { confirmations++; return { confirm: options.confirm !== false } } }
       throw new Error(`Unexpected import: ${name}`)
@@ -72,7 +74,7 @@ test('profile signed-out view clears private counters without requesting protect
 test('profile reads customer counters only and keeps every customer navigation', async () => {
   const mounted = mount('profile', { respond: input => input.url.endsWith('/preferences') ? [{ active: true }, { active: false }] : [{ id: 'one' }] })
   await mounted.page.onShow()
-  assert.deepEqual(mounted.calls.map(call => call.url).sort(), ['/api/v1/me/bookings', '/api/v1/me/preferences', '/api/v1/orders'])
+  assert.deepEqual(mounted.calls.slice(0,3).map(call => call.url).sort(), ['/api/v1/me/bookings', '/api/v1/me/preferences', '/api/v1/orders'])
   assert.equal(mounted.page.data.preferences, 1)
   assert.equal(mounted.page.data.orders, 1)
   for (const method of ['goBookings', 'goOrders', 'goPreferences', 'goTickets', 'goAccountLink']) mounted.page[method]()

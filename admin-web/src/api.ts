@@ -1,5 +1,5 @@
 export type Row = Record<string, string | number | null>
-export type Section = 'tenants' | 'stores' | 'users' | 'knowledge' | 'audit'
+export type Section = 'tenants' | 'stores' | 'users' | 'knowledge' | 'audit' | 'complaints' | 'external-services'
 export type Overview = { asOf: string; definition: string; metrics: Record<string, number> }
 const tokenKey = 'cloudtea-administration-token'
 let demo = false
@@ -34,3 +34,12 @@ export const changeStatus = (section: 'tenants' | 'stores' | 'users', id: string
   request(`/api/v1/admin/${section}/${encodeURIComponent(id)}/status`, 'PATCH', { status, reason })
 export const setCredential = (id: string, username: string, password: string) =>
   request(`/api/v1/admin/users/${encodeURIComponent(id)}/merchant-credential`, 'PUT', { username, password })
+export const contestOverview = () => request<Record<string,number>>('/api/v1/admin/contest-overview')
+export const saveService = (key:string,body:unknown) => request(`/api/v1/admin/external-services/${key}`,'PUT',body)
+export const testService = (key:string) => request<{status:string,httpStatus:number,note:string}>(`/api/v1/admin/external-services/${key}/test`,'POST')
+export const updateComplaint = (id:string,status:string,reply:string) => request(`/api/v1/admin/complaints/${id}`,'PATCH',{status,reply})
+export const publicKnowledge = () => request<Row[]>('/api/v1/admin/public-knowledge')
+export const createPublicKnowledge = (title:string,content:string) => request('/api/v1/admin/public-knowledge','POST',{title,content})
+export const revisePublicKnowledge = (id:string,content:string) => request(`/api/v1/admin/public-knowledge/${id}/versions`,'POST',{content})
+export const publicKnowledgeAction = (id:string,version:string,action:'approve'|'publish'|'withdraw') => request(`/api/v1/admin/public-knowledge/${id}${action==='withdraw'?'/withdraw':`/versions/${version}/${action}`}`,'POST')
+export const withdrawMerchantKnowledge = (id:string) => request(`/api/v1/admin/merchant-knowledge/${id}/withdraw`,'POST')

@@ -43,8 +43,8 @@ public class RefundController {
     @Transactional
     Map<String, Object> request(@PathVariable UUID orderId, @Valid @RequestBody RefundRequest request) {
         ActorPrincipal a = actors.requireCustomer();
-        var order = jdbc.sql("SELECT total_fen,payment_status FROM customer_order WHERE id=:o AND tenant_id=:t::uuid AND customer_id=:c::uuid FOR UPDATE")
-                .param("o", orderId).param("t", a.tenantId()).param("c", a.actorId()).query().listOfRows().stream().findFirst()
+        var order = jdbc.sql("SELECT total_fen,payment_status FROM customer_order WHERE id=:o AND tenant_id=:t::uuid AND store_id=:s::uuid AND customer_id=:c::uuid FOR UPDATE")
+                .param("o", orderId).param("t", a.tenantId()).param("s",a.storeId()).param("c", a.actorId()).query().listOfRows().stream().findFirst()
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "ORDER_NOT_FOUND", "订单不存在"));
         String payment = Objects.toString(order.get("payment_status"));
         if (!Set.of("PAID", "EXTERNAL_CONFIRMED").contains(payment)) {
@@ -86,6 +86,11 @@ public class RefundController {
         ActorPrincipal a = actors.requireOwner();
         var refund = merchantRefund(id, a, true);
         if (!"REQUESTED".equals(refund.get("status"))) throw stateConflict();
+        if("EXPRESS".equals(refund.get("delivery_mode"))&&Set.of("SHIPPED","FULFILLED").contains(refund.get("fulfillment_status"))){
+            boolean received=jdbc.sql("SELECT count(*)>0 FROM order_shipment WHERE order_id=:id::uuid AND return_received_at IS NOT NULL")
+                    .param("id",refund.get("order_id")).query(Boolean.class).single();
+            if(!received)throw new ApiException(HttpStatus.CONFLICT,"RETURN_NOT_RECEIVED","请先登记退货收件与是否回库");
+        }
         String mode = Objects.toString(refund.get("payment_mode"));
         if ("WECHAT".equals(mode) && !wechat.configured()) {
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "WECHAT_REFUND_NOT_CONFIGURED", "微信退款尚未配置，申请保持待审核状态");
@@ -128,7 +133,16 @@ public class RefundController {
             points.reconcile(a.tenantId(),orderId,"REFUND:"+id,null);
             if("REFUNDED".equals(orderPayment)) {
                 inventory.release(a.tenantId(),orderId,a.actorId(),false);
-                jdbc.sql("UPDATE customer_order SET fulfillment_status='CANCELLED' WHERE id=:id AND fulfillment_status IN ('PENDING','READY')")
+                jdbc.sql("UPDATE customer_order SET fulfillment_status='CANCELLED' WHERE id=:id")
+                        .param("id",orderId).update();
+                // Keep ownership and brewing history, but retire assets from a fully refunded order.
+                jdbc.sql("UPDATE owned_tea tea SET status='ARCHIVED',remaining_grams=0,revision=tea.revision+1 FROM order_item item WHERE tea.order_item_id=item.id AND tea.tenant_id=item.tenant_id AND item.tenant_id=:t::uuid AND item.order_id=:id")
+                        .param("t",a.tenantId()).param("id",orderId).update();
+                jdbc.sql("UPDATE brew_plan plan SET status='SUPERSEDED' FROM owned_tea tea JOIN order_item item ON item.id=tea.order_item_id AND item.tenant_id=tea.tenant_id WHERE plan.owned_tea_id=tea.id AND plan.tenant_id=tea.tenant_id AND item.tenant_id=:t::uuid AND item.order_id=:id AND plan.status='ACTIVE'")
+                        .param("t",a.tenantId()).param("id",orderId).update();
+                jdbc.sql("UPDATE brew_session session SET status='CANCELLED',ended_at=now() FROM owned_tea tea JOIN order_item item ON item.id=tea.order_item_id AND item.tenant_id=tea.tenant_id WHERE session.owned_tea_id=tea.id AND session.tenant_id=tea.tenant_id AND item.tenant_id=:t::uuid AND item.order_id=:id AND session.status='RUNNING'")
+                        .param("t",a.tenantId()).param("id",orderId).update();
+                jdbc.sql("UPDATE customer_coupon cc SET status='AVAILABLE',order_id=NULL,used_at=NULL FROM coupon_campaign c WHERE cc.order_id=:id AND cc.campaign_id=c.id AND cc.status='USED' AND c.status='ACTIVE' AND c.ends_at>now()")
                         .param("id",orderId).update();
             }
         }
@@ -138,12 +152,12 @@ public class RefundController {
     }
 
     private void requireOwnedOrder(UUID orderId, ActorPrincipal a) {
-        boolean exists = jdbc.sql("SELECT count(*)>0 FROM customer_order WHERE id=:o AND tenant_id=:t::uuid AND customer_id=:c::uuid")
-                .param("o", orderId).param("t", a.tenantId()).param("c", a.actorId()).query(Boolean.class).single();
+        boolean exists = jdbc.sql("SELECT count(*)>0 FROM customer_order WHERE id=:o AND tenant_id=:t::uuid AND store_id=:s::uuid AND customer_id=:c::uuid")
+                .param("o", orderId).param("t", a.tenantId()).param("s",a.storeId()).param("c", a.actorId()).query(Boolean.class).single();
         if (!exists) throw new ApiException(HttpStatus.NOT_FOUND, "ORDER_NOT_FOUND", "订单不存在");
     }
     private Map<String, Object> merchantRefund(UUID id, ActorPrincipal a, boolean lock) {
-        String sql = "SELECT r.id::text,r.order_id::text,r.amount_fen,r.reason,r.status,r.previous_payment_status,o.order_no,o.total_fen,o.payment_mode FROM refund_record r JOIN customer_order o ON o.tenant_id=r.tenant_id AND o.id=r.order_id WHERE r.id=:id AND r.tenant_id=:t::uuid AND o.store_id=:s::uuid" + (lock ? " FOR UPDATE OF r,o" : "");
+        String sql = "SELECT r.id::text,r.order_id::text,r.amount_fen,r.reason,r.status,r.previous_payment_status,o.order_no,o.total_fen,o.payment_mode,o.delivery_mode,o.fulfillment_status FROM refund_record r JOIN customer_order o ON o.tenant_id=r.tenant_id AND o.id=r.order_id WHERE r.id=:id AND r.tenant_id=:t::uuid AND o.store_id=:s::uuid" + (lock ? " FOR UPDATE OF r,o" : "");
         return jdbc.sql(sql).param("id", id).param("t", a.tenantId()).param("s", a.storeId()).query().listOfRows().stream().findFirst()
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "REFUND_NOT_FOUND", "退款申请不存在"));
     }

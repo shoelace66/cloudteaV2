@@ -31,6 +31,7 @@ def read_inventory() -> tuple[list[dict], dict[str, list[str]]]:
     files = tracked_files()
     owners: dict[str, list[str]] = defaultdict(list)
     resolved: dict[str, list[str]] = {}
+    remaining_owners: dict[str, str] = {}
     if data.get("schemaVersion") != 1:
         raise ValueError("Unsupported inventory schema")
     for section_no, section in enumerate(sections, 1):
@@ -60,6 +61,19 @@ def read_inventory() -> tuple[list[dict], dict[str, list[str]]]:
                 resolved[expected] = sorted(matching)
                 for name in matching:
                     owners[name].append(expected)
+                for prefix in leaf.get("remainingSources", []):
+                    if not prefix.endswith("/") or not (ROOT / prefix).is_dir() or prefix in remaining_owners:
+                        raise ValueError(f"Invalid or duplicate remaining-source prefix: {prefix}")
+                    remaining_owners[prefix] = expected
+    # Explicit leaves retain ownership; reviewed package fallbacks accept new files
+    # in those same modules without silently swallowing unknown top-level modules.
+    for name in sorted(set(files) - set(owners)):
+        matches = sorted((prefix for prefix in remaining_owners if name.startswith(prefix)), key=len, reverse=True)
+        if matches:
+            owner = remaining_owners[matches[0]]
+            owners[name].append(owner)
+            resolved[owner].append(name)
+    resolved = {key: sorted(value) for key, value in resolved.items()}
     missing = sorted(set(files) - set(owners))
     duplicate = {name: ids for name, ids in owners.items() if len(ids) != 1}
     if missing or duplicate:

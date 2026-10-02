@@ -29,7 +29,7 @@ public class MerchantCatalogController {
     List<Map<String,Object>> list() {
         ActorPrincipal actor = actors.requireMerchant();
         return jdbc.sql("""
-                SELECT p.id::text product_id,p.name product_name,p.tea_type,array_to_string(p.flavor_tags,',') flavor_tags,p.origin_claim,p.description,
+                SELECT p.id::text product_id,p.name product_name,p.tea_type,p.product_type,array_to_string(p.flavor_tags,',') flavor_tags,p.origin_claim,p.description,
                        p.status product_status,p.revision product_revision,s.id::text sku_id,s.name sku_name,
                        s.net_content_grams,s.price_fen,s.status sku_status,s.revision sku_revision,
                        b.on_hand,b.reserved,(b.on_hand-b.reserved) available,b.revision stock_revision,b.updated_at
@@ -59,6 +59,16 @@ public class MerchantCatalogController {
     Map<String,Object> withdraw(@PathVariable UUID productId) {
         return commands.withdraw(actors.requireOwner(), productId);
     }
+
+    @PatchMapping("/{productId}/type")
+    @Transactional
+    Map<String,Object> type(@PathVariable UUID productId,@Valid @RequestBody ProductTypeChange request){
+        var actor=actors.requireOwner();int changed=jdbc.sql("UPDATE product SET product_type=:type,revision=revision+1,updated_at=now() WHERE id=:id AND tenant_id=:t::uuid AND revision=:revision")
+                .param("type",request.productType()).param("id",productId).param("t",actor.tenantId()).param("revision",request.revision()).update();
+        if(changed!=1)throw new ApiException(HttpStatus.CONFLICT,"REVISION_CONFLICT","商品已变化，请刷新后重试");
+        return Map.of("productId",productId.toString(),"productType",request.productType());
+    }
+    public record ProductTypeChange(@NotBlank @Pattern(regexp="TEA|TEAWARE|GIFT") String productType,@Min(1) long revision){}
 
     @PostMapping("/skus/{skuId}/stock")
     @Transactional

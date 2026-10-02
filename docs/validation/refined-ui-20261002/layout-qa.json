@@ -1,0 +1,151 @@
+{
+  "at": "2026-10-02T05:44:44.815Z",
+  "environment": "WeChat developer tools, 390px viewport; native screenshot endpoint unavailable",
+  "checks": [
+    {
+      "name": "home navigation reaches the right page",
+      "passed": true
+    },
+    {
+      "name": "home selection matches current route",
+      "passed": true
+    },
+    {
+      "name": "home has five accessible navigation targets",
+      "passed": true
+    },
+    {
+      "name": "home central AI entry is raised",
+      "passed": true
+    },
+    {
+      "name": "home navigation stays inside the viewport",
+      "passed": true
+    },
+    {
+      "name": "home does not duplicate the floating AI entry",
+      "passed": true
+    },
+    {
+      "name": "store navigation reaches the right page",
+      "passed": true
+    },
+    {
+      "name": "store selection matches current route",
+      "passed": true
+    },
+    {
+      "name": "store has five accessible navigation targets",
+      "passed": true
+    },
+    {
+      "name": "store central AI entry is raised",
+      "passed": true
+    },
+    {
+      "name": "store navigation stays inside the viewport",
+      "passed": true
+    },
+    {
+      "name": "store does not duplicate the floating AI entry",
+      "passed": true
+    },
+    {
+      "name": "Shop checkout clears the raised navigation",
+      "passed": true
+    },
+    {
+      "name": "guide navigation reaches the right page",
+      "passed": true
+    },
+    {
+      "name": "guide selection matches current route",
+      "passed": true
+    },
+    {
+      "name": "guide has five accessible navigation targets",
+      "passed": true
+    },
+    {
+      "name": "guide central AI entry is raised",
+      "passed": true
+    },
+    {
+      "name": "guide navigation stays inside the viewport",
+      "passed": true
+    },
+    {
+      "name": "guide does not duplicate the floating AI entry",
+      "passed": true
+    },
+    {
+      "name": "AI composer clears the raised navigation",
+      "passed": true
+    },
+    {
+      "name": "orders navigation reaches the right page",
+      "passed": true
+    },
+    {
+      "name": "orders selection matches current route",
+      "passed": true
+    },
+    {
+      "name": "orders has five accessible navigation targets",
+      "passed": true
+    },
+    {
+      "name": "orders central AI entry is raised",
+      "passed": true
+    },
+    {
+      "name": "orders navigation stays inside the viewport",
+      "passed": true
+    },
+    {
+      "name": "orders does not duplicate the floating AI entry",
+      "passed": true
+    },
+    {
+      "name": "profile navigation reaches the right page",
+      "passed": true
+    },
+    {
+      "name": "profile selection matches current route",
+      "passed": true
+    },
+    {
+      "name": "profile has five accessible navigation targets",
+      "passed": true
+    },
+    {
+      "name": "profile central AI entry is raised",
+      "passed": true
+    },
+    {
+      "name": "profile navigation stays inside the viewport",
+      "passed": true
+    },
+    {
+      "name": "profile does not duplicate the floating AI entry",
+      "passed": true
+    },
+    {
+      "name": "Pending delivery shortcut applies its filter",
+      "passed": true
+    },
+    {
+      "name": "All orders shortcut clears prior filter",
+      "passed": true
+    },
+    {
+      "name": "Product detail uses the matching illustration",
+      "passed": true
+    },
+    {
+      "name": "No simulator runtime exceptions",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
