@@ -6,14 +6,15 @@
 |---|---|---|
 | 顾客 | `GET/POST /me/addresses`、`DELETE /me/addresses/{id}` | 地址属当前商家下的顾客，订单保存快照 |
 | 顾客 | `GET /me/cart`、`PUT/DELETE /me/cart/{sku}` | 数量 1–99；当前门店上架 SKU |
-| 顾客 | `GET /me/favorites`、`PUT/DELETE /me/favorites/{product}`、`GET /me/browse-history`、`POST /me/browse-history/{product}` | 收藏及浏览记录 |
-| 顾客 | `GET /me/membership`、`GET /me/points-ledger` | 余额、等级、积分流水 |
-| 顾客 | `GET /me/coupons`、`GET /public/coupons?storeId=`、`POST /me/coupons/{campaignId}/claim` | 当前门店券；积分兑换原子扣分，重复领取拒绝 |
+| 顾客 | `GET /me/favorites`、`PUT/DELETE /me/favorites/{product}`、`GET /me/browse-history`、`POST /me/browse-history/{product}` | 独立收藏/浏览记录，含商品类型、当前店可访问 SKU、价格和时间；`can_view=false` 时保留记录但不跳转 |
+| 顾客 | `GET /me/membership`、`GET /me/points-ledger` | 可花积分、待补扣、消费成长、中文等级、下一等级差额及签到状态 |
+| 顾客 | `POST /me/points/check-in` | 按上海自然日每商家每顾客一次，奖励 5 分；重复返回同日结果，先抵待补扣 |
+| 顾客 | `GET /me/coupons`、`GET /public/coupons?storeId=`、`POST /me/coupons/{campaignId}/claim` | 当前门店券；积分兑换原子扣分，重复返回已有券且不重复扣分；账户停用/待补扣/余额不足不可兑换 |
 | 顾客 | `POST /orders/quote` | `items`、`addressId`、`couponId?`；按实时价格、折扣和满减券重算 |
 | 顾客 | `POST /orders` | `Idempotency-Key`、`quoteId`、`paymentMode=DEMO`、`deliveryMode=EXPRESS`；预占库存、锁券 |
 | 顾客 | `POST /orders/{id}/demo-payment` | `Idempotency-Key`、`outcome=SUCCESS/FAILED/CANCELLED`；服务端推进状态，重复同键回放 |
 | 商家 | `POST /orders/{id}/ship` | `carrier`、`trackingNo`、演示 `events[]`；发货扣减库存，状态转 `SHIPPED` |
-| 顾客 | `GET /orders/{id}/shipment`、`POST /orders/{id}/receive` | 查询物流、确认收货，茶品入柜并按净实付赠分 |
+| 顾客 | `GET /orders/{id}/shipment`、`POST /orders/{id}/receive` | 查询物流、确认收货，茶品入柜；仅有真实付款核验证据的订单按净实付赠分与成长，DEMO 不累计 |
 | 顾客 | `POST /orders/{id}/review-draft`、`POST/GET /orders/{id}/review` | `feeling` 生成标源草稿；顾客编辑后发布，限本人已收货订单 |
 | 顾客/商家 | `POST /orders/{id}/refunds`、`POST /orders/{id}/return-received`、原有 `/refunds/{id}` 处理接口 | 退货登记、是否回库、模拟退款与积分冲正 |
 | 公开 | `GET /public/products`、`GET /public/discounts`、`GET /public/gift-recommendations` | 当前门店商品、折扣和固定礼盒；礼盒按预算与口味筛选，送礼对象影响排序 |
@@ -21,12 +22,20 @@
 | 商家 | `GET /merchant/members`、`GET /merchant/contest-metrics` | 本商家会员、标明模拟口径的看板 |
 | 顾客 | `POST /me/tea-recognition`、`GET /me/tea-recognition/demo` | JPG/PNG 最大 4MB；真实结果 `REAL_MODEL`，预置结果 `DEMO_PRESET` |
 | 顾客 | `PATCH /me/profile`、`GET/POST /me/complaints` | 资料及投诉建议 |
+| 顾客 | `POST /me/profile/avatar` | JSON `{imageBase64,mediaType}`；JPG/PNG 不超过 2MB，校验实际内容并缩放至最长边 512px，服务端持久化当前头像 |
+| 公开 | `GET /public/avatars/{id}` | 随机资产 ID 读取标准 JPEG；响应 `nosniff`、ETag；替换后旧 ID 失效，不暴露 OpenID |
 | 管理员 | `/admin/public-knowledge` 创建、修订、审核、发布、撤回 | 平台 PUBLIC 知识范围；商家无法修改 |
 | 管理员 | `POST /admin/merchant-knowledge/{id}/withdraw` | 治理撤回商家已发布知识并记录审计 |
 | 管理员 | `GET/PUT /admin/external-services`、`POST /admin/external-services/{key}/test` | TEXT_AI/VISION_AI/ASR 配置；凭据环境变量状态、无密钥连通性探测及审计 |
 | 管理员 | `GET/PATCH /admin/complaints`、`GET /admin/contest-overview` | 投诉处理和演示数据汇总 |
 
 折扣先于优惠券，最多一张满减券，默认免运费。报价、订单和退款保留原订单价格/优惠快照，订单行记录优惠券分摊额；客户端金额不被信任。真实模型、规则降级和预置演示分别标记。服务连通性探测只说明服务地址可达，不说明模型或凭据已验证。旧接口及历史订单的到店语义保持兼容。
+
+会员成长按已核验、已履约订单的净消费分累计：茶友从 0 元起，知茶客从 500 元起，雅集会员从 2000 元起。每净实付 1 元积 1 分，部分退款按累计净额重算，余额不足冲回时记录待补扣。签到与兑换不改变消费成长；有效已用券在全额退款后返还同一张券，不退兑换该券时消耗的积分。等级只是成长标识，不承诺尚未实现的权益。
+
+微信登录仅交换身份，昵称用微信 `nickname` 输入确认，头像用 `chooseAvatar` 或拍照/相册选择后上传。资料接口不接受临时文件路径或任意外部头像链接；仅改昵称时保留当前头像。收藏和最近浏览各自有独立页面，不嵌在个人资料内。
+
+AI 的检索结果是候选资料，只有最终答案实际引用且仍有效的来源才进入结果 `evidence`。功能问题使用服务端维护的平台能力说明，不附加茶品冲泡文档；茶知识问题通过 `search_knowledge` 取得当前已发布资料。
 
 `POST /transcriptions` 支持 Qwen `qwen3-asr-*` 模型：后端将 MP3/WAV/M4A/AAC 音频编码成 `input_audio`，调用兼容服务 `/chat/completions`；响应保留 `source=REAL_MODEL`、`requiresUserConfirmation=true`。其他兼容 ASR 模型继续走 `/audio/transcriptions`。客户端不会取得模型密钥。
 

@@ -46,7 +46,7 @@ function httpApi(baseUrl){
 
 async function main(){
   if(process.argv.includes('--help')){
-    console.log('node scripts/restore-demo-knowledge.cjs [--check]\nRestores the reviewed B-rule demo using explicit owner demo identity. Set CLOUDTEA_API_BASE_URL to override the CloudBase endpoint. No existing document is overwritten; failed writes are never retried automatically.')
+    console.log('node scripts/restore-demo-knowledge.cjs [--check]\nRestores the reviewed B-rule demo using explicit owner demo identity. Set CLOUDTEA_API_BASE_URL to override the CloudBase endpoint. CLOUDTEA_VERIFICATION_OUTPUT selects the evidence directory. No existing document is overwritten; failed writes are never retried automatically.')
     return
   }
   if(process.argv.slice(2).some(arg=>arg!=='--check'))throw Error('Unknown argument; use --help')
@@ -60,7 +60,7 @@ async function main(){
   const result=await restoreDemoKnowledge(httpApi(baseUrl),snapshot,{checkOnly:process.argv.includes('--check')})
   const output={at:new Date().toISOString(),demoOnly:true,baseUrl,snapshotSha256:crypto.createHash('sha256').update(source).digest('hex'),...result}
   if(!process.argv.includes('--check')){
-    const directory=path.join(root,'docs/validation/release-closure-20261002')
+    const directory=path.resolve(root,process.env.CLOUDTEA_VERIFICATION_OUTPUT||'docs/validation/release-closure-20261002')
     fs.mkdirSync(directory,{recursive:true})
     fs.writeFileSync(path.join(directory,'knowledge-restored.json'),JSON.stringify(output,null,2)+'\n')
   }

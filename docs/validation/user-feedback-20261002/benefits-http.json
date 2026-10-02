@@ -1,0 +1,107 @@
+{
+  "at": "2026-10-02T14:02:31.802Z",
+  "api": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com",
+  "expectedBackendVersion": "cloudtea-api-030",
+  "script": "scripts/verify-feedback-benefits.cjs",
+  "identity": "EXPLICIT_DEMO_CUSTOMER",
+  "complete": true,
+  "checks": {
+    "explicitDemoRuntime": true,
+    "membershipV2Contract": true,
+    "demoSeedProvenanceVisible": true,
+    "membershipLevelMatchesVerifiedGrowth": true,
+    "checkInCreditedAccordingToServer": true,
+    "checkInLedgerExactlyOnce": true,
+    "checkInReplayDoesNotAwardAgain": true,
+    "checkInDoesNotGrowMembership": true,
+    "paidDemoCouponAvailable": true,
+    "walletReadyForSeedExchange": true,
+    "exchangeDeductsExactlyTheDeclaredCost": true,
+    "exchangeLedgerExactlyOnce": true,
+    "exchangeReplayDoesNotDeductAgain": true,
+    "spendingPointsDoesNotLowerLevel": true,
+    "exchangedCouponAppearsOnceInWallet": true,
+    "couponCatalogMarksAlreadyOwned": true,
+    "favoritesHasDemoFixture": true,
+    "favoritesCurrentFields": true,
+    "browse-historyHasDemoFixture": true,
+    "browse-historyCurrentFields": true,
+    "avatarUploadReturnsScopedAsset": true,
+    "publicAvatarReturnsImageNotHtml": true,
+    "publicAvatarMatchesUploadedDigest": true,
+    "profilePersistsUploadedAvatar": true
+  },
+  "mutations": {
+    "dailyCheckIn": true,
+    "firstCouponExchange": true,
+    "syntheticDemoAvatar": true
+  },
+  "limits": [
+    "HTTP verification only; native WeChat rendering and physical-device behavior are checked separately",
+    "No order, payment, refund or consumer purchase is created",
+    "An already claimed seed coupon verifies replay only; the report states whether a fresh charge was exercised",
+    "The explicitly selected demo account avatar is replaced with a synthetic tile; no previous avatar is read or saved",
+    "The backend version is an operator-provided label, not a discovered build identity"
+  ],
+  "initial": {
+    "status": "ACTIVE",
+    "level": "TEA_FRIEND",
+    "levelText": "茶友",
+    "pointsBalance": 600,
+    "adjustmentDebt": 0,
+    "growthFen": 0,
+    "checkedInToday": false,
+    "ruleVersion": "VERIFIED_NET_PAID_V2"
+  },
+  "checkIn": {
+    "day": "2026-10-02",
+    "firstWasReplay": false,
+    "awardedPoints": 5,
+    "balanceAdded": 5,
+    "debtOffset": 0
+  },
+  "exchange": {
+    "pointsCost": 200,
+    "firstWasReplay": false,
+    "pointsDeducted": 200,
+    "ownedStatus": "AVAILABLE"
+  },
+  "final": {
+    "status": "ACTIVE",
+    "level": "TEA_FRIEND",
+    "levelText": "茶友",
+    "pointsBalance": 405,
+    "adjustmentDebt": 0,
+    "growthFen": 0,
+    "checkedInToday": true,
+    "ruleVersion": "VERIFIED_NET_PAID_V2"
+  },
+  "ledger": {
+    "beforeCount": 1,
+    "afterCount": 3,
+    "checkInEntryCount": 1,
+    "exchangeEntryCount": 1
+  },
+  "savedProducts": {
+    "favorites": {
+      "count": 1,
+      "viewableCount": 1
+    },
+    "browse-history": {
+      "count": 2,
+      "viewableCount": 2
+    }
+  },
+  "avatar": {
+    "input": "CODE_GENERATED_TEA_GREEN_PNG",
+    "inputBytes": 128,
+    "outputMediaType": "image/jpeg",
+    "outputBytes": 924,
+    "width": 24,
+    "height": 24,
+    "syntheticOutputSha256": "4d348b3f37be586bbe79dbd88c77068e676b13b6ed359422fadb96ce7a08041b",
+    "publicRequestAuthenticated": false
+  },
+  "result": "PASS",
+  "finishedAt": "2026-10-02T14:02:38.340Z"
+}

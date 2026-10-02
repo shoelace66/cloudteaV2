@@ -156,6 +156,38 @@ test('product page consumes approved quantity but still requires ordinary quote 
   assert.equal(orderCalls, 0)
 })
 
+test('new profile destinations retain context and require confirmation before navigating', async () => {
+  for (const page of ['favorites', 'history', 'points', 'membership']) {
+    const action = proposal('NAVIGATE')
+    const h = harness(input => {
+      if (input.url.endsWith('/conversations/conversation-1')) return snapshot({ actions: [action] })
+      if (input.url.endsWith('/confirm')) return { ...action, status: 'CONFIRMED', result: { page } }
+    })
+    h.store.show(`page-${page}`, { page })
+    await h.store.open()
+    assert.equal(h.store.getState().pageContext.page, page)
+    assert.deepEqual(h.navigation, [])
+    await h.store.act(action.id)
+    assert.deepEqual(h.navigation, [`/pages/${page}/index`])
+  }
+})
+
+test('source cards follow the current server answer across polling and conversation restoration', async () => {
+  let current = run({ status: 'RUNNING', answer: '', evidence: [] })
+  const h = harness(input => input.url.endsWith('/conversations/conversation-1') ? snapshot({ lastRun: current }) : undefined)
+  await h.store.open()
+  assert.deepEqual(h.store.getState().run.evidence, [])
+  current = run({ answer: '首泡15秒。[E_used]', evidence: [{ key: 'E_used', versionId: 'published-version', title: '乌龙茶冲泡' }] })
+  await h.store.refresh()
+  assert.deepEqual(h.store.getState().run.evidence.map(source => source.key), ['E_used'])
+  current = run({ id: 'run-2', answer: '积分中心可签到。', evidence: [] })
+  await h.store.refresh()
+  assert.deepEqual(h.store.getState().run.evidence, [])
+  await h.store.switchConversation('conversation-1')
+  assert.deepEqual(h.store.getState().run.evidence, [])
+  assert.equal(h.store.getState().run.answer, '积分中心可签到。')
+})
+
 test('navigation refuses arbitrary URLs, merchant pages and prototype property names', async () => {
   for (const page of ['https://evil.invalid', '../staff/index', 'account-link', '__proto__', 'constructor']) {
     const action = proposal('NAVIGATE')

@@ -1,1 +1,20 @@
-<view class="page"><text class="title">个人资料</text><view class="error" wx:if="{{error}}">{{error}}</view><view wx:if="{{notice}}">{{notice}}</view><view class="card"><text>昵称</text><input value="{{profile.display_name}}" bindinput="name"/><text>头像地址</text><input value="{{profile.avatar_url}}" bindinput="avatar" placeholder="HTTPS 头像链接"/><button class="primary" bindtap="save">保存资料</button></view><view class="card"><text>会员等级：{{membership.level}}</text><text>积分余额：{{membership.pointsBalance}}</text><button bindtap="coupons">积分兑换优惠券</button></view><view class="card"><text>可选账号密码</text><input placeholder="登录名" bindinput="username"/><input placeholder="新密码（至少12字符）" password bindinput="password"/><input placeholder="修改时填写原密码" password bindinput="currentPassword"/><button bindtap="bind">绑定或修改密码</button></view><text class="title">我的收藏</text><view class="card" wx:for="{{favorites}}" wx:key="product_id"><text>{{item.name}} · {{item.product_type}}</text><button data-id="{{item.product_id}}" bindtap="unfavorite">取消收藏</button></view><text class="title">最近浏览</text><view class="card" wx:for="{{history}}" wx:key="product_id"><text>{{item.name}} · {{item.viewed_at}}</text></view></view><customer-agent/>
+<view class="page ui-page personal-page">
+  <view class="ui-card identity-card">
+    <text class="ui-section-title">个人资料</text>
+    <text class="identity-status">{{profile.wechat_bound?'已绑定微信登录':'云茶账号'}}</text>
+    <button class="avatar-choice" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" disabled="{{loading||uploading||saving}}" aria-label="选择头像">
+      <image wx:if="{{profile.avatarSrc}}" src="{{profile.avatarSrc}}" mode="aspectFill" binderror="avatarError"/>
+      <image wx:else class="avatar-placeholder" src="/assets/icons/tea-cream.png"/>
+    </button>
+    <text class="avatar-caption">{{uploading?'头像上传中…':'点击头像选择图片'}}</text>
+    <button class="ui-secondary photo-button" bindtap="choosePhoto" disabled="{{loading||uploading||saving}}">拍照或从相册选择</button>
+    <text class="field-hint">选择后上传保存，支持 JPG / PNG，最大 2MB</text>
+    <form bindsubmit="save">
+      <text class="field-label">昵称</text>
+      <input name="nickname" type="nickname" maxlength="80" placeholder="填写昵称" value="{{profile.display_name}}" bindinput="name" bindblur="name" disabled="{{loading||saving}}"/>
+      <button class="ui-primary" form-type="submit" loading="{{saving}}" disabled="{{loading||uploading||saving}}">保存昵称</button>
+    </form>
+  </view>
+  <view wx:if="{{error}}" class="ui-error">{{error}}</view><view wx:if="{{notice}}" class="ui-notice">{{notice}}</view>
+  <view class="ui-card password-card"><text class="ui-section-title">账号密码（选填）</text><text class="field-hint">绑定后可使用账号密码登录；已有密码时需要验证当前密码。</text><input placeholder="登录名" value="{{username}}" bindinput="username"/><input password placeholder="当前密码（首次绑定无需填写）" value="{{currentPassword}}" bindinput="currentPassword"/><input password placeholder="新密码（至少 8 位）" value="{{password}}" bindinput="password"/><button class="ui-secondary" loading="{{saving}}" disabled="{{saving||uploading}}" bindtap="bind">保存账号密码</button></view>
+</view><customer-agent />

@@ -30,11 +30,11 @@ test('carousel has three defaults and prioritizes at most three live banners wit
   assert.equal(actual.length,5);assert.deepEqual(actual.map(x=>x.id),['p0','p1','p2','ai','booking'])
 })
 
-test('brand intro only appears on cold home launch, respects reduced motion and allows explicit replay',async()=>{
+test('brand intro only appears on cold home launch and respects reduced motion',async()=>{
   const first=home();first.page.onLoad({});assert.equal(first.page.data.intro,true);first.page.introDone();first.page.onLoad({});assert.equal(first.page.data.intro,false)
   const deep=home({globalData:{uiLaunchPage:'pages/product/index'}});deep.page.onLoad({});assert.equal(deep.page.data.intro,false)
-  const reduced=home({reduced:true});reduced.page.onLoad({replay:'1'});assert.equal(reduced.page.data.intro,false)
-  const replay=home({globalData:{brandIntroShown:true,replayBrand:true}});replay.page.onShow();assert.equal(replay.page.data.intro,true);assert.equal(replay.app.globalData.replayBrand,false)
+  const reduced=home({reduced:true});reduced.page.onLoad({});assert.equal(reduced.page.data.intro,false)
+  const returning=home({globalData:{brandIntroShown:true}});returning.page.onLoad({});returning.page.onShow();assert.equal(returning.page.data.intro,false)
 })
 
 test('carousel attribution requires visible banner for an uninterrupted second and pauses in background',async()=>{

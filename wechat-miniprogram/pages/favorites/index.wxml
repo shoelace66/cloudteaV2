@@ -1,0 +1,8 @@
+<view class="page ui-page library-page"><view class="ui-section"><text class="ui-section-title">我的收藏</text><text class="library-count">{{items.length}} 件好物</text></view>
+  <view wx:if="{{error}}" class="ui-error">{{error}}<text class="retry" bindtap="load">点击重试</text></view>
+  <view wx:if="{{loading&&!items.length}}" class="ui-empty">正在加载收藏…</view><view wx:elif="{{!loading&&!error&&!items.length}}" class="ui-empty">还没有收藏，遇到喜欢的好茶就收下吧。</view>
+  <view wx:for="{{items}}" wx:key="product_id" class="library-row ui-card">
+    <image class="library-image" src="{{item.image}}" mode="aspectFill" data-id="{{item.product_id}}" data-index="{{index}}" bindtap="open" binderror="imageError"/>
+    <view class="library-info"><view data-id="{{item.product_id}}" bindtap="open"><text class="library-name">{{item.name}}</text><text class="library-type">{{item.typeText}} · {{item.sku_name||item.specText}}</text><text wx:if="{{item.canView}}" class="library-price">¥{{item.priceText}}</text><text wx:else class="library-unavailable">{{item.statusText}}</text></view><button class="library-remove" data-id="{{item.product_id}}" bindtap="remove" disabled="{{!!removing}}" loading="{{removing===item.product_id}}">取消收藏</button></view>
+  </view>
+</view><customer-agent />

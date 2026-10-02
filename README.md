@@ -1,8 +1,8 @@
 # CloudTea V2 云茶社
 
-面向茶商的三端参赛项目：原生微信顾客小程序、Vue 商家工作台、独立 Vue 管理后台，由同一 Spring Boot 服务提供业务接口。顾客端当前注册 **20 个页面**，五个底栏入口为首页、选购、AI 茶顾问、订单、我的。店主和店员使用商家 Web，平台管理员使用独立身份。
+面向茶商的三端参赛项目：原生微信顾客小程序、Vue 商家工作台、独立 Vue 管理后台，由同一 Spring Boot 服务提供业务接口。顾客端当前注册 **24 个页面**，五个底栏入口为首页、选购、AI 茶顾问、订单、我的。收藏、最近浏览、积分和会员各有独立页面。店主和店员使用商家 Web，平台管理员使用独立身份。
 
-先读[七项参赛说明](docs/contest-submission.md)、[演示手册](docs/contest-demo.md)和[最终验收索引](docs/validation/release-closure-20261002/README.md)。索引区分本轮最终验收与既有证据，历史构建号不作为本轮发布结果。
+先读[七项参赛说明](docs/contest-submission.md)、[演示手册](docs/contest-demo.md)和[用户反馈修订验收](docs/validation/user-feedback-20261002/README.md)。[首次收口验收](docs/validation/release-closure-20261002/README.md)保留先前发布记录，历史构建号不作为本轮发布结果。
 
 ## 已验证范围与边界
 
@@ -35,7 +35,7 @@ python -m pip install -r scripts/requirements.txt
 npm.cmd ci
 npm.cmd ci --prefix merchant-web
 npm.cmd ci --prefix admin-web
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1 -OutputDirectory docs/validation/user-feedback-20261002
 # 单独复查前端及契约
 npm.cmd run check
 npm.cmd run test:frontend
@@ -50,11 +50,11 @@ python scripts/check-contracts.py
 
 ```powershell
 python scripts/package-contest.py --date 20261002 --check-only
-python scripts/package-contest.py --date 20261002 --output releases/CloudTeaV2-contest-20261002.zip
-python scripts/package-contest.py --verify releases/CloudTeaV2-contest-20261002.zip
+python scripts/package-contest.py --date 20261002 --output releases/CloudTeaV2-feedback-20261002.zip
+python scripts/package-contest.py --verify releases/CloudTeaV2-feedback-20261002.zip
 ```
 
-脚本检查启动必需项、常见凭据特征，逐文件核对包内 SHA-256；`.zip.sha256` 记录整包摘要。包不含依赖缓存、Git 历史、临时 `work/`、私有环境文件或旧压缩包；旧角色图大位图不收录，保留矢量与源数据。提交时采用赛事要求的“第九届传智杯-AI小程序赛道-云茶社.zip”；最终文件名、大小及摘要以[验收索引](docs/validation/release-closure-20261002/README.md)为准。
+脚本检查启动必需项、常见凭据特征，逐文件核对包内 SHA-256；`.zip.sha256` 记录整包摘要。包不含依赖缓存、Git 历史、临时 `work/`、私有环境文件或旧压缩包；旧角色图大位图不收录，保留矢量与源数据。提交时采用赛事要求的“第九届传智杯-AI小程序赛道-云茶社.zip”；最终文件名、大小及摘要以[验收索引](docs/validation/user-feedback-20261002/README.md)为准。
 
 ## 交付文档
 

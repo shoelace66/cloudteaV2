@@ -55,7 +55,7 @@
 <rect x="792" y="998.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
 <text x="807" y="1022.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">4.1  integration/：OCR、ASR、微信、MCP</text>
 <rect x="792" y="1045.0" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="1069.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">4.2  PostgreSQL、pgvector、Flyway V1–V31</text>
+<text x="807" y="1069.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">4.2  PostgreSQL、pgvector、Flyway V1–V33</text>
 <rect x="792" y="1091.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
 <text x="807" y="1115.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">4.3  生产 Compose 从 DB_URL 连接数据库</text>
 <text x="48" y="1257.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">连接线表示模块归属，不表示调用顺序；详细源码路径与可选能力边界见同目录说明。</text>

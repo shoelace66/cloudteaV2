@@ -4,15 +4,14 @@ const { visual, reducedMotion } = require('../../utils/presentation')
 const { slides } = require('../../utils/home-content')
 Page({
   data: { store: null, slides: slides([]), current: 0, products: [], discounts: [], membership: null, coupons: 0, loading: true, error: '', reduced: false, visible: false, intro: false },
-  onLoad(options) {
-    const app = getApp(); const replay = options.replay === '1' || app.globalData.replayBrand
-    app.globalData.replayBrand = false
+  onLoad() {
+    const app = getApp()
     const first = !app.globalData.brandIntroShown && (!app.globalData.uiLaunchPage || app.globalData.uiLaunchPage === 'pages/home/index')
-    if (first || replay) app.globalData.brandIntroShown = true
-    this.setData({ intro: !!(first || replay) && !reducedMotion(), reduced: reducedMotion() })
+    if (first) app.globalData.brandIntroShown = true
+    this.setData({ intro: !!first && !reducedMotion(), reduced: reducedMotion() })
     this.load()
   },
-  onShow(){if(typeof this.getTabBar==='function')this.getTabBar()?.syncSelected(); const app = getApp(); if (app.globalData.replayBrand) { app.globalData.replayBrand = false; this.setData({ intro: !reducedMotion() }) } this.setData({ visible: true, reduced: reducedMotion() }); if (this.stamp && this.stamp !== marketing.sync()) this.load(); this.observeHero() },
+  onShow(){if(typeof this.getTabBar==='function')this.getTabBar()?.syncSelected(); this.setData({ visible: true, reduced: reducedMotion() }); if (this.stamp && this.stamp !== marketing.sync()) this.load(); this.observeHero() },
   onReady() { this.ready = true; this.observeHero() },
   observeHero() { if (!this.ready || !this.data.visible || this.heroObserver) return; this.heroObserver = wx.createIntersectionObserver(this, { thresholds: [0, .5, 1] }); this.heroObserver.relativeToViewport().observe('.home-carousel', value => { this.heroVisible = value.intersectionRatio >= .5; this.exposure() }) },
   onHide() { clearTimeout(this.exposureTimer); this.heroObserver?.disconnect(); this.heroObserver = null; this.heroVisible = false; this.setData({ visible: false, intro: false }) },

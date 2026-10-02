@@ -1,0 +1,1207 @@
+{
+  "recordedAt": "2026-10-02T13:55:35.151009+00:00",
+  "totals": {
+    "tests": 231,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "database": "Real PostgreSQL + pgvector; external JDBC or Testcontainers according to test configuration",
+  "paidProviders": "Mock model responses and local HTTP protocol fixtures; no live Tencent/model calls",
+  "suites": [
+    {
+      "name": "com.cloudtea.admin.AdministrationIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 10.153,
+      "cases": [
+        {
+          "name": "invitationRegistersStaffExactlyOnceWithoutMiniProgram",
+          "status": "PASS"
+        },
+        {
+          "name": "credentialProvisionRequiresExistingMerchantAndAllowsStandaloneWebLogin",
+          "status": "PASS"
+        },
+        {
+          "name": "failedPasswordsLockOutAndNeverIssueToken",
+          "status": "PASS"
+        },
+        {
+          "name": "disablingTenantRevokesItsSessionsAndIsAudited",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsAnonymousDevAndTenantIdentitiesFromAdministration",
+          "status": "PASS"
+        },
+        {
+          "name": "adminLoginHasRealDataAndCannotEnterBusinessEndpoints",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.admin.AdministrationPermissionTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.57,
+      "cases": [
+        {
+          "name": "bootstrapDoesNotShipDefaultCredentials",
+          "status": "PASS"
+        },
+        {
+          "name": "administrationDoesNotAcquireMerchantOrCustomerPrivileges",
+          "status": "PASS"
+        },
+        {
+          "name": "ordinaryIdentitiesNeverAcquireAdministration",
+          "status": "PASS"
+        },
+        {
+          "name": "shortOrTruncatedPasswordsAreRejected",
+          "status": "PASS"
+        },
+        {
+          "name": "missingAuthenticationReturnsStructuredUnauthorized",
+          "status": "PASS"
+        },
+        {
+          "name": "devAdminIsDisabledByDefaultAndHasNoTenantRole",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.assistant.api.AssistantRunIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.525,
+      "cases": [
+        {
+          "name": "enforcesAuthenticationAndMerchantRole",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsMalformedJsonAsClientError",
+          "status": "PASS"
+        },
+        {
+          "name": "bookingIsIdempotentAndNeverExceedsCapacity",
+          "status": "PASS"
+        },
+        {
+          "name": "createsProcessesAndReplaysGuideRun",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.assistant.api.AssistantRunRequestValidationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.05,
+      "cases": [
+        {
+          "name": "rejectsEmptyInputAndUnsafeBudget",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsVersionedGuideContract",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.assistant.api.CloudGatewayTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.249,
+      "cases": [
+        {
+          "name": "rejectsOversizedAudioBeforePaidCall",
+          "status": "PASS"
+        },
+        {
+          "name": "ocrPreservesProviderTextAndReferenceWithoutAutoPublishing",
+          "status": "PASS"
+        },
+        {
+          "name": "asrUsesInlineAudioAndDoesNotInventConfidence",
+          "status": "PASS"
+        },
+        {
+          "name": "providerFailureHasStableErrorWithoutCredentialDetails",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.assistant.api.SubmissionIntegrationTest",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 4.888,
+      "cases": [
+        {
+          "name": "cumulativeRefundsReversePointsAndRequireOwner",
+          "status": "PASS"
+        },
+        {
+          "name": "missingPaymentModeIsBadRequest",
+          "status": "PASS"
+        },
+        {
+          "name": "privateKnowledgeCannotBePublishedByCustomer",
+          "status": "PASS"
+        },
+        {
+          "name": "unknownHardConstraintRequiresHandoff",
+          "status": "PASS"
+        },
+        {
+          "name": "unreviewedKnowledgeCannotPublish",
+          "status": "PASS"
+        },
+        {
+          "name": "changedPriceRequiresNewConfirmation",
+          "status": "PASS"
+        },
+        {
+          "name": "abandonedOrderExpiresAndReleasesStock",
+          "status": "PASS"
+        },
+        {
+          "name": "fulfilledPurchaseEntersCabinetExactlyOnce",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelledQueuedRunNeverProducesRecommendation",
+          "status": "PASS"
+        },
+        {
+          "name": "withdrawnEvidenceDisappearsFromSavedAnswer",
+          "status": "PASS"
+        },
+        {
+          "name": "lastUnitConcurrentOrdersCannotOversell",
+          "status": "PASS"
+        },
+        {
+          "name": "webLoginRequiresMerchantAndExchangesOnlyOnce",
+          "status": "PASS"
+        },
+        {
+          "name": "failedStockConsumptionRollsBackCabinetAndFulfillment",
+          "status": "PASS"
+        },
+        {
+          "name": "lastBookingSeatConcurrentRequestsCannotOverbook",
+          "status": "PASS"
+        },
+        {
+          "name": "repeatedOrderKeyReplaysWithoutDoubleReservation",
+          "status": "PASS"
+        },
+        {
+          "name": "unconfiguredCloudCapabilitiesDoNotReportSuccess",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelDoesNotReleaseTwice",
+          "status": "PASS"
+        },
+        {
+          "name": "batchAdjustmentsReplayBeforeVersionAndRollbackAllLines",
+          "status": "PASS"
+        },
+        {
+          "name": "inventoryLedgerCoversReservationAndReleaseExactlyOnce",
+          "status": "PASS"
+        },
+        {
+          "name": "crossTenantDocumentRevisionIsNotFound",
+          "status": "PASS"
+        },
+        {
+          "name": "publicDetailIncludesZeroStockButRejectsForeignTenant",
+          "status": "PASS"
+        },
+        {
+          "name": "merchantRoutesRejectCustomer",
+          "status": "PASS"
+        },
+        {
+          "name": "oneQuoteCannotCreateTwoOrders",
+          "status": "PASS"
+        },
+        {
+          "name": "stocktakeRejectsConcurrentReservationAndRequiresOwner",
+          "status": "PASS"
+        },
+        {
+          "name": "deadlineWatchdogReleasesReservation",
+          "status": "PASS"
+        },
+        {
+          "name": "identityLoginIsRaceSafeAndSwitchRevokesOldScope",
+          "status": "PASS"
+        },
+        {
+          "name": "missingIdempotencyHeaderIsBadRequest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.commerce.ContestStorefrontIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.608,
+      "cases": [
+        {
+          "name": "expressDemoOrderKeepsCouponStockPointsAndReviewConsistent",
+          "status": "PASS"
+        },
+        {
+          "name": "pickupPaymentConsumesCouponAndCumulativeFullRefundRetiresOnlyItsTea",
+          "status": "PASS"
+        },
+        {
+          "name": "adminCanPublishPublicKnowledgeButMerchantCannotReviseIt",
+          "status": "PASS"
+        },
+        {
+          "name": "shippedOrderCannotBeReceivedDuringOrAfterFullRefund",
+          "status": "PASS"
+        },
+        {
+          "name": "fullRefundRacingWithBrewStartLeavesNoUsableTeaOrRunningSession",
+          "status": "PASS"
+        },
+        {
+          "name": "returnedOrderCannotBeReceivedWhenRefundPaymentFails",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.commerce.MembershipMigrationIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.955,
+      "cases": [
+        {
+          "name": "legacyDemoNetAwardsAreCorrectedOnceWithoutTouchingExplicitSeedOrAlreadyReversedAwards(long)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "legacyDemoNetAwardsAreCorrectedOnceWithoutTouchingExplicitSeedOrAlreadyReversedAwards(long)[2]",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.commerce.MembershipPointsIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.509,
+      "cases": [
+        {
+          "name": "newCustomerCanCheckInExactlyOnceUnderConcurrentRequests",
+          "status": "PASS"
+        },
+        {
+          "name": "competingExchangesCannotOverdrawAndInsufficientClaimsDoNotUseSupply",
+          "status": "PASS"
+        },
+        {
+          "name": "duplicateExchangeChargesOnceAndExpiredReplayReturnsOriginalCoupon",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrentRealOrdersAccumulateGrowthAndMissingPaymentEvidenceCannotAward",
+          "status": "PASS"
+        },
+        {
+          "name": "fullRefundReturnsOnlyTheSameValidExchangedCouponAndNeverBothCouponAndExchangePoints",
+          "status": "PASS"
+        },
+        {
+          "name": "checkInOffsetsRefundDebtAndDisabledAccountsCannotCheckInOrExchange",
+          "status": "PASS"
+        },
+        {
+          "name": "verifiedGrowthSurvivesSpendingPointsAndCumulativeRefundsDowngradeWithoutDoubleReversal",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.customer.CustomerProfileIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.623,
+      "cases": [
+        {
+          "name": "avatarIsPersistedNormalizedPublicAndNicknameOnlyUpdatesPreserveIt",
+          "status": "PASS"
+        },
+        {
+          "name": "replacementRemovesPreviousAssetAndProfileCannotStoreTempOrForeignUrls",
+          "status": "PASS"
+        },
+        {
+          "name": "malformedSpoofedOversizedAndUnauthorizedUploadsCannotReplaceAvatar",
+          "status": "PASS"
+        },
+        {
+          "name": "savedProductsKeepUnavailableRecordsButNeverReturnAnInactiveOrOtherStoreSku",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.customeragent.AgentAnswerEvidenceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.008,
+      "cases": [
+        {
+          "name": "inventedKeysDoNotBecomeSourcesButRemainDetectableForRemoval",
+          "status": "PASS"
+        },
+        {
+          "name": "retrievedButUncitedKnowledgeIsNotAnAnswerSource",
+          "status": "PASS"
+        },
+        {
+          "name": "keepsOnlyUsedAvailableKeysInAnswerOrderWithoutDuplicates",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.customeragent.AgentModelGatewayTest",
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.374,
+      "cases": [
+        {
+          "name": "refusesOversizedAssistantText",
+          "status": "PASS"
+        },
+        {
+          "name": "missingToolIdentifierIsRejected",
+          "status": "PASS"
+        },
+        {
+          "name": "disabledModelNeverMakesAnHttpRequestEvenWithAKey",
+          "status": "PASS"
+        },
+        {
+          "name": "malformedArgumentsFailClosedWithoutLeakingProviderPayload",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsOversizedCallIdentifiersNamesAndSerializedArguments",
+          "status": "PASS"
+        },
+        {
+          "name": "nullTextWithAValidToolCallIsAValidIntermediateRound",
+          "status": "PASS"
+        },
+        {
+          "name": "toolArgumentsMustBeOneJsonObject(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "toolArgumentsMustBeOneJsonObject(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "toolArgumentsMustBeOneJsonObject(String)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "toolArgumentsMustBeOneJsonObject(String)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "toolArgumentsMustBeOneJsonObject(String)[5]",
+          "status": "PASS"
+        },
+        {
+          "name": "toolArgumentsMustBeOneJsonObject(String)[6]",
+          "status": "PASS"
+        },
+        {
+          "name": "sendsRealToolDefinitionsAndReplaysProviderCallIdsAcrossThreeHttpRounds",
+          "status": "PASS"
+        },
+        {
+          "name": "malformedResponseJsonHasASanitizedFailure",
+          "status": "PASS"
+        },
+        {
+          "name": "missingOrBlankToolNamesAreRejected(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "missingOrBlankToolNamesAreRejected(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "truncatedAnswersAreNotAcceptedAsComplete",
+          "status": "PASS"
+        },
+        {
+          "name": "duplicateProviderCallIdsWithinOneReplyAreRejected",
+          "status": "PASS"
+        },
+        {
+          "name": "missingOrBlankCredentialsNeverMakeAnHttpRequest(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "missingOrBlankCredentialsNeverMakeAnHttpRequest(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "missingOrBlankCredentialsNeverMakeAnHttpRequest(String)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "missingOrBlankCredentialsNeverMakeAnHttpRequest(String)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "nonFunctionCallsAreRejected",
+          "status": "PASS"
+        },
+        {
+          "name": "anEmptyHttpResponseIsRejectedInsteadOfInventingAnAnswer",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsEightCallsButRejectsTheNinth",
+          "status": "PASS"
+        },
+        {
+          "name": "emptyOrMissingChoicesNeverBecomeSuccessfulAnswers(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "emptyOrMissingChoicesNeverBecomeSuccessfulAnswers(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "emptyOrMissingChoicesNeverBecomeSuccessfulAnswers(String)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "emptyOrMissingChoicesNeverBecomeSuccessfulAnswers(String)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "providerHttpFailureDoesNotExposeAuthorizationOrProviderSecrets",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.customeragent.AgentToolPolicyTest",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.024,
+      "cases": [
+        {
+          "name": "absentOrEmptyStringArraysAreEmptyAndLimitsAreInclusive",
+          "status": "PASS"
+        },
+        {
+          "name": "canonicalUuidIsAcceptedWithoutAcceptingMalformedShortForms",
+          "status": "PASS"
+        },
+        {
+          "name": "numericDefaultsAndInclusiveBoundsAreDeterministic",
+          "status": "PASS"
+        },
+        {
+          "name": "navigationTargetsContainCustomerPagesOnly",
+          "status": "PASS"
+        },
+        {
+          "name": "definitionsExposeExactlyTheSafeToolAllowlistAndClosedObjectSchemas",
+          "status": "PASS"
+        },
+        {
+          "name": "stringArraysRejectWrongTypesOversizedListsAndOversizedItems",
+          "status": "PASS"
+        },
+        {
+          "name": "requiredTextIsStrippedButNeverInferredOrCoerced",
+          "status": "PASS"
+        },
+        {
+          "name": "orderAndSearchSchemasDeclareConcreteNumericAndArrayBounds",
+          "status": "PASS"
+        },
+        {
+          "name": "nullArgumentsAreRejectedAndZeroArgumentToolRequiresAnEmptyObject",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[5]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[6]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[7]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[8]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[9]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[10]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[11]",
+          "status": "PASS"
+        },
+        {
+          "name": "numericArgumentsRejectOutOfRangeFractionalBooleanStringAndOverflowValues(String)[12]",
+          "status": "PASS"
+        },
+        {
+          "name": "topLevelToolArgumentsMustBeAnObject(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "topLevelToolArgumentsMustBeAnObject(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "topLevelToolArgumentsMustBeAnObject(String)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "topLevelToolArgumentsMustBeAnObject(String)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "topLevelToolArgumentsMustBeAnObject(String)[5]",
+          "status": "PASS"
+        },
+        {
+          "name": "unknownIdentityUrlAndPrivilegeFieldsAreRejectedEvenBesideValidArguments",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.customeragent.CustomerAgentIntegrationTest",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 4.939,
+      "cases": [
+        {
+          "name": "cancellationWhileWaitingDismissesProposalAndCannotResumeTheLoop",
+          "status": "PASS"
+        },
+        {
+          "name": "knowledgeCandidatesNotUsedByFinalAnswerAreDiscarded",
+          "status": "PASS"
+        },
+        {
+          "name": "expiredWorkerLeaseFencesOldResultsAndOnlyReplacementCanFinishTheRun",
+          "status": "PASS"
+        },
+        {
+          "name": "answerUsesOnlyOneOfTwoRetrievedSourcesAndIgnoresWithdrawalOfUnusedSource",
+          "status": "PASS"
+        },
+        {
+          "name": "successfulTicketToolCreatesOnlyTheConfirmedDraftExactlyOnceAndFeedsCompletionBackToModel",
+          "status": "PASS"
+        },
+        {
+          "name": "sameClientMessageRetriesAreIdempotentButDifferentContentOrConversationConflicts",
+          "status": "PASS"
+        },
+        {
+          "name": "changedMemoryWhileProviderRunsStopsTheAnswerAndProposedWrites",
+          "status": "PASS"
+        },
+        {
+          "name": "queuedCancellationPreventsAnyModelCallOrBusinessTool",
+          "status": "PASS"
+        },
+        {
+          "name": "expiredDeadlineFailsBeforeRequestingAnotherModelRound",
+          "status": "PASS"
+        },
+        {
+          "name": "expiredActionNeverCreatesAnOrderOrTicket",
+          "status": "PASS"
+        },
+        {
+          "name": "conversationDeletionDuringModelRequestDiscardsTheLateResponseWithoutRevivingPrivateData(boolean)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "conversationDeletionDuringModelRequestDiscardsTheLateResponseWithoutRevivingPrivateData(boolean)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "withdrawnKnowledgeIsMaskedInBothRunAndConversationHistory",
+          "status": "PASS"
+        },
+        {
+          "name": "unknownToolsAndInjectedScopeArgumentsAreRejectedWithoutBusinessEffects",
+          "status": "PASS"
+        },
+        {
+          "name": "longConversationRestoresPendingAndRecentActionsInsteadOfOnlyItsFirstFiftyCards",
+          "status": "PASS"
+        },
+        {
+          "name": "conversationsRunsActionsAndMemoryAreIsolatedAcrossCustomerStoreAndTenant",
+          "status": "PASS"
+        },
+        {
+          "name": "forgettingWhileWaitingNeverReplaysOldMemoryToModel",
+          "status": "PASS"
+        },
+        {
+          "name": "cancellationDuringModelRequestDiscardsTheLateReplyAndItsProposedTicket",
+          "status": "PASS"
+        },
+        {
+          "name": "modelDisabledIsAnExplicitFailureNotAFabricatedAnswerAndDoesNotBlockManualFallback",
+          "status": "PASS"
+        },
+        {
+          "name": "loopRoundAndToolBudgetsStopExecutionInsteadOfRunningIndefinitely",
+          "status": "PASS"
+        },
+        {
+          "name": "customerContextToolReturnsPreferencesWithoutImplicitTeaSources",
+          "status": "PASS"
+        },
+        {
+          "name": "dynamicLoopUsesActualGraphAndBusinessObservationsThenResumesOnlyAfterOrderPrefillConfirmation",
+          "status": "PASS"
+        },
+        {
+          "name": "modelCanRequestHumanInterventionAndContinueFromTheConfirmedHandoffObservation",
+          "status": "PASS"
+        },
+        {
+          "name": "manualHandoffSharesOnlyConfirmedSnapshotCreatesOneTicketAndMerchantRepliesReachCustomer",
+          "status": "PASS"
+        },
+        {
+          "name": "platformHelpDoesNotRetrieveTeaEvenWithConfirmedTeaPreferences",
+          "status": "PASS"
+        },
+        {
+          "name": "conversationDeletionCancelsWorkAndRemovesPrivateGraphEvidenceWithoutDeletingSubmittedTickets",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.customeragent.PageContextValidationTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.1,
+      "cases": [
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[5]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[6]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[7]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[8]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[9]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[10]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[11]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[12]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[13]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[14]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[15]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[16]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[17]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[18]",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsNewCustomerEntrypoints(String)[19]",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsStaffPagesUrlsAndTraversal(String)[1]",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsStaffPagesUrlsAndTraversal(String)[2]",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsStaffPagesUrlsAndTraversal(String)[3]",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsStaffPagesUrlsAndTraversal(String)[4]",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsStaffPagesUrlsAndTraversal(String)[5]",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.database.MigrationIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.619,
+      "cases": [
+        {
+          "name": "upgradesV30RetireRefundedAssetsAndReconcileOnlyEligibleLockedCoupons",
+          "status": "PASS"
+        },
+        {
+          "name": "migratesPgvectorSchemaAndSeedsExplicitDemoTenant",
+          "status": "PASS"
+        },
+        {
+          "name": "upgradesV18WithoutReawardingHistoricalPointsOrInventingWechatIdentity",
+          "status": "PASS"
+        },
+        {
+          "name": "upgradesExistingV23ProductsAndOrdersWithLegacyDefaults",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.identity.WechatCodeGatewayTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.026,
+      "cases": [
+        {
+          "name": "validCodeYieldsOnlyOpenId",
+          "status": "PASS"
+        },
+        {
+          "name": "mapsWechatErrorsFromTextPlainJson",
+          "status": "PASS"
+        },
+        {
+          "name": "errorsAreMappedWithoutProviderDetailOrSecrets",
+          "status": "PASS"
+        },
+        {
+          "name": "transportFailureNeverLeaksSecretBearingUrl",
+          "status": "PASS"
+        },
+        {
+          "name": "acceptsWechatJsonWithTextPlainContentType",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.identity.WechatLoginIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.336,
+      "cases": [
+        {
+          "name": "sameWechatIdentityReceivesCustomerSessionWithoutMerchantPrivileges",
+          "status": "PASS"
+        },
+        {
+          "name": "unavailableStoreDoesNotIssueSession",
+          "status": "PASS"
+        },
+        {
+          "name": "readinessDoesNotExposeSecretsAndMissingCredentialsFailClearly",
+          "status": "PASS"
+        },
+        {
+          "name": "clientCannotSubmitAnOpenIdOrImpersonateThroughHeaders",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.integration.asr.JsonAudioTransportTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.548,
+      "cases": [
+        {
+          "name": "rejectsBadEncodingTypeAndOversizedAudioBeforeCallingProvider",
+          "status": "PASS"
+        },
+        {
+          "name": "jsonAudioPreservesBinaryBytesAndConfirmation",
+          "status": "PASS"
+        },
+        {
+          "name": "requiresIdentityBeforeDecodingOrCallingProvider",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.integration.asr.MultipartAsrGatewayTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.012,
+      "cases": [
+        {
+          "name": "providerReceivesFixedLengthMultipartAndUnchangedBinaryAudio",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.integration.asr.QwenAsrGatewayTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.003,
+      "cases": [
+        {
+          "name": "qwenUsesBase64AudioChatProtocolAndLeavesOtherAsrModelsOnTheirAdapter",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.integration.ExternalServiceBootstrapTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.007,
+      "cases": [
+        {
+          "name": "deploymentDefaultsKeepExistingAdminEditsAndNeverStoreSecretValue",
+          "status": "PASS"
+        },
+        {
+          "name": "missingCredentialsCannotEnableService",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.knowledgegraph.CompatibleEmbeddingGatewayTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.039,
+      "cases": [
+        {
+          "name": "noKeyMeansUnavailableNotSyntheticVectors",
+          "status": "PASS"
+        },
+        {
+          "name": "rejectsZeroNonFiniteOrWrongDimensionVectors",
+          "status": "PASS"
+        },
+        {
+          "name": "sendsRealProtocolAndValidatesDimension",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.knowledgegraph.CustomerKnowledgeGraphIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.112,
+      "cases": [
+        {
+          "name": "multipleProductFiltersRevalidationAndWrongScopeAreEnforced",
+          "status": "PASS"
+        },
+        {
+          "name": "onlyRealEmbeddingResultsPopulateSemanticTableAndEnableHybrid",
+          "status": "PASS"
+        },
+        {
+          "name": "internalToolAndAssistantTextCannotBecomeConversationGraphOrMemory",
+          "status": "PASS"
+        },
+        {
+          "name": "correctionDeletionAndConversationForgetPreventSourceResurrection",
+          "status": "PASS"
+        },
+        {
+          "name": "unscopedLegacyPreferencesAndOtherStoresPreferencesAreNotImported",
+          "status": "PASS"
+        },
+        {
+          "name": "memoryEndpointsDoNotReadOrModifyAnotherCustomersFacts",
+          "status": "PASS"
+        },
+        {
+          "name": "graphThreeHopPathChangesRetrievalAndDisabledMemoryDoesNotFeedModel",
+          "status": "PASS"
+        },
+        {
+          "name": "baseCustomerContextContainsOnlyAuthorizedMemoryAndNeverRetrievesTea",
+          "status": "PASS"
+        },
+        {
+          "name": "forgottenImportedPreferenceDoesNotReappearAndInactiveSourceIsInvalidated",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.knowledgegraph.GraphMemoryUnitTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.008,
+      "cases": [
+        {
+          "name": "chineseLexicalRetrievalUsesBoundedBigramsInsteadOfWholeSentenceSubstring",
+          "status": "PASS"
+        },
+        {
+          "name": "explicitPreferencesAndNegationHaveSeparateGraphRelations",
+          "status": "PASS"
+        },
+        {
+          "name": "authorizationFailsBeforeDatabaseOrProviderAccess",
+          "status": "PASS"
+        },
+        {
+          "name": "memoryValuesAreBoundedStringsNotArbitraryModelObjects",
+          "status": "PASS"
+        },
+        {
+          "name": "contextIncludesActualExcerptsAndExplainsTrustBoundaries",
+          "status": "PASS"
+        },
+        {
+          "name": "ordinaryDialogueAndThirdPartyStatementsAreNotLongTermMemory",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.merchantworkflow.MarketingCopyPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.066,
+      "cases": [
+        {
+          "name": "outputCannotSetApprovalAndUnconfirmedOriginCannotBeInvented",
+          "status": "PASS"
+        },
+        {
+          "name": "literalPricesMedicalClaimsArbitraryLinksAndMismatchedCtaAreRejected",
+          "status": "PASS"
+        },
+        {
+          "name": "onlyConfirmedFactsAreSubstitutedAndFenRemainsExact",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "com.cloudtea.merchantworkflow.MerchantWorkflowIntegrationTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 9.281,
+      "cases": [
+        {
+          "name": "homeHeroReturnsThreeSortedLivePromotionsAndSkipsExpiredOnes",
+          "status": "PASS"
+        },
+        {
+          "name": "sourceChangeRejectsFrozenReviewAndRefreshRequiresConfirmation",
+          "status": "PASS"
+        },
+        {
+          "name": "invalidModelOutputRetriesWithinBudgetThenMarksTemplateFallback",
+          "status": "PASS"
+        },
+        {
+          "name": "tenantStoreAndPrivateFileAuthorizationAreEnforcedOverHttp",
+          "status": "PASS"
+        },
+        {
+          "name": "twoOwnersApprovingTheSameSnapshotPublishOnlyOnce",
+          "status": "PASS"
+        },
+        {
+          "name": "productOnlyAtomicPublishIdempotencyAndStaffBoundary",
+          "status": "PASS"
+        },
+        {
+          "name": "allThreeTemplateChannelsRenderAndPublish",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelledInFlightModelCannotCommitLateOutput",
+          "status": "PASS"
+        },
+        {
+          "name": "oneChannelRenderFailureCanBeOmittedWhileProductAndOtherChannelPublish",
+          "status": "PASS"
+        },
+        {
+          "name": "finalPublishFailureRollsBackProductKnowledgeAndRun",
+          "status": "PASS"
+        },
+        {
+          "name": "createReplayConflictAndCancellation",
+          "status": "PASS"
+        },
+        {
+          "name": "expiredWorkerLeaseRecoversWithoutDuplicatingBusinessArtifacts",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

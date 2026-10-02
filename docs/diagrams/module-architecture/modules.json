@@ -1,6 +1,6 @@
 {
   "title": "云茶社当前模块架构",
-  "basis": "2026-10-02 当前参赛源码；同一 Spring Boot 进程，20 个顾客页面；运行状态以验收索引为准",
+  "basis": "2026-10-02 用户反馈修订；同一 Spring Boot 进程，24 个顾客页面；运行状态以验收索引为准",
   "pages": [
     {
       "name": "顾客端模块细化图",
@@ -40,6 +40,15 @@
               ]
             },
             {
+              "label": "收藏、最近浏览、积分与会员",
+              "sources": [
+                "wechat-miniprogram/pages/favorites/",
+                "wechat-miniprogram/pages/history/",
+                "wechat-miniprogram/pages/points/",
+                "wechat-miniprogram/pages/membership/"
+              ]
+            },
+            {
               "label": "茶柜、预约、品鉴与工单",
               "sources": [
                 "wechat-miniprogram/pages/cabinet/",
@@ -64,7 +73,7 @@
           "name": "跨页顾客智能体",
           "items": [
             {
-              "label": "20 个注册页面；共享智能体组件",
+              "label": "24 个注册页面；共享智能体组件",
               "sources": [
                 "wechat-miniprogram/app.json",
                 "wechat-miniprogram/components/customer-agent/"

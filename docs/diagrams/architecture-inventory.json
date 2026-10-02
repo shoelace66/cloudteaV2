@@ -31,13 +31,14 @@
                 "wechat-miniprogram/sitemap.json",
                 "project.config.json",
                 "wechat-miniprogram/contest.wxss",
-                "wechat-miniprogram/refined.wxss"
+                "wechat-miniprogram/refined.wxss",
+                "wechat-miniprogram/styles/"
               ]
             }
           ]
         },
         {
-          "id": "1.2",
+      "id": "1.2",
           "label": "顾客业务页面 pages/",
           "leaves": [
             {
@@ -114,6 +115,17 @@
               "tech": "视觉模型 / 预置示例 / 用户确认",
               "sources": [
                 "wechat-miniprogram/pages/recognize/"
+              ]
+            },
+            {
+              "id": "1.2.9",
+              "label": "收藏、浏览、积分与会员中心",
+              "tech": "独立页面 / 积分签到 / 消费成长",
+              "sources": [
+                "wechat-miniprogram/pages/favorites/",
+                "wechat-miniprogram/pages/history/",
+                "wechat-miniprogram/pages/points/",
+                "wechat-miniprogram/pages/membership/"
               ]
             }
           ]

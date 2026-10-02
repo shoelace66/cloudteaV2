@@ -23,6 +23,7 @@ function mount(name, respond) {
     },
     require: value => {
       if (value.endsWith('/presentation')) return require('../wechat-miniprogram/utils/presentation')
+      if (value.endsWith('/benefits')) {const module={exports:{}};vm.runInNewContext(read('utils/benefits.js'),{module,require:()=>require('../wechat-miniprogram/utils/format'),getApp:context.getApp});return module.exports}
       if (value.endsWith('/marketing')) return {marketing:{getTouch:()=>null}}
       if (value.endsWith('/request')) return { request, uuid: () => '00000000-0000-4000-8000-000000000001' }
       if (value.endsWith('/format')) return {
@@ -48,7 +49,8 @@ test('commerce WXML exposes address, coupon, checkout, shipping, review and afte
   const orders = read('pages/orders/index.wxml')
   for (const text of ['确认收货', '物流进度', '评价晒单', '申请售后', '售后进度']) assert.match(orders, new RegExp(text))
   const coupons = read('pages/coupons/index.wxml')
-  for (const text of ['优惠券与积分', '积分明细', 'bindtap="claim"']) assert.match(coupons, new RegExp(text))
+  for (const text of ['我的优惠券', '门店好礼', 'bindtap="claim"']) assert.match(coupons, new RegExp(text))
+  assert.match(read('pages/points/index.wxml'),/积分明细/)
 })
 
 test('cart renders fixtures and performs quote, order, demo payment and cart cleanup once', async () => {
@@ -125,7 +127,7 @@ test('address and coupon pages load fixture data and submit user operations', as
   assert(addressPage.calls.some(call => call.method === 'DELETE'))
 
   const couponPage = mount('coupons', input => {
-    if (input.url.startsWith('/api/v1/public/coupons')) return [{ id: 'campaign-1', name: '测试券' }]
+    if (input.url.startsWith('/api/v1/public/coupons')) return [{ id: 'campaign-1', name: '测试券',points_cost:0,ends_at:'2099-01-01T00:00:00Z' }]
     if (input.url === '/api/v1/me/coupons') return []
     if (input.url === '/api/v1/me/membership') return { level: 'TEA_FRIEND', pointsBalance: 100 }
     if (input.url === '/api/v1/me/points-ledger') return []

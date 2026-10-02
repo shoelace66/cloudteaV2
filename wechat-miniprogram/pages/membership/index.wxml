@@ -1,0 +1,13 @@
+<view class="page benefits-page">
+  <view class="benefit-header"><text class="eyebrow">YOUR TEA JOURNEY</text><text class="page-title">我的会员</text><text class="subline">每一次认真喝茶，都成为相识的记忆。</text></view>
+  <view wx:if="{{!authenticated}}" class="card empty"><text>登录后查看会员成长记录</text><button class="primary" bindtap="login">去登录</button></view>
+  <block wx:elif="{{membership}}">
+    <view class="member-card"><text class="member-label">CLOUDTEA · {{membership.status==='NOT_JOINED'?'待开启的茶旅程':'会员成长'}}</text><text class="member-level">{{membership.levelText}}</text><text class="member-spend">累计已核验净消费 ¥{{membership.growthText}}</text><view class="progress-track"><view class="progress-value" style="width:{{membership.progress}}%"></view></view><text class="member-next">{{membership.nextLevelText?'距离 '+membership.nextLevelText+' 还需净消费 ¥'+membership.remainingGrowthText:'已达到当前最高等级'}}</text><view class="member-seal">茶</view></view>
+    <view wx:if="{{membership.status==='DISABLED'}}" class="error-box">会员账户已停用，请联系门店。</view>
+    <view class="section-title"><text>成长阶梯</text><text class="section-note">等级由净消费自动计算</text></view>
+    <view class="levels card"><view class="level-row {{membership.level==='TEA_FRIEND'?'current':''}}"><text>01 · 茶友</text><text>净消费 ¥0 起</text></view><view class="level-row {{membership.level==='TEA_REGULAR'?'current':''}}"><text>02 · 知茶客</text><text>净消费 ¥500 起</text></view><view class="level-row {{membership.level==='TEA_MASTER'?'current':''}}"><text>03 · 雅集会员</text><text>净消费 ¥2,000 起</text></view></view>
+    <view class="link-row"><button class="text-button" bindtap="points">我的积分 {{membership.pointsBalance}} ›</button><button class="text-button" bindtap="coupons">我的优惠券 ›</button></view>
+    <view class="section-title"><text>成长规则</text></view><view class="rule-card card"><text class="rule-row">仅已核验真实收款、已完成履约的订单计入成长；按扣除成功退款后的实际净消费计算，同一租户内累计。</text><text class="rule-row">兑换积分不降低会员等级。每日签到和演示账户初始积分不算消费成长；模拟支付也不会升级会员。</text><text class="rule-row">订单退款会扣回对应消费成长；低于等级门槛时，等级会同步回退。</text><text>当前等级用于展示你的消费成长，不额外承诺折扣或专属权益。优惠以门店实际发布的活动和优惠券规则为准。</text></view>
+  </block>
+  <text wx:if="{{loading}}" class="loading-text">正在查询会员成长…</text><view wx:if="{{error}}" class="error-box"><text>{{error}}</text><button bindtap="load">重试</button></view>
+</view><customer-agent/>

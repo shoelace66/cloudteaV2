@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-10-02T14:02:21.317Z",
+  "finishedAt": "2026-10-02T14:02:22.485Z",
+  "passed": true,
+  "tests": {
+    "command": "npm run test:frontend",
+    "exitCode": 0,
+    "total": 119,
+    "passed": 119,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 415.4398
+  },
+  "checks": [
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "result": "PASS: 24 pages, 42 JavaScript files, WXML components/events/routes and encoding"
+    },
+    {
+      "command": "node --check scripts/verify-feedback-ai.cjs",
+      "exitCode": 0,
+      "result": "Syntax valid"
+    }
+  ],
+  "limitations": [
+    "Node behavior tests and static mini-program checks; native rendering and physical-device behavior are verified separately."
+  ]
+}

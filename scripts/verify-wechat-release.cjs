@@ -1,12 +1,12 @@
 // Optional development dependency: miniprogram-automator. See the validation reproduction guide.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const root=path.resolve(__dirname,'..')
-const output=path.join(root,'docs/validation/release-closure-20261002')
+const output=path.resolve(root,process.env.CLOUDTEA_VERIFICATION_OUTPUT||'docs/validation/release-closure-20261002')
 const samplePath='docs/validation/contest-ui-20261002/语音选茶样本.mp3'
 
 async function main(){
   if(process.argv.includes('--help')){
-    console.log('node scripts/verify-wechat-release.cjs\nOptional WECHAT_AUTOMATION_WS (default ws://127.0.0.1:9426), CLOUDTEA_BACKEND_VERSION (release label only). Uses one prerecorded ASR sample and one real text-model request. Does not save or print tokens, modify frontend login storage, or place orders.')
+    console.log('node scripts/verify-wechat-release.cjs\nOptional WECHAT_AUTOMATION_WS (default ws://127.0.0.1:9426), CLOUDTEA_BACKEND_VERSION (release label only), CLOUDTEA_VERIFICATION_OUTPUT (evidence directory). Uses one prerecorded ASR sample and one real text-model request. Does not save or print tokens, modify frontend login storage, or place orders.')
     return
   }
   if(process.argv.length>2)throw Error('Unknown argument; use --help')

@@ -76,7 +76,7 @@
 <text x="695" y="1066.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="19" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">智能体 → catalog + knowledgegraph</text>
 <text x="695" y="1105.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="19" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">场景助手 → catalog + knowledge</text>
 <rect x="460" y="1370" width="1000" height="76" rx="6" fill="#EAF1EA" stroke="#AAC0AC" stroke-width="1.5"/>
-<text x="960.0" y="1408.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="28" font-weight="700" fill="#233631" text-anchor="middle" dominant-baseline="central">PostgreSQL + pgvector  /  Flyway V1–V31</text>
+<text x="960.0" y="1408.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="28" font-weight="700" fill="#233631" text-anchor="middle" dominant-baseline="central">PostgreSQL + pgvector  /  Flyway V1–V33</text>
 <text x="960.0" y="1475.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="400" fill="#65736D" text-anchor="middle" dominant-baseline="central">生产 Compose 不创建数据库；由 DB_URL 指向数据库实例。</text>
 <text x="48" y="1529.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="19" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">文本/视觉/ASR/向量与微信原生登录已有证据；真机待验收；支付为演示；OCR/自动通知未接通。</text>
 </svg>

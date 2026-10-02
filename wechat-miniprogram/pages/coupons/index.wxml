@@ -1,1 +1,21 @@
-<view class="page"><text class="title page-title">优惠券与积分</text><text>会员等级：{{membership.levelText||'茶友'}} · 当前积分：{{membership.pointsBalance||0}}</text><view class="error" wx:if="{{error}}">{{error}}</view><view class="card" wx:for="{{campaigns}}" wx:key="id"><text>{{item.name}} · 满 ¥{{item.threshold_fen/100}} 减 ¥{{item.discount_fen/100}}</text><text>{{item.points_cost?item.points_cost+' 积分兑换':'免费领取'}}</text><button data-id="{{item.id}}" bindtap="claim">领取或兑换</button></view><view class="card" wx:for="{{coupons}}" wx:key="id"><text>{{item.name}} · {{item.statusText}}</text><text>有效期至 {{item.endsText}}</text></view><text class="title">积分明细</text><view class="card" wx:for="{{ledger}}" wx:key="id"><text>{{item.reasonText}} · {{item.points}} 分</text><text>余额 {{item.balance_after}} · {{item.createdText}}</text></view></view><customer-agent/>
+<view class="page benefits-page">
+  <view class="benefit-header"><text class="eyebrow">A LITTLE TEA TREAT</text><text class="page-title">我的优惠券</text><text class="subline">把一份茶香，留给下一次相遇。</text></view>
+  <view wx:if="{{!authenticated}}" class="card empty"><text>登录后查看属于你的优惠券</text><button class="primary" bindtap="login">去登录</button></view>
+  <block wx:else>
+    <view class="coupon-summary card"><view><text class="summary-number">{{availableCount}}</text><text> 张可用优惠券</text></view><button class="text-button" bindtap="points">积分兑换券 ›</button></view>
+    <view class="tabs"><button class="{{filter==='AVAILABLE'?'active':''}}" data-value="AVAILABLE" bindtap="filter">可使用</button><button class="{{filter==='HISTORY'?'active':''}}" data-value="HISTORY" bindtap="filter">占用 / 历史</button></view>
+    <view wx:if="{{!loading && !visibleCoupons.length}}" class="small-empty">{{filter==='AVAILABLE'?'暂时没有可用券，看看下方领券区吧。':'暂无占用或历史优惠券。'}}</view>
+    <view wx:for="{{visibleCoupons}}" wx:key="id" class="coupon {{item.usable?'':'coupon-muted'}}">
+      <view class="coupon-value"><text class="currency">¥</text><text class="amount">{{item.discountText}}</text><view class="tea-leaf"></view><text class="coupon-stamp">茶礼券</text></view>
+      <view class="coupon-body"><text class="coupon-name">{{item.name}}</text><text class="coupon-rule">{{item.thresholdText}}</text><text class="coupon-date">有效至 {{item.endsText}}</text><view class="coupon-footer"><text class="status-pill">{{item.statusText}}</text><button wx:if="{{item.usable}}" class="tiny-button" bindtap="shop">去选茶</button></view></view>
+    </view>
+    <view class="section-title"><text>门店好礼</text><text class="section-note">每个活动限领 1 张</text></view>
+    <view wx:if="{{!loading && !campaigns.length}}" class="small-empty">暂无可领取的免费券，可前往积分页查看兑换好礼。</view>
+    <view wx:for="{{campaigns}}" wx:key="id" class="coupon">
+      <view class="coupon-value"><text class="currency">¥</text><text class="amount">{{item.discountText}}</text><view class="tea-leaf"></view><text class="coupon-stamp">门店好礼</text></view>
+      <view class="coupon-body"><text class="coupon-name">{{item.name}}</text><text class="coupon-rule">{{item.thresholdText}}</text><text class="coupon-date">有效至 {{item.endsText}}</text><button class="tiny-button" disabled="{{!!claimingId || item.owned}}" loading="{{claimingId===item.id}}" data-id="{{item.id}}" bindtap="claim">{{item.owned?'已领取':'免费领取'}}</button></view>
+    </view>
+    <text class="fine-print">优惠券限当前门店使用，结算时选择符合门槛的券。积分兑换请前往「我的积分」。</text>
+  </block>
+  <text wx:if="{{loading}}" class="loading-text">正在整理你的茶礼…</text><view wx:if="{{error}}" class="error-box"><text>{{error}}</text><button bindtap="load">重试</button></view>
+</view><customer-agent/>

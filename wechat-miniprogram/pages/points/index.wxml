@@ -1,0 +1,23 @@
+<view class="page benefits-page">
+  <view class="benefit-header"><text class="eyebrow">EVERY TEA MOMENT COUNTS</text><text class="page-title">我的积分</text><text class="subline">一点积累，兑换下一份茶礼。</text></view>
+  <view wx:if="{{!authenticated}}" class="card empty"><text>登录后签到、积累积分和兑换好礼</text><button class="primary" bindtap="login">去登录</button></view>
+  <block wx:elif="{{membership}}">
+    <view class="points-wallet"><text class="wallet-label">可用积分</text><text class="points-number">{{membership.pointsBalance}}</text><view class="wallet-bottom"><text>积分消费不影响会员等级</text><button bindtap="membership">{{membership.levelText}} ›</button></view><view class="wallet-leaf"></view></view>
+    <view wx:if="{{membership.status==='DISABLED'}}" class="error-box">会员账户已停用，请联系门店处理。</view>
+    <view wx:if="{{membership.adjustmentDebt>0}}" class="debt-note">待补扣 {{membership.adjustmentDebt}} 积分：此前退款或模拟积分纠正时余额不足。后续获得的积分会先抵扣，再进入可用余额。</view>
+    <view class="check-in card"><view><text class="check-title">每日签到 +{{membership.checkInPoints}} 分</text><text class="check-note">上海时间，每个自然日一次</text></view><button class="tiny-button" bindtap="checkIn" loading="{{busy}}" disabled="{{busy || !!claimingId || membership.checkedInToday || membership.status==='DISABLED'}}">{{membership.checkedInToday?'今日已签到':'签到领积分'}}</button></view>
+    <view wx:if="{{notice}}" class="notice">{{notice}}</view>
+    <view class="section-title"><text>积分兑换</text><button class="text-button" bindtap="coupons">我的优惠券 ›</button></view>
+    <view wx:if="{{!loading && !campaigns.length}}" class="small-empty">门店暂未上架积分兑换券，积分会保留在账户中。</view>
+    <view wx:for="{{campaigns}}" wx:key="id" class="coupon">
+      <view class="coupon-value"><text class="currency">¥</text><text class="amount">{{item.discountText}}</text><view class="tea-leaf"></view><text class="coupon-stamp">积分茶礼</text></view>
+      <view class="coupon-body"><text class="coupon-name">{{item.name}}</text><text class="coupon-rule">{{item.thresholdText}} · {{item.cost}} 积分</text><text class="coupon-date">有效至 {{item.endsText}}</text><text wx:if="{{!item.owned && item.shortfall>0}}" class="shortfall">还差 {{item.shortfall}} 积分</text><button class="tiny-button" data-id="{{item.id}}" bindtap="exchange" loading="{{claimingId===item.id}}" disabled="{{busy || !!claimingId || item.owned || item.shortfall>0 || membership.adjustmentDebt>0 || membership.status==='DISABLED'}}">{{item.owned?'已兑换':item.shortfall>0?'积分不足':item.cost+' 积分兑换'}}</button></view>
+    </view>
+    <view class="rule-card card"><text class="rule-title">积分如何积累</text><text class="rule-row">每天主动签到得 {{membership.checkInPoints}} 分，不计入消费成长。注册和浏览不自动送分。</text><text class="rule-row">门店核验实际收款并完成履约后，每笔订单净实付满 1 元积 1 分，不足 1 元部分不计。模拟支付不产生消费积分或会员成长。</text><text>退款按该订单累计净额冲回积分。每个活动限兑一张券；兑换后不退积分。订单全额退款时，仅退回仍有效的同一张券，不同时返还兑换积分。</text></view>
+    <view class="section-title"><text>积分明细</text><text class="section-note">余额变动与补扣均可查</text></view>
+    <view wx:if="{{!loading && !ledger.length}}" class="small-empty">还没有积分记录，先完成今天的签到吧。</view>
+    <view class="ledger card"><view class="ledger-row" wx:for="{{ledger}}" wx:key="id"><view class="ledger-main"><text class="ledger-reason">{{item.reasonText}}</text><text class="ledger-date">{{item.createdText}} · 余额 {{item.balance_after}}</text><text wx:if="{{item.debtText}}" class="ledger-debt">{{item.debtText}}</text></view><text class="ledger-points {{item.points>0?'positive':''}}">{{item.pointsText}}</text></view></view>
+    <button wx:if="{{hasMore}}" class="text-button" bindtap="loadMore" loading="{{loadingMore}}" disabled="{{loadingMore}}">加载更多明细</button>
+  </block>
+  <text wx:if="{{loading}}" class="loading-text">正在查询积分账户…</text><view wx:if="{{error}}" class="error-box"><text>{{error}}</text><button bindtap="load">刷新账户</button></view>
+</view><customer-agent/>

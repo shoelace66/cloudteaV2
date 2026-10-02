@@ -1,0 +1,8 @@
+<view class="page ui-page library-page"><view class="ui-section"><text class="ui-section-title">最近浏览</text><text class="library-count">最近 100 件</text></view>
+  <view wx:if="{{error}}" class="ui-error">{{error}}<text class="retry" bindtap="load">点击重试</text></view>
+  <view wx:if="{{loading&&!items.length}}" class="ui-empty">正在加载浏览记录…</view><view wx:elif="{{!loading&&!error&&!items.length}}" class="ui-empty">还没有浏览记录，先去发现一杯好茶。</view>
+  <view wx:for="{{items}}" wx:key="product_id" class="library-row ui-card" data-id="{{item.product_id}}" bindtap="open">
+    <image class="library-image" src="{{item.image}}" mode="aspectFill" data-index="{{index}}" binderror="imageError"/>
+    <view class="library-info"><text class="library-name">{{item.name}}</text><text class="library-type">{{item.typeText}} · {{item.sku_name||item.specText}}</text><text wx:if="{{item.canView}}" class="library-price">¥{{item.priceText}}</text><text wx:else class="library-unavailable">{{item.statusText}}</text><text class="library-time">浏览于 {{item.timeText||'时间暂不可用'}}</text></view>
+  </view>
+</view><customer-agent />

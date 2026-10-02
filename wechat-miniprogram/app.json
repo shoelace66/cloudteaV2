@@ -19,7 +19,11 @@
     "pages/addresses/index",
     "pages/coupons/index",
     "pages/complaints/index",
-    "pages/personal/index"
+    "pages/personal/index",
+    "pages/favorites/index",
+    "pages/history/index",
+    "pages/points/index",
+    "pages/membership/index"
   ],
   "window": {
     "navigationBarBackgroundColor": "#f7f6f0",

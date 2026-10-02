@@ -4,7 +4,8 @@ const ROUTES = Object.freeze({
   home: '/pages/home/index', store: '/pages/store/index', guide: '/pages/guide/index', cabinet: '/pages/cabinet/index',
   profile: '/pages/profile/index', booking: '/pages/booking/index', 'tasting-events': '/pages/tasting-events/index',
   orders: '/pages/orders/index', preferences: '/pages/preferences/index', tickets: '/pages/tickets/index',
-  cart: '/pages/cart/index',recognize:'/pages/recognize/index',addresses:'/pages/addresses/index',coupons:'/pages/coupons/index',personal:'/pages/personal/index'
+  cart: '/pages/cart/index',recognize:'/pages/recognize/index',addresses:'/pages/addresses/index',coupons:'/pages/coupons/index',personal:'/pages/personal/index',
+  favorites: '/pages/favorites/index', history: '/pages/history/index', points: '/pages/points/index', membership: '/pages/membership/index'
 })
 const TAB_PAGES = new Set(['home', 'store', 'guide', 'orders', 'profile'])
 const RUNNING = new Set(['QUEUED', 'RUNNING', 'WAITING_CONFIRMATION'])

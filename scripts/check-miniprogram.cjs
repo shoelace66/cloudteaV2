@@ -13,8 +13,9 @@ for(const page of [...app.pages,...components]){
  new vm.Script(js,{filename:page+'.js'});const pageConfig=JSON.parse(fs.readFileSync(path.join(root,page+'.json'),'utf8'))
  const allowed=new Set([...known,...Object.keys(globalComponents),...Object.keys(pageConfig.usingComponents||{})])
  assert(!/\?{3,}|\uFFFD/.test(js+wxml),`${page}: damaged text encoding`)
+ for(const [expression]of wxml.matchAll(/\{\{[\s\S]*?\}\}/g))assert(!/&(amp|lt|gt);/.test(expression),`${page}: use literal operators in WXML expressions, not HTML entities`)
  for(const [,tag]of wxml.matchAll(/<\/?([a-z][a-z0-9-]*)\b/g))assert(allowed.has(tag),`${page}: unsupported component ${tag}`)
- for(const [,handler]of wxml.matchAll(/(?:bind|catch)(?:tap|input|change|submit|confirm|touchmove)="([\w]+)"/g))assert(new RegExp('\\b'+handler+'\\s*\\(').test(js),`${page}: missing event handler ${handler}`)
+ for(const [,handler]of wxml.matchAll(/(?:bind|catch)(?:tap|input|change|submit|confirm|touchmove|chooseavatar|blur|error)="([\w]+)"/g))assert(new RegExp('\\b'+handler+'\\s*\\(').test(js),`${page}: missing event handler ${handler}`)
  for(const [,target]of wxml.matchAll(/url="(\/pages\/[^?"{]+)/g))assert(app.pages.includes(target.slice(1)),`${page}: missing target ${target}`)
  for(const [,target]of js.matchAll(/url\s*:\s*['"`](\/pages\/[a-z0-9-]+\/index)/g))assert(app.pages.includes(target.slice(1)),`${page}: missing JavaScript navigation target ${target}`)
 }

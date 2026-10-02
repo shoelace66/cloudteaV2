@@ -26,6 +26,8 @@ function mount(pageName, options = {}) {
     },
     require: name => {
       if (name.endsWith('/presentation')) return require('../wechat-miniprogram/utils/presentation')
+      if (name.endsWith('/avatar')) return {showProfile:value=>value,cacheProfile:value=>value,scope:()=>[app.globalData.accessToken,app.globalData.tenantId,app.globalData.storeId,app.globalData.scopeVersion].join('|')}
+      if (name.endsWith('/benefits')) return require('../wechat-miniprogram/utils/benefits')
       if (name.endsWith('/request')) return { request }
       if (name.endsWith('/format')) return { confirm: async () => { confirmations++; return { confirm: options.confirm !== false } } }
       throw new Error(`Unexpected import: ${name}`)

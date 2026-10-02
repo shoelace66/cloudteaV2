@@ -1,62 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1312" viewBox="0 0 1600 1312" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1374" viewBox="0 0 1600 1374" role="img" aria-labelledby="title desc">
 <title id="title">顾客端模块细化图</title>
 <desc id="desc">角色、业务模块与具体功能构成的树状结构。连接线表示功能归属，不表示业务执行顺序。</desc>
 <rect width="100%" height="100%" fill="white"/>
-<path d="M 310 703.5 L 349 703.5 L 349 400.0 L 385 400.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 400.0 L 759 400.0 L 759 296.6666666666667 L 792 296.6666666666667" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 400.0 L 759 400.0 L 759 348.3333333333333 L 792 348.3333333333333" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 400.0 L 759 400.0 L 759 400.0 L 792 400.0" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 400.0 L 759 400.0 L 759 451.66666666666663 L 792 451.66666666666663" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 400.0 L 759 400.0 L 759 503.3333333333333 L 792 503.3333333333333" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 310 703.5 L 349 703.5 L 349 685.0 L 385 685.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 685.0 L 759 685.0 L 759 638.5 L 792 638.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 685.0 L 759 685.0 L 759 685.0 L 792 685.0" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 685.0 L 759 685.0 L 759 731.5 L 792 731.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 310 703.5 L 349 703.5 L 349 908.0 L 385 908.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 908.0 L 759 908.0 L 759 861.5 L 792 861.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 908.0 L 759 908.0 L 759 908.0 L 792 908.0" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 908.0 L 759 908.0 L 759 954.5 L 792 954.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 310 703.5 L 349 703.5 L 349 1100.0 L 385 1100.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 1100.0 L 759 1100.0 L 759 1079.3333333333333 L 792 1079.3333333333333" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
-<path d="M 725 1100.0 L 759 1100.0 L 759 1120.6666666666667 L 792 1120.6666666666667" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 310 734.5 L 349 734.5 L 349 431.0 L 385 431.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 431.0 L 759 431.0 L 759 298.14285714285717 L 792 298.14285714285717" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 431.0 L 759 431.0 L 759 351.2857142857143 L 792 351.2857142857143" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 431.0 L 759 431.0 L 759 404.42857142857144 L 792 404.42857142857144" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 431.0 L 759 431.0 L 759 457.57142857142856 L 792 457.57142857142856" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 431.0 L 759 431.0 L 759 510.7142857142857 L 792 510.7142857142857" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 431.0 L 759 431.0 L 759 563.8571428571429 L 792 563.8571428571429" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 310 734.5 L 349 734.5 L 349 747.0 L 385 747.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 747.0 L 759 747.0 L 759 700.5 L 792 700.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 747.0 L 759 747.0 L 759 747.0 L 792 747.0" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 747.0 L 759 747.0 L 759 793.5 L 792 793.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 310 734.5 L 349 734.5 L 349 970.0 L 385 970.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 970.0 L 759 970.0 L 759 923.5 L 792 923.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 970.0 L 759 970.0 L 759 970.0 L 792 970.0" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 970.0 L 759 970.0 L 759 1016.5 L 792 1016.5" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 310 734.5 L 349 734.5 L 349 1162.0 L 385 1162.0" fill="none" stroke="#285F91" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 1162.0 L 759 1162.0 L 759 1141.3333333333333 L 792 1141.3333333333333" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 725 1162.0 L 759 1162.0 L 759 1182.6666666666667 L 792 1182.6666666666667" fill="none" stroke="#A8B8B0" stroke-width="2" stroke-linejoin="round"/>
 <text x="48" y="46.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="700" fill="#65736D" text-anchor="start" dominant-baseline="central">CLOUDTEA V2  /  当前源码</text>
 <text x="48" y="104.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="40" font-weight="700" fill="#233631" text-anchor="start" dominant-baseline="central">顾客端模块细化图</text>
 <text x="48" y="167.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="21" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">wechat-miniprogram/  ·  当前可访问模块和实际代码归属</text>
-<rect x="40" y="641.5" width="270" height="124" rx="6" fill="#285F91" stroke="#285F91" stroke-width="1.5"/>
-<text x="175.0" y="703.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">顾客微信小程序</text>
-<rect x="385" y="354.0" width="340" height="92" rx="6" fill="#EDF4FA" stroke="#D5E2D8" stroke-width="1.5"/>
-<text x="555.0" y="400.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">1  顾客业务页面</text>
-<rect x="792" y="272.6666666666667" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="296.6666666666667" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.1  首页、门店、商品与礼盒</text>
-<rect x="792" y="324.3333333333333" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="348.3333333333333" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.2  AI 茶顾问、识茶、推广活动</text>
-<rect x="792" y="376.0" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="400.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.3  购物车、订单、地址与优惠券</text>
-<rect x="792" y="427.66666666666663" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="451.66666666666663" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.4  茶柜、预约、品鉴与工单</text>
-<rect x="792" y="479.3333333333333" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="503.3333333333333" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.5  个人页、资料、偏好、授权与建议</text>
-<rect x="385" y="639.0" width="340" height="92" rx="6" fill="#EDF4FA" stroke="#D5E2D8" stroke-width="1.5"/>
-<text x="555.0" y="685.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">2  跨页顾客智能体</text>
-<rect x="792" y="614.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="638.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">2.1  20 个注册页面；共享智能体组件</text>
-<rect x="792" y="661.0" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="685.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">2.2  共享会话、轮询与确认卡状态</text>
-<rect x="792" y="707.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="731.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">2.3  记忆面板与转人工交互</text>
-<rect x="385" y="862.0" width="340" height="92" rx="6" fill="#EDF4FA" stroke="#D5E2D8" stroke-width="1.5"/>
-<text x="555.0" y="908.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">3  应用与网络</text>
-<rect x="792" y="837.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="861.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">3.1  小程序启动、身份和接口地址</text>
-<rect x="792" y="884.0" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="908.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">3.2  云托管调用、HTTP 与音频传输</text>
-<rect x="792" y="930.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="954.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">3.3  旧店员页面未注册、未打包</text>
-<rect x="385" y="1054.0" width="340" height="92" rx="6" fill="#EDF4FA" stroke="#D5E2D8" stroke-width="1.5"/>
-<text x="555.0" y="1100.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">4  导航与品牌素材</text>
-<rect x="792" y="1055.3333333333333" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="1079.3333333333333" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">4.1  五栏自定义导航与页面安全区</text>
-<rect x="792" y="1096.6666666666667" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
-<text x="807" y="1120.6666666666667" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">4.2  统一图标、商品插画与品牌动效</text>
-<text x="48" y="1257.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">连接线表示模块归属，不表示调用顺序；详细源码路径与可选能力边界见同目录说明。</text>
+<rect x="40" y="672.5" width="270" height="124" rx="6" fill="#285F91" stroke="#285F91" stroke-width="1.5"/>
+<text x="175.0" y="734.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">顾客微信小程序</text>
+<rect x="385" y="385.0" width="340" height="92" rx="6" fill="#EDF4FA" stroke="#D5E2D8" stroke-width="1.5"/>
+<text x="555.0" y="431.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">1  顾客业务页面</text>
+<rect x="792" y="274.14285714285717" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="298.14285714285717" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.1  首页、门店、商品与礼盒</text>
+<rect x="792" y="327.2857142857143" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="351.2857142857143" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.2  AI 茶顾问、识茶、推广活动</text>
+<rect x="792" y="380.42857142857144" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="404.42857142857144" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.3  购物车、订单、地址与优惠券</text>
+<rect x="792" y="433.57142857142856" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="457.57142857142856" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.4  收藏、最近浏览、积分与会员</text>
+<rect x="792" y="486.7142857142857" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="510.7142857142857" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.5  茶柜、预约、品鉴与工单</text>
+<rect x="792" y="539.8571428571429" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="563.8571428571429" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">1.6  个人页、资料、偏好、授权与建议</text>
+<rect x="385" y="701.0" width="340" height="92" rx="6" fill="#EDF4FA" stroke="#D5E2D8" stroke-width="1.5"/>
+<text x="555.0" y="747.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">2  跨页顾客智能体</text>
+<rect x="792" y="676.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="700.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">2.1  24 个注册页面；共享智能体组件</text>
+<rect x="792" y="723.0" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="747.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">2.2  共享会话、轮询与确认卡状态</text>
+<rect x="792" y="769.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="793.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">2.3  记忆面板与转人工交互</text>
+<rect x="385" y="924.0" width="340" height="92" rx="6" fill="#EDF4FA" stroke="#D5E2D8" stroke-width="1.5"/>
+<text x="555.0" y="970.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">3  应用与网络</text>
+<rect x="792" y="899.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="923.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">3.1  小程序启动、身份和接口地址</text>
+<rect x="792" y="946.0" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="970.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">3.2  云托管调用、HTTP 与音频传输</text>
+<rect x="792" y="992.5" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="1016.5" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">3.3  旧店员页面未注册、未打包</text>
+<rect x="385" y="1116.0" width="340" height="92" rx="6" fill="#EDF4FA" stroke="#D5E2D8" stroke-width="1.5"/>
+<text x="555.0" y="1162.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="25" font-weight="700" fill="#285F91" text-anchor="middle" dominant-baseline="central">4  导航与品牌素材</text>
+<rect x="792" y="1117.3333333333333" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="1141.3333333333333" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">4.1  五栏自定义导航与页面安全区</text>
+<rect x="792" y="1158.6666666666667" width="762" height="48" rx="6" fill="#FFFFFF" stroke="#DDE5DF" stroke-width="1.5"/>
+<text x="807" y="1182.6666666666667" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" fill="#233631" text-anchor="start" dominant-baseline="central">4.2  统一图标、商品插画与品牌动效</text>
+<text x="48" y="1319.0" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="400" fill="#65736D" text-anchor="start" dominant-baseline="central">连接线表示模块归属，不表示调用顺序；详细源码路径与可选能力边界见同目录说明。</text>
 </svg>

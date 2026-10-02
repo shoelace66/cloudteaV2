@@ -1,9 +1,9 @@
 const config = require('./config')
 App({
-  globalData: { ...config, accessToken: '' },
+  globalData: { ...config, accessToken: '', customerProfile: null, customerProfileScope: '' },
   onShow() { require('./utils/customer-agent-store').store.setBackground(false) },
   onHide() { require('./utils/customer-agent-store').store.setBackground(true) },
-  resetCustomerAgent() { require('./utils/customer-agent-store').store.syncScope(true);require('./utils/marketing').marketing.reset() },
+  resetCustomerAgent() { this.globalData.customerProfile=null;this.globalData.customerProfileScope='';require('./utils/customer-agent-store').store.syncScope(true);require('./utils/marketing').marketing.reset() },
   onLaunch(options = {}) {
     this.globalData.uiLaunchPage = options.path || 'pages/home/index'
     const version = wx.getAccountInfoSync().miniProgram.envVersion

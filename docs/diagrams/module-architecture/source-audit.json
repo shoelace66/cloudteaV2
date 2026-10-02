@@ -1,5 +1,5 @@
 {
-  "basis": "2026-10-02 当前参赛源码；同一 Spring Boot 进程，20 个顾客页面；运行状态以验收索引为准",
+  "basis": "2026-10-02 用户反馈修订；同一 Spring Boot 进程，24 个顾客页面；运行状态以验收索引为准",
   "sourceRefs": [
     {
       "path": "admin-web/Dockerfile",
@@ -48,18 +48,18 @@
     },
     {
       "path": "backend/src/main/java/com/cloudtea/commerce/",
-      "files": 11,
-      "sha256": "307052ffb99650f92f6be868bb8781d4e8e4110d263afdb35075ae814b42d65d"
+      "files": 12,
+      "sha256": "c0f9993865fe0c5990cfa7ef261a28fb0c8bc0a30388fe1d46d6d02639eee77f"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/customer/",
-      "files": 4,
-      "sha256": "dc866718885efe59c6294e228324abd0d3dcdfd69490a1cd2ef70e104d5a40df"
+      "files": 6,
+      "sha256": "412aeb8c801f3916a2ae6eb894df48f6f128f7f0a0ec30d77bfd06750303b298"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/customeragent/",
-      "files": 10,
-      "sha256": "0c773d1b8b9a6f7a25329231cd3e285835cd1f46241e1d58674b7d2c7c89110a"
+      "files": 12,
+      "sha256": "69b8330f35ca4b82baf85bdc18e09340c4254b8119a69ce1b0443b5d1a8c7d4e"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/identity/",
@@ -94,7 +94,7 @@
     {
       "path": "backend/src/main/java/com/cloudtea/knowledgegraph/",
       "files": 4,
-      "sha256": "a76de372cc207e7703f4d73a722b190f054ff2cdf6343338d8fd7dedc18c9d97"
+      "sha256": "b31b435f1a4d4d2a4a6ff78cae5cf5bdc86434408a0969b93faac3f65824a859"
     },
     {
       "path": "backend/src/main/java/com/cloudtea/marketing/",
@@ -123,8 +123,8 @@
     },
     {
       "path": "backend/src/main/resources/db/migration/",
-      "files": 31,
-      "sha256": "7a22f2d46139f07947265c7b87bfb17258841d16c521848309581308b7cf1903"
+      "files": 33,
+      "sha256": "66e17874952017e5017df5065706d02441ad513728613066082e1274874aef47"
     },
     {
       "path": "deploy/compose.production.yml",
@@ -194,12 +194,12 @@
     {
       "path": "wechat-miniprogram/app.js",
       "files": 1,
-      "sha256": "a2261a4ffd6ad243c1c8fd0b28249c4a77e65a802639f6b1694fe6860d81a9aa"
+      "sha256": "fb85a1188550b550ef274c04aa07f10a6f205a009ec097d967e460858b7d779d"
     },
     {
       "path": "wechat-miniprogram/app.json",
       "files": 1,
-      "sha256": "95b35f30cff814b33dd6b3325afe3fe3e27204b879ca2060d869aa55d0b7ccd2"
+      "sha256": "fddbc2aacbe0f04a3bc9d8568a511fb3214dce8f5e48c0bb540b782058c60905"
     },
     {
       "path": "wechat-miniprogram/assets/",
@@ -249,7 +249,7 @@
     {
       "path": "wechat-miniprogram/pages/cart/",
       "files": 4,
-      "sha256": "f4efb764e3e50262da215d46eeab0edc36a4e22c53b57e7acadfba5a80c8fc4a"
+      "sha256": "3f332226224fd9850c58b4f07c91f33b1cc693f979dbc925c7b6c8574ba6cb09"
     },
     {
       "path": "wechat-miniprogram/pages/complaints/",
@@ -259,7 +259,12 @@
     {
       "path": "wechat-miniprogram/pages/coupons/",
       "files": 4,
-      "sha256": "3c8848a5ba39a5c4b4c97ed7d9d45317b4b195327ea42252e13bbac81a00bc37"
+      "sha256": "93ebf8a9d706f4020895cb0388ccbc2aa148b65e711545ab02794d814231e443"
+    },
+    {
+      "path": "wechat-miniprogram/pages/favorites/",
+      "files": 4,
+      "sha256": "dddb609c080e35d9a0951762ea8976253c3acae29ffaa57ac6547a5de5c464db"
     },
     {
       "path": "wechat-miniprogram/pages/gift/",
@@ -272,9 +277,19 @@
       "sha256": "fe3e246de476a5326ea760cbc350e45666cb6d0abd976adf3124655fac58e698"
     },
     {
+      "path": "wechat-miniprogram/pages/history/",
+      "files": 4,
+      "sha256": "e3b3ea4052f9245bd7a57395cfde564a2989757b2f4f1d56944df1206b2b2c64"
+    },
+    {
       "path": "wechat-miniprogram/pages/home/",
       "files": 4,
-      "sha256": "501789059629a52fd8deb9febcf039bb864e778c0dd75f0661e2e9ce4f02aed2"
+      "sha256": "f1a6bd8dd0838b5f674e49f603fbac4f57ebfc1adeef8316e75856091e4846fa"
+    },
+    {
+      "path": "wechat-miniprogram/pages/membership/",
+      "files": 4,
+      "sha256": "e8e119b1fa1d7566ec8d9628230ad63ed6047695b9bd75207fdf1a73d71ec40c"
     },
     {
       "path": "wechat-miniprogram/pages/orders/",
@@ -284,22 +299,27 @@
     {
       "path": "wechat-miniprogram/pages/personal/",
       "files": 4,
-      "sha256": "b0353c8ee9c27158c453c6c92712f2aaca50f6d6dec37c6044156cf1df1adbdb"
+      "sha256": "e23e4f1de2f4f68bf35c28cf25e06e62ac723f0e1b730c45c2d6550b231b8e26"
+    },
+    {
+      "path": "wechat-miniprogram/pages/points/",
+      "files": 4,
+      "sha256": "3a5a9b60617d706d8a5adaa4db3ace3b6d3cc0b3d201b3af1d0b45f0628948d4"
     },
     {
       "path": "wechat-miniprogram/pages/preferences/",
       "files": 4,
-      "sha256": "56c40aefbb1fdadfe9cd8df9fb1264a4fd2686b3de637a986e830c421445d13e"
+      "sha256": "0ee5c49dc899aa18aa030b34f77a48299dd5ac40f44242a2453a65ff0122af92"
     },
     {
       "path": "wechat-miniprogram/pages/product/",
       "files": 4,
-      "sha256": "831637db2182301263567297fb662b205d28c1e6bfd03a2e637d5ddec6ef8420"
+      "sha256": "fa5667615029cd19f7dedf98d4502e32d295106134edbdf24ab8ce88489c99ab"
     },
     {
       "path": "wechat-miniprogram/pages/profile/",
       "files": 4,
-      "sha256": "f8132892bbf88967e012846b5dc56159236ad6e2a697402426215665d8120046"
+      "sha256": "d03a4a11915e686414a1b6cf413161f2203419ed8bf1ef694d9cd77288ca7ef1"
     },
     {
       "path": "wechat-miniprogram/pages/promotion/",
@@ -334,7 +354,7 @@
     {
       "path": "wechat-miniprogram/utils/customer-agent-store.js",
       "files": 1,
-      "sha256": "2b015f510b8dddaa39abf4b85d8948edc88300b9a455f7b71935ba5ed772ae56"
+      "sha256": "067c7f05d6939fdcdf2572167b57e16dde47563f1cfbc47d8a9eb9d17c4cfd2b"
     },
     {
       "path": "wechat-miniprogram/utils/request.js",
@@ -342,8 +362,8 @@
       "sha256": "f9e64fe4d725733361e2edc60d37c998262a6569a9f38d28f7c27ccbea02d750"
     }
   ],
-  "registeredCustomerPages": 20,
-  "databaseMigrationRange": "V1–V31",
+  "registeredCustomerPages": 24,
+  "databaseMigrationRange": "V1–V33",
   "pages": [
     {
       "name": "01-云茶社模块架构总图",
@@ -355,9 +375,9 @@
     {
       "name": "02-顾客端模块细化图",
       "width": 1600,
-      "height": 1312,
-      "nodes": 22,
-      "edges": 17
+      "height": 1374,
+      "nodes": 23,
+      "edges": 18
     },
     {
       "name": "03-商家端模块细化图",
@@ -383,7 +403,7 @@
   ],
   "checks": [
     "all referenced paths exist",
-    "20 registered pages all mapped and exclude legacy staff pages",
+    "24 registered pages all mapped and exclude legacy staff pages",
     "all labels fit their nodes",
     "all nodes fit page bounds",
     "SVG and draw.io XML parse"

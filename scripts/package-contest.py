@@ -155,6 +155,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", default=datetime.now(timezone(timedelta(hours=8))).strftime("%Y%m%d"), help="Release YYYYMMDD; default Asia/Shanghai date")
     parser.add_argument("--output", type=Path, help="Output ZIP; default releases/CloudTeaV2-contest-DATE.zip")
+    parser.add_argument("--evidence-index", default="docs/validation/user-feedback-20261002/README.md", help="Packaged acceptance index, relative to the project root")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check-only", action="store_true", help="Check inputs without writing an archive")
     mode.add_argument("--verify", type=Path, metavar="ZIP", help="Verify archive entries, CRC and manifest SHA-256")
@@ -169,6 +170,9 @@ def main():
             parser.error("--date must have YYYYMMDD format")
         datetime.strptime(args.date, "%Y%m%d")
         files, excluded = collect_files()
+        safe_relative(args.evidence_index)
+        if args.evidence_index not in files:
+            raise ValueError("Acceptance index is missing from delivery inputs: " + args.evidence_index)
         pages = json.loads(files["wechat-miniprogram/app.json"].read_text(encoding="utf-8"))["pages"]
         if args.check_only:
             result = {"checked": True, "files": len(files), "uncompressedBytes": sum(p.stat().st_size for p in files.values()),
@@ -183,7 +187,7 @@ def main():
             archive.parent.mkdir(parents=True, exist_ok=True)
             manifest = {"name": "CloudTeaV2 full contest delivery", "releaseDate": args.date, **git_metadata(),
                         "packagedAt": datetime.now(timezone.utc).isoformat(), "registeredCustomerPages": len(pages),
-                        "evidenceIndex": "docs/validation/release-closure-20261002/README.md",
+                        "evidenceIndex": args.evidence_index,
                         "scope": "Source, built runtime and dated evidence; packaging is not cloud or physical-device acceptance.",
                         "excludedPolicy": "No dependencies, build caches, Git history, private environment/configuration, work tools or nested archives. Historical role diagram bitmaps omitted; SVG/source retained.",
                         "excludedFiles": excluded,
