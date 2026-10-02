@@ -1393,12 +1393,13 @@ scripts/test-summary.py
 scripts/verify-customer-agent-live.cjs
 scripts/verify-feedback-ai.cjs
 scripts/verify-feedback-benefits.cjs
+scripts/verify-profile-ui.cjs
 scripts/verify-release.ps1
 scripts/verify-wechat-release.cjs</title>
 <rect x="916" y="6200" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="6222" font-size="16" fill="#193f36" font-weight="700">6.1.1  跨端检查、评测、绘图、打包与启动</text>
 <text x="931" y="6243" font-size="13" fill="#2c6854" font-weight="400">技术：Node.js / Python / PowerShell</text>
-<text x="931" y="6261" font-size="12" fill="#52675e" font-weight="400">位置：scripts/  等 48 个文件</text>
+<text x="931" y="6261" font-size="12" fill="#52675e" font-weight="400">位置：scripts/  等 49 个文件</text>
 </g>
 <path class="branch" d="M888 6357 H902 V6316 H916"/>
 <g>
@@ -1757,17 +1758,34 @@ docs/validation/release-closure-20261002/phone-preview.png
 docs/validation/release-closure-20261002/wechat-release-native.json
 docs/validation/release-closure-20261002/微信原生验收复现.md
 docs/validation/user-feedback-20261002/README.md
+docs/validation/user-feedback-20261002/ai-relevance-030.json
 docs/validation/user-feedback-20261002/ai-relevance.json
 docs/validation/user-feedback-20261002/backend-tests.json
+docs/validation/user-feedback-20261002/benefits-http-030.json
 docs/validation/user-feedback-20261002/benefits-http.json
+docs/validation/user-feedback-20261002/cloud-browser.json
+docs/validation/user-feedback-20261002/cloud-public.json
+docs/validation/user-feedback-20261002/cloud-release-031.json
 docs/validation/user-feedback-20261002/cloud-release.json
 docs/validation/user-feedback-20261002/frontend-tests.json
 docs/validation/user-feedback-20261002/knowledge-restored.json
+docs/validation/user-feedback-20261002/package-startup.json
+docs/validation/user-feedback-20261002/preview-info.json
+docs/validation/user-feedback-20261002/profile-native-ui.json
+docs/validation/user-feedback-20261002/ui-coupons.png
+docs/validation/user-feedback-20261002/ui-favorites.png
+docs/validation/user-feedback-20261002/ui-history.png
+docs/validation/user-feedback-20261002/ui-membership.png
+docs/validation/user-feedback-20261002/ui-personal.png
+docs/validation/user-feedback-20261002/ui-points.png
+docs/validation/user-feedback-20261002/ui-profile.png
+docs/validation/user-feedback-20261002/wechat-release-native.json
+docs/validation/user-feedback-20261002/微信预览二维码.png
 wechat-miniprogram/SURFACE_BOUNDARY.md</title>
 <rect x="916" y="6692" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="6714" font-size="16" fill="#193f36" font-weight="700">6.3.1  方案、状态、图表与验收说明</text>
 <text x="931" y="6735" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / SVG / PNG</text>
-<text x="931" y="6753" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 287 个文件</text>
+<text x="931" y="6753" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 304 个文件</text>
 </g>
 <path class="branch" d="M888 6767 H902 V6808 H916"/>
 <g>

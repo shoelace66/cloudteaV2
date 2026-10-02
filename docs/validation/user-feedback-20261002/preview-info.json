@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-10-02T14:07:34.040Z",
+  "type": "WECHAT_DEVELOPER_TOOLS_PREVIEW",
+  "formalPublication": false,
+  "cli": "Official WeChat developer tools preview",
+  "gitCommit": "fd1a9c9a524fe0c5c70041f3920a435b237cdcaa",
+  "frontendGitTree": "bb9408c8a7003a6bd269ddce118358a90cbbe293",
+  "frontendWorkingTreeClean": true,
+  "totalPackageBytes": 1247168,
+  "packages": [
+    {
+      "name": "TOTAL",
+      "sizeBytes": 1247168
+    }
+  ],
+  "registeredPages": 24,
+  "qrFile": "微信预览二维码.png",
+  "qrSha256": "94acfb5619724a86f3b9e48b4d89c7a25b60760c2ac8693d81f2bc688c177519",
+  "compiledPackageSha256": null,
+  "compiledPackageHashNote": "The official preview CLI provides package size and QR only; it does not expose the compiled package bytes or hash.",
+  "credentialsIncluded": false,
+  "backendNote": "Preview packages frontend code only. Backend release verification is recorded separately."
+}

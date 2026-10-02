@@ -1,0 +1,89 @@
+{
+  "at": "2026-10-02T14:20:52.531Z",
+  "expectedBackendVersion": "cloudtea-api-031",
+  "environment": "WeChat developer-tools native SDK and actual configured providers",
+  "script": "scripts/verify-wechat-release.cjs",
+  "sample": "docs/validation/contest-ui-20261002/语音选茶样本.mp3",
+  "sampleSha256": "26332c67b620ca3bfb3496731abad6aca5efc7431dd5e444a413ce2b1f02e0cb",
+  "frontendRequestSha256": "c9e1812169f042f8c408879dd4b99aeecc0956dd4d4b419f9ca9f00509fb21c9",
+  "frontendSessionWritten": false,
+  "physicalDeviceVerified": false,
+  "checks": {
+    "wechatConfigured": true,
+    "realCustomerIdentity": true,
+    "merchantAccessDenied": true,
+    "audioJsonTransport": true,
+    "realAsr": true,
+    "asrTranscript": true,
+    "publishedKnowledgeAnswered": true,
+    "publishedVersionCited": true,
+    "embeddingAvailable": true
+  },
+  "readiness": {
+    "status": 200,
+    "configured": true,
+    "reason": "READY"
+  },
+  "login": {
+    "status": 200,
+    "tokenIssued": true,
+    "errorCode": null
+  },
+  "identity": {
+    "status": 200,
+    "ownActor": true,
+    "storeMatches": true,
+    "roles": [
+      "CUSTOMER"
+    ],
+    "merchantStatus": 403
+  },
+  "audio": {
+    "request": {
+      "contentType": "application/json",
+      "bytesPreserved": true,
+      "authMode": "EXPLICIT_DEMO"
+    },
+    "count": 1,
+    "response": {
+      "status": 200,
+      "data": {
+        "providerRequestId": "ti_uvngvbtj8wc1li7a1m",
+        "source": "REAL_MODEL",
+        "transcript": "请推荐一款适合日常喝的红茶。",
+        "requiresUserConfirmation": true
+      }
+    },
+    "input": "Prerecorded MP3 through current uploadAudio and native filesystem; microphone not verified"
+  },
+  "agent": {
+    "conversationId": "549d45a0-7f97-4656-842f-34c58fea5112",
+    "runId": "af743213-0737-41c0-bb35-c2f716c1cc06",
+    "status": "SUCCEEDED",
+    "errorCode": "",
+    "answer": "已检索到本店该演示服务的说明，内容如下（属演示/验收资料，不是日常冲泡建议）：\n\n- 水温：17 摄氏度\n- 浸泡时间：29 分钟\n- 服务口令：竹影\n\n来源：[E_59a7a6175cef4445b6602905810ac337]\n\n该来源明确说明这只是知识版本验收用的演示到店服务，不构成实际茶品冲泡建议，请勿据此实际冲泡。需要我到店服务/预约页面看看吗？",
+    "evidence": [
+      {
+        "key": "E_59a7a6175cef4445b6602905810ac337",
+        "documentId": "c8c4835e-ad4c-4440-8a09-1e0b0a5c5d65",
+        "versionId": "a2e0be10-593b-44e6-994b-fb3e5a6127c4",
+        "chunkId": "59a7a617-5cef-4445-b660-2905810ac337",
+        "title": "霁月杯测演示服务版本验收",
+        "excerpt": "霁月杯测是本店的演示到店服务，不是上架商品。规则 B（替代规则 A）：用水温度17摄氏度，浸泡29分钟，服务口令为竹影。本说明仅用于知识版本验收，不构成实际茶品冲泡建议。",
+        "contentHash": "359a2a1a087579169a6f5c1f69f796880eea3290a909bd142769d4ba34594296",
+        "locator": "{\"ordinal\": 1, \"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": null
+      }
+    ],
+    "warnings": [],
+    "steps": [
+      {
+        "tool": "search_knowledge",
+        "status": "SUCCEEDED"
+      }
+    ]
+  },
+  "complete": true
+}

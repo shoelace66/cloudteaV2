@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-02T14:20:14.496879+00:00",
+  "passed": true,
+  "source": "Candidate archive extracted to a clean directory; documented start-demo.ps1 entrypoint",
+  "jarSha256": "364f4d65bf4ea3c412d8925dfd634079bd2c3ff7bb597239e2b3f5569f85a2cc",
+  "checks": {
+    "backendHealthy": true,
+    "newMembershipFields": true,
+    "pointsSeedAvailable": true,
+    "favoritesEndpoint": true,
+    "historyEndpoint": true,
+    "merchantServed": true,
+    "adminServed": true,
+    "startedSameJar": true
+  },
+  "limitations": [
+    "Local model disabled; no cloud credentials or physical device access",
+    "Final archive must retain this exact JAR and web builds"
+  ]
+}

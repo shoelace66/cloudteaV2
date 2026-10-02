@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-10-02T14:22:39.892Z",
+  "environment": "envofcloudtea-d5gzdwmw52e1d5aeb",
+  "service": "cloudtea-api",
+  "backendCommit": "7f91a53f2d65c2f977bbeed7574cafc1aaba1d9c",
+  "backendJar": {
+    "sha256": "364f4d65bf4ea3c412d8925dfd634079bd2c3ff7bb597239e2b3f5569f85a2cc",
+    "bytes": 71748726,
+    "method": "Full verified Maven JAR copied; no class-only patch"
+  },
+  "deployment": {
+    "DeployId": "031",
+    "DeployTime": "2026-10-02 22:15:27",
+    "Status": "normal",
+    "RunId": "multi_tenant_1xCe2o5UoIGHHg",
+    "BuildId": 2607932828,
+    "FlowRatio": 100,
+    "ImageUrl": "ccr.ccs.tencentyun.com/tcb-100047415067-hghs/ca-utknzxxk_cloudtea-api:cloudtea-api-031-20261002221530",
+    "ScaleStatus": "",
+    "HasTraffic": true,
+    "TrafficType": "FLOW",
+    "IsReleasing": false
+  },
+  "resources": {
+    "cpu": 1,
+    "memoryGB": 2,
+    "min": 0,
+    "max": 1
+  },
+  "checks": {
+    "newVersionHasAllTraffic": true,
+    "resourcesPreserved": true,
+    "environmentKeySetPreserved": true,
+    "accessTypesPreserved": true,
+    "vpcPreserved": true,
+    "buildVerifiedJarSha256": true
+  },
+  "limitations": [
+    "Embedded demo PostgreSQL resets on container replacement; not production durable storage",
+    "Configuration comparison checks key names and resources only; secret values are intentionally not read"
+  ]
+}

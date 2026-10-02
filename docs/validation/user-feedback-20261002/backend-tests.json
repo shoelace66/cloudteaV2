@@ -1,7 +1,7 @@
 {
-  "recordedAt": "2026-10-02T13:55:35.151009+00:00",
+  "recordedAt": "2026-10-02T14:13:50.828724+00:00",
   "totals": {
-    "tests": 231,
+    "tests": 232,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -15,7 +15,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 10.153,
+      "seconds": 10.234,
       "cases": [
         {
           "name": "invitationRegistersStaffExactlyOnceWithoutMiniProgram",
@@ -49,7 +49,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.57,
+      "seconds": 0.58,
       "cases": [
         {
           "name": "bootstrapDoesNotShipDefaultCredentials",
@@ -83,7 +83,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 3.525,
+      "seconds": 3.519,
       "cases": [
         {
           "name": "enforcesAuthenticationAndMerchantRole",
@@ -109,7 +109,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.05,
+      "seconds": 0.045,
       "cases": [
         {
           "name": "rejectsEmptyInputAndUnsafeBudget",
@@ -127,7 +127,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.249,
+      "seconds": 0.22,
       "cases": [
         {
           "name": "rejectsOversizedAudioBeforePaidCall",
@@ -153,7 +153,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 4.888,
+      "seconds": 4.43,
       "cases": [
         {
           "name": "cumulativeRefundsReversePointsAndRequireOwner",
@@ -271,7 +271,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 3.608,
+      "seconds": 3.605,
       "cases": [
         {
           "name": "expressDemoOrderKeepsCouponStockPointsAndReviewConsistent",
@@ -305,7 +305,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 2.955,
+      "seconds": 3.101,
       "cases": [
         {
           "name": "legacyDemoNetAwardsAreCorrectedOnceWithoutTouchingExplicitSeedOrAlreadyReversedAwards(long)[1]",
@@ -323,7 +323,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 3.509,
+      "seconds": 3.462,
       "cases": [
         {
           "name": "newCustomerCanCheckInExactlyOnceUnderConcurrentRequests",
@@ -361,7 +361,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 2.623,
+      "seconds": 2.701,
       "cases": [
         {
           "name": "avatarIsPersistedNormalizedPublicAndNicknameOnlyUpdatesPreserveIt",
@@ -387,7 +387,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.008,
+      "seconds": 0.006,
       "cases": [
         {
           "name": "inventedKeysDoNotBecomeSourcesButRemainDetectableForRemoval",
@@ -409,7 +409,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.374,
+      "seconds": 0.394,
       "cases": [
         {
           "name": "refusesOversizedAssistantText",
@@ -539,7 +539,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.024,
+      "seconds": 0.028,
       "cases": [
         {
           "name": "absentOrEmptyStringArraysAreEmptyAndLimitsAreInclusive",
@@ -653,11 +653,11 @@
     },
     {
       "name": "com.cloudtea.customeragent.CustomerAgentIntegrationTest",
-      "tests": 26,
+      "tests": 27,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 4.939,
+      "seconds": 5.549,
       "cases": [
         {
           "name": "cancellationWhileWaitingDismissesProposalAndCannotResumeTheLoop",
@@ -720,6 +720,10 @@
           "status": "PASS"
         },
         {
+          "name": "completedQuestionsStayHistoricalWhenCurrentTurnChangesFromTeaToPlatformHelp",
+          "status": "PASS"
+        },
+        {
           "name": "conversationsRunsActionsAndMemoryAreIsolatedAcrossCustomerStoreAndTenant",
           "status": "PASS"
         },
@@ -771,7 +775,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.1,
+      "seconds": 0.106,
       "cases": [
         {
           "name": "acceptsNewCustomerEntrypoints(String)[1]",
@@ -877,7 +881,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 5.619,
+      "seconds": 5.565,
       "cases": [
         {
           "name": "upgradesV30RetireRefundedAssetsAndReconcileOnlyEligibleLockedCoupons",
@@ -903,7 +907,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.026,
+      "seconds": 0.024,
       "cases": [
         {
           "name": "validCodeYieldsOnlyOpenId",
@@ -933,7 +937,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 2.336,
+      "seconds": 2.274,
       "cases": [
         {
           "name": "sameWechatIdentityReceivesCustomerSessionWithoutMerchantPrivileges",
@@ -959,7 +963,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.548,
+      "seconds": 0.55,
       "cases": [
         {
           "name": "rejectsBadEncodingTypeAndOversizedAudioBeforeCallingProvider",
@@ -981,7 +985,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.012,
+      "seconds": 0.014,
       "cases": [
         {
           "name": "providerReceivesFixedLengthMultipartAndUnchangedBinaryAudio",
@@ -995,7 +999,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.003,
+      "seconds": 0.002,
       "cases": [
         {
           "name": "qwenUsesBase64AudioChatProtocolAndLeavesOtherAsrModelsOnTheirAdapter",
@@ -1009,7 +1013,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.007,
+      "seconds": 0.006,
       "cases": [
         {
           "name": "deploymentDefaultsKeepExistingAdminEditsAndNeverStoreSecretValue",
@@ -1027,7 +1031,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.039,
+      "seconds": 0.029,
       "cases": [
         {
           "name": "noKeyMeansUnavailableNotSyntheticVectors",
@@ -1049,7 +1053,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 1.112,
+      "seconds": 1.105,
       "cases": [
         {
           "name": "multipleProductFiltersRevalidationAndWrongScopeAreEnforced",
@@ -1095,7 +1099,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.008,
+      "seconds": 0.007,
       "cases": [
         {
           "name": "chineseLexicalRetrievalUsesBoundedBigramsInsteadOfWholeSentenceSubstring",
@@ -1129,7 +1133,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 0.066,
+      "seconds": 0.067,
       "cases": [
         {
           "name": "outputCannotSetApprovalAndUnconfirmedOriginCannotBeInvented",
@@ -1151,7 +1155,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "seconds": 9.281,
+      "seconds": 8.8,
       "cases": [
         {
           "name": "homeHeroReturnsThreeSortedLivePromotionsAndSkipsExpiredOnes",

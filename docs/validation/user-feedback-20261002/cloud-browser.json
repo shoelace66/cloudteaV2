@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-02T14:21:56.315Z",
+  "merchant": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/",
+  "admin": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/admin/",
+  "backend": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com",
+  "passed": true,
+  "merchantModules": [
+    "账号管理中心",
+    "商品管理",
+    "订单管理",
+    "用户会员管理",
+    "营销活动管理",
+    "AI茶品知识库运维",
+    "AI商品文案生成与发布",
+    "人工客服",
+    "数据统计看板"
+  ],
+  "adminModules": [
+    "用户账号管理",
+    "茶品信息管理",
+    "数据统计看板",
+    "系统接口资源管理",
+    "投诉与建议管理"
+  ],
+  "couponClaim": true,
+  "complaintHandling": true,
+  "javascriptErrors": [],
+  "cloudbaseNotice": "When shown, entered through the visible confirmation button"
+}

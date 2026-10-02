@@ -1,0 +1,89 @@
+{
+  "at": "2026-10-02T14:04:33.747Z",
+  "script": "scripts/verify-profile-ui.cjs",
+  "source": "Explicit synthetic UI fixtures rendered by WeChat developer tools; API switched to closed local port during capture; original in-memory settings restored. No API mutation or persistent session write.",
+  "physicalDeviceVerified": false,
+  "backendVerified": false,
+  "checks": [
+    {
+      "page": "profile",
+      "description": "page stays within native viewport",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "description": "new WeChat account sees prominent profile-completion entry",
+      "passed": true
+    },
+    {
+      "page": "personal",
+      "description": "page stays within native viewport",
+      "passed": true
+    },
+    {
+      "page": "personal",
+      "description": "avatar and camera/album controls are visible touch targets",
+      "passed": true
+    },
+    {
+      "page": "favorites",
+      "description": "page stays within native viewport",
+      "passed": true
+    },
+    {
+      "page": "favorites",
+      "description": "all three saved products render including unavailable record",
+      "passed": true
+    },
+    {
+      "page": "favorites",
+      "description": "every row has image left, information right with no horizontal overflow",
+      "passed": true
+    },
+    {
+      "page": "history",
+      "description": "page stays within native viewport",
+      "passed": true
+    },
+    {
+      "page": "history",
+      "description": "all three saved products render including unavailable record",
+      "passed": true
+    },
+    {
+      "page": "history",
+      "description": "every row has image left, information right with no horizontal overflow",
+      "passed": true
+    },
+    {
+      "page": "history",
+      "description": "every history row includes a browse timestamp",
+      "passed": true
+    },
+    {
+      "page": "coupons",
+      "description": "page stays within native viewport",
+      "passed": true
+    },
+    {
+      "page": "coupons",
+      "description": "both saved and claimable coupon cards fit the viewport",
+      "passed": true
+    },
+    {
+      "page": "points",
+      "description": "page stays within native viewport",
+      "passed": true
+    },
+    {
+      "page": "membership",
+      "description": "page stays within native viewport",
+      "passed": true
+    },
+    {
+      "description": "no native runtime exceptions",
+      "passed": true
+    }
+  ],
+  "exceptions": []
+}
