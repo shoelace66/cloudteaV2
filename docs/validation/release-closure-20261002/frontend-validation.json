@@ -75,6 +75,16 @@
   "reproducibleNativeCheck": {
     "script": "scripts/verify-wechat-release.cjs",
     "syntaxChecked": true,
-    "executedAfterDeployment": false
+    "executedAfterDeployment": true,
+    "expectedBackendVersion": "cloudtea-api-029",
+    "evidence": "wechat-release-native.json",
+    "complete": true,
+    "sourceMatches": true,
+    "restoredVersionCited": true,
+    "asrRequestCount": 1,
+    "asrAuthMode": "EXPLICIT_DEMO",
+    "loginStatus": 200,
+    "asrStatus": 200,
+    "agentStatus": "SUCCEEDED"
   }
 }

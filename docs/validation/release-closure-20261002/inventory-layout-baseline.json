@@ -1,0 +1,1116 @@
+{
+  "at": "2026-10-02T07:29:07.086Z",
+  "fontStress": "One synthetic long SKU label; default font, monospace and Georgia at 18px",
+  "observations": [
+    {
+      "font": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "main": 320,
+      "inventory": 284,
+      "scrolls": [
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1016
+        },
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "default",
+      "viewport": 375,
+      "documentWidth": 375,
+      "main": 375,
+      "inventory": 339,
+      "scrolls": [
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1016
+        },
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "default",
+      "viewport": 760,
+      "documentWidth": 760,
+      "main": 760,
+      "inventory": 724,
+      "scrolls": [
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1016
+        },
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "default",
+      "viewport": 768,
+      "documentWidth": 1586,
+      "main": 1354.078125,
+      "inventory": 1298.078125,
+      "scrolls": [
+        {
+          "clientWidth": 1248,
+          "scrollWidth": 1248
+        },
+        {
+          "clientWidth": 1248,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1586
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1558
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1558
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1452
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1558
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1558
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 778
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1558
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1533
+        }
+      ]
+    },
+    {
+      "font": "default",
+      "viewport": 800,
+      "documentWidth": 1586,
+      "main": 1354.078125,
+      "inventory": 1298.078125,
+      "scrolls": [
+        {
+          "clientWidth": 1248,
+          "scrollWidth": 1248
+        },
+        {
+          "clientWidth": 1248,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1586
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1558
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1558
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1452
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1558
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1558
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1558
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "DIV",
+          "className": "actions",
+          "right": 1533
+        }
+      ]
+    },
+    {
+      "font": "default",
+      "viewport": 1024,
+      "documentWidth": 1586,
+      "main": 1354.078125,
+      "inventory": 1298.078125,
+      "scrolls": [
+        {
+          "clientWidth": 1248,
+          "scrollWidth": 1248
+        },
+        {
+          "clientWidth": 1248,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1586
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1558
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1558
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1452
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1558
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1558
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1558
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1533
+        },
+        {
+          "tag": "DIV",
+          "className": "actions",
+          "right": 1533
+        }
+      ]
+    },
+    {
+      "font": "default",
+      "viewport": 1440,
+      "documentWidth": 1614,
+      "main": 1382.078125,
+      "inventory": 1298.078125,
+      "scrolls": [
+        {
+          "clientWidth": 1248,
+          "scrollWidth": 1248
+        },
+        {
+          "clientWidth": 1248,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1614
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1572
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1572
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1466
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1572
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1572
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1572
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1547
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1547
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1547
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1547
+        },
+        {
+          "tag": "DIV",
+          "className": "actions",
+          "right": 1547
+        }
+      ]
+    },
+    {
+      "font": "monospace",
+      "viewport": 320,
+      "documentWidth": 320,
+      "main": 320,
+      "inventory": 284,
+      "scrolls": [
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1070
+        },
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1332
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 375,
+      "documentWidth": 375,
+      "main": 375,
+      "inventory": 339,
+      "scrolls": [
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1070
+        },
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1332
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 760,
+      "documentWidth": 760,
+      "main": 760,
+      "inventory": 724,
+      "scrolls": [
+        {
+          "clientWidth": 674,
+          "scrollWidth": 998
+        },
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 768,
+      "documentWidth": 1563,
+      "main": 1331.078125,
+      "inventory": 1275.078125,
+      "scrolls": [
+        {
+          "clientWidth": 1225,
+          "scrollWidth": 1225
+        },
+        {
+          "clientWidth": 1225,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1563
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1535
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1535
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1429
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1535
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1535
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 778
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1535
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1510
+        }
+      ]
+    },
+    {
+      "font": "monospace",
+      "viewport": 800,
+      "documentWidth": 1563,
+      "main": 1331.078125,
+      "inventory": 1275.078125,
+      "scrolls": [
+        {
+          "clientWidth": 1225,
+          "scrollWidth": 1225
+        },
+        {
+          "clientWidth": 1225,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1563
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1535
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1535
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1429
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1535
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1535
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1535
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "DIV",
+          "className": "actions",
+          "right": 1510
+        }
+      ]
+    },
+    {
+      "font": "monospace",
+      "viewport": 1024,
+      "documentWidth": 1563,
+      "main": 1331.078125,
+      "inventory": 1275.078125,
+      "scrolls": [
+        {
+          "clientWidth": 1225,
+          "scrollWidth": 1225
+        },
+        {
+          "clientWidth": 1225,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1563
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1535
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1535
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1429
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1535
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1535
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1535
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1510
+        },
+        {
+          "tag": "DIV",
+          "className": "actions",
+          "right": 1510
+        }
+      ]
+    },
+    {
+      "font": "monospace",
+      "viewport": 1440,
+      "documentWidth": 1591,
+      "main": 1359.078125,
+      "inventory": 1275.078125,
+      "scrolls": [
+        {
+          "clientWidth": 1225,
+          "scrollWidth": 1225
+        },
+        {
+          "clientWidth": 1225,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1591
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1549
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1549
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1443
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1549
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1549
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1549
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1524
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1524
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1524
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1524
+        },
+        {
+          "tag": "DIV",
+          "className": "actions",
+          "right": 1524
+        }
+      ]
+    },
+    {
+      "font": "Georgia",
+      "viewport": 320,
+      "documentWidth": 320,
+      "main": 320,
+      "inventory": 284,
+      "scrolls": [
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 375,
+      "documentWidth": 375,
+      "main": 375,
+      "inventory": 339,
+      "scrolls": [
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 760,
+      "documentWidth": 760,
+      "main": 760,
+      "inventory": 724,
+      "scrolls": [
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 768,
+      "documentWidth": 1728,
+      "main": 1496.265625,
+      "inventory": 1440.265625,
+      "scrolls": [
+        {
+          "clientWidth": 1390,
+          "scrollWidth": 1390
+        },
+        {
+          "clientWidth": 1390,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1728
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1700
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1700
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1594
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1700
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1700
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 778
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1700
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1675
+        }
+      ]
+    },
+    {
+      "font": "Georgia",
+      "viewport": 800,
+      "documentWidth": 1728,
+      "main": 1496.265625,
+      "inventory": 1440.265625,
+      "scrolls": [
+        {
+          "clientWidth": 1390,
+          "scrollWidth": 1390
+        },
+        {
+          "clientWidth": 1390,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1728
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1700
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1700
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1594
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1700
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1700
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1700
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "DIV",
+          "className": "actions",
+          "right": 1675
+        }
+      ]
+    },
+    {
+      "font": "Georgia",
+      "viewport": 1024,
+      "documentWidth": 1728,
+      "main": 1496.265625,
+      "inventory": 1440.265625,
+      "scrolls": [
+        {
+          "clientWidth": 1390,
+          "scrollWidth": 1390
+        },
+        {
+          "clientWidth": 1390,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1728
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1700
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1700
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1594
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1700
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1700
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1700
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "DIV",
+          "className": "actions",
+          "right": 1675
+        }
+      ]
+    },
+    {
+      "font": "Georgia",
+      "viewport": 1440,
+      "documentWidth": 1742,
+      "main": 1510,
+      "inventory": 1426,
+      "scrolls": [
+        {
+          "clientWidth": 1376,
+          "scrollWidth": 1376
+        },
+        {
+          "clientWidth": 1376,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": [
+        {
+          "tag": "MAIN",
+          "className": "",
+          "right": 1742
+        },
+        {
+          "tag": "HEADER",
+          "className": "",
+          "right": 1700
+        },
+        {
+          "tag": "DIV",
+          "className": "header-actions",
+          "right": 1700
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ghost",
+          "right": 1593
+        },
+        {
+          "tag": "BUTTON",
+          "className": "primary",
+          "right": 1700
+        },
+        {
+          "tag": "DIV",
+          "className": "module-subnav",
+          "right": 1700
+        },
+        {
+          "tag": "SECTION",
+          "className": "panel inventory",
+          "right": 1700
+        },
+        {
+          "tag": "H3",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "LABEL",
+          "className": "",
+          "right": 1675
+        },
+        {
+          "tag": "DIV",
+          "className": "actions",
+          "right": 1675
+        }
+      ]
+    }
+  ]
+}

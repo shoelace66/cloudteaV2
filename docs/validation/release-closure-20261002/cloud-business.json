@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-02T07:24:09.694Z",
+  "target": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com",
+  "passed": true,
+  "store": "云岭茶庄·春熙店",
+  "productCount": 4,
+  "addressId": "86000000-0000-0000-0000-000000000001",
+  "campaignId": "84000000-0000-0000-0000-000000000001",
+  "cartSkuId": "50000000-0000-0000-0000-000000000004",
+  "orderId": "1838c8a1-b740-45d6-823d-8bc0f3b91df0",
+  "orderNo": "CT1790925846051DEFC",
+  "refundId": "b4fe8cf9-782f-4e86-a47b-df87e2baef33",
+  "finalPaymentStatus": "REFUNDED",
+  "finalFulfillmentStatus": "CANCELLED",
+  "refundedTeaArchived": true,
+  "couponRestored": true,
+  "reviewSource": "REAL_MODEL"
+}

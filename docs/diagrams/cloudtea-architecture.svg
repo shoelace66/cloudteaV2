@@ -1688,17 +1688,36 @@ docs/validation/refined-ui-20261002/store-preview.png
 docs/validation/release-closure-20261002/README.md
 docs/validation/release-closure-20261002/backend-tests.json
 docs/validation/release-closure-20261002/cloud-before-release.json
+docs/validation/release-closure-20261002/cloud-browser.json
+docs/validation/release-closure-20261002/cloud-business.json
+docs/validation/release-closure-20261002/cloud-public.json
+docs/validation/release-closure-20261002/cloud-release.json
 docs/validation/release-closure-20261002/frontend-asr-native.json
 docs/validation/release-closure-20261002/frontend-validation.json
+docs/validation/release-closure-20261002/inventory-baseline-1024.png
+docs/validation/release-closure-20261002/inventory-baseline-375.png
+docs/validation/release-closure-20261002/inventory-baseline-768.png
+docs/validation/release-closure-20261002/inventory-final-1024.png
+docs/validation/release-closure-20261002/inventory-final-375.png
+docs/validation/release-closure-20261002/inventory-final-768.png
+docs/validation/release-closure-20261002/inventory-injected-fixed-1024.png
+docs/validation/release-closure-20261002/inventory-injected-fixed-375.png
+docs/validation/release-closure-20261002/inventory-injected-fixed-768.png
+docs/validation/release-closure-20261002/inventory-layout-baseline.json
+docs/validation/release-closure-20261002/inventory-layout-final.json
+docs/validation/release-closure-20261002/inventory-layout-injected-fixed.json
+docs/validation/release-closure-20261002/knowledge-restored.json
 docs/validation/release-closure-20261002/local-regression.json
+docs/validation/release-closure-20261002/package-runtime.json
 docs/validation/release-closure-20261002/phone-preview-info.json
 docs/validation/release-closure-20261002/phone-preview.png
+docs/validation/release-closure-20261002/wechat-release-native.json
 docs/validation/release-closure-20261002/微信原生验收复现.md
 wechat-miniprogram/SURFACE_BOUNDARY.md</title>
 <rect x="916" y="6610" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="6632" font-size="16" fill="#193f36" font-weight="700">6.3.1  方案、状态、图表与验收说明</text>
 <text x="931" y="6653" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / SVG / PNG</text>
-<text x="931" y="6671" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 261 个文件</text>
+<text x="931" y="6671" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 280 个文件</text>
 </g>
 <path class="branch" d="M888 6685 H902 V6726 H916"/>
 <g>

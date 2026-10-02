@@ -1,0 +1,387 @@
+{
+  "at": "2026-10-02T07:33:01.831Z",
+  "fontStress": "One synthetic long SKU label; default font, monospace and Georgia at 18px",
+  "injectedCss": false,
+  "verifiedActualBuild": true,
+  "localDistServedByPlaywright": true,
+  "observations": [
+    {
+      "font": "default",
+      "viewport": 320,
+      "documentWidth": 320,
+      "main": 320,
+      "inventory": 284,
+      "scrolls": [
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1016
+        },
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "default",
+      "viewport": 375,
+      "documentWidth": 375,
+      "main": 375,
+      "inventory": 339,
+      "scrolls": [
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1016
+        },
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "default",
+      "viewport": 760,
+      "documentWidth": 760,
+      "main": 760,
+      "inventory": 724,
+      "scrolls": [
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1016
+        },
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "default",
+      "viewport": 768,
+      "documentWidth": 768,
+      "main": 536,
+      "inventory": 480,
+      "scrolls": [
+        {
+          "clientWidth": 430,
+          "scrollWidth": 1016
+        },
+        {
+          "clientWidth": 430,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "default",
+      "viewport": 800,
+      "documentWidth": 800,
+      "main": 568,
+      "inventory": 512,
+      "scrolls": [
+        {
+          "clientWidth": 462,
+          "scrollWidth": 1016
+        },
+        {
+          "clientWidth": 462,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "default",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "main": 792,
+      "inventory": 736,
+      "scrolls": [
+        {
+          "clientWidth": 686,
+          "scrollWidth": 1016
+        },
+        {
+          "clientWidth": 686,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "default",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "main": 1208,
+      "inventory": 1124,
+      "scrolls": [
+        {
+          "clientWidth": 1074,
+          "scrollWidth": 1074
+        },
+        {
+          "clientWidth": 1074,
+          "scrollWidth": 1248
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 320,
+      "documentWidth": 320,
+      "main": 320,
+      "inventory": 284,
+      "scrolls": [
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1070
+        },
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1332
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 375,
+      "documentWidth": 375,
+      "main": 375,
+      "inventory": 339,
+      "scrolls": [
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1070
+        },
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1332
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 760,
+      "documentWidth": 760,
+      "main": 760,
+      "inventory": 724,
+      "scrolls": [
+        {
+          "clientWidth": 674,
+          "scrollWidth": 998
+        },
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 768,
+      "documentWidth": 768,
+      "main": 536,
+      "inventory": 480,
+      "scrolls": [
+        {
+          "clientWidth": 430,
+          "scrollWidth": 998
+        },
+        {
+          "clientWidth": 430,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 800,
+      "documentWidth": 800,
+      "main": 568,
+      "inventory": 512,
+      "scrolls": [
+        {
+          "clientWidth": 462,
+          "scrollWidth": 998
+        },
+        {
+          "clientWidth": 462,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "main": 792,
+      "inventory": 736,
+      "scrolls": [
+        {
+          "clientWidth": 686,
+          "scrollWidth": 998
+        },
+        {
+          "clientWidth": 686,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "monospace",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "main": 1208,
+      "inventory": 1124,
+      "scrolls": [
+        {
+          "clientWidth": 1074,
+          "scrollWidth": 1074
+        },
+        {
+          "clientWidth": 1074,
+          "scrollWidth": 1225
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 320,
+      "documentWidth": 320,
+      "main": 320,
+      "inventory": 284,
+      "scrolls": [
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 234,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 375,
+      "documentWidth": 375,
+      "main": 375,
+      "inventory": 339,
+      "scrolls": [
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 289,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 760,
+      "documentWidth": 760,
+      "main": 760,
+      "inventory": 724,
+      "scrolls": [
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 674,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 768,
+      "documentWidth": 768,
+      "main": 536,
+      "inventory": 480,
+      "scrolls": [
+        {
+          "clientWidth": 430,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 430,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 800,
+      "documentWidth": 800,
+      "main": 568,
+      "inventory": 512,
+      "scrolls": [
+        {
+          "clientWidth": 462,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 462,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "main": 792,
+      "inventory": 736,
+      "scrolls": [
+        {
+          "clientWidth": 686,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 686,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    },
+    {
+      "font": "Georgia",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "main": 1208,
+      "inventory": 1124,
+      "scrolls": [
+        {
+          "clientWidth": 1074,
+          "scrollWidth": 1103
+        },
+        {
+          "clientWidth": 1074,
+          "scrollWidth": 1390
+        }
+      ],
+      "outside": []
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "at": "2026-10-02T07:24:19.502Z",
+  "expectedBackendVersion": "cloudtea-api-029",
+  "environment": "WeChat developer-tools native SDK and actual configured providers",
+  "script": "scripts/verify-wechat-release.cjs",
+  "sample": "docs/validation/contest-ui-20261002/语音选茶样本.mp3",
+  "sampleSha256": "26332c67b620ca3bfb3496731abad6aca5efc7431dd5e444a413ce2b1f02e0cb",
+  "frontendRequestSha256": "c9e1812169f042f8c408879dd4b99aeecc0956dd4d4b419f9ca9f00509fb21c9",
+  "frontendSessionWritten": false,
+  "physicalDeviceVerified": false,
+  "checks": {
+    "wechatConfigured": true,
+    "realCustomerIdentity": true,
+    "merchantAccessDenied": true,
+    "audioJsonTransport": true,
+    "realAsr": true,
+    "asrTranscript": true,
+    "publishedKnowledgeAnswered": true,
+    "publishedVersionCited": true,
+    "embeddingAvailable": true
+  },
+  "readiness": {
+    "status": 200,
+    "configured": true,
+    "reason": "READY"
+  },
+  "login": {
+    "status": 200,
+    "tokenIssued": true,
+    "errorCode": null
+  },
+  "identity": {
+    "status": 200,
+    "ownActor": true,
+    "storeMatches": true,
+    "roles": [
+      "CUSTOMER"
+    ],
+    "merchantStatus": 403
+  },
+  "audio": {
+    "request": {
+      "contentType": "application/json",
+      "bytesPreserved": true,
+      "authMode": "EXPLICIT_DEMO"
+    },
+    "count": 1,
+    "response": {
+      "status": 200,
+      "data": {
+        "source": "REAL_MODEL",
+        "providerRequestId": "ti_09i31kdkxyx9j7b29h",
+        "requiresUserConfirmation": true,
+        "transcript": "请推荐一款适合日常喝的红茶。"
+      }
+    },
+    "input": "Prerecorded MP3 through current uploadAudio and native filesystem; microphone not verified"
+  },
+  "agent": {
+    "conversationId": "af85d13d-4a84-4904-855f-6181ac422847",
+    "runId": "5f67b33c-61e8-46ec-a358-c320fb7cb618",
+    "status": "SUCCEEDED",
+    "errorCode": "",
+    "answer": "已发布的霁月杯测演示服务说明（版本验收资料）中：\n\n- 水温：17 摄氏度\n- 浸泡：29 分钟\n- 服务口令：竹影\n\n依据 [E_cdfafdd7f3da4086a7b0232395ce5151]。\n\n需要说明：该说明标注为“知识版本验收”用途的演示到店服务（非上架商品），其规则 B 替代规则 A，且明确不构成实际茶品冲泡建议。因此以上数值仅作为该演示服务的说明内容引用，请勿当作真实泡茶参数使用。",
+    "evidence": [
+      {
+        "key": "E_cdfafdd7f3da4086a7b0232395ce5151",
+        "documentId": "29310e57-98c1-46df-8bdb-bf3a31b4e3a3",
+        "versionId": "1e00255d-19a4-42d7-857c-7f61a5dae5c6",
+        "chunkId": "cdfafdd7-f3da-4086-a7b0-232395ce5151",
+        "title": "霁月杯测演示服务版本验收",
+        "excerpt": "霁月杯测是本店的演示到店服务，不是上架商品。规则 B（替代规则 A）：用水温度17摄氏度，浸泡29分钟，服务口令为竹影。本说明仅用于知识版本验收，不构成实际茶品冲泡建议。",
+        "contentHash": "359a2a1a087579169a6f5c1f69f796880eea3290a909bd142769d4ba34594296",
+        "locator": "{\"ordinal\": 1, \"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": null
+      },
+      {
+        "key": "E_73000000000000000000000000000001",
+        "documentId": "71000000-0000-0000-0000-000000000001",
+        "versionId": "72000000-0000-0000-0000-000000000001",
+        "chunkId": "73000000-0000-0000-0000-000000000001",
+        "title": "云岭蜜香红茶商品与冲泡说明",
+        "excerpt": "云岭蜜香红茶带有包装资料所述的蜜甜与花香。建议盖碗投茶5克，使用约90摄氏度水110毫升，首泡20秒，按口感逐泡延长。",
+        "contentHash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "locator": "{\"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": "40000000-0000-0000-0000-000000000001"
+      },
+      {
+        "key": "E_73000000000000000000000000000002",
+        "documentId": "71000000-0000-0000-0000-000000000002",
+        "versionId": "72000000-0000-0000-0000-000000000002",
+        "chunkId": "73000000-0000-0000-0000-000000000002",
+        "title": "清香高山乌龙商品与冲泡说明",
+        "excerpt": "清香高山乌龙的已审核资料描述为清香与兰花香。建议盖碗投茶6克，使用约95摄氏度水110毫升，首泡15秒，按口感逐泡延长。",
+        "contentHash": "4444444444444444444444444444444444444444444444444444444444444444",
+        "locator": "{\"section\": \"正文\"}",
+        "scopeRevision": 2,
+        "graphPath": "",
+        "productId": "40000000-0000-0000-0000-000000000002"
+      }
+    ],
+    "warnings": [],
+    "steps": []
+  },
+  "complete": true
+}

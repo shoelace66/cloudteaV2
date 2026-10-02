@@ -1,0 +1,64 @@
+{
+  "at": "2026-10-02T07:32:04.757901+00:00",
+  "passed": true,
+  "files": [
+    {
+      "file": "merchant-web/dist/assets/index-B92XqpnU.css",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-B92XqpnU.css",
+      "sha256": "d61f763a46c961a4660334785e1c245d5e5b5b39877621287593b4d9b8df1127",
+      "matches": true
+    },
+    {
+      "file": "merchant-web/dist/assets/index-co-Oy-Yl.js",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/assets/index-co-Oy-Yl.js",
+      "sha256": "3c4a3b9bf65b96171f73f1cf48b5e2eb459240bb58d6ab378bb12272b65a17fd",
+      "matches": true
+    },
+    {
+      "file": "merchant-web/dist/index.html",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/",
+      "sha256": "4844bc44e523a742ef1ec91cffe599faa657b56640fcb74520676cedbf348ed7",
+      "matches": true
+    },
+    {
+      "file": "admin-web/dist/assets/index-TP1qOBHs.css",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/admin/assets/index-TP1qOBHs.css",
+      "sha256": "54e4a5bc3d4c2e06a5955941e2dcccd863caad63e7686f85d416544b7636c259",
+      "matches": true
+    },
+    {
+      "file": "admin-web/dist/assets/index-Xl1wNjDR.js",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/admin/assets/index-Xl1wNjDR.js",
+      "sha256": "7b2f78f2ab5b955bcc87c2e7bd7e8d848013d4907b226b2d0a777761930767ce",
+      "matches": true
+    },
+    {
+      "file": "admin-web/dist/index.html",
+      "url": "https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com/admin/",
+      "sha256": "982bdac11a797b4a1b58774cdd677872fb49d533f81bdc2efd6196a3593a51b7",
+      "matches": true
+    }
+  ],
+  "health": {
+    "status": "UP",
+    "groups": [
+      "liveness",
+      "readiness"
+    ]
+  },
+  "runtime": {
+    "loginMethod": "MERCHANT_PASSWORD",
+    "version": "2.0.0",
+    "surfaces": [
+      "CUSTOMER_MINIPROGRAM",
+      "MERCHANT_WEB",
+      "ADMIN_WEB"
+    ],
+    "demoMode": true
+  },
+  "authCapabilities": {
+    "reason": "READY",
+    "flow": "WX_LOGIN_CODE_EXCHANGE",
+    "wechatConfigured": true
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "cloudtea.package-runtime-verification.v1",
+  "recordedAt": "2026-10-02T07:24:54.741367+00:00",
+  "status": "PASS",
+  "scope": "Candidate ZIP extraction and runtime validation at recordedAt, before final source freeze. The candidate merchant bundle predates the later CSS overflow fix; this is not a final ZIP startup or final merchant bundle acceptance claim.",
+  "candidateArchive": {
+    "path": ".runtime/release-closure-20261002/candidate.zip",
+    "bytes": 105302064,
+    "sha256": "2c0b7c1abde32dcd19f98f659d6daef86d3897b57ad91f8091d83febd8946701",
+    "sidecarSha256Matches": true,
+    "archiveManifestAndCrcVerified": true,
+    "manifestedFiles": 892,
+    "extractedDirectory": ".runtime/release-closure-20261002/unpacked/cloudteaV2",
+    "extractedFilesVerified": true,
+    "manifestSha256": "2d5b2400ea0561db0422955d199fbbdedaecde218196956c14f69c8faf9a272d",
+    "packagedAt": "2026-10-02T07:09:26.499677+00:00"
+  },
+  "runtime": {
+    "startCommand": "Packaged scripts/start-demo.ps1 with merchant/admin/backend ports 19080/19081/19082 and isolated PostgreSQL port 55441",
+    "backendProcessId": 1788,
+    "backendProcessCommandLine": "\"D:\\PyCharm 2025.1.1.1\\jbr\\bin\\java.exe\" -jar \"D:\\code\\cloudteaV2\\.runtime\\release-closure-20261002\\unpacked\\cloudteaV2\\.runtime\\demo-312ba53e4db8408993fb4787855074fc\\cloudtea-backend.jar\" --debug=false --server.address=127.0.0.1 ",
+    "health": {
+      "url": "http://127.0.0.1:19082/actuator/health",
+      "httpStatus": 200,
+      "body": {
+        "status": "UP"
+      }
+    },
+    "backendFiles": {
+      "workspaceBuild": {
+        "path": "backend/target/cloudtea-backend-2.0.0-SNAPSHOT.jar",
+        "bytes": 71724370,
+        "sha256": "0d1c20c8df1144f4d88496d81a9bbe1f042048506c4abd544c473097bbd46044"
+      },
+      "extractedPackage": {
+        "path": ".runtime/release-closure-20261002/unpacked/cloudteaV2/runtime/cloudtea-backend.jar",
+        "bytes": 71724370,
+        "sha256": "0d1c20c8df1144f4d88496d81a9bbe1f042048506c4abd544c473097bbd46044"
+      },
+      "launchedCopy": {
+        "path": ".runtime/release-closure-20261002/unpacked/cloudteaV2/.runtime/demo-312ba53e4db8408993fb4787855074fc/cloudtea-backend.jar",
+        "bytes": 71724370,
+        "sha256": "0d1c20c8df1144f4d88496d81a9bbe1f042048506c4abd544c473097bbd46044"
+      }
+    },
+    "webBundles": {
+      "merchant": {
+        "port": 19080,
+        "processId": 29612,
+        "files": [
+          {
+            "path": "merchant-web/dist/assets/index-C_8i9xSo.css",
+            "sha256": "f4d8e85226c2d7fa5ba85930c3e57be76457bc4bd9d78b7e0b96b26e3144cf12",
+            "servedUrl": "http://127.0.0.1:19080/assets/index-C_8i9xSo.css",
+            "httpStatus": 200,
+            "workspaceAtRecordedTimeMatchesCandidateAndServed": true
+          },
+          {
+            "path": "merchant-web/dist/assets/index-DFZgMxG_.js",
+            "sha256": "3c4a3b9bf65b96171f73f1cf48b5e2eb459240bb58d6ab378bb12272b65a17fd",
+            "servedUrl": "http://127.0.0.1:19080/assets/index-DFZgMxG_.js",
+            "httpStatus": 200,
+            "workspaceAtRecordedTimeMatchesCandidateAndServed": true
+          },
+          {
+            "path": "merchant-web/dist/index.html",
+            "sha256": "a892d78d9a9e3d5168b69f4259fa2e204ea4255938408fca3952dec4f2a48ccb",
+            "servedUrl": "http://127.0.0.1:19080/index.html",
+            "httpStatus": 200,
+            "workspaceAtRecordedTimeMatchesCandidateAndServed": true
+          }
+        ],
+        "allFilesIdenticalAtRecordedTime": true,
+        "finalBuildRelationship": "SUPERSEDED_BY_LATER_CSS_FIX: .shell main { min-width: 0 }; final rebuilt merchant files require separate final-package verification."
+      },
+      "admin": {
+        "port": 19081,
+        "processId": 18664,
+        "files": [
+          {
+            "path": "admin-web/dist/assets/index-TP1qOBHs.css",
+            "sha256": "54e4a5bc3d4c2e06a5955941e2dcccd863caad63e7686f85d416544b7636c259",
+            "servedUrl": "http://127.0.0.1:19081/assets/index-TP1qOBHs.css",
+            "httpStatus": 200,
+            "workspaceAtRecordedTimeMatchesCandidateAndServed": true
+          },
+          {
+            "path": "admin-web/dist/assets/index-Xl1wNjDR.js",
+            "sha256": "7b2f78f2ab5b955bcc87c2e7bd7e8d848013d4907b226b2d0a777761930767ce",
+            "servedUrl": "http://127.0.0.1:19081/assets/index-Xl1wNjDR.js",
+            "httpStatus": 200,
+            "workspaceAtRecordedTimeMatchesCandidateAndServed": true
+          },
+          {
+            "path": "admin-web/dist/index.html",
+            "sha256": "982bdac11a797b4a1b58774cdd677872fb49d533f81bdc2efd6196a3593a51b7",
+            "servedUrl": "http://127.0.0.1:19081/index.html",
+            "httpStatus": 200,
+            "workspaceAtRecordedTimeMatchesCandidateAndServed": true
+          }
+        ],
+        "allFilesIdenticalAtRecordedTime": true,
+        "finalBuildRelationship": "UNCHANGED: candidate admin hashes still match the current final admin build."
+      }
+    },
+    "processesLeftRunning": true,
+    "comparisonTimeScope": "All hashes, HTTP results and equality checks in this runtime section were measured at recordedAt and are retained as historical candidate evidence.",
+    "backendSha256MatchesManifestAndWorkspaceBuildAtRecordedTime": true
+  },
+  "browserSmoke": {
+    "path": ".runtime/release-closure-20261002/contest-browser.log",
+    "sha256": "3421520dc32655ae0b479e334ffdaba4b8bcda8c5fb8f43131bda4f22145615a",
+    "output": "PASS: merchant 9 modules and admin 5 modules render against live API\r\nPASS: merchant coupon -> customer claim and customer complaint -> admin handling"
+  },
+  "regressionEvidence": [
+    {
+      "path": "docs/evidence/e2e-report.json",
+      "sha256": "21415f372b8c8ce4b8b7068c6c7fce7f127fd7a88e7bf37c96901033853e0983"
+    },
+    {
+      "path": "docs/evidence/customer-agent-live.json",
+      "sha256": "2c80a7eb6bfa9e18bc4d9361ececeab1535092065804b88cdaba5317e9e938ff"
+    },
+    {
+      "path": "docs/evidence/merchant-workflow/verification.json",
+      "sha256": "5ae6f14857ed868647f31cf1942fd571fd8c67ad414a5ca2b74f7ee6ddebc076"
+    },
+    {
+      "path": "docs/evidence/release-closure/foundation/inventory-browser.json",
+      "sha256": "110c569423c86b096fe109f144f0a94c530d148235cbb61dbf672701ff3011d9"
+    }
+  ],
+  "sourceFreezeBoundary": {
+    "candidatePredatesFinalMiniProgramAttributionFix": true,
+    "changedSources": [
+      {
+        "path": "scripts/merchant-workflow-e2e.cjs",
+        "candidateSha256": "0272f26455088efcdfcd852ae66cb0d06aecead4b7aa8e950ea7b42070222897",
+        "currentWorkspaceSha256": "941416718116712f5339290a2a90c9ff7b68df42e4fa137e7ca0385d38a81a50"
+      },
+      {
+        "path": "wechat-miniprogram/pages/cart/index.js",
+        "candidateSha256": "3dec706dd86cc16cfe1d8b36172a9f7e3806490d204f0bd2ef91084ea8db4060",
+        "currentWorkspaceSha256": "f541f6f0f8c1a4e3ca8bb41f2a201320db19c2292989b9468f4b482b0c96e1b3"
+      },
+      {
+        "path": "wechat-miniprogram/pages/product/index.js",
+        "candidateSha256": "61a5c733769818d326e0a1c62a87b03e8b32c397607a3c0fc9921fdccc1adb3f",
+        "currentWorkspaceSha256": "94a55dd6ddca4ea80e895e8342a6e18bcbc473f78ff08cdb8031ca2bdadb15e3"
+      },
+      {
+        "path": "wechat-miniprogram/utils/marketing.js",
+        "candidateSha256": "3bca12676c1ba705baa2439b477d5ded507b50a217b755c988f28f0e98f28ab8",
+        "currentWorkspaceSha256": "0b75b03dce5a026c84986420daa0315b987b8a5f5ab4b4dfa9a4697d03aa2699"
+      }
+    ],
+    "interpretation": "The backend JAR and admin Web bundle remain identical to the final artifacts. The merchant hashes above describe the earlier candidate, before the later .shell main { min-width: 0 } overflow fix and rebuild; they must not be used to claim final merchant bundle equality. Mini-program attribution and workflow E2E source also changed after this candidate was packaged. All original recordedAt values and measured hashes are preserved.",
+    "candidatePredatesFinalMerchantCssFix": true,
+    "backendAndAdminStillMatchCurrentFinalArtifacts": true
+  },
+  "finalArchiveVerification": {
+    "status": "PENDING_FINAL_ARCHIVE",
+    "plannedScope": "Verify the final archive and fresh extraction against its manifest and current final JAR, admin bundle and rebuilt merchant bundle. Preserve this candidate report; write the final package verification and ZIP checksum in an external releases verification JSON.",
+    "selfReferenceNote": "Any final ZIP checksum must be recorded outside that ZIP to avoid circular hashing.",
+    "externalReportRequired": true
+  },
+  "limitations": [
+    "Native WeChat rendering and physical-device behavior are not covered by this local package run.",
+    "No cloud deployment was performed by this verification."
+  ]
+}
