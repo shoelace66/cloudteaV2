@@ -26,12 +26,10 @@ const success = ref('')
 const rows = ref<Row[]>([])
 const extraRows = ref<Row[]>([])
 const refunds = ref<Row[]>([])
-const experiments = ref<Row[]>([])
 const invitations = ref<Row[]>([])
 const tastingEvents = ref<Row[]>([])
 const tastingRegistrations = ref<Row[]>([])
 const selectedTastingEvent = ref('')
-const experimentResults = ref<Record<string, Row>>({})
 const pageData = ref<Row>({})
 const newProduct = reactive({ name: '', teaType: '红茶', flavorTags: 'sweet,low_bitterness', originClaim: '', description: '', skuName: '', netContentGrams: 100, priceYuan: 128, initialStock: 10 })
 const newBatch = reactive({ productId: '', batchCode: '', originClaim: '', producedOn: '', expiresOn: '' })
@@ -40,8 +38,6 @@ const importFile = ref<File | null>(null)
 const knowledgeProducts=ref<Row[]>([])
 const brewFacts=reactive({temperature:'',grams:'',water:'',seconds:''})
 const settingsForm = reactive({ name: '', address: '', phone: '', businessHours: '10:00-20:00', settings: {} as Row })
-const newCampaign = reactive({ name: '', content: '' })
-const newExperiment = reactive({ name: '', hypothesis: '', variants: 'A,B', primaryMetric: 'GUIDE_TO_ORDER' })
 const newTastingEvent = reactive({ title: '', description: '', startsAt: '', endsAt: '', capacity: 8, waitlistEnabled: true })
 const contestMetrics=ref<Row>({})
 const updatedAt = computed(() => dashboard.value ? new Date(dashboard.value.asOf).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) : '尚未同步')
@@ -71,7 +67,7 @@ function fail(e: unknown) { pageError.value = e instanceof Error ? e.message : '
 async function loadPage() {
   const page = active.value, revision = ++pageRevision, scope = api.currentSessionRevision()
   const current = () => !disposed && page === active.value && revision === pageRevision && scope === api.currentSessionRevision()
-  pageLoading.value = true; pageError.value = ''; success.value = ''; rows.value = []; extraRows.value = []; refunds.value = []; experiments.value = []; invitations.value = []; tastingEvents.value = []; tastingRegistrations.value = []; selectedTastingEvent.value = ''; experimentResults.value = {}; pageData.value = {}
+  pageLoading.value = true; pageError.value = ''; success.value = ''; rows.value = []; extraRows.value = []; refunds.value = []; invitations.value = []; tastingEvents.value = []; tastingRegistrations.value = []; selectedTastingEvent.value = ''; pageData.value = {}
   try {
     let apply = () => {}
     if (page === 'catalog') { const result = await api.getCatalog(); apply = () => { rows.value = result } }
@@ -82,8 +78,8 @@ async function loadPage() {
     if (page === 'customers') { const result=await api.getTickets();apply=()=>{rows.value=result} }
     if (page === 'insights') { const [funnel,alerts,contest]=await Promise.all([api.getFunnel(),api.getStockAlerts(),api.getContestMetrics()]);apply=()=>{pageData.value=funnel;extraRows.value=alerts.values||[];contestMetrics.value=contest} }
     if (page === 'settings') {
-      const [store, staff, campaigns, experimentList, invitationList] = await Promise.all([api.getSettings(), api.getStaff(), api.getCampaigns(), api.getExperiments(), api.getInvitations()])
-      apply=()=>{pageData.value = store; rows.value = staff; extraRows.value = campaigns; experiments.value = experimentList; invitations.value = invitationList
+      const [store, staff, invitationList] = await Promise.all([api.getSettings(), api.getStaff(), api.getInvitations()])
+      apply=()=>{pageData.value = store; rows.value = staff; invitations.value = invitationList
       Object.assign(settingsForm, { name: store.name, address: store.address, phone: store.phone || '', businessHours: store.business_hours, settings: store.settings || {} })}
     }
     if(current()) { apply(); return true }
@@ -144,10 +140,6 @@ async function createInvite() {
   pageError.value=''; success.value=''
   try { const result=await api.inviteStaff(); success.value=`邀请已创建，口令：${result.invitationCode}`; await loadPage(); success.value=`邀请已创建，口令：${result.invitationCode}` } catch(e) { fail(e) }
 }
-async function addExperiment() {
-  const variants = newExperiment.variants.split(',').map(x => x.trim()).filter(Boolean)
-  await act(() => api.createExperiment({ name:newExperiment.name,hypothesis:newExperiment.hypothesis,variants,primaryMetric:newExperiment.primaryMetric }), '实验草稿已建立；启动后才会分流')
-}
 async function addTastingEvent() {
   if (!newTastingEvent.startsAt || !newTastingEvent.endsAt) { pageError.value = '请选择活动开始与结束时间'; return }
   await act(() => api.createTastingEvent({ ...newTastingEvent, startsAt:new Date(newTastingEvent.startsAt).toISOString(), endsAt:new Date(newTastingEvent.endsAt).toISOString() }), '品鉴活动草稿已建立')
@@ -155,10 +147,6 @@ async function addTastingEvent() {
 async function openTastingEvent(id: string) {
   pageError.value=''; selectedTastingEvent.value=id
   try { tastingRegistrations.value=await api.getTastingRegistrations(id) } catch(e) { fail(e) }
-}
-async function loadExperimentResult(id: string) {
-  pageError.value=''
-  try { experimentResults.value={...experimentResults.value,[id]:await api.getExperimentResults(id)} } catch(e) { fail(e) }
 }
 
 const metrics = computed(() => [
@@ -298,19 +286,11 @@ const workItems = computed(() => {
 
         <AgentHandoffs v-else-if="active === 'agent-handoffs'" />
         <AccountAccess v-else-if="active === 'account'" />
-        <section v-else-if="active === 'settings'" class="workspace-grid">
+        <section v-else-if="active === 'settings'" class="stack">
           <article class="panel editor-panel">
             <div class="panel-head"><div><small>STORE PROFILE</small><h3>门店设置</h3></div></div>
             <form class="form-grid" @submit.prevent="act(() => api.saveSettings(settingsForm),'门店设置已保存')"><label>门店名称<input v-model.trim="settingsForm.name" required></label><label>联系电话<input v-model.trim="settingsForm.phone"></label><label class="wide">门店地址<input v-model.trim="settingsForm.address" required></label><label class="wide">营业时间<input v-model.trim="settingsForm.businessHours" required></label><button class="primary wide" type="submit">保存门店信息</button></form>
             <div class="subsection"><div class="panel-head"><h3>员工与权限</h3><button class="small ghost" @click="createInvite">邀请店员</button></div><div v-for="item in rows" :key="item.id" class="mini-row"><span>{{ item.display_name }}</span><b>{{ item.role }}</b></div><div v-for="item in invitations.filter(x=>x.status==='PENDING')" :key="item.id" class="mini-row action-row"><span>待接受邀请 · {{ item.role }} · {{ date(item.expires_at) }}</span><span><button class="small ghost" @click="act(() => api.revokeInvitation(item.id),'邀请已撤销')">撤销</button></span></div></div>
-          </article>
-          <article class="panel editor-panel">
-            <div class="panel-head"><div><small>CAMPAIGN & EXPERIMENT</small><h3>活动与小流量实验</h3></div></div>
-            <form class="form-grid" @submit.prevent="act(() => api.createCampaign({ name:newCampaign.name,content:newCampaign.content }), '活动草稿已保存')"><label class="wide">活动名称<input v-model.trim="newCampaign.name" required></label><label class="wide">草稿内容<textarea v-model.trim="newCampaign.content" rows="4" required></textarea></label><button class="primary wide" type="submit">保存活动草稿</button></form>
-            <div class="subsection"><div v-for="item in extraRows" :key="item.id" class="mini-row action-row"><span>{{ item.name }} · {{ statusText(item.status) }}</span><span><button v-if="item.status==='DRAFT'" class="small ghost" @click="act(() => api.approveCampaign(item.id),'活动文案已审核')">审核</button><button v-if="item.status==='APPROVED'" class="small primary" @click="act(() => api.activateCampaign(item.id),'活动已启用')">启用</button><button v-if="['APPROVED','ACTIVE'].includes(item.status)" class="small ghost" @click="act(() => api.endCampaign(item.id),'活动已结束')">结束</button></span></div></div>
-            <div class="subsection"><div class="panel-head"><div><small>A/B EXPERIMENT</small><h3>建立可停止的实验</h3></div></div><form class="form-grid" @submit.prevent="addExperiment"><label>实验名称<input v-model.trim="newExperiment.name" required></label><label>版本（逗号分隔）<input v-model.trim="newExperiment.variants" required></label><label class="wide">假设<input v-model.trim="newExperiment.hypothesis" required></label><button class="ghost wide" type="submit">保存实验草稿</button></form>
-              <div v-for="item in experiments" :key="item.id" class="experiment-row"><div class="mini-row action-row"><span>{{ item.name }} · {{ statusText(item.status) }}</span><span><button v-if="item.status==='DRAFT'" class="small primary" @click="act(() => api.startExperiment(item.id),'实验已开始稳定分流')">启动</button><button v-if="item.status==='RUNNING'" class="small ghost" @click="act(() => api.stopExperiment(item.id),'实验已停止')">停止</button><button class="small ghost" @click="loadExperimentResult(item.id)">结果</button></span></div><div v-if="experimentResults[item.id]" class="experiment-result"><span v-for="variant in experimentResults[item.id].variants" :key="variant.variant"><b>{{ variant.variant }}</b> · 曝光 {{ variant.exposed_users }} 人 · 转化 {{ variant.converted_users }} 人</span><small>仅展示描述性统计，不宣称统计显著性。</small></div></div>
-            </div>
           </article>
         </section>
       </template>

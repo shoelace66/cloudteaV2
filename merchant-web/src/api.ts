@@ -119,8 +119,3 @@ export const createCampaign = (body: Row) => call<Row>('/api/v1/merchant/campaig
 export const approveCampaign = (id: string) => call<Row>(`/api/v1/merchant/campaigns/${id}/approve`, json('POST'))
 export const activateCampaign = (id: string) => call<Row>(`/api/v1/merchant/campaigns/${id}/activate`, json('POST'))
 export const endCampaign = (id: string) => call<Row>(`/api/v1/merchant/campaigns/${id}/end`, json('POST'))
-export const getExperiments = () => call<Row[]>('/api/v1/merchant/experiments')
-export const createExperiment = (body: Row) => call<Row>('/api/v1/merchant/experiments', json('POST', body))
-export const startExperiment = (id: string) => call<Row>(`/api/v1/merchant/experiments/${id}/start`, json('POST'))
-export const stopExperiment = (id: string) => call<Row>(`/api/v1/merchant/experiments/${id}/stop`, json('POST'))
-export const getExperimentResults = (id: string) => call<Row>(`/api/v1/merchant/experiments/${id}/results`)

@@ -35,6 +35,8 @@ class MerchantBrowserTests(unittest.TestCase):
         self.held_orders = []
         self.hold_orders = False
         self.writes = []
+        self.reads = []
+        self.campaigns = []
         self.reject_type = False
         self.hold_write_path = None
         self.held_writes = []
@@ -79,7 +81,13 @@ class MerchantBrowserTests(unittest.TestCase):
             if path.endswith("/withdraw"):
                 for row in self.catalog:
                     row["product_status"] = "WITHDRAWN"
+            if path == "/api/v1/merchant/campaigns":
+                self.campaigns.append({"id": "campaign-1", "name": body["name"],
+                                       "content_draft": body["content"], "status": "DRAFT"})
+            elif path.startswith("/api/v1/merchant/campaigns/"):
+                self.campaigns[0]["status"] = {"approve": "APPROVED", "activate": "ACTIVE", "end": "ENDED"}[path.rsplit("/", 1)[1]]
             return self.fulfill(route, {})
+        self.reads.append(path)
         if path == "/api/v1/orders/merchant" and self.hold_orders:
             self.held_orders.append(route)
             return
@@ -91,6 +99,7 @@ class MerchantBrowserTests(unittest.TestCase):
             "/api/v1/merchant/settings": {"name": "测试门店", "address": "测试地址", "settings": {}},
             "/api/v1/merchant/metrics/funnel": {"values": {"paid_orders": 3, "verified_revenue_fen": 0}},
             "/api/v1/merchant/catalog": self.catalog,
+            "/api/v1/merchant/campaigns": self.campaigns,
             "/api/v1/orders/merchant": [self.order],
             "/api/v1/refunds/merchant": self.refunds,
             "/api/v1/merchant/knowledge": [{"id": "k1", "title": "红茶冲泡知识", "status": "READY", "version_id": "v1"}],
@@ -186,6 +195,51 @@ class MerchantBrowserTests(unittest.TestCase):
         self.open()
         self.nav("营销活动管理")
         expect(self.page.get_by_role("combobox", name="在售商品").locator("option[value=p1]")).to_have_count(1)
+
+    def test_campaign_lifecycle_runs_from_marketing_not_settings(self):
+        self.open()
+        self.nav("账号管理中心")
+        expect(self.page.get_by_role("heading", name="门店设置", exact=True)).to_be_visible()
+        expect(self.page.get_by_role("button", name="保存活动草稿", exact=True)).to_have_count(0)
+        expect(self.page.get_by_text("建立可停止的实验", exact=True)).to_have_count(0)
+        self.assertFalse(any("/campaigns" in path or "/experiments" in path for path in self.reads))
+
+        self.nav("营销活动管理")
+        panel = self.page.locator("section.panel").filter(has=self.page.get_by_role("heading", name="推广活动", exact=True))
+        panel.get_by_label("活动名称", exact=True).fill("秋季红茶上新")
+        panel.get_by_label("草稿内容", exact=True).fill("介绍新茶特点、适合人群和活动安排")
+        panel.get_by_role("button", name="保存活动草稿", exact=True).click()
+        expect(panel.get_by_text("秋季红茶上新 · 草稿", exact=True)).to_be_visible()
+        panel.get_by_role("button", name="审核", exact=True).click()
+        expect(panel.get_by_text("秋季红茶上新 · 已审核", exact=True)).to_be_visible()
+        panel.get_by_role("button", name="启用", exact=True).click()
+        expect(panel.get_by_text("秋季红茶上新 · 进行中", exact=True)).to_be_visible()
+        panel.get_by_role("button", name="结束", exact=True).click()
+        expect(panel.get_by_text("秋季红茶上新 · 已结束", exact=True)).to_be_visible()
+        self.assertEqual([path for path, _ in self.writes], [
+            "/api/v1/merchant/campaigns", "/api/v1/merchant/campaigns/campaign-1/approve",
+            "/api/v1/merchant/campaigns/campaign-1/activate", "/api/v1/merchant/campaigns/campaign-1/end"])
+        self.assertFalse(any("/experiments" in path for path in self.reads))
+        expect(self.page.get_by_role("button", name="保存实验草稿", exact=True)).to_have_count(0)
+        if os.environ.get("MERCHANT_TEST_ARTIFACTS"):
+            output = Path(os.environ["MERCHANT_TEST_ARTIFACTS"])
+            output.mkdir(parents=True, exist_ok=True)
+            panel.screenshot(path=str(output / "marketing-campaigns.png"))
+
+    def test_staff_can_save_campaign_draft_but_cannot_publish(self):
+        self.role = "STAFF"
+        self.campaigns = [{"id": "existing", "name": "已有活动", "status": "ACTIVE"}]
+        self.open()
+        self.nav("营销活动管理")
+        panel = self.page.locator("section.panel").filter(has=self.page.get_by_role("heading", name="推广活动", exact=True))
+        expect(panel.get_by_text("已有活动 · 进行中", exact=True)).to_be_visible()
+        panel.get_by_label("活动名称", exact=True).fill("店员草稿")
+        panel.get_by_label("草稿内容", exact=True).fill("等待店主审核的活动内容")
+        panel.get_by_role("button", name="保存活动草稿", exact=True).click()
+        expect(panel.get_by_text("店员草稿 · 草稿", exact=True)).to_be_visible()
+        for name in ("审核", "启用", "结束"):
+            expect(panel.get_by_role("button", name=name, exact=True)).to_have_count(0)
+        self.assertEqual(len(self.writes), 1)
 
     def test_product_type_failure_restores_persisted_value(self):
         self.reject_type = True
