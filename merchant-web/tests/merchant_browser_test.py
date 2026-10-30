@@ -260,7 +260,7 @@ class MerchantBrowserTests(unittest.TestCase):
 
     def test_knowledge_ready_is_not_shipping(self):
         self.open()
-        self.nav("AI茶品知识库运维")
+        self.nav("茶品知识库运维")
         expect(self.page.get_by_text("已审核待发布", exact=False)).to_be_visible()
         expect(self.page.get_by_text("待发货", exact=False)).to_have_count(0)
 

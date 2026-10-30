@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),{createRequire}=require('node:module')
 const {chromium}=require('playwright')
 const base=process.env.CLOUDTEA_TEST_API||'http://127.0.0.1:18082',web=process.env.CLOUDTEA_TEST_WEB||'http://127.0.0.1:18080'
-const navigation=['账号管理中心','商品管理','订单管理','用户会员管理','营销活动管理','AI茶品知识库运维','AI商品文案生成与发布','人工客服','数据统计看板']
+const navigation=['账号管理中心','商品管理','订单管理','用户会员管理','营销活动管理','茶品知识库运维','推广文案生成与发布','人工客服','数据统计看板']
 const supportingPages=['经营总览','库存盘点','预约与品鉴','智能体转人工','账号授权']
 const output=path.resolve(__dirname,'../docs/evidence');fs.mkdirSync(output,{recursive:true})
 const results=[],screens=[],apiErrors=[];let modalText='E2E receipt',navigate='',lastToast=''
@@ -36,7 +36,7 @@ async function main(){
    const name='跨端验收红茶 '+Date.now();await browserPage.getByRole('button',{name:'商品管理'}).click();await browserPage.getByLabel('商品名称',{exact:true}).fill(name);await browserPage.getByLabel('销售规格名称').fill(name+' 100g');await browserPage.getByRole('button',{name:'保存商品草稿'}).click();await browserPage.getByRole('status').filter({hasText:'商品草稿已建立'}).waitFor();
    const card=browserPage.locator('.record-card').filter({has:browserPage.getByRole('heading',{name,exact:true})});await card.getByRole('button',{name:'审核并发布'}).click();await browserPage.getByRole('status').filter({hasText:'商品已发布'}).waitFor();
    const catalog=await api('/api/v1/merchant/catalog');const item=catalog.find(x=>x.product_name===name);sku=item.sku_id;productId=item.product_id;
-   await browserPage.getByRole('button',{name:'AI茶品知识库运维'}).click();await browserPage.getByLabel('资料标题').fill('跨端验收冲泡资料 '+name);await browserPage.getByLabel('关联商品').selectOption(productId);await browserPage.getByLabel('或直接粘贴来源正文').fill('已审核的虚构红茶说明：蜜香，盖碗投茶 5 克，90 度水 110 毫升，首泡 20 秒。');await browserPage.getByRole('button',{name:'保存正文并提交审核'}).click();await browserPage.getByRole('status').filter({hasText:'资料已进入待审核队列'}).waitFor();
+   await browserPage.getByRole('button',{name:'茶品知识库运维'}).click();await browserPage.getByLabel('资料标题').fill('跨端验收冲泡资料 '+name);await browserPage.getByLabel('关联商品').selectOption(productId);await browserPage.getByLabel('或直接粘贴来源正文').fill('已审核的虚构红茶说明：蜜香，盖碗投茶 5 克，90 度水 110 毫升，首泡 20 秒。');await browserPage.getByRole('button',{name:'保存正文并提交审核'}).click();await browserPage.getByRole('status').filter({hasText:'资料已进入待审核队列'}).waitFor();
    const doc=browserPage.locator('.record-card').filter({hasText:'跨端验收冲泡资料 '+name});await doc.locator('summary').click();await doc.getByText('已审核的虚构红茶说明：蜜香，盖碗投茶 5 克，90 度水 110 毫升，首泡 20 秒。',{exact:true}).waitFor();await doc.getByRole('button',{name:'审核通过并索引'}).click();await browserPage.getByRole('status').filter({hasText:'资料已审核并完成索引'}).waitFor();await doc.getByRole('button',{name:'发布此版本'}).click();await browserPage.getByRole('status').filter({hasText:'资料已原子发布'}).waitFor()
   })
   await test('Customer cart + coupon + demo payment -> merchant shipment -> receipt and cabinet',async()=>{

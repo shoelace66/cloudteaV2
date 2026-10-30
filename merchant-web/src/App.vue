@@ -46,8 +46,8 @@ const updatedAt = computed(() => dashboard.value ? new Date(dashboard.value.asOf
 const catalogProducts = computed(() => Array.from(new Map(rows.value.map(item => [item.product_id,item])).values()))
 const nav = [
   ['settings', '账号管理中心', '⚙'], ['catalog', '商品管理', '◇'], ['orders', '订单管理', '▦'],
-  ['members', '用户会员管理', '◎'], ['marketing', '营销活动管理', '✦'], ['knowledge', 'AI茶品知识库运维', '▤'],
-  ['workflows', 'AI商品文案生成与发布', '✧'], ['customers', '人工客服', '☷'], ['insights', '数据统计看板', '↗']
+  ['members', '用户会员管理', '◎'], ['marketing', '营销活动管理', '✦'], ['knowledge', '茶品知识库运维', '▤'],
+  ['workflows', '推广文案生成与发布', '✧'], ['customers', '人工客服', '☷'], ['insights', '数据统计看板', '↗']
 ]
 const subnav=[['overview','经营总览'],['inventory','库存盘点'],['service','预约与品鉴'],['agent-handoffs','智能体转人工'],['account','账号授权']]
 const title = computed(() => [...nav, ...subnav].find(item => item[0] === active.value)?.[1] || '经营总览')

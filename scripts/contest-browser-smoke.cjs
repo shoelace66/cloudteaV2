@@ -5,7 +5,7 @@ const path=require('node:path')
 const merchant=process.env.CLOUDTEA_TEST_WEB||'http://127.0.0.1:8080'
 const admin=process.env.CLOUDTEA_TEST_ADMIN||'http://127.0.0.1:8081'
 const backend=process.env.CLOUDTEA_TEST_API||'http://127.0.0.1:8082'
-const merchantNames=['账号管理中心','商品管理','订单管理','用户会员管理','营销活动管理','AI茶品知识库运维','AI商品文案生成与发布','人工客服','数据统计看板']
+const merchantNames=['账号管理中心','商品管理','订单管理','用户会员管理','营销活动管理','茶品知识库运维','推广文案生成与发布','人工客服','数据统计看板']
 const adminNames=['用户账号管理','茶品信息管理','数据统计看板','系统接口资源管理','投诉与建议管理']
 async function openApplication(page,url){
   await page.goto(url)
