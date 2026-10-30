@@ -92,7 +92,7 @@ test('orders page performs receive, tracking, editable review and after-sale req
     if (input.url === '/api/v1/orders/order-1/receive') return { fulfillmentStatus: 'FULFILLED' }
     if (input.url === '/api/v1/orders/order-1/shipment') return { carrier: '演示快递', tracking_no: 'DEMO1', tracking_events: [] }
     if (input.url === '/api/v1/orders/order-1/review-draft') return { source: 'RULE_FALLBACK', draft: '可编辑茶评' }
-    if (input.url === '/api/v1/orders/order-1/review') return { id: 'review-1' }
+    if (input.url === '/api/v1/orders/order-1/review') return input.method === 'POST' ? { id: 'review-1' } : [{id:'review-1',rating:5,content:'用户修改后的茶评'}]
     if (input.url === '/api/v1/orders/order-1/refunds' && input.method === 'POST') return { id: 'refund-1' }
     if (input.url === '/api/v1/orders/order-1/refunds') return [{ id: 'refund-1', status: 'REQUESTED' }]
     throw new Error(`Unexpected call ${input.method || 'GET'} ${input.url}`)
@@ -204,4 +204,27 @@ test('cabinet chooses a remaining active tea after a refund and preserves its av
   assert.equal(mounted.page.data.remaining,30)
   mounted.page.selectTea({currentTarget:{dataset:{index:20}}})
   assert.equal(mounted.page.data.selected.id,'active-tea')
+})
+
+test('review replies show their source and refresh when the customer reloads orders', async () => {
+  let reply = {rating:5,content:'喜欢这款茶',reply_content:'谢谢分享',reply_source:'AI',replied_at:'2026-10-30T10:00:00Z'}
+  const {page}=mount('orders', input => input.url === '/api/v1/orders' ? [] : [reply])
+  await page.reviews({currentTarget:{dataset:{id:'order-1'}}})
+  assert.equal(page.data.reviews[0].replyLabel,'AI 自动回复')
+  reply={...reply,reply_content:'店员修改后的回复',reply_source:'MANUAL'}
+  await page.load()
+  assert.equal(page.data.reviews[0].replyLabel,'商家回复')
+  assert.equal(page.data.reviews[0].reply_content,'店员修改后的回复')
+  assert.match(read('pages/orders/index.wxml'), /review.reply_content/)
+})
+test('late review reply cannot leak into another detail view or a hidden page', async () => {
+  let resolve
+  const {page}=mount('orders', input => input.url.endsWith('/review') ? new Promise(r=>resolve=r) : {carrier:'演示快递'})
+  const event={currentTarget:{dataset:{id:'order-1'}}}
+  const loading=page.reviews(event)
+  await page.tracking(event)
+  resolve([{rating:5,content:'旧评价',reply_content:'旧回复'}]);await loading
+  assert.equal(page.data.reviews.length,0)
+  const hidden=page.reviews(event);page.onHide();resolve([{rating:5,content:'旧评价'}]);await hidden
+  assert.equal(page.data.reviews.length,0)
 })

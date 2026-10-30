@@ -8,8 +8,10 @@ import WorkflowWorkspace from './workflows/WorkflowWorkspace.vue'
 import InventoryWorkspace from './InventoryWorkspace.vue'
 import ContestMarketing from './ContestMarketing.vue'
 import OrderDetails from './OrderDetails.vue'
+import ReviewWorkspace from './ReviewWorkspace.vue'
 
 const active = ref('overview')
+const orderTab=ref<'orders'|'reviews'>('orders')
 const identity=ref<Row>({roles:[]}), storeInfo=ref<Row>({})
 const isOwner=computed(()=>identity.value.roles?.includes('OWNER'))
 const busy=ref(false)
@@ -236,6 +238,9 @@ const workItems = computed(() => {
         </section>
 
         <div v-else-if="active === 'orders'" class="stack">
+          <nav class="order-tabs" aria-label="订单管理分类"><button :class="orderTab==='orders'?'primary':'ghost'" :aria-pressed="orderTab==='orders'" @click="orderTab='orders'">订单列表</button><button :class="orderTab==='reviews'?'primary':'ghost'" :aria-pressed="orderTab==='reviews'" @click="orderTab='reviews'">顾客评价</button></nav>
+          <ReviewWorkspace v-if="orderTab==='reviews'" :is-owner="isOwner" />
+          <template v-else>
           <section class="panel ledger-panel">
             <div class="panel-head"><div><small>ORDER & STOCK</small><h3>订单履约台账</h3></div><span class="status-dot">外部收银需人工登记</span></div>
             <div class="notice info">当前未接通微信支付。这里只登记商户收银凭据，不发起扣款；DEMO 为模拟支付，不计入非演示收款金额。</div>
@@ -269,6 +274,7 @@ const workItems = computed(() => {
               </div>
             </div>
           </section>
+          </template>
         </div>
 
         <div v-else-if="active === 'service'" class="stack"><section class="panel"><h3>开放日常试饮时段</h3><form class="form-grid" @submit.prevent="addSlot"><label>开始时间<input type="datetime-local" v-model="slotForm.startsAt" required></label><label>结束时间<input type="datetime-local" v-model="slotForm.endsAt" required></label><label>可接待人数<input type="number" v-model.number="slotForm.capacity" min="1" max="100" required></label><button class="primary" type="submit">开放预约</button></form><div class="mini-row" v-for="slot in slots" :key="slot.id"><span>{{date(slot.starts_at)}} — {{date(slot.ends_at)}}</span><b>余 {{slot.remaining}} / {{slot.capacity}} 位</b></div></section>
@@ -298,3 +304,7 @@ const workItems = computed(() => {
     </main>
   </div>
 </template>
+
+<style scoped>
+.order-tabs{display:flex;gap:12px;flex-wrap:wrap}.order-tabs button{min-width:110px}
+</style>

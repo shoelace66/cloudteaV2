@@ -21,8 +21,8 @@ import java.util.*;
 @RestController
 @RequestMapping("/api/v1/orders")
 public class ContestOrderController {
-    private final JdbcClient jdbc; private final ActorContext actors; private final InventoryService inventory; private final PointsService points;private final ExternalAiService ai;private final AiProperties aiProperties;private final RestClient model;private final ObjectMapper json;
-    public ContestOrderController(JdbcClient jdbc,ActorContext actors,InventoryService inventory,PointsService points,ExternalAiService ai,AiProperties aiProperties,ObjectMapper json){this.jdbc=jdbc;this.actors=actors;this.inventory=inventory;this.points=points;this.ai=ai;this.aiProperties=aiProperties;this.json=json;var factory=new SimpleClientHttpRequestFactory();factory.setConnectTimeout(3000);factory.setReadTimeout(8000);this.model=RestClient.builder().requestFactory(factory).build();}
+    private final com.cloudtea.reviews.ReviewReplyService reviewReplies; private final JdbcClient jdbc; private final ActorContext actors; private final InventoryService inventory; private final PointsService points;private final ExternalAiService ai;private final AiProperties aiProperties;private final RestClient model;private final ObjectMapper json;
+    public ContestOrderController(JdbcClient jdbc,ActorContext actors,InventoryService inventory,PointsService points,ExternalAiService ai,AiProperties aiProperties,ObjectMapper json,com.cloudtea.reviews.ReviewReplyService reviewReplies){this.reviewReplies=reviewReplies;this.jdbc=jdbc;this.actors=actors;this.inventory=inventory;this.points=points;this.ai=ai;this.aiProperties=aiProperties;this.json=json;var factory=new SimpleClientHttpRequestFactory();factory.setConnectTimeout(3000);factory.setReadTimeout(8000);this.model=RestClient.builder().requestFactory(factory).build();}
     private static ApiException conflict(String code,String message){return new ApiException(HttpStatus.CONFLICT,code,message);}
 
     @PostMapping("/{id}/demo-payment") @Transactional
@@ -121,8 +121,8 @@ public class ContestOrderController {
     @PostMapping("/{id}/review") @Transactional
     Map<String,Object> review(@PathVariable UUID id,@Valid @RequestBody Review r){var a=actors.requireCustomer();boolean valid=jdbc.sql("SELECT count(*)>0 FROM customer_order WHERE id=:id AND tenant_id=:t::uuid AND store_id=:s::uuid AND customer_id=:c::uuid AND fulfillment_status='FULFILLED' AND delivery_mode='EXPRESS'")
             .param("id",id).param("t",a.tenantId()).param("s",a.storeId()).param("c",a.actorId()).query(Boolean.class).single();if(!valid)throw conflict("REVIEW_NOT_ALLOWED","仅本人已收货订单可以评价");
-        UUID reviewId=UUID.randomUUID();jdbc.sql("INSERT INTO order_review(id,tenant_id,order_id,customer_id,rating,content) VALUES (:review,:t::uuid,:id,:c::uuid,:rating,:content)")
-                .param("review",reviewId).param("t",a.tenantId()).param("id",id).param("c",a.actorId()).param("rating",r.rating()).param("content",r.content()).update();return Map.of("id",reviewId.toString());}
+        UUID reviewId=UUID.randomUUID();int inserted=jdbc.sql("INSERT INTO order_review(id,tenant_id,order_id,customer_id,rating,content) VALUES (:review,:t::uuid,:id,:c::uuid,:rating,:content) ON CONFLICT(order_id,customer_id) DO NOTHING")
+                .param("review",reviewId).param("t",a.tenantId()).param("id",id).param("c",a.actorId()).param("rating",r.rating()).param("content",r.content()).update();if(inserted==0)throw conflict("REVIEW_ALREADY_EXISTS","该订单已评价，请查看已发布评价");reviewReplies.enqueueNewReview(a,reviewId);return Map.of("id",reviewId.toString());}
     public record Review(@Min(1) @Max(5) int rating,@NotBlank @Size(max=1000) String content){}
     @PostMapping("/{id}/review-draft")
     Map<String,Object> reviewDraft(@PathVariable UUID id,@Valid @RequestBody ReviewFeeling r){var a=actors.requireCustomer();boolean received=jdbc.sql("SELECT count(*)>0 FROM customer_order WHERE id=:id AND tenant_id=:t::uuid AND store_id=:s::uuid AND customer_id=:c::uuid AND fulfillment_status='FULFILLED' AND delivery_mode='EXPRESS'").param("id",id).param("t",a.tenantId()).param("s",a.storeId()).param("c",a.actorId()).query(Boolean.class).single();if(!received)throw conflict("REVIEW_NOT_ALLOWED","仅本人已收货订单可以生成茶评");
@@ -130,6 +130,6 @@ public class ContestOrderController {
         return Map.of("source","RULE_FALLBACK","draft","这次收到的茶品，我的实际体验是："+r.feeling().strip()+"。以上是我的个人感受，供其他茶友参考。");}
     public record ReviewFeeling(@NotBlank @Size(max=300)String feeling){}
     @GetMapping("/{id}/review")
-    List<Map<String,Object>> reviews(@PathVariable UUID id){var a=actors.require();return jdbc.sql("SELECT r.rating,r.content,r.created_at FROM order_review r JOIN customer_order o ON o.id=r.order_id WHERE o.id=:id AND o.tenant_id=:t::uuid AND o.store_id=:store::uuid AND (o.customer_id=:actor::uuid OR :merchant)")
+    List<Map<String,Object>> reviews(@PathVariable UUID id){var a=actors.require();return jdbc.sql("SELECT r.id,r.rating,r.content,r.created_at,p.content AS reply_content,p.source AS reply_source,p.updated_at AS replied_at FROM order_review r JOIN customer_order o ON o.id=r.order_id LEFT JOIN review_reply p ON p.review_id=r.id WHERE o.id=:id AND o.tenant_id=:t::uuid AND o.store_id=:store::uuid AND (o.customer_id=:actor::uuid OR :merchant)")
             .param("id",id).param("t",a.tenantId()).param("actor",a.actorId()).param("store",a.storeId()).param("merchant",a.hasRole("OWNER")||a.hasRole("STAFF")).query().listOfRows();}
 }

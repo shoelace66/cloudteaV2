@@ -119,3 +119,15 @@ export const createCampaign = (body: Row) => call<Row>('/api/v1/merchant/campaig
 export const approveCampaign = (id: string) => call<Row>(`/api/v1/merchant/campaigns/${id}/approve`, json('POST'))
 export const activateCampaign = (id: string) => call<Row>(`/api/v1/merchant/campaigns/${id}/activate`, json('POST'))
 export const endCampaign = (id: string) => call<Row>(`/api/v1/merchant/campaigns/${id}/end`, json('POST'))
+
+export type MerchantReview = {
+  id:string; rating:number; content:string; createdAt:string; orderId:string; orderNo:string
+  customerName:string; productNames:string|null; replyContent:string|null; replySource:'AI'|'MANUAL'|null
+  repliedAt:string|null; replyRevision:number; replyStatus:'REPLIED'|'QUEUED'|'RUNNING'|'FAILED'|'CANCELLED'|'MANUAL'; replyError:string|null
+}
+export type ReviewReplyPolicy = {enabled:boolean;revision:number;modelAvailable:boolean;pendingCount:number}
+export const getReviews=(filter:string,page:number)=>call<{items:MerchantReview[];total:number;page:number;pageSize:number}>(`/api/v1/merchant/reviews?filter=${encodeURIComponent(filter)}&page=${page}`)
+export const getReviewReplyPolicy=()=>call<ReviewReplyPolicy>('/api/v1/merchant/review-reply-policy')
+export const setReviewReplyPolicy=(enabled:boolean,revision:number)=>call<ReviewReplyPolicy>('/api/v1/merchant/review-reply-policy',json('PUT',{enabled,revision}))
+export const replyReview=(id:string,content:string,revision:number)=>call<{revision:number}>(`/api/v1/merchant/reviews/${encodeURIComponent(id)}/reply`,json('PUT',{content,revision}))
+export const retryReviewReply=(id:string)=>call<{status:string}>(`/api/v1/merchant/reviews/${encodeURIComponent(id)}/retry`,json('POST'))
