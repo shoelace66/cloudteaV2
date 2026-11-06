@@ -22,6 +22,6 @@ Page({
     }catch(e){if(!this.disposed)this.setData({error:e.message||'请稍后再试'})}finally{if(!this.disposed)this.setData({busy:false})}
   },
   home(){wx.switchTab({url:'/pages/store/index'})},
-  onShareAppMessage(){return {title:this.data.promotion?.shareTitle||'云茶社门店上新',path:'/pages/promotion/index?campaignId='+encodeURIComponent(this.campaign)+'&storeId='+encodeURIComponent(this.store),imageUrl:this.data.promotion?.shareImage}},
-  onShareTimeline(){return {title:this.data.promotion?.shareTitle||'云茶社门店上新',query:'campaignId='+encodeURIComponent(this.campaign)+'&storeId='+encodeURIComponent(this.store),imageUrl:this.data.promotion?.shareImage}}
+  onShareAppMessage(){return {title:this.data.promotion?.shareTitle||'知茶智坊门店上新',path:'/pages/promotion/index?campaignId='+encodeURIComponent(this.campaign)+'&storeId='+encodeURIComponent(this.store),imageUrl:this.data.promotion?.shareImage}},
+  onShareTimeline(){return {title:this.data.promotion?.shareTitle||'知茶智坊门店上新',query:'campaignId='+encodeURIComponent(this.campaign)+'&storeId='+encodeURIComponent(this.store),imageUrl:this.data.promotion?.shareImage}}
 })

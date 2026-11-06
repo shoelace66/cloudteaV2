@@ -32,5 +32,5 @@ Page({
    }catch(e){if(!this.disposed&&stamp===marketing.sync())this.setData({error:e.message,marketingInvalid:e.code==='INVALID_MARKETING_TOUCH'});if(e.code!=='NETWORK_ERROR')this.pending=null}
    finally{if(!this.disposed)this.setData({busy:false})}
  },
- onShareAppMessage(){return {title:this.data.product?.name||'云茶社好茶',path:'/pages/product/index?sku='+this.sku}}
+ onShareAppMessage(){return {title:this.data.product?.name||'知茶智坊好茶',path:'/pages/product/index?sku='+this.sku}}
 })

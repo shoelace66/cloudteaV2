@@ -1,5 +1,5 @@
 <view wx:if="{{active}}" class="brand-intro" catchtouchmove="noop">
   <canvas type="2d" id="brandCanvas" class="brand-canvas" />
-  <view class="brand-copy"><text class="brand-word">云茶社</text><text class="brand-sub">一杯好茶，从这里开始</text><text class="brand-en">CLOUDTEA</text></view>
+  <view class="brand-copy"><text class="brand-word">知茶智坊</text><text class="brand-sub">一杯好茶，从这里开始</text><text class="brand-en">CLOUDTEA</text></view>
   <button class="brand-skip" bindtap="skip">跳过 ›</button>
 </view>
