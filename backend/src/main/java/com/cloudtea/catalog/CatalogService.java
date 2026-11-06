@@ -18,7 +18,9 @@ public class CatalogService {
 
     public ProductView detail(String tenantId, String storeId, java.util.UUID skuId) {
         return jdbc.sql("""
-                SELECT p.id product_id,s.id sku_id,s.name,p.tea_type,p.product_type,p.flavor_tags,p.origin_claim,
+                SELECT p.id product_id,s.id sku_id,
+                       CASE WHEN strpos(s.name,p.name)>0 THEN s.name ELSE p.name || ' ' || s.name END AS name,
+                       p.tea_type,p.product_type,p.flavor_tags,p.origin_claim,
                        s.price_fen,s.currency,b.on_hand-b.reserved available,b.updated_at
                 FROM sku s JOIN product p ON p.tenant_id=s.tenant_id AND p.id=s.product_id
                 JOIN stock_balance b ON b.tenant_id=s.tenant_id AND b.sku_id=s.id
@@ -50,7 +52,9 @@ public class CatalogService {
         long budget = budgetMaxFen == null ? 10_000_000L : budgetMaxFen;
         List<String> avoid = avoidTags == null ? List.of() : avoidTags;
         return jdbc.sql("""
-                SELECT p.id product_id, s.id sku_id, s.name, p.tea_type,p.product_type, p.flavor_tags,
+                SELECT p.id product_id, s.id sku_id,
+                       CASE WHEN strpos(s.name,p.name)>0 THEN s.name ELSE p.name || ' ' || s.name END AS name,
+                       p.tea_type,p.product_type, p.flavor_tags,
                        p.origin_claim, s.price_fen, s.currency,
                        (b.on_hand - b.reserved) available, b.updated_at
                 FROM product p

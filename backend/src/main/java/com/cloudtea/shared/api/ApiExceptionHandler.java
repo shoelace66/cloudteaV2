@@ -48,6 +48,18 @@ public class ApiExceptionHandler {
         return response(HttpStatus.NOT_FOUND, "RESOURCE_NOT_FOUND", "接口或资源不存在", request);
     }
 
+    @ExceptionHandler(org.springframework.web.HttpRequestMethodNotSupportedException.class)
+    ResponseEntity<Map<String,Object>> handleMethod(org.springframework.web.HttpRequestMethodNotSupportedException ex,HttpServletRequest request) {
+        var result=response(HttpStatus.METHOD_NOT_ALLOWED,"METHOD_NOT_ALLOWED","当前接口不支持此请求方法",request);
+        return ResponseEntity.status(result.getStatusCode()).headers(ex.getHeaders()).body(result.getBody());
+    }
+
+    @ExceptionHandler(org.springframework.web.HttpMediaTypeNotSupportedException.class)
+    ResponseEntity<Map<String,Object>> handleMediaType(org.springframework.web.HttpMediaTypeNotSupportedException ex,HttpServletRequest request) {
+        var result=response(HttpStatus.UNSUPPORTED_MEDIA_TYPE,"UNSUPPORTED_MEDIA_TYPE","当前接口不支持这种内容格式",request);
+        return ResponseEntity.status(result.getStatusCode()).headers(ex.getHeaders()).body(result.getBody());
+    }
+
     @ExceptionHandler(org.springframework.web.bind.ServletRequestBindingException.class)
     // Map parameter/header/type errors to client errors rather than exposing a generic 500.
     ResponseEntity<Map<String,Object>> handleBinding(org.springframework.web.bind.ServletRequestBindingException ex,HttpServletRequest request) {

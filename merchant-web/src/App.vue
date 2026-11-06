@@ -104,6 +104,10 @@ async function withdrawProduct(item:Row) {
   if(!isOwner.value||busy.value||!window.confirm(`确认下架“${item.product_name}”？下架后顾客不能继续购买。`))return
   await act(()=>api.withdrawProduct(item.product_id),'商品已下架')
 }
+async function deleteProduct(item:Row) {
+  if(!isOwner.value||busy.value||!window.confirm(`确认删除“${item.product_name}”？商品及对应购物车、收藏和浏览记录将被移除。`))return
+  await act(()=>api.deleteProduct(item.product_id),'商品已删除')
+}
 async function addProduct() {
   await act(() => api.createProduct({ name:newProduct.name, teaType:newProduct.teaType,
     flavorTags:newProduct.flavorTags.split(',').map(x => x.trim()).filter(Boolean), originClaim:newProduct.originClaim || null,
@@ -218,7 +222,7 @@ const workItems = computed(() => {
         <div v-if="busy" class="notice info" role="status">正在保存，请稍候…</div><div v-if="pageLoading" class="page-loader"><i></i><i></i><i></i><span>正在读取门店台账…</span></div>
 
         <WorkflowWorkspace v-else-if="active === 'workflows'" :is-owner="isOwner"/>
-        <ContestMarketing v-else-if="active === 'marketing'" :is-owner="isOwner" />
+        <ContestMarketing v-else-if="active === 'marketing'" :is-owner="isOwner" @open-tasting="active='service'" />
         <section v-else-if="active === 'members'" class="panel ledger-panel full-panel"><h3>本门店用户会员</h3><p>按当前门店已有订单关联会员，积分归属当前商家。</p><div v-if="!rows.length" class="soft-empty">暂无会员订单。</div><div v-for="item in rows" :key="item.id" class="record-card horizontal"><div class="record-main"><h4>{{item.display_name}}</h4><p>{{item.level}} · {{item.points_balance}} 积分 · {{item.store_orders}} 笔订单</p></div></div></section>
         <InventoryWorkspace v-else-if="active === 'inventory'" :is-owner="isOwner"/>
         <section v-else-if="active === 'catalog'" class="workspace-grid">
@@ -228,7 +232,7 @@ const workItems = computed(() => {
           </article>
           <article class="panel ledger-panel"><div class="panel-head"><div><small>CATALOG LEDGER</small><h3>商品与实时库存</h3></div><span class="status-dot">{{ rows.length }} 个规格</span></div>
             <div v-if="!rows.length" class="soft-empty">还没有商品，请先建立第一份草稿。</div>
-            <div v-for="item in rows" :key="item.sku_id" class="record-card"><div class="record-main"><span class="record-kicker">{{ item.tea_type }} · {{ item.sku_name }}</span><h4>{{ item.product_name }}</h4><p>{{ item.description || item.origin_claim || '尚未填写商品说明' }}</p><div class="meta"><b>{{ money(item.price_fen) }}</b><span>库存 {{ item.on_hand ?? 0 }}</span><span>可售 {{ item.available ?? 0 }}</span><span class="state">{{ statusText(item.product_status) }}</span></div></div><div class="record-actions"><button v-if="isOwner && item.product_status !== 'PUBLISHED'" :disabled="busy" class="small primary" @click="act(() => api.publishProduct(item.product_id), '商品已发布')">审核并发布</button><button v-if="isOwner && item.product_status === 'PUBLISHED'" :disabled="busy" class="small ghost" @click="withdrawProduct(item)">下架商品</button><button :disabled="busy || item.stock_revision == null" class="small ghost" @click="act(() => api.adjustStock(item.sku_id,{ delta: 1, reason:'MANUAL_REPLENISH', revision:item.stock_revision }), '库存已增加 1 件')">+1 库存</button><button class="small ghost" :disabled="busy || item.stock_revision == null || item.available <= 0" @click="act(() => api.adjustStock(item.sku_id,{ delta: -1, reason:'MANUAL_CORRECTION', revision:item.stock_revision }), '库存已减少 1 件')">-1 库存</button></div></div>
+            <div v-for="item in rows" :key="item.sku_id" class="record-card"><div class="record-main"><span class="record-kicker">{{ item.tea_type }} · {{ item.sku_name }}</span><h4>{{ item.product_name }}</h4><p>{{ item.description || item.origin_claim || '尚未填写商品说明' }}</p><div class="meta"><b>{{ money(item.price_fen) }}</b><span>库存 {{ item.on_hand ?? 0 }}</span><span>可售 {{ item.available ?? 0 }}</span><span class="state">{{ statusText(item.product_status) }}</span></div></div><div class="record-actions"><button v-if="isOwner && item.product_status !== 'PUBLISHED'" :disabled="busy" class="small primary" @click="act(() => api.publishProduct(item.product_id), '商品已发布')">审核并发布</button><button v-if="isOwner && item.product_status === 'PUBLISHED'" :disabled="busy" class="small ghost" @click="withdrawProduct(item)">下架商品</button><button v-if="isOwner" :disabled="busy" class="small ghost danger" @click="deleteProduct(item)">删除商品</button><button :disabled="busy || item.stock_revision == null" class="small ghost" @click="act(() => api.adjustStock(item.sku_id,{ delta: 1, reason:'MANUAL_REPLENISH', revision:item.stock_revision }), '库存已增加 1 件')">+1 库存</button><button class="small ghost" :disabled="busy || item.stock_revision == null || item.available <= 0" @click="act(() => api.adjustStock(item.sku_id,{ delta: -1, reason:'MANUAL_CORRECTION', revision:item.stock_revision }), '库存已减少 1 件')">-1 库存</button></div></div>
           </article>
         </section>
 

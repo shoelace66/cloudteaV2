@@ -43,6 +43,7 @@ public class ContestOrderController {
         if("CONFIRMED".equals(paymentStatus)){
             jdbc.sql("UPDATE customer_order SET payment_status='EXTERNAL_CONFIRMED',fulfillment_status='READY',revision=revision+1,updated_at=now() WHERE id=:id").param("id",id).update();
             jdbc.sql("UPDATE customer_coupon SET status='USED',used_at=now() WHERE order_id=:id AND status='LOCKED'").param("id",id).update();
+            points.reconcile(a.tenantId(),id,"DEMO_PAYMENT:"+key,null);
         }else if("CLOSED".equals(paymentStatus)){
             jdbc.sql("UPDATE customer_order SET payment_status='CLOSED',fulfillment_status='CANCELLED',revision=revision+1,updated_at=now() WHERE id=:id").param("id",id).update();
             inventory.release(a.tenantId(),id,a.actorId(),false);

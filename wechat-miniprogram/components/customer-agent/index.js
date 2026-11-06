@@ -15,16 +15,31 @@ const ACTION_STATUS = { PENDING: '待您确认', CONFIRMED: '已确认', DISMISS
 const HANDOFF_STATUS = { OPEN: '已提交门店', IN_PROGRESS: '门店处理中', RESOLVED: '门店已回复并解决', CLOSED: '已关闭' }
 const MODEL_ERRORS = { MODEL_UNAVAILABLE: 'AI 服务暂时未能响应，请稍后再试，或联系门店。', MODEL_TRUNCATED: '本次回答未完整生成，请缩短需求后再试。', MODEL_INVALID_RESPONSE: 'AI 结果未能通过检查，请稍后再试。', MODEL_EMPTY_RESPONSE: 'AI 暂时未能生成回答，请稍后再试。' }
 
+function answerDisplayText(message, run) {
+  if (message.role !== 'ASSISTANT' || typeof message.text !== 'string') return message.text
+  // The server needs raw markers to revalidate knowledge. Format only the view,
+  // and never associate a historical reply with a newer run's source list.
+  const sources = message.agentRunId && message.agentRunId === run?.id && message.text === run.answer ? (run.evidence || []) : []
+  const numbers = new Map(sources.map((source, index) => [source.key, index + 1]))
+  return message.text.replace(/[ \t]*\[(E_[A-Za-z0-9_-]{1,78}|E\d{1,79})\]/g, (_, key) =>
+    numbers.has(key) ? `〔资料${numbers.get(key)}〕` : '')
+    .replace(/^ {0,3}#{1,6}[ \t]+/gm, '')
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+}
+
 function viewState(state) {
   const actions = [...new Map([...(state.run?.actions || []), ...state.manualActions].map(action => [action.id, action])).values()].map(action => ({
     ...action, title: ACTIONS[action.type] || '待确认操作', statusText: ACTION_STATUS[action.status] || action.status,
     canConfirm: action.status === 'PENDING' && !!ACTIONS[action.type],
     isShare: action.type === 'REQUEST_HANDOFF', isOrder: action.type === 'ORDER_PREFILL', isNavigate: action.type === 'NAVIGATE',
     isTicket: action.type === 'CREATE_TICKET', isCart: action.type === 'CART_ADD', isAddress: action.type === 'ADDRESS_SAVE', isProfile: action.type === 'PROFILE_UPDATE',
-    productVisual: visual({...action.payload,productType:/礼盒/.test(action.payload?.name||'')?'GIFT':/盖碗|茶器|茶具|茶壶|茶杯/.test(action.payload?.name||'')?'TEAWARE':'TEA'})
+    productVisual: visual({...action.payload,...state.actionProducts?.[action.payload?.skuId],
+      priceFen:action.payload?.priceFen??action.payload?.price_fen??state.actionProducts?.[action.payload?.skuId]?.priceFen,
+      productType:state.actionProducts?.[action.payload?.skuId]?.productType||action.payload?.productType||(/礼盒/.test(action.payload?.name||'')?'GIFT':/盖碗|茶器|茶具|茶壶|茶杯/.test(action.payload?.name||'')?'TEAWARE':'TEA')})
   }))
   return {
     ...state, actions, isRunning: !!state.run && ['QUEUED', 'RUNNING', 'WAITING_CONFIRMATION'].includes(state.run.status),
+    messages: state.messages.map(message => ({ ...message, displayText: answerDisplayText(message, state.run) })),
     runStatus: STATUS[state.run?.status] || '', phaseText: PHASES[state.run?.phase] || state.run?.phase || '',
     steps: (state.run?.steps || []).map((step, index) => ({ ...step, id: `${index}:${step.tool}`, label: TOOLS[step.tool] || step.tool, statusText: STATUS[step.status] || step.status })),
     handoffs: state.handoffs.map(item => ({ ...item, statusText: HANDOFF_STATUS[item.status] || item.status })),
@@ -75,7 +90,7 @@ Component({
     noop() {}, open() { return store.open() }, close() {voice.cancel(this.agentId);this.setData({recording:false,transcribing:false});store.close()},
     input(event) { store.setDraft(event.detail.value) },
     send() { this.setData({voiceError:''});return store.send() }, retry() { return this.data.vm.mode === 'memory' ? store.loadMemory() : this.data.vm.retrySubmission ? store.send() : store.refresh() },
-    refresh() { return store.refresh() }, cancel() { return store.cancel() }, handoff() { return store.handoff() },
+    refresh() { return store.refresh({refreshProducts:true}) }, cancel() { return store.cancel() }, handoff() { return store.handoff() },
     confirmAction(event) { return store.act(event.currentTarget.dataset.id) },
     dismissAction(event) { return store.act(event.currentTarget.dataset.id, true) },
     chatMode() { store.setMode('chat') }, memoryMode() { this.setData({ memoryEdits: {} }); return store.setMode('memory') },

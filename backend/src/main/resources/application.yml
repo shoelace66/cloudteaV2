@@ -12,6 +12,9 @@ spring:
       maximum-pool-size: 10
   flyway:
     enabled: true
+    # V34 shipped to CloudBase before main acquired it. Databases built from
+    # the previous main may already have V35 applied when they receive V34.
+    out-of-order: true
   jackson:
     deserialization:
       fail-on-unknown-properties: true

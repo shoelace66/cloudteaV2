@@ -65,6 +65,7 @@ export const getCatalog = () => call<Row[]>('/api/v1/merchant/catalog')
 export const createProduct = (body: Row) => call<Row>('/api/v1/merchant/catalog', json('POST', body))
 export const publishProduct = (id: string) => call<Row>(`/api/v1/merchant/catalog/${id}/publish`, json('POST'))
 export const withdrawProduct = (id: string) => call<Row>(`/api/v1/merchant/catalog/${id}/withdraw`, json('POST'))
+export const deleteProduct = (id: string) => call<void>(`/api/v1/merchant/catalog/${id}`, json('DELETE'))
 export const adjustStock = (sku: string, body: Row) => call<Row>(`/api/v1/merchant/catalog/skus/${sku}/stock`, json('POST', body))
 export const createBatch = (productId: string, body: Row) => call<Row>(`/api/v1/merchant/catalog/${productId}/batches`, json('POST', body))
 export const getBatchDifferences = (productId: string) => call<Row>(`/api/v1/merchant/catalog/${productId}/batch-differences`)
@@ -119,6 +120,7 @@ export const createCampaign = (body: Row) => call<Row>('/api/v1/merchant/campaig
 export const approveCampaign = (id: string) => call<Row>(`/api/v1/merchant/campaigns/${id}/approve`, json('POST'))
 export const activateCampaign = (id: string) => call<Row>(`/api/v1/merchant/campaigns/${id}/activate`, json('POST'))
 export const endCampaign = (id: string) => call<Row>(`/api/v1/merchant/campaigns/${id}/end`, json('POST'))
+export const linkCampaignTasting = (id: string,tastingEventId: string,revision: number) => call<Row>(`/api/v1/merchant/campaigns/${encodeURIComponent(id)}/tasting-event`,json('PATCH',{tastingEventId,revision}))
 
 export type MerchantReview = {
   id:string; rating:number; content:string; createdAt:string; orderId:string; orderNo:string

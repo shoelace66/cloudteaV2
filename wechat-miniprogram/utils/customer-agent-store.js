@@ -15,7 +15,7 @@ const displayValue = value => typeof value === 'string' ? value : JSON.stringify
 function emptyState() {
   return {
     open: false, mode: 'chat', draft: '', conversationId: '', conversations: [], messages: [],
-    run: null, handoffs: [], manualActions: [], memory: { policy: { enabled: false }, facts: [], candidates: [] },
+    run: null, handoffs: [], manualActions: [], actionProducts: {}, memory: { policy: { enabled: false }, facts: [], candidates: [] },
     error: '', notice: '', loading: false, sending: false, actionBusy: '', memoryBusy: false,
     pageContext: { page: 'store' }, authenticated: false, retrySubmission: false, rememberRequested: false
   }
@@ -25,6 +25,7 @@ function emptyState() {
 function createAgentStore(deps) {
   let state = emptyState(), scope = '', generation = 0, timer = null, background = false
   let pendingSubmission = null, initialization = null, refreshPromise = null, draftOrder = null
+  let productCache = new Map(), productLoads = new Map()
   const listeners = new Map(), visible = new Map(), navigationDone = new Set(), settledActions = new Map()
   const identity = () => {
     const data = deps.getApp()?.globalData || {}
@@ -41,6 +42,7 @@ function createAgentStore(deps) {
     scope = next; generation++; stopTimer()
     pendingSubmission = null; initialization = null; refreshPromise = null; draftOrder = null
     navigationDone.clear(); settledActions.clear()
+    productCache = new Map(); productLoads = new Map()
     const data = deps.getApp()?.globalData || {}
     state = { ...emptyState(), authenticated: !!data.accessToken || !!data.demoMode, scopeVersion: generation }
     const contexts = [...visible.values()]
@@ -65,6 +67,29 @@ function createAgentStore(deps) {
       conversationId: value.id, messages: value.messages || [], handoffs: value.handoffs || [], run,
       manualActions: (value.actions || state.manualActions).map(action => settledActions.get(action.id) || serverActions.get(action.id) || action)
     })
+    syncActionProducts()
+  }
+  // Resolve display metadata by SKU, including actions restored from old conversations.
+  // The confirmed payload, reference price and requested quantity remain untouched.
+  function syncActionProducts(force = false) {
+    const stamp = generation, data = deps.getApp()?.globalData || {}, loads = productLoads
+    if (!state.authenticated || !data.tenantId || !data.storeId) return Promise.resolve()
+    const ids = [...new Set(allActions().filter(a => ['ORDER_PREFILL', 'CART_ADD'].includes(a.type)).map(a => a.payload?.skuId))]
+      .filter(id => typeof id === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id))
+    const pending = ids.map(id => {
+      if (loads.has(id)) return loads.get(id)
+      if (!force && (productCache.get(id) || 0) > Date.now()) return Promise.resolve()
+      const work = deps.request({url:`/api/v1/public/products/${safeId(id)}?tenantId=${safeId(data.tenantId)}&storeId=${safeId(data.storeId)}`,method:'GET'})
+        .then(product => {
+          if (!alive(stamp) || product?.skuId !== id || !product.name) return
+          productCache.set(id, Date.now() + 60000)
+          update({actionProducts:{...state.actionProducts,[id]:product}})
+        }).catch(() => { if (alive(stamp)) productCache.set(id, Date.now() + 5000) })
+        .finally(() => { if (loads.get(id) === work) loads.delete(id) })
+      loads.set(id, work)
+      return work
+    })
+    return Promise.all(pending)
   }
   async function initialize() {
     syncScope()
@@ -103,7 +128,7 @@ function createAgentStore(deps) {
     update({ conversationId: created.id, conversations: [{ id: created.id }, ...state.conversations] })
     return created.id
   }
-  async function refresh() {
+  async function refresh(options = {}) {
     syncScope()
     if (!state.authenticated || !state.conversationId) return initialize()
     if (refreshPromise) return refreshPromise
@@ -114,6 +139,7 @@ function createAgentStore(deps) {
         const value = await api(`/conversations/${safeId(conversationId)}`)
         if (!alive(stamp) || state.conversationId !== conversationId) return
         applyConversation(value)
+        if (options.refreshProducts) await syncActionProducts(true)
         update({ error: '' })
         schedule()
       } catch (error) { if (alive(stamp)) update({ error: error.message || '同步中断，请刷新原任务；不会重复提交。' }) }
@@ -294,7 +320,7 @@ function createAgentStore(deps) {
     show(id, pageContext) { syncScope(); visible.delete(id); visible.set(id, pageContext); update({ pageContext }); schedule(); if (state.open && state.authenticated) refresh() },
     hide(id) { visible.delete(id); schedule() },
     setBackground(value) { background = value; syncScope(); schedule() },
-    async open() { syncScope(); update({ open: true }); if (await initialize()) await loadMemory() },
+    async open() { syncScope(); const restored=!!state.conversationId; update({ open: true }); if (await initialize()) { await loadMemory(); await syncActionProducts(restored) } },
     close() { update({ open: false }) },
     setDraft(draft) { syncScope(); if (!pendingSubmission) update({ draft }) },
     setRememberRequested(value) { syncScope(); update({ rememberRequested: !!value }) },

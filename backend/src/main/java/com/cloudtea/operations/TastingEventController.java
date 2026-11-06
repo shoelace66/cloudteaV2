@@ -35,10 +35,14 @@ public class TastingEventController {
         return jdbc.sql("""
                 SELECT e.id::text,e.title,e.description,e.starts_at,e.ends_at,e.capacity,e.reserved,
                        e.capacity-e.reserved remaining,e.waitlist_enabled,e.status,st.name store_name,st.address,
+                       c.id::text campaign_id,c.name campaign_name,c.content_draft campaign_description,
                        r.id::text registration_id,r.status registration_status,r.party_size,r.waitlist_rank,
                        (SELECT count(*) FROM tasting_registration q WHERE q.event_id=e.id AND q.status='WAITLISTED'
                           AND q.waitlist_rank<r.waitlist_rank) waitlist_ahead
                 FROM tasting_event e JOIN store st ON st.id=e.store_id AND st.tenant_id=e.tenant_id
+                LEFT JOIN campaign c ON c.tasting_event_id=e.id AND c.tenant_id=e.tenant_id AND c.store_id=e.store_id
+                     AND c.status='ACTIVE' AND NOT c.managed_by_workflow AND c.approved_by IS NOT NULL
+                     AND (c.starts_at IS NULL OR c.starts_at<=now()) AND (c.ends_at IS NULL OR c.ends_at>now())
                 LEFT JOIN tasting_registration r ON r.event_id=e.id AND r.tenant_id=e.tenant_id
                      AND r.customer_id=:customer::uuid AND r.status IN ('CONFIRMED','WAITLISTED','CHECKED_IN')
                 WHERE e.tenant_id=:tenant::uuid AND e.store_id=:store::uuid AND e.status='PUBLISHED'

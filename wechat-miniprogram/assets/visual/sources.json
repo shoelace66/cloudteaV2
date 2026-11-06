@@ -52,5 +52,127 @@
     "author": "CloudTea project",
     "license": "Original project artwork",
     "purpose": "Fallback illustration"
+  },
+  {
+    "file": "longjing-tea.png",
+    "source": "longjing-tea.svg",
+    "products": [
+      "西湖龙井春茶"
+    ],
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "styleSource": [
+      "black-tea.svg",
+      "porcelain-gaiwan.svg",
+      "tea-gift-box.svg"
+    ],
+    "sha256": "ed5a11447aa21664a9af2e575bc71ab87809cfe87298a248533ada49a4388b92"
+  },
+  {
+    "file": "white-peony-tea.png",
+    "source": "white-peony-tea.svg",
+    "products": [
+      "白牡丹白茶"
+    ],
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "styleSource": [
+      "black-tea.svg",
+      "porcelain-gaiwan.svg",
+      "tea-gift-box.svg"
+    ],
+    "sha256": "4052ee1d5e6f792e3f3351bc04f83187f37c61e09b80ec86fd3db4bef2e75bda"
+  },
+  {
+    "file": "lapsang-souchong.png",
+    "source": "lapsang-souchong.svg",
+    "products": [
+      "正山小种红茶"
+    ],
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "styleSource": [
+      "black-tea.svg",
+      "porcelain-gaiwan.svg",
+      "tea-gift-box.svg"
+    ],
+    "sha256": "745c152a4f980ead1943b4728d68ea5c0970744e5afbce775cb67f33e1e567c2"
+  },
+  {
+    "file": "ripe-puer-tea.png",
+    "source": "ripe-puer-tea.svg",
+    "products": [
+      "云南熟普洱",
+      "陈香熟普小饼"
+    ],
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "styleSource": [
+      "black-tea.svg",
+      "porcelain-gaiwan.svg",
+      "tea-gift-box.svg"
+    ],
+    "sha256": "c087dc595c72eb3b899999e10970f31c39baffb3924a343a441225304742cd83"
+  },
+  {
+    "file": "jasmine-tea.png",
+    "source": "jasmine-tea.svg",
+    "products": [
+      "茉莉花茶"
+    ],
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "styleSource": [
+      "black-tea.svg",
+      "porcelain-gaiwan.svg",
+      "tea-gift-box.svg"
+    ],
+    "sha256": "1980fc5377bf0c67aa2be3435f14d498a1a9bbe1a007f61ca5c3c81ea2dbe726"
+  },
+  {
+    "file": "porcelain-gaiwan-set.png",
+    "source": "porcelain-gaiwan-set.svg",
+    "products": [
+      "白瓷盖碗套装"
+    ],
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "styleSource": [
+      "black-tea.svg",
+      "porcelain-gaiwan.svg",
+      "tea-gift-box.svg"
+    ],
+    "sha256": "719f2a51ad164a5327550243f94cdaaf7ae07259e394646e9d645ad9dfb05219"
+  },
+  {
+    "file": "four-season-gift.png",
+    "source": "four-season-gift.svg",
+    "products": [
+      "四季茶韵礼盒"
+    ],
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "styleSource": [
+      "black-tea.svg",
+      "porcelain-gaiwan.svg",
+      "tea-gift-box.svg"
+    ],
+    "sha256": "e73f6fa08a061e8a273aa8c3bde5803e7eaef13eab1373720d01e73a89f4d9e7"
+  },
+  {
+    "file": "roasted-oolong-tea.png",
+    "source": "roasted-oolong-tea.svg",
+    "products": [
+      "岩茶新品试制",
+      "焙香乌龙上新方案"
+    ],
+    "author": "CloudTea project",
+    "license": "Original project artwork",
+    "styleSource": [
+      "black-tea.svg",
+      "porcelain-gaiwan.svg",
+      "tea-gift-box.svg"
+    ],
+    "sha256": "e680a7ec35cf879663cc869bfc71eefeb14ac283841aaa093290e1f95efbe48a"
   }
 ]

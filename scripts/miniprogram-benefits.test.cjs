@@ -69,6 +69,18 @@ test('late private account responses cannot restore data after logout',async()=>
 test('membership progress comes from verified growth rather than spendable points',async()=>{
   const m=mount('membership',responder({membership:{...account,level:'TEA_REGULAR',levelText:'知茶客',pointsBalance:0,growthFen:50000,nextLevelAtFen:200000,remainingGrowthFen:150000}}));await m.page.load();assert.equal(m.page.data.membership.progress,25);assert.equal(m.page.data.membership.growthText,'500');assert.equal(m.page.data.membership.remainingGrowthText,'1500')
 })
+
+test('returning to membership reloads simulated purchase growth and refund downgrades',async()=>{
+  let current={...account,ruleVersion:'PAID_DEMO_GROWTH_V3',demoGrowthFen:0,verifiedGrowthFen:0}
+  const m=mount('membership',()=>({...current}));await m.page.onShow();m.page.onHide()
+  current={...current,level:'TEA_REGULAR',levelText:'知茶客',growthFen:50000,demoGrowthFen:50000,nextLevelAtFen:200000,remainingGrowthFen:150000}
+  await m.page.onShow()
+  assert.equal(m.page.data.membership.levelText,'知茶客');assert.equal(m.page.data.membership.growthText,'500')
+  assert.equal(m.page.data.membership.demoGrowthText,'500');assert.equal(m.page.data.membership.verifiedGrowthText,'0')
+  assert.equal(m.page.data.membership.demoGrowthEnabled,true);assert.equal(m.page.data.membership.pointsBalance,100)
+  m.page.onHide();current={...account,ruleVersion:'PAID_DEMO_GROWTH_V3',demoGrowthFen:0,verifiedGrowthFen:0}
+  await m.page.onShow();assert.equal(m.page.data.membership.levelText,'茶友');assert.equal(m.page.data.membership.growthText,'0')
+})
 test('ledger displays zero balance changes with debt movement and paginates with the server cursor',async()=>{
   const initial=Array.from({length:50},(_,i)=>({id:'ledger-'+i,points:i===0?0:-1,reason:i===0?'DAILY_CHECK_IN':'REFUND_REVERSAL',debt_change:i===0?-5:1,balance_after:0,created_at:'2026-10-02T01:00:00Z'}));
   const m=mount('points',input=>input.url.includes('?cursor=')?[initial[49],{...initial[0],id:'older'}]:responder({ledger:initial})(input));await m.page.load();assert.equal(m.page.data.ledger[0].pointsText,'0');assert.equal(m.page.data.ledger[0].debtText,'抵扣待补扣 5 分');await m.page.loadMore();assert.equal(m.page.data.ledger.length,51);assert.equal(m.page.data.hasMore,false);assert(m.calls.some(x=>x.url.endsWith('?cursor=ledger-49')))

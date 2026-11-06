@@ -112,6 +112,31 @@ test('orders page performs receive, tracking, editable review and after-sale req
   assert(mounted.calls.some(call => call.url.endsWith('/refunds') && call.method === 'POST'))
 })
 
+test('cart and order lines use the same product-specific artwork and full names as the catalog', async () => {
+  const {visual}=require('../wechat-miniprogram/utils/presentation')
+  const rows=[
+    {skuId:'red',name:'正山小种红茶 100g 袋装',productType:'TEA',priceFen:12800},
+    {skuId:'white',name:'白牡丹白茶 150g 礼罐',productType:'TEA',priceFen:19800},
+    {skuId:'green',name:'西湖龙井春茶 50g 罐装',productType:'TEA',priceFen:16800},
+    {skuId:'ware',name:'白瓷盖碗套装 三件套',productType:'TEAWARE',priceFen:9900},
+    {skuId:'gift',name:'四季茶韵礼盒',productType:'GIFT',priceFen:39800}
+  ]
+  const cart=mount('cart',input=>input.url==='/api/v1/me/cart'?rows.map(p=>({sku_id:p.skuId,name:p.name,product_type:p.productType,price_fen:p.priceFen,quantity:1,available:5})):[])
+  await cart.page.load()
+  const orderRows=[{id:'order-display',payment_status:'PENDING',items:rows.map(p=>({skuId:p.skuId,name:p.name,productType:p.productType,unitPriceFen:p.priceFen,quantity:1}))}]
+  const orders=mount('orders',()=>orderRows);await orders.page.load()
+  rows.forEach((product,index)=>{
+    for(const actual of [cart.page.data.items[index],orders.page.data.orders[0].items[index]]){
+      assert.equal(actual.name,product.name);assert.equal(actual.image,visual(product).image);assert.equal(actual.priceText,(product.priceFen/100).toFixed(2))
+      assert(!actual.image.endsWith('-illustration.png'))
+    }
+  })
+  orders.page.setFilter({currentTarget:{dataset:{filter:'PENDING'}}})
+  orders.page.imageError({currentTarget:{dataset:{order:'order-display',line:1}}})
+  assert.equal(orders.page.data.visibleOrders[0].items[1].image,orders.page.data.orders[0].items[1].fallbackImage)
+  assert.equal(orders.page.data.orders[0].items[0].image,visual(rows[0]).image)
+})
+
 test('address and coupon pages load fixture data and submit user operations', async () => {
   const addressPage = mount('addresses', input => {
     if (input.url === '/api/v1/me/addresses' && !input.method) return [{ id: 'address-1', recipient: '测试用户' }]

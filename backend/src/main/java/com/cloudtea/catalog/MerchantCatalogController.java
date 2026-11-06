@@ -60,6 +60,12 @@ public class MerchantCatalogController {
         return commands.withdraw(actors.requireOwner(), productId);
     }
 
+    @DeleteMapping("/{productId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void delete(@PathVariable UUID productId) {
+        commands.delete(actors.requireOwner(),productId);
+    }
+
     @PatchMapping("/{productId}/type")
     @Transactional
     Map<String,Object> type(@PathVariable UUID productId,@Valid @RequestBody ProductTypeChange request){

@@ -7,14 +7,14 @@
 | 顾客 | `GET/POST /me/addresses`、`DELETE /me/addresses/{id}` | 地址属当前商家下的顾客，订单保存快照 |
 | 顾客 | `GET /me/cart`、`PUT/DELETE /me/cart/{sku}` | 数量 1–99；当前门店上架 SKU |
 | 顾客 | `GET /me/favorites`、`PUT/DELETE /me/favorites/{product}`、`GET /me/browse-history`、`POST /me/browse-history/{product}` | 独立收藏/浏览记录，含商品类型、当前店可访问 SKU、价格和时间；`can_view=false` 时保留记录但不跳转 |
-| 顾客 | `GET /me/membership`、`GET /me/points-ledger` | 可花积分、待补扣、消费成长、中文等级、下一等级差额及签到状态 |
+| 顾客 | `GET /me/membership`、`GET /me/points-ledger` | 可花积分、待补扣、成长总额 `growthFen`、模拟成长 `demoGrowthFen`、已核验消费成长 `verifiedGrowthFen`、中文等级、下一等级差额及签到状态；规则版本 `PAID_DEMO_GROWTH_V3` |
 | 顾客 | `POST /me/points/check-in` | 按上海自然日每商家每顾客一次，奖励 5 分；重复返回同日结果，先抵待补扣 |
 | 顾客 | `GET /me/coupons`、`GET /public/coupons?storeId=`、`POST /me/coupons/{campaignId}/claim` | 当前门店券；积分兑换原子扣分，重复返回已有券且不重复扣分；账户停用/待补扣/余额不足不可兑换 |
 | 顾客 | `POST /orders/quote` | `items`、`addressId`、`couponId?`；按实时价格、折扣和满减券重算 |
 | 顾客 | `POST /orders` | `Idempotency-Key`、`quoteId`、`paymentMode=DEMO`、`deliveryMode=EXPRESS`；预占库存、锁券 |
 | 顾客 | `POST /orders/{id}/demo-payment` | `Idempotency-Key`、`outcome=SUCCESS/FAILED/CANCELLED`；服务端推进状态，重复同键回放 |
 | 商家 | `POST /orders/{id}/ship` | `carrier`、`trackingNo`、演示 `events[]`；发货扣减库存，状态转 `SHIPPED` |
-| 顾客 | `GET /orders/{id}/shipment`、`POST /orders/{id}/receive` | 查询物流、确认收货，茶品入柜；仅有真实付款核验证据的订单按净实付赠分与成长，DEMO 不累计 |
+| 顾客 | `GET /orders/{id}/shipment`、`POST /orders/{id}/receive` | 查询物流、确认收货，茶品入柜；真实订单按核验净实付赠分与成长；DEMO 成长已于模拟支付成功时累计，收货不重复累计、不赠消费积分 |
 | 顾客 | `POST /orders/{id}/review-draft`、`POST/GET /orders/{id}/review` | `feeling` 生成标源草稿；顾客编辑后发布，限本人已收货订单 |
 | 顾客/商家 | `POST /orders/{id}/refunds`、`POST /orders/{id}/return-received`、原有 `/refunds/{id}` 处理接口 | 退货登记、是否回库、模拟退款与积分冲正 |
 | 公开 | `GET /public/products`、`GET /public/discounts`、`GET /public/gift-recommendations` | 当前门店商品、折扣和固定礼盒；礼盒按预算与口味筛选，送礼对象影响排序 |
@@ -31,7 +31,7 @@
 
 折扣先于优惠券，最多一张满减券，默认免运费。报价、订单和退款保留原订单价格/优惠快照，订单行记录优惠券分摊额；客户端金额不被信任。真实模型、规则降级和预置演示分别标记。服务连通性探测只说明服务地址可达，不说明模型或凭据已验证。旧接口及历史订单的到店语义保持兼容。
 
-会员成长按已核验、已履约订单的净消费分累计：茶友从 0 元起，知茶客从 500 元起，雅集会员从 2000 元起。每净实付 1 元积 1 分，部分退款按累计净额重算，余额不足冲回时记录待补扣。签到与兑换不改变消费成长；有效已用券在全额退款后返还同一张券，不退兑换该券时消耗的积分。等级只是成长标识，不承诺尚未实现的权益。
+会员成长按订单净额（分）累计：真实订单要求已核验、已履约；DEMO 订单有金额匹配的成功支付记录即计入，无需等待履约，不发放消费积分。V34 迁移补计历史成功模拟订单，扣除成功退款，不改变积分钱包及债务。失败、取消、未支付不累计；重复支付请求、收货不重复累计，成功退款降低成长及等级。茶友从 0 元起，知茶客从 500 元起，雅集会员从 2000 元起。真实订单每净实付 1 元积 1 分，部分退款按累计净额重算，余额不足冲回时记录待补扣。签到与兑换不改变成长；有效已用券在全额退款后返还同一张券，不退兑换该券时消耗的积分。等级只是成长标识，不承诺尚未实现的权益；模拟成长不代表真实消费。
 
 微信登录仅交换身份，昵称用微信 `nickname` 输入确认，头像用 `chooseAvatar` 或拍照/相册选择后上传。资料接口不接受临时文件路径或任意外部头像链接；仅改昵称时保留当前头像。收藏和最近浏览各自有独立页面，不嵌在个人资料内。
 

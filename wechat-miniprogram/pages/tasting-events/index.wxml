@@ -6,7 +6,9 @@
   <view class="empty" wx:if="{{!loading && !events.length}}">近期还没有开放报名的品鉴会</view>
   <view class="event card" wx:for="{{events}}" wx:key="id">
     <view class="event-top"><text class="date">{{item.startsText}}</text><text class="state {{item.registration_status==='WAITLISTED'?'waiting':''}}">{{item.registrationText || (item.canRegister ? item.remaining+' 个余位' : '报名已截止')}}</text></view>
-    <text class="title">{{item.title}}</text><text class="copy">{{item.description}}</text>
+    <text class="promotion-label" wx:if="{{item.campaign_id}}">门店推广 · 可报名品鉴会</text>
+    <text class="title">{{item.campaign_name || item.title}}</text><text class="copy">{{item.campaign_description || item.description}}</text>
+    <text class="copy" wx:if="{{item.campaign_name && item.campaign_name!==item.title}}">品鉴主题：{{item.title}}</text>
     <view class="place"><text>{{item.store_name}}</text><text>{{item.address}}</text></view>
     <view class="wait" wx:if="{{item.registration_status==='WAITLISTED'}}">前方还有 {{item.waitlist_ahead}} 笔候补，请返回此页查看最新进度。</view>
     <button wx:if="{{!item.registration_status && item.canRegister}}" class="primary" disabled="{{!!busy}}" loading="{{busy===item.id}}" data-id="{{item.id}}" bindtap="register">{{item.remaining>=partySize?'确认报名':'加入候补'}}</button>

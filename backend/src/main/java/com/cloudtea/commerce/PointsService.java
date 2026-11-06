@@ -16,7 +16,7 @@ public class PointsService {
     public void reconcile(String tenant, UUID orderId, String adjustmentKey, UUID event) {
         var order=jdbc.sql("SELECT customer_id::text,total_fen,payment_mode,fulfillment_status FROM customer_order WHERE tenant_id=:t::uuid AND id=:o FOR UPDATE")
                 .param("t",tenant).param("o",orderId).query().singleRow();
-        if ("DEMO".equals(order.get("payment_mode"))) return;
+        boolean demo="DEMO".equals(order.get("payment_mode"));
         String customer=(String)order.get("customer_id");
         jdbc.sql("INSERT INTO points_order_projection(tenant_id,order_id,customer_id) VALUES (:t::uuid,:o,:c::uuid) ON CONFLICT DO NOTHING")
                 .param("t",tenant).param("o",orderId).param("c",customer).update();
@@ -27,9 +27,10 @@ public class PointsService {
                 .param("t",tenant).param("o",orderId).query(Long.class).single();
         boolean verified=jdbc.sql("SELECT EXISTS(SELECT 1 FROM payment_record WHERE tenant_id=:t::uuid AND order_id=:o AND status='CONFIRMED' AND channel=:mode AND amount_fen=:amount)")
                 .param("t",tenant).param("o",orderId).param("mode",order.get("payment_mode")).param("amount",order.get("total_fen")).query(Boolean.class).single();
-        long netPaid=verified&&"FULFILLED".equals(order.get("fulfillment_status"))
+        // Demo purchases grow membership as soon as payment succeeds, without minting spendable points.
+        long netPaid=verified&&(demo||"FULFILLED".equals(order.get("fulfillment_status")))
                 ? Math.max(0,((Number)order.get("total_fen")).longValue()-refunds) : 0;
-        long target=netPaid/100;
+        long target=demo?0:netPaid/100;
         long delta=target-previous;
         if(delta==0&&netPaid==((Number)projection.get("net_paid_fen")).longValue())return;
         jdbc.sql("INSERT INTO membership(id,tenant_id,customer_id,level,status) VALUES (:id,:t::uuid,:c::uuid,'TEA_FRIEND','ACTIVE') ON CONFLICT(tenant_id,customer_id) DO NOTHING")

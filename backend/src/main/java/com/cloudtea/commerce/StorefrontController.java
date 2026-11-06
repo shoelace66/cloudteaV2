@@ -39,7 +39,10 @@ public class StorefrontController {
 
     @GetMapping("/me/cart")
     List<Map<String,Object>> cart(){var a=actors.requireCustomer();return jdbc.sql("""
-            SELECT c.sku_id::text,s.name,p.product_type,c.quantity,s.price_fen,(b.on_hand-b.reserved) available
+            SELECT c.sku_id::text,p.id::text product_id,
+                   CASE WHEN strpos(s.name,p.name)>0 THEN s.name ELSE p.name || ' ' || s.name END AS name,
+                   p.name product_name,s.name sku_name,p.product_type,p.tea_type,
+                   c.quantity,s.price_fen,(b.on_hand-b.reserved) available
             FROM cart_item c JOIN sku s ON s.id=c.sku_id AND s.tenant_id=c.tenant_id
             JOIN product p ON p.id=s.product_id AND p.tenant_id=s.tenant_id
             JOIN stock_balance b ON b.tenant_id=c.tenant_id AND b.store_id=c.store_id AND b.sku_id=c.sku_id

@@ -307,8 +307,8 @@ class CustomerAgentIntegrationTest {
                 }
                 case 4 -> {
                     assertThat(currentQuestions).containsExactly(third);
-                    assertThat(messages.toString()).contains("已经结束的历史顾客发言",first,second)
-                            .doesNotContain("首泡15秒","this-turn-tea");
+                    assertThat(messages.toString()).contains("已经结束的历史顾客发言",first,second,"首泡15秒")
+                            .doesNotContain("this-turn-tea");
                     yield answer("茶友 0 元、知茶客 500 元、雅集会员 2000 元，按已核验履约净消费成长。");
                 }
                 default -> throw new AssertionError("Historical questions were treated as new work");
@@ -331,6 +331,40 @@ class CustomerAgentIntegrationTest {
         assertThat(restored.path("id").asText()).isEqualTo(membershipRun);
         assertThat(restored.path("evidence").isEmpty()).isTrue();
         assertThat(rounds.get()).isEqualTo(4);
+    }
+
+    @Test
+    void shortFollowupReceivesThePreviousRecommendationAsContext() throws Exception {
+        String conversation=conversation();var rounds=new AtomicInteger();
+        when(model.next(anyList(),anyList())).thenAnswer(invocation->{
+            JsonNode messages=json.valueToTree(invocation.getArgument(0));
+            if(rounds.incrementAndGet()==1)return answer("推荐云岭蜜香红茶100g，甜香、花香。");
+            assertThat(messages.toString()).contains("推荐一款红茶","云岭蜜香红茶100g","具体一点");
+            var current=new ArrayList<String>();
+            messages.forEach(m->{if("user".equals(m.path("role").asText()))current.add(m.path("content").asText());});
+            assertThat(current).containsExactly("具体一点");
+            return answer("你问的是上一款云岭蜜香红茶，我继续介绍这款茶。");
+        });
+        String first=start(conversation,"推荐一款红茶").path("id").asText();worker.execute(UUID.fromString(first));
+        String followup=start(conversation,"具体一点").path("id").asText();worker.execute(UUID.fromString(followup));
+        assertThat(run(followup).path("status").asText()).isEqualTo("SUCCEEDED");
+        assertThat(rounds.get()).isEqualTo(2);
+    }
+
+    @Test
+    void disablingMemoryAlsoRemovesPreferencesEchoedByEarlierAssistantAnswers() throws Exception {
+        rememberOrchidInSeparateConversation();String conversation=conversation();var rounds=new AtomicInteger();
+        when(model.next(anyList(),anyList())).thenAnswer(invocation->{
+            String messages=json.valueToTree(invocation.getArgument(0)).toString();
+            if(rounds.incrementAndGet()==1){assertThat(messages).contains("兰花香");return answer("你喜欢兰花香，我会参考这个口味。");}
+            assertThat(messages).doesNotContain("兰花香");
+            return answer("长期偏好记忆已关闭。你可以重新说明本次需求。");
+        });
+        String first=start(conversation,"帮我选茶").path("id").asText();worker.execute(UUID.fromString(first));
+        graph.setPolicy(actor,false);
+        String followup=start(conversation,"继续说").path("id").asText();worker.execute(UUID.fromString(followup));
+        assertThat(run(followup).path("status").asText()).isEqualTo("SUCCEEDED");
+        assertThat(rounds.get()).isEqualTo(2);
     }
 
     @Test

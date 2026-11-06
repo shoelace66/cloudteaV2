@@ -49,6 +49,61 @@ class MembershipPointsIntegrationTest {
     }
     long count(String reason){return jdbc.sql("SELECT count(*) FROM points_ledger WHERE customer_id=:c::uuid AND reason=:r").param("c",CUSTOMER).param("r",reason).query(Long.class).single();}
 
+    @Test void demoPaymentImmediatelyUpgradesAtThresholdsAndRefundsDowngradeWithoutMintingPoints()throws Exception{
+        String first=order(49999,"DEMO");
+        assertThat(summary().path("growthFen").asLong()).isZero();
+        postJson("/api/v1/orders/"+first+"/demo-payment","customer",Map.of("outcome","SUCCESS"),200);
+        assertThat(summary().path("growthFen").asLong()).isEqualTo(49999);
+        assertThat(summary().path("level").asText()).isEqualTo("TEA_FRIEND");
+        assertThat(summary().path("remainingGrowthFen").asLong()).isEqualTo(1);
+        String second=order(1,"DEMO");
+        postJson("/api/v1/orders/"+second+"/demo-payment","customer",Map.of("outcome","SUCCESS"),200);
+        assertThat(summary().path("level").asText()).isEqualTo("TEA_REGULAR");
+        String third=order(150000,"DEMO");
+        postJson("/api/v1/orders/"+third+"/demo-payment","customer",Map.of("outcome","SUCCESS"),200);
+        assertThat(summary().path("growthFen").asLong()).isEqualTo(200000);
+        assertThat(summary().path("demoGrowthFen").asLong()).isEqualTo(200000);
+        assertThat(summary().path("verifiedGrowthFen").asLong()).isZero();
+        assertThat(summary().path("level").asText()).isEqualTo("TEA_MASTER");
+        assertThat(summary().path("status").asText()).isEqualTo("ACTIVE");
+        postJson("/api/v1/orders/"+first+"/fulfill","owner",Map.of(),200);
+        assertThat(summary().path("growthFen").asLong()).isEqualTo(200000);
+        refund(third,150000);refund(second,1);
+        assertThat(summary().path("growthFen").asLong()).isEqualTo(49999);
+        assertThat(summary().path("level").asText()).isEqualTo("TEA_FRIEND");
+        refund(first,9999);
+        assertThat(summary().path("demoGrowthFen").asLong()).isEqualTo(40000);
+        refund(first,40000);
+        assertThat(summary().path("growthFen").asLong()).isZero();
+        assertThat(summary().path("pointsBalance").asLong()).isZero();
+        assertThat(summary().path("adjustmentDebt").asLong()).isZero();
+        assertThat(count("ORDER_FULFILLED")).isZero();
+    }
+    @Test void failedCancelledUnverifiedAndReplayedDemoPaymentsCannotInflateGrowth()throws Exception{
+        String failed=order(100000,"DEMO"),cancelled=order(100000,"DEMO");
+        postJson("/api/v1/orders/"+failed+"/demo-payment","customer",Map.of("outcome","FAILED"),200);
+        postJson("/api/v1/orders/"+cancelled+"/demo-payment","customer",Map.of("outcome","CANCELLED"),200);
+        new TransactionTemplate(transactions).executeWithoutResult(s->points.reconcile(TENANT,UUID.fromString(failed),"NO_EVIDENCE",null));
+        assertThat(summary().path("growthFen").asLong()).isZero();
+        String key=UUID.randomUUID().toString();
+        for(int i=0;i<2;i++)assertThat(mvc.perform(post("/api/v1/orders/"+failed+"/demo-payment")
+                .header("X-Dev-Actor","customer").header("Idempotency-Key",key)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"outcome\":\"SUCCESS\"}"))
+                .andReturn().getResponse().getStatus()).isEqualTo(200);
+        assertThat(summary().path("growthFen").asLong()).isEqualTo(100000);
+        assertThat(summary().path("pointsBalance").asLong()).isZero();
+    }
+    @Test void concurrentDemoPaymentsAccumulateOnceAndDoNotDependOnFulfillment()throws Exception{
+        String first=order(100000,"DEMO"),second=order(100000,"DEMO");
+        try(var pool=Executors.newFixedThreadPool(2)){
+            var one=pool.submit(()->postJson("/api/v1/orders/"+first+"/demo-payment","customer",Map.of("outcome","SUCCESS"),200));
+            var two=pool.submit(()->postJson("/api/v1/orders/"+second+"/demo-payment","customer",Map.of("outcome","SUCCESS"),200));
+            one.get(15,TimeUnit.SECONDS);two.get(15,TimeUnit.SECONDS);
+        }
+        assertThat(summary().path("growthFen").asLong()).isEqualTo(200000);
+        assertThat(summary().path("level").asText()).isEqualTo("TEA_MASTER");
+        assertThat(summary().path("pointsBalance").asLong()).isZero();
+    }
     @Test void newCustomerCanCheckInExactlyOnceUnderConcurrentRequests()throws Exception{
         assertThat(summary().path("pointsBalance").asLong()).isZero();assertThat(summary().path("status").asText()).isEqualTo("NOT_JOINED");
         assertThat(race(Collections.nCopies(8,"/api/v1/me/points/check-in").toArray(String[]::new))).containsOnly(200);
@@ -117,7 +172,7 @@ class MembershipPointsIntegrationTest {
         new TransactionTemplate(transactions).executeWithoutResult(s->points.reconcile(TENANT,UUID.fromString(real),"REPLAY_AFTER_REFUND",null));
         assertThat(count("REFUND_REVERSAL")).isEqualTo(3);assertThat(summary().path("adjustmentDebt").asLong()).isEqualTo(450);
         checkIn();assertThat(summary().path("adjustmentDebt").asLong()).isEqualTo(445);
-        String demo=order(300000,"DEMO");fulfill(demo);assertThat(summary().path("growthFen").asLong()).isZero();assertThat(summary().path("adjustmentDebt").asLong()).isEqualTo(445);
+        String demo=order(300000,"DEMO");fulfill(demo);assertThat(summary().path("growthFen").asLong()).isEqualTo(300000);assertThat(summary().path("adjustmentDebt").asLong()).isEqualTo(445);
     }
     @Test void concurrentRealOrdersAccumulateGrowthAndMissingPaymentEvidenceCannotAward()throws Exception{
         String first=order(100000,"EXTERNAL_CASHIER"),second=order(100000,"EXTERNAL_CASHIER");

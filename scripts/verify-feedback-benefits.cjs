@@ -79,9 +79,10 @@ function main(){
   try{
     check('explicitDemoRuntime',api('/api/v1/public/runtime').demoMode===true)
     stage='initial-membership';const initial=api('/api/v1/me/membership'),beforeLedger=ledger()
-    check('membershipV2Contract',initial.ruleVersion==='VERIFIED_NET_PAID_V2'&&initial.checkInPoints===5&&initial.checkInTimeZone==='Asia/Shanghai'&&Number.isSafeInteger(initial.pointsBalance)&&Number.isSafeInteger(initial.growthFen)&&typeof initial.levelText==='string')
+    check('membershipV3Contract',initial.ruleVersion==='PAID_DEMO_GROWTH_V3'&&initial.checkInPoints===5&&initial.checkInTimeZone==='Asia/Shanghai'&&Number.isSafeInteger(initial.pointsBalance)&&Number.isSafeInteger(initial.growthFen)&&typeof initial.levelText==='string')
+    check('growthSourcesReconcile',Number.isSafeInteger(initial.demoGrowthFen)&&Number.isSafeInteger(initial.verifiedGrowthFen)&&initial.demoGrowthFen>=0&&initial.verifiedGrowthFen>=0&&initial.demoGrowthFen+initial.verifiedGrowthFen===initial.growthFen)
     check('demoSeedProvenanceVisible',beforeLedger.some(row=>row.reason==='DEMO_SEED'&&row.points===600))
-    check('membershipLevelMatchesVerifiedGrowth',initial.level===expectedLevel(initial.growthFen))
+    check('membershipLevelMatchesTotalGrowth',initial.level===expectedLevel(initial.growthFen))
     report.initial=wallet(initial)
 
     stage='daily-check-in';const first=api('/api/v1/me/points/check-in','POST',{}),afterFirst=api('/api/v1/me/membership'),firstLedger=ledger()

@@ -56,15 +56,22 @@ public class MerchantOperationsController {
     @GetMapping("/audit")
     List<Map<String,Object>> audit(){ActorPrincipal a=actors.requireOwner();return jdbc.sql("SELECT action,resource_type,resource_id,detail::text,trace_id,created_at FROM audit_log WHERE tenant_id=:t::uuid ORDER BY created_at DESC LIMIT 100").param("t",a.tenantId()).query().listOfRows();}
 
-    @GetMapping("/campaigns") List<Map<String,Object>> campaigns(){ActorPrincipal a=actors.requireMerchant();return jdbc.sql("SELECT id::text,name,content_draft,status,starts_at,ends_at,revision,created_at FROM campaign WHERE tenant_id=:t::uuid AND store_id=:s::uuid ORDER BY created_at DESC").param("t",a.tenantId()).param("s",a.storeId()).query().listOfRows();}
+    @GetMapping("/campaigns") List<Map<String,Object>> campaigns(){ActorPrincipal a=actors.requireMerchant();return jdbc.sql("""
+        SELECT c.id::text,c.name,c.content_draft,c.status,c.starts_at,c.ends_at,c.revision,c.created_at,c.managed_by_workflow,
+               c.tasting_event_id::text,e.title tasting_event_title,e.status tasting_event_status,e.starts_at tasting_starts_at
+        FROM campaign c LEFT JOIN tasting_event e ON e.id=c.tasting_event_id AND e.tenant_id=c.tenant_id AND e.store_id=c.store_id
+        WHERE c.tenant_id=:t::uuid AND c.store_id=:s::uuid ORDER BY c.created_at DESC
+        """).param("t",a.tenantId()).param("s",a.storeId()).query().listOfRows();}
     @PostMapping("/campaigns") Map<String,Object> campaign(@Valid@RequestBody CampaignRequest r){return campaigns.create(actors.requireMerchant(),r);}
     @PostMapping("/campaigns/{id}/approve") Map<String,Object> approveCampaign(@PathVariable UUID id){return campaigns.approve(actors.requireOwner(),id);}
     @PostMapping("/campaigns/{id}/activate") Map<String,Object> activateCampaign(@PathVariable UUID id){return campaigns.activate(actors.requireOwner(),id);}
     @PostMapping("/campaigns/{id}/end") Map<String,Object> endCampaign(@PathVariable UUID id){return campaigns.end(actors.requireOwner(),id,null,false);}
+    @PatchMapping("/campaigns/{id}/tasting-event") Map<String,Object> linkTasting(@PathVariable UUID id,@Valid@RequestBody TastingLink r){return campaigns.linkTasting(actors.requireOwner(),id,r.tastingEventId(),r.revision());}
 
     private String write(Object value){try{return json.writeValueAsString(value);}catch(JsonProcessingException e){throw new IllegalStateException(e);}}
     private String sha(String v){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(v.getBytes(StandardCharsets.UTF_8)));}catch(Exception e){throw new IllegalStateException(e);}}
     public record InviteRequest(@Pattern(regexp="OWNER|STAFF")String role){}
     public record StoreSettings(@NotBlank@Size(max=120)String name,@NotBlank@Size(max=300)String address,@Size(max=40)String phone,@NotBlank@Size(max=120)String businessHours,Map<String,Object> settings){}
-    public record CampaignRequest(@NotBlank@Size(max=120)String name,@NotBlank@Size(max=4000)String content,Instant startsAt,Instant endsAt){}
+    public record CampaignRequest(@NotBlank@Size(max=120)String name,@NotBlank@Size(max=4000)String content,Instant startsAt,Instant endsAt,UUID tastingEventId){}
+    public record TastingLink(@NotNull UUID tastingEventId,@Min(1) long revision){}
 }

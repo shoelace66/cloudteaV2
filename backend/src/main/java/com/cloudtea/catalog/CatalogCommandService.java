@@ -109,6 +109,35 @@ public class CatalogCommandService {
         return Map.of("productId",product.toString(),"status","WITHDRAWN");
     }
 
+    @Transactional
+    public void delete(ActorPrincipal a,UUID product) {
+        owner(a);
+        var name=jdbc.sql("SELECT name FROM product WHERE id=:p AND tenant_id=:t::uuid FOR UPDATE")
+                .param("p",product).param("t",a.tenantId()).query(String.class).optional();
+        if(name.isEmpty())return;
+        boolean inUse=jdbc.sql("""
+                SELECT EXISTS(SELECT 1 FROM stock_balance WHERE tenant_id=:t::uuid
+                  AND sku_id IN (SELECT id FROM sku WHERE tenant_id=:t::uuid AND product_id=:p)
+                  AND (reserved>0 OR store_id<>:s::uuid))
+                """).param("t",a.tenantId()).param("p",product).param("s",a.storeId()).query(Boolean.class).single();
+        if(inUse)throw conflict("PRODUCT_IN_USE","商品仍有预占库存或其他门店库存，请先核对后再删除");
+        if(jdbc.sql("SELECT EXISTS(SELECT 1 FROM document WHERE product_id=:p)").param("p",product).query(Boolean.class).single())
+            throw conflict("PRODUCT_HAS_HISTORY","商品仍有关联知识资料，请保留下架状态以便追溯");
+        try {
+            for(String table:List.of("cart_item","price_history","stock_ledger","stock_balance"))
+                jdbc.sql("DELETE FROM "+table+" WHERE tenant_id=:t::uuid AND sku_id IN (SELECT id FROM sku WHERE tenant_id=:t::uuid AND product_id=:p)")
+                        .param("t",a.tenantId()).param("p",product).update();
+            for(String table:List.of("customer_favorite","customer_browse","product_discount","product_batch"))
+                jdbc.sql("DELETE FROM "+table+" WHERE tenant_id=:t::uuid AND product_id=:p")
+                        .param("t",a.tenantId()).param("p",product).update();
+            jdbc.sql("DELETE FROM sku WHERE tenant_id=:t::uuid AND product_id=:p").param("t",a.tenantId()).param("p",product).update();
+            jdbc.sql("DELETE FROM product WHERE tenant_id=:t::uuid AND id=:p").param("t",a.tenantId()).param("p",product).update();
+        }catch(org.springframework.dao.DataIntegrityViolationException ex){
+            throw conflict("PRODUCT_HAS_HISTORY","商品已关联订单、库存盘点或上新流程，请保留下架状态以便追溯");
+        }
+        audit(a,"PRODUCT_DELETED",product,Map.of("name",name.get()));
+    }
+
     private void price(ActorPrincipal a, UUID sku, long price) {
         jdbc.sql("INSERT INTO price_history(tenant_id,sku_id,price_fen,changed_by) VALUES(:t::uuid,:sku,:p,:a::uuid)")
                 .param("t",a.tenantId()).param("sku",sku).param("p",price).param("a",a.actorId()).update();

@@ -17,10 +17,19 @@ public class MembershipService {
     public static String levelText(String level){return switch(level){case "TEA_MASTER"->"雅集会员";case "TEA_REGULAR"->"知茶客";default->"茶友";};}
 
     public Map<String,Object> summary(String tenant,String customer){
-        var result=new LinkedHashMap<String,Object>(jdbc.sql("SELECT level,points_balance,points_balance AS \"pointsBalance\",points_adjustment_debt AS \"adjustmentDebt\",growth_fen AS \"growthFen\",status,joined_at FROM membership WHERE tenant_id=:t::uuid AND customer_id=:c::uuid")
+        var result=new LinkedHashMap<String,Object>(jdbc.sql("""
+                SELECT m.level,m.points_balance,m.points_balance AS "pointsBalance",
+                    m.points_adjustment_debt AS "adjustmentDebt",m.growth_fen AS "growthFen",m.status,m.joined_at,
+                    (SELECT coalesce(sum(p.net_paid_fen),0) FROM points_order_projection p
+                        JOIN customer_order o ON o.tenant_id=p.tenant_id AND o.id=p.order_id
+                        WHERE p.tenant_id=m.tenant_id AND p.customer_id=m.customer_id AND o.payment_mode='DEMO') AS "demoGrowthFen"
+                FROM membership m WHERE m.tenant_id=:t::uuid AND m.customer_id=:c::uuid
+                """)
                 .param("t",tenant).param("c",customer).query().listOfRows().stream().findFirst().orElse(Map.of("level","TEA_FRIEND","points_balance",0L,"pointsBalance",0L,"adjustmentDebt",0L,"growthFen",0L,"status","NOT_JOINED")));
         long growth=((Number)result.get("growthFen")).longValue();String level=level(growth);
-        result.put("level",level);result.put("levelText",levelText(level));result.put("ruleVersion","VERIFIED_NET_PAID_V2");
+        long demoGrowth=((Number)result.getOrDefault("demoGrowthFen",0L)).longValue();
+        result.put("demoGrowthFen",demoGrowth);result.put("verifiedGrowthFen",Math.max(0,growth-demoGrowth));
+        result.put("level",level);result.put("levelText",levelText(level));result.put("ruleVersion","PAID_DEMO_GROWTH_V3");
         result.put("nextLevelText",growth>=200000?"":levelText(growth>=50000?"TEA_MASTER":"TEA_REGULAR"));
         result.put("nextLevelAtFen",growth>=200000?0: growth>=50000?200000:50000);
         result.put("remainingGrowthFen",growth>=200000?0:Math.max(0,(growth>=50000?200000:50000)-growth));

@@ -135,6 +135,53 @@ test('confirmed order prefills a one-use scoped draft without any order API call
   assert(!h.calls.some(item => /\/api\/v1\/orders/.test(item.url)))
 })
 
+test('historical AI product cards resolve full SKU names and artwork without changing confirmed payloads or prices', async () => {
+  const action=proposal('ORDER_PREFILL',{status:'CONFIRMED',payload:{skuId:SKU,name:'50g 罐装',priceFen:16800,quantity:1}})
+  const original=structuredClone(action)
+  const h=harness(input=>input.url.includes('/public/products/')?{skuId:SKU,name:'西湖龙井春茶 50g 罐装',productType:'TEA',priceFen:18800}:input.url.endsWith('/conversations/conversation-1')?snapshot({lastRun:run({actions:[action]}),actions:[action]}):undefined)
+  await h.store.open()
+  assert.equal(h.calls.filter(x=>x.url.includes('/public/products/')).length,1)
+  let definition
+  vm.runInNewContext(fs.readFileSync(path.join(root,'components/customer-agent/index.js'),'utf8'),{
+    require:name=>name.endsWith('presentation')?require('../wechat-miniprogram/utils/presentation'):name.endsWith('voice-input')?{voice:{}}:{store:h.store},Component:value=>{definition=value}
+  })
+  const card=definition.data.vm.actions[0]
+  assert.equal(card.productVisual.name,'西湖龙井春茶 50g 罐装')
+  assert.equal(card.productVisual.image,'/assets/visual/longjing-tea.png')
+  assert.equal(card.productVisual.priceText,'168.00')
+  assert.equal(card.status,'CONFIRMED');assert.equal(card.payload.quantity,1)
+  assert.deepEqual(action,original)
+  assert(h.calls.every(x=>x.method==='GET'))
+  assert.match(fs.readFileSync(path.join(root,'components/customer-agent/index.wxml'),'utf8'),/\{\{item\.productVisual\.name\}\}/)
+})
+
+test('pending cart cards retry display metadata after a network error and refresh catalog types by SKU', async () => {
+  let fail=true
+  const action=proposal('CART_ADD',{payload:{skuId:SKU,name:'双罐装',priceFen:39800,quantity:2}})
+  const h=harness(input=>{
+    if(input.url.endsWith('/conversations/conversation-1'))return snapshot({actions:[action]})
+    if(input.url.includes('/public/products/')){if(fail)throw {code:'NETWORK_ERROR',message:'temporary'};return {skuId:SKU,name:'四季茶韵礼盒 双罐装',productType:'GIFT',priceFen:42800}}
+  })
+  await h.store.open();assert.equal(Object.keys(h.store.getState().actionProducts).length,0)
+  fail=false;await h.store.refresh({refreshProducts:true})
+  assert.equal(h.store.getState().actionProducts[SKU].productType,'GIFT')
+  assert.equal(h.store.getState().manualActions[0].payload.name,'双罐装')
+  assert.equal(h.store.getState().manualActions[0].status,'PENDING')
+  assert(!h.calls.some(x=>x.method==='POST'))
+})
+
+test('a late AI product display lookup cannot populate a different account', async () => {
+  let finish
+  const product=new Promise(resolve=>{finish=resolve})
+  const h=harness(input=>input.url.includes('/public/products/')?product:input.url.endsWith('/conversations/conversation-1')?snapshot({actions:[proposal('ORDER_PREFILL',{payload:{skuId:SKU,name:'50g 罐装'}})]}):undefined)
+  const opening=h.store.open();await new Promise(setImmediate)
+  h.app.globalData.accessToken='bob-token';h.store.syncScope()
+  finish({skuId:SKU,name:'西湖龙井春茶 50g 罐装',productType:'TEA'})
+  await opening
+  assert.equal(Object.keys(h.store.getState().actionProducts).length,0)
+  assert.equal(h.store.getState().manualActions.length,0)
+})
+
 test('product page consumes approved quantity but still requires ordinary quote and purchase confirmation', async () => {
   let page, quoteCalls = 0, orderCalls = 0, confirmations = 0
   const app = { globalData: { tenantId: 't', storeId: 's', demoMode: false } }
@@ -186,6 +233,81 @@ test('source cards follow the current server answer across polling and conversat
   await h.store.switchConversation('conversation-1')
   assert.deepEqual(h.store.getState().run.evidence, [])
   assert.equal(h.store.getState().run.answer, '积分中心可签到。')
+})
+
+function renderAgentState(extra) {
+  const state = { ...harness().store.getState(), ...extra }
+  let definition
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'components/customer-agent/index.js'), 'utf8'), {
+    require: name => name.endsWith('presentation') ? require('../wechat-miniprogram/utils/presentation') :
+      name.endsWith('voice-input') ? { voice: {} } : { store: { getState: () => state } },
+    Component: value => { definition = value }
+  })
+  return definition.data.vm
+}
+
+test('AI bubble displays readable source numbers without changing raw answers or evidence', () => {
+  const key = 'E_73000000000000000000000000000001'
+  const answer = `建议90℃冲泡[E_brew]，蜜甜与花香[${key}]。再次引用[E_brew]。`
+  const evidence = [{ key: 'E_brew', title: '冲泡建议' }, { key, title: '包装资料' }]
+  const current = run({ answer, evidence })
+  const message = { id: 'm1', role: 'ASSISTANT', text: answer, agentRunId: current.id }
+  const before = structuredClone({ current, message })
+  const view = renderAgentState({ run: current, messages: [message] })
+  assert.equal(view.messages[0].displayText, '建议90℃冲泡〔资料1〕，蜜甜与花香〔资料2〕。再次引用〔资料1〕。')
+  assert.deepEqual({ current, message }, before)
+  assert.equal(view.messages[0].text, answer)
+  assert.deepEqual(view.run.evidence, evidence)
+  assert.match(fs.readFileSync(path.join(root, 'components/customer-agent/index.wxml'), 'utf8'), /class="agent-message-text"[^>]*>\{\{item\.displayText\}\}/)
+})
+
+test('old AI replies never borrow sources from a newer run, even with identical text or keys', () => {
+  const answer = '水温90℃[E_shared]。'
+  const messages = [
+    { role: 'ASSISTANT', text: answer, agentRunId: 'old-run' },
+    { role: 'ASSISTANT', text: answer },
+    { role: 'USER', text: '为什么显示[E_shared]？' }
+  ]
+  const current = run({ answer, evidence: [{ key: 'E_shared', title: '当前资料' }] })
+  let view = renderAgentState({ run: current, messages })
+  assert.deepEqual(Array.from(view.messages, m => m.displayText), ['水温90℃。', '水温90℃。', '为什么显示[E_shared]？'])
+  view = renderAgentState({ run: { ...current, id: 'old-run' }, messages })
+  assert.equal(view.messages[0].displayText, '水温90℃〔资料1〕。')
+  assert.equal(view.messages[1].displayText, '水温90℃。')
+})
+
+test('missing or withdrawn evidence cannot produce valid-looking citations', () => {
+  const answer = '首泡20秒[E_missing]，预算[100,200]。[ERROR] [Email] [E1]'
+  const message = { role: 'ASSISTANT', text: answer, agentRunId: 'run-1' }
+  const view = renderAgentState({ run: run({ answer, evidence: [] }), messages: [message] })
+  assert.equal(view.messages[0].displayText, '首泡20秒，预算[100,200]。[ERROR] [Email]')
+  assert.deepEqual(view.run.evidence, [])
+  const notice = '该回答引用的知识已更新或撤回，请重新提问获取有效资料。'
+  assert.equal(renderAgentState({ run: run({ answer: notice }), messages: [{ ...message, text: notice }] }).messages[0].displayText, notice)
+})
+
+test('ordinary AI replies and user input keep their text and paragraph layout', () => {
+  const answer = '红茶建议：\n投茶5克，水温90℃。\n\n下一步请确认。'
+  const view = renderAgentState({ messages: [
+    { role: 'ASSISTANT', text: answer },
+    { role: 'USER', text: '请解释[E_7300000]和[说明]，不要改我的输入。' }
+  ] })
+  assert.equal(view.messages[0].displayText, answer)
+  assert.equal(view.messages[1].displayText, view.messages[1].text)
+})
+
+test('AI markdown emphasis and headings display as readable text while preserving raw records', () => {
+  const answer = '### 红茶推荐\n**云岭蜜香红茶 100g** — 158元\n- 风味：**甜香**、花香🍵\n\n2 * 3 = 6；预算[100,200]。'
+  const view = renderAgentState({ messages: [{role:'ASSISTANT',text:answer},{role:'USER',text:answer}] })
+  assert.equal(view.messages[0].displayText, '红茶推荐\n云岭蜜香红茶 100g — 158元\n- 风味：甜香、花香🍵\n\n2 * 3 = 6；预算[100,200]。')
+  assert.equal(view.messages[0].text, answer)
+  assert.equal(view.messages[1].displayText, answer)
+})
+
+test('readable emphasis keeps validated citation numbering and paragraph breaks', () => {
+  const answer = '**红茶**[E_test]\n\n**蜜香**'
+  const view = renderAgentState({run:run({answer,evidence:[{key:'E_test'}]}),messages:[{role:'ASSISTANT',text:answer,agentRunId:'run-1'}]})
+  assert.equal(view.messages[0].displayText,'红茶〔资料1〕\n\n蜜香')
 })
 
 test('navigation refuses arbitrary URLs, merchant pages and prototype property names', async () => {

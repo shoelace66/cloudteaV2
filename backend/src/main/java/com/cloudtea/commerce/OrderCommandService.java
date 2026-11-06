@@ -33,7 +33,9 @@ public class OrderCommandService {
         List<Map<String,Object>> items=new ArrayList<>(); long total=0;
         for(QuoteItem wanted:request.items()){
             var row=jdbc.sql("""
-                SELECT s.id::text sku_id,s.product_id::text product_id,s.name,s.price_fen,s.revision,
+                SELECT s.id::text sku_id,s.product_id::text product_id,
+                       CASE WHEN strpos(s.name,p.name)>0 THEN s.name ELSE p.name || ' ' || s.name END AS name,
+                       s.price_fen,s.revision,
                        (b.on_hand-b.reserved) available
                 FROM sku s JOIN product p ON p.tenant_id=s.tenant_id AND p.id=s.product_id
                 JOIN stock_balance b ON b.tenant_id=s.tenant_id AND b.sku_id=s.id
@@ -146,6 +148,7 @@ public class OrderCommandService {
                 .param("pid",UUID.randomUUID()).param("t",a.tenantId()).param("o",id).param("channel",row.get("payment_mode")).param("ref",request.reference()).param("amount",row.get("total_fen")).param("actor",a.actorId()).param("raw","{\"manual\":true}").update();
         jdbc.sql("UPDATE customer_coupon SET status='USED',used_at=now() WHERE tenant_id=:t::uuid AND order_id=:id AND status='LOCKED'")
                 .param("t",a.tenantId()).param("id",id).update();
+        if("DEMO".equals(row.get("payment_mode")))points.reconcile(a.tenantId(),id,"DEMO_PAYMENT",null);
         event(a,"ORDER_PAID",id,Objects.equals(row.get("payment_mode"),"DEMO"));return Map.of("id",id.toString(),"paymentStatus","EXTERNAL_CONFIRMED","notice","外部收款人工登记，不代表微信支付已接通");
     }
 
@@ -164,7 +167,22 @@ public class OrderCommandService {
         return Map.of("id",id.toString(),"fulfillmentStatus","FULFILLED");
     }
 
-    private List<Map<String,Object>> orders(String where,ActorPrincipal a){var result=jdbc.sql("SELECT o.id::text,o.order_no,o.payment_status,o.fulfillment_status,o.delivery_mode,o.address_snapshot::text,o.discount_fen,o.total_fen,o.currency,o.payment_mode,o.external_trade_ref,o.created_at,coalesce(json_agg(json_build_object('name',i.name_snapshot,'quantity',i.quantity,'unitPriceFen',i.unit_price_fen)) FILTER(WHERE i.id IS NOT NULL),'[]')::text items FROM customer_order o LEFT JOIN order_item i ON i.order_id=o.id AND i.tenant_id=o.tenant_id "+where+" GROUP BY o.id ORDER BY o.created_at DESC LIMIT 100").param("t",a.tenantId()).param("actor",a.actorId()).param("store",a.storeId()).query().listOfRows();result.forEach(r->r.put("items",read((String)r.get("items"))));return result;}
+    private List<Map<String,Object>> orders(String where,ActorPrincipal a){var result=jdbc.sql("""
+            SELECT o.id::text,o.order_no,o.payment_status,o.fulfillment_status,o.delivery_mode,
+                   o.address_snapshot::text,o.discount_fen,o.total_fen,o.currency,o.payment_mode,
+                   o.external_trade_ref,o.created_at,
+                   coalesce(json_agg(json_build_object(
+                       'skuId',i.sku_id::text,'productId',i.product_id::text,
+                       'name',CASE WHEN i.name_snapshot=s.name AND strpos(i.name_snapshot,p.name)=0
+                                   THEN p.name || ' ' || i.name_snapshot ELSE i.name_snapshot END,
+                       'productType',p.product_type,'teaType',p.tea_type,
+                       'quantity',i.quantity,'unitPriceFen',i.unit_price_fen
+                   ) ORDER BY i.id) FILTER(WHERE i.id IS NOT NULL),'[]')::text items
+            FROM customer_order o
+            LEFT JOIN order_item i ON i.order_id=o.id AND i.tenant_id=o.tenant_id
+            LEFT JOIN sku s ON s.id=i.sku_id AND s.tenant_id=i.tenant_id
+            LEFT JOIN product p ON p.id=i.product_id AND p.tenant_id=i.tenant_id
+            """+where+" GROUP BY o.id ORDER BY o.created_at DESC LIMIT 100").param("t",a.tenantId()).param("actor",a.actorId()).param("store",a.storeId()).query().listOfRows();result.forEach(r->r.put("items",read((String)r.get("items"))));return result;}
     private UUID event(ActorPrincipal a,String type,UUID id,boolean test){UUID event=UUID.randomUUID();jdbc.sql("INSERT INTO business_event(id,tenant_id,store_id,actor_id,event_type,resource_type,resource_id,is_test) VALUES (:event,:t::uuid,:s::uuid,:a::uuid,:type,'order',:id,:test)").param("event",event).param("t",a.tenantId()).param("s",a.storeId()).param("a",a.actorId()).param("type",type).param("id",id).param("test",test).update();return event;}
     private UUID parse(String v,String f){try{return UUID.fromString(v);}catch(Exception e){throw new ApiException(HttpStatus.BAD_REQUEST,"INVALID_IDENTIFIER",f+" 必须是 UUID");}}
     private String write(Object v){try{return json.writeValueAsString(v);}catch(JsonProcessingException e){throw new IllegalStateException(e);}}

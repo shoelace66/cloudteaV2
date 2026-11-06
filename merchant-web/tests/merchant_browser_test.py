@@ -81,11 +81,18 @@ class MerchantBrowserTests(unittest.TestCase):
             if path.endswith("/withdraw"):
                 for row in self.catalog:
                     row["product_status"] = "WITHDRAWN"
+            if request.method == "DELETE" and path.startswith("/api/v1/merchant/catalog/"):
+                product_id = path.rsplit("/", 1)[1]
+                self.catalog = [row for row in self.catalog if row["product_id"] != product_id]
             if path == "/api/v1/merchant/campaigns":
                 self.campaigns.append({"id": "campaign-1", "name": body["name"],
-                                       "content_draft": body["content"], "status": "DRAFT"})
+                                       "content_draft": body["content"], "status": "DRAFT", "revision": 1,
+                                       "tasting_event_id": body.get("tastingEventId"), "tasting_event_title": "测试品鉴"})
             elif path.startswith("/api/v1/merchant/campaigns/"):
-                self.campaigns[0]["status"] = {"approve": "APPROVED", "activate": "ACTIVE", "end": "ENDED"}[path.rsplit("/", 1)[1]]
+                if path.endswith("/tasting-event"):
+                    self.campaigns[0].update({"tasting_event_id": body["tastingEventId"], "tasting_event_title": "测试品鉴", "revision": body["revision"]+1})
+                else:
+                    self.campaigns[0]["status"] = {"approve": "APPROVED", "activate": "ACTIVE", "end": "ENDED"}[path.rsplit("/", 1)[1]]
             return self.fulfill(route, {})
         self.reads.append(path)
         if path == "/api/v1/orders/merchant" and self.hold_orders:
@@ -105,7 +112,7 @@ class MerchantBrowserTests(unittest.TestCase):
             "/api/v1/merchant/knowledge": [{"id": "k1", "title": "红茶冲泡知识", "status": "READY", "version_id": "v1"}],
             "/api/v1/merchant/contest-metrics": {},
             "/api/v1/merchant/metrics/stock-alerts": {"values": []},
-            "/api/v1/merchant/tasting-events": [{"id": "t1", "title": "测试品鉴", "status": "DRAFT"}],
+            "/api/v1/merchant/tasting-events": [{"id": "t1", "title": "测试品鉴", "status": "PUBLISHED", "starts_at": "2099-11-04T09:00:00Z"}],
         }
         self.fulfill(route, copy.deepcopy(values.get(path, [])))
 
@@ -180,6 +187,7 @@ class MerchantBrowserTests(unittest.TestCase):
         self.nav("商品管理")
         expect(self.page.get_by_role("heading", name="商品与实时库存")).to_be_visible()
         expect(self.page.get_by_role("button", name="审核并发布", exact=True)).to_have_count(0)
+        expect(self.page.get_by_role("button", name="删除商品", exact=True)).to_have_count(0)
         expect(self.page.get_by_role("combobox", name="测试红茶商品类型")).to_have_count(0)
         self.nav("营销活动管理")
         expect(self.page.get_by_role("heading", name="优惠券与积分兑换")).to_be_visible()
@@ -189,6 +197,19 @@ class MerchantBrowserTests(unittest.TestCase):
         expect(self.page.get_by_role("heading", name="活动名额与到场")).to_be_visible()
         expect(self.page.get_by_role("button", name="审核发布", exact=True)).to_have_count(0)
         expect(self.page.get_by_role("button", name="取消活动", exact=True)).to_have_count(0)
+
+    def test_product_delete_requires_confirmation_and_refreshes_catalog(self):
+        self.open()
+        self.nav("商品管理")
+        self.page.once("dialog", lambda dialog: dialog.dismiss())
+        self.page.get_by_role("button", name="删除商品", exact=True).click()
+        self.assertFalse(any(path == "/api/v1/merchant/catalog/p1" for path, _ in self.writes))
+        expect(self.page.get_by_role("heading", name="测试红茶", exact=True)).to_be_visible()
+        self.page.once("dialog", lambda dialog: dialog.accept())
+        self.page.get_by_role("button", name="删除商品", exact=True).click()
+        expect(self.page.get_by_role("heading", name="测试红茶", exact=True)).to_have_count(0)
+        expect(self.page.get_by_text("商品已删除", exact=True)).to_be_visible()
+        self.assertEqual(sum(path == "/api/v1/merchant/catalog/p1" for path, _ in self.writes), 1)
 
     def test_marketing_deduplicates_product_options(self):
         self.catalog.append({**self.catalog[0], "sku_id": "s2", "sku_name": "红茶200克"})
@@ -208,11 +229,12 @@ class MerchantBrowserTests(unittest.TestCase):
         panel = self.page.locator("section.panel").filter(has=self.page.get_by_role("heading", name="推广活动", exact=True))
         panel.get_by_label("活动名称", exact=True).fill("秋季红茶上新")
         panel.get_by_label("草稿内容", exact=True).fill("介绍新茶特点、适合人群和活动安排")
+        panel.get_by_label("关联报名品鉴会", exact=True).select_option("t1")
         panel.get_by_role("button", name="保存活动草稿", exact=True).click()
         expect(panel.get_by_text("秋季红茶上新 · 草稿", exact=True)).to_be_visible()
         panel.get_by_role("button", name="审核", exact=True).click()
         expect(panel.get_by_text("秋季红茶上新 · 已审核", exact=True)).to_be_visible()
-        panel.get_by_role("button", name="启用", exact=True).click()
+        panel.get_by_role("button", name="启用并开放展示", exact=True).click()
         expect(panel.get_by_text("秋季红茶上新 · 进行中", exact=True)).to_be_visible()
         panel.get_by_role("button", name="结束", exact=True).click()
         expect(panel.get_by_text("秋季红茶上新 · 已结束", exact=True)).to_be_visible()
@@ -235,11 +257,35 @@ class MerchantBrowserTests(unittest.TestCase):
         expect(panel.get_by_text("已有活动 · 进行中", exact=True)).to_be_visible()
         panel.get_by_label("活动名称", exact=True).fill("店员草稿")
         panel.get_by_label("草稿内容", exact=True).fill("等待店主审核的活动内容")
+        panel.get_by_label("关联报名品鉴会", exact=True).select_option("t1")
         panel.get_by_role("button", name="保存活动草稿", exact=True).click()
         expect(panel.get_by_text("店员草稿 · 草稿", exact=True)).to_be_visible()
-        for name in ("审核", "启用", "结束"):
+        for name in ("审核", "启用并开放展示", "保存关联", "结束"):
             expect(panel.get_by_role("button", name=name, exact=True)).to_have_count(0)
         self.assertEqual(len(self.writes), 1)
+
+    def test_existing_active_campaign_can_link_the_original_booking_event(self):
+        self.campaigns = [{"id": "old", "name": "茶礼搭配活动", "status": "ACTIVE", "revision": 3}]
+        self.open()
+        self.nav("营销活动管理")
+        panel = self.page.locator("section.panel").filter(has=self.page.get_by_role("heading", name="推广活动", exact=True))
+        expect(panel.get_by_text("未关联报名品鉴会，用户端不会显示为可报名活动。", exact=True)).to_be_visible()
+        panel.get_by_label("茶礼搭配活动关联报名品鉴会", exact=True).select_option("t1")
+        panel.get_by_role("button", name="保存关联", exact=True).click()
+        expect(panel.get_by_text("报名品鉴会：测试品鉴", exact=True)).to_be_visible()
+        expect(panel.get_by_role("button", name="保存关联", exact=True)).to_have_count(0)
+        self.assertEqual(self.writes, [("/api/v1/merchant/campaigns/old/tasting-event", {"tastingEventId": "t1", "revision": 3})])
+        if os.environ.get("MERCHANT_TEST_ARTIFACTS"):
+            self.page.screenshot(path=str(Path(os.environ["MERCHANT_TEST_ARTIFACTS"]) / "campaign-linked-desktop.png"), full_page=True)
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 390)
+
+    def test_unlinked_approved_campaign_cannot_claim_it_is_ready_for_user_registration(self):
+        self.campaigns = [{"id": "old", "name": "未关联推广", "status": "APPROVED", "revision": 2}]
+        self.open()
+        self.nav("营销活动管理")
+        expect(self.page.get_by_role("button", name="启用并开放展示", exact=True)).to_be_disabled()
+        self.assertEqual(self.writes, [])
 
     def test_product_type_failure_restores_persisted_value(self):
         self.reject_type = True
