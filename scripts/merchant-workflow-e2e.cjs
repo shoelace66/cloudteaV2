@@ -15,7 +15,7 @@ async function run(){
   page.on('response',async r=>{if(r.url().endsWith('/api/v1/merchant/workflows/runs')&&r.status()===201)runId=(await r.json()).id})
   try{
     const fixture=path.join(output,'synthetic-product-fixture.png')
-    await page.setContent('<html><body style="margin:0;background:#e8e6d4;width:600px;height:720px;display:grid;place-items:center"><div style="width:250px;height:400px;background:#28573d;border:12px solid #af995f;border-radius:15px;text-align:center;box-shadow:20px 20px 30px #18332233;display:flex;flex-direction:column;justify-content:center;color:#f8f1d6;font-family:serif"><b style="font-size:64px">云茶社</b><p style="font-size:30px">上新流程测试</p><p>合成测试图 · 非商品实拍</p></div></body></html>')
+    await page.setContent('<html><body style="margin:0;background:#e8e6d4;width:600px;height:720px;display:grid;place-items:center"><div style="width:250px;height:400px;background:#28573d;border:12px solid #af995f;border-radius:15px;text-align:center;box-shadow:20px 20px 30px #18332233;display:flex;flex-direction:column;justify-content:center;color:#f8f1d6;font-family:serif"><b style="font-size:64px">知茶智坊</b><p style="font-size:30px">上新流程测试</p><p>合成测试图 · 非商品实拍</p></div></body></html>')
     await page.screenshot({path:fixture,clip:{x:0,y:0,width:600,height:720}})
     await page.goto(web);await page.getByRole('heading',{name:'经营总览',exact:true}).waitFor()
     await page.locator('.session-bar select').selectOption('staff')

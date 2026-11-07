@@ -1,6 +1,6 @@
 // Add reusable demo service data without deleting existing records.
 const base=process.env.CLOUDTEA_DEMO_API||'https://envofcloudtea-d5gzdwmw52e1d5aeb-1413943685.ap-shanghai.app.tcloudbase.com';
-const title='云茶社演示品鉴会 · 红茶与乌龙';
+const title='知茶智坊演示品鉴会 · 红茶与乌龙';
 async function api(url,body){const response=await fetch(base+url,{method:body?'POST':'GET',headers:{'content-type':'application/json','X-Dev-Actor':'owner'},body:body?JSON.stringify(body):undefined});const result=await response.json();if(!response.ok)throw new Error(JSON.stringify(result));return result}
 (async()=>{
  const events=await api('/api/v1/merchant/tasting-events');

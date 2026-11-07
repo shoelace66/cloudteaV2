@@ -29,7 +29,7 @@ public class PosterRenderer {
         try {
             byte[] bytes=Files.readAllBytes(Path.of(config.fontPath()));
             Font loaded=Font.createFonts(new ByteArrayInputStream(bytes))[0];
-            if(loaded.canDisplayUpTo("云茶社新品到店预约试饮价格")!=-1)throw unavailable();
+            if(loaded.canDisplayUpTo("知茶智坊新品到店预约试饮价格")!=-1)throw unavailable();
             font=loaded;fontHash=WorkflowRepository.sha(bytes);return font;
         }catch(Exception ex){throw unavailable();}
     }
@@ -46,7 +46,7 @@ public class PosterRenderer {
             g.setColor(cream);g.fillRect(0,0,width,height);
             if(kind.equals("BANNER")) {
                 g.setColor(green);g.fillRect(0,0,800,height);
-                text(g,base,30,gold,"云茶社 · 新茶到店",60,76,680,1,40);
+                text(g,base,30,gold,"知茶智坊 · 新茶到店",60,76,680,1,40);
                 text(g,base,52,cream,copy.path("title").asText(),60,170,680,2,72);
                 text(g,base,27,cream,copy.path("subtitle").asText(),60,340,680,2,40);
                 text(g,base,25,cream,productName,60,450,680,2,35);
@@ -61,7 +61,7 @@ public class PosterRenderer {
                 text(g,base,22,green,"查看茶品  ›",535,713,180,1,28);
             } else {
                 g.setColor(green);g.fillRect(0,0,width,150);
-                text(g,base,40,cream,"云茶社 · 新茶到店",60,96,960,1,52);
+                text(g,base,40,cream,"知茶智坊 · 新茶到店",60,96,960,1,52);
                 photo(g,source,60,190,960,650);
                 text(g,base,48,green,copy.path("title").asText(),60,930,960,2,65);
                 text(g,base,29,green,copy.path("subtitle").asText(),60,1090,960,2,43);

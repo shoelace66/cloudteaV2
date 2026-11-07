@@ -84,15 +84,15 @@ onMounted(async () => {
 
 <template>
   <main v-if="!authenticated" class="login-layout">
-    <section class="login-story"><div class="brand-mark">茶</div><p class="eyebrow">CLOUDTEA / ADMINISTRATION</p><h1>秩序清晰，<br>服务长青。</h1><p>云茶社平台管理系统</p><div class="login-foot">独立管理员身份 · 可追溯管理操作<br>商家经营请使用商家工作台</div></section>
+    <section class="login-story"><div class="brand-mark">茶</div><p class="eyebrow">CLOUDTEA / ADMINISTRATION</p><h1>秩序清晰，<br>服务长青。</h1><p>知茶智坊平台管理系统</p><div class="login-foot">独立管理员身份 · 可追溯管理操作<br>商家经营请使用商家工作台</div></section>
     <section class="login-form"><p class="eyebrow">ADMIN ACCESS</p><h2>登录平台管理</h2><p class="muted">使用部署时配置的平台管理员账号。店主和店员账号不能进入此系统。</p>
       <form @submit.prevent="enter(false)"><label>管理员账号<input v-model.trim="credentials.username" autocomplete="username" required pattern="[a-zA-Z0-9_.-]{3,64}" placeholder="管理员登录名"></label><label>密码<input v-model="credentials.password" type="password" autocomplete="current-password" required maxlength="72"></label><p v-if="error" class="error" role="alert">{{ error }}</p><button class="primary" :disabled="busy">{{ busy ? '验证身份中…' : '安全登录 →' }}</button></form>
       <button v-if="demoAvailable" class="demo-button" :disabled="busy" @click="enter(true)">进入本地演示（管理员）</button><p v-if="demoAvailable" class="muted small">当前环境开启了开发身份。部署上线前必须关闭。</p>
     </section>
   </main>
   <div v-else class="admin-shell">
-    <aside class="sidebar"><div class="brand"><span class="brand-mark">茶</span><div><strong>云茶社</strong><small>平台管理 · ADMIN</small></div></div><nav aria-label="平台管理导航"><button v-for="item in nav" :key="item.id" :class="{ selected: active === item.id }" :aria-current="active === item.id ? 'page' : undefined" @click="navigate(item.id)"><span>{{ item.icon }}</span>{{ item.title }}</button></nav><div class="scope-note"><span class="scope-dot"></span>平台级管理权限<p>独立于顾客和商家身份<br>所有修改记录审计</p></div><button class="logout" @click="leave">退出登录 ↗</button></aside>
-    <main class="workspace"><header class="topbar"><span>云茶社 / {{ current.title }}</span><span class="environment">{{ demo ? '本地演示环境' : '管理员会话' }}</span></header>
+    <aside class="sidebar"><div class="brand"><span class="brand-mark">茶</span><div><strong>知茶智坊</strong><small>平台管理 · ADMIN</small></div></div><nav aria-label="平台管理导航"><button v-for="item in nav" :key="item.id" :class="{ selected: active === item.id }" :aria-current="active === item.id ? 'page' : undefined" @click="navigate(item.id)"><span>{{ item.icon }}</span>{{ item.title }}</button></nav><div class="scope-note"><span class="scope-dot"></span>平台级管理权限<p>独立于顾客和商家身份<br>所有修改记录审计</p></div><button class="logout" @click="leave">退出登录 ↗</button></aside>
+    <main class="workspace"><header class="topbar"><span>知茶智坊 / {{ current.title }}</span><span class="environment">{{ demo ? '本地演示环境' : '管理员会话' }}</span></header>
       <div class="page-title"><div><p class="eyebrow">{{ current.caption }}</p><h1>{{ current.title }}</h1></div><button class="secondary" :disabled="loading" @click="load">{{ loading ? '同步中…' : '刷新数据 ↻' }}</button></div>
       <p v-if="error && !dialog" role="alert" class="error">{{ error }}</p><p v-if="notice" role="status" class="notice">{{ notice }}</p>
       <div class="subnav"><button @click="navigate('users')">用户</button><button @click="navigate('tenants')">商家</button><button @click="navigate('stores')">门店</button><button @click="navigate('knowledge')">茶品知识</button><button @click="navigate('audit')">管理审计</button></div>

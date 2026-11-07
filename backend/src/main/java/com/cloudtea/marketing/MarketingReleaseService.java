@@ -65,7 +65,7 @@ public class MarketingReleaseService {
                         .put("publishedAt",instant(row.get("created_at"))).put("exportedAt",java.time.Instant.now().toString());
                 manifest.set("product",db.read(row.get("manifest")).path("product"));manifest.set("files",db.json.valueToTree(fileHashes));
                 entry(zip,"manifest.json",db.write(manifest).getBytes(StandardCharsets.UTF_8));
-                entry(zip,"README.txt","商品及素材已在云茶社审核；下载不代表已在外部社交平台发布。发布前请确认当前商品信息与售价。".getBytes(StandardCharsets.UTF_8));
+                entry(zip,"README.txt","商品及素材已在知茶智坊审核；下载不代表已在外部社交平台发布。发布前请确认当前商品信息与售价。".getBytes(StandardCharsets.UTF_8));
                 zip.finish();if(bytes.size()>30L*1024*1024)throw invalid("导出素材超过30MB，请调整图片后重新生成");
                 result=new MarketingMediaService.FileContent(bytes.toByteArray(),"application/zip",channel+"-"+release+".zip");
             }catch(IOException ex){throw new IllegalStateException("Cannot assemble marketing export",ex);}

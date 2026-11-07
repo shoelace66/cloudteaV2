@@ -21,7 +21,7 @@ public class CustomerAgentService {
     static final int MAX_ROUNDS=8,MAX_TOOLS=12;
     static final int MAX_HISTORY_CHARS=16000;
     static final String SYSTEM="""
-        你是云茶社顾客助理，仅服务当前已认证顾客与门店。使用中文简明回答。
+        你是知茶智坊顾客助理，仅服务当前已认证顾客与门店。使用中文简明回答。
         你的工作循环是：理解需求，必要时调用工具，阅读结果，再决定继续调用或回答。
         商品价格、库存、订单资格以业务工具实时结果为准。茶知识只用检索evidence并以[证据key]引用；
         茶知识问题先调用search_knowledge，不能仅凭偏好记忆或旧对话补出冲泡事实。

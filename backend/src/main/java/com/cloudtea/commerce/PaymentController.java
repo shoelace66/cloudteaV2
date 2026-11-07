@@ -47,7 +47,7 @@ public class PaymentController {
                 .orElseThrow(() -> new ApiException(HttpStatus.CONFLICT, "ORDER_NOT_PREPAYABLE", "订单不存在或当前状态不能发起微信支付"));
         String openId = Objects.toString(order.get("wechat_openid"), "");
         if (openId.isBlank()) throw new ApiException(HttpStatus.CONFLICT, "WECHAT_IDENTITY_REQUIRED", "当前账号未绑定微信身份");
-        var result = gateway.createPrepay(Objects.toString(order.get("order_no")), ((Number) order.get("total_fen")).longValue(), openId, "云茶社门店订单");
+        var result = gateway.createPrepay(Objects.toString(order.get("order_no")), ((Number) order.get("total_fen")).longValue(), openId, "知茶智坊门店订单");
         jdbc.sql("INSERT INTO payment_record(id,tenant_id,order_id,channel,channel_transaction_id,amount_fen,status,raw_reference) VALUES (:id,:t::uuid,:o::uuid,'WECHAT',:prepay,:amount,'PENDING',CAST(:raw AS jsonb))")
                 .param("id", UUID.randomUUID()).param("t", actor.tenantId()).param("o", order.get("id"))
                 .param("prepay", result.prepayId()).param("amount", order.get("total_fen")).param("raw", "{\"kind\":\"prepay\"}").update();
