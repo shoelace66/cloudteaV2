@@ -78,9 +78,28 @@ async function main(){
   await test('Merchant settings and marketing campaign draft-review-activate-end',async()=>{
    await browserPage.getByRole('button',{name:'账号管理中心'}).click();await browserPage.getByLabel('联系电话').fill('02800000000');await browserPage.getByRole('button',{name:'保存门店信息'}).click();await browserPage.getByRole('status').filter({hasText:'门店设置已保存'}).waitFor();assert.equal((await api('/api/v1/merchant/settings')).phone,'02800000000');
    assert.equal(await browserPage.getByRole('button',{name:'保存活动草稿',exact:true}).count(),0)
+   const startsAt=new Date(Date.now()+3600000).toISOString()
+   const endsAt=new Date(Date.now()+7200000).toISOString()
+   const tasting=await api('/api/v1/merchant/tasting-events','POST',{
+    title:'端到端验收品鉴会',description:'到店品饮与交流。',startsAt,endsAt,capacity:6,waitlistEnabled:false
+   })
+   await api('/api/v1/merchant/tasting-events/'+tasting.id+'/publish','POST',{})
    await browserPage.getByRole('button',{name:'营销活动管理',exact:true}).click()
    const campaignPanel=browserPage.locator('section.panel').filter({has:browserPage.getByRole('heading',{name:'推广活动',exact:true})})
-   const name='验收品茶邀请 '+Date.now();await campaignPanel.getByLabel('活动名称',{exact:true}).fill(name);await campaignPanel.getByLabel('草稿内容',{exact:true}).fill('欢迎自愿预约门店茶品体验，具体内容以门店公布为准。');await campaignPanel.getByRole('button',{name:'保存活动草稿'}).click();await browserPage.getByRole('status').filter({hasText:'活动草稿已保存'}).waitFor();const row=campaignPanel.locator('.mini-row').filter({hasText:name});await row.getByRole('button',{name:'审核',exact:true}).click();await browserPage.getByRole('status').filter({hasText:'活动文案已审核'}).waitFor();await row.getByRole('button',{name:'启用',exact:true}).click();await browserPage.getByRole('status').filter({hasText:'活动已启用'}).waitFor();await row.getByRole('button',{name:'结束',exact:true}).click();await browserPage.getByRole('status').filter({hasText:'活动已结束'}).waitFor();assert((await api('/api/v1/merchant/campaigns')).some(x=>x.name===name&&x.status==='ENDED'))
+   const name='验收品茶邀请 '+Date.now()
+   await campaignPanel.getByLabel('活动名称',{exact:true}).fill(name)
+   await campaignPanel.getByLabel('草稿内容',{exact:true}).fill('欢迎自愿预约门店茶品体验，具体内容以门店公布为准。')
+   await campaignPanel.getByLabel('关联报名品鉴会',{exact:true}).selectOption(tasting.id)
+   await campaignPanel.getByRole('button',{name:'保存活动草稿'}).click()
+   await browserPage.getByRole('status').filter({hasText:'活动草稿已保存'}).waitFor()
+   const row=campaignPanel.locator('.mini-row').filter({hasText:name})
+   await row.getByRole('button',{name:'审核',exact:true}).click()
+   await browserPage.getByRole('status').filter({hasText:'活动文案已审核'}).waitFor()
+   await row.getByRole('button',{name:'启用并开放展示',exact:true}).click()
+   await browserPage.getByRole('status').filter({hasText:'活动已启用'}).waitFor()
+   await row.getByRole('button',{name:'结束',exact:true}).click()
+   await browserPage.getByRole('status').filter({hasText:'活动已结束'}).waitFor()
+   assert((await api('/api/v1/merchant/campaigns')).some(x=>x.name===name&&x.status==='ENDED'&&x.tasting_event_id===tasting.id))
   })
   await test('Merchant experiment controls removed and staff invitation acceptance',async()=>{
    assert.equal(await browserPage.getByRole('button',{name:'保存实验草稿',exact:true}).count(),0)

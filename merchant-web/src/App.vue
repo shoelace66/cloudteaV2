@@ -178,7 +178,7 @@ const workItems = computed(() => {
     <aside class="sidebar">
       <div class="brand"><div class="brand-mark">茶</div><div><strong>知茶智坊</strong><span>商家工作台</span></div></div>
       <div class="store-card"><small>当前门店</small><b>{{storeInfo.name || '正在加载门店'}}</b><span><i></i> {{identity.demoMode?'本地演示':'已认证门店'}}</span></div>
-      <nav aria-label="工作台导航"><button v-for="item in nav.filter(x=>isOwner || x[0]!=='settings')" :key="item[0]" :aria-current="active === item[0] ? 'page' : undefined" :class="{ active: active === item[0] }" @click="active = item[0]"><em aria-hidden="true">{{ item[2] }}</em>{{ item[1] }}<span>›</span></button></nav>
+      <nav aria-label="工作台导航"><button v-for="item in nav.filter(x=>isOwner || x[0]!=='settings')" :key="item[0]" :aria-current="active === item[0] ? 'page' : undefined" :class="{ active: active === item[0] }" @click="active = item[0]"><em aria-hidden="true">{{ item[2] }}</em>{{ item[1] }}<span aria-hidden="true">›</span></button></nav>
       <div class="account"><div class="avatar">茶</div><div><b>{{isOwner?'门店店主':'门店店员'}}</b><small>{{identity.demoMode?'演示账号':'微信认证账号'}}</small></div></div>
     </aside>
 
