@@ -1,43 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="7174" viewBox="0 0 1900 7174" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="7338" viewBox="0 0 1900 7338" role="img" aria-labelledby="title description">
 <title id="title">CloudTea V2 真实代码结构树</title>
 <desc id="description">按仓库目录、模块、源文件路径展开的结构树，叶节点列出技术选型和代码位置；全部已跟踪文件恰好归属一个叶节点。</desc>
 <style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}.branch{fill:none;stroke:#83a095;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.muted{fill:#52675e}</style>
-<rect width="1900" height="7174" fill="#f5f6f0"/>
+<rect width="1900" height="7338" fill="#f5f6f0"/>
 <text x="54" y="55" font-size="18" fill="#60746c" font-weight="700">CLOUDTEA V2 / 源码结构</text>
 <text x="54" y="112" font-size="38" fill="#193f36" font-weight="700">真实项目架构树</text>
 <text x="54" y="151" font-size="18" fill="#52675e" font-weight="400">仓库 → 实际目录/模块 → 实现叶节点；每片叶子标注技术与可定位的代码路径</text>
-<text x="54" y="183" font-size="17" fill="#52675e" font-weight="400">7 个仓库分区 · 35 个模块 · 84 个实现叶节点</text>
-<rect x="40" y="3917" width="190" height="82" rx="12" fill="#193f36" stroke="none"/>
-<text x="62" y="3954" font-size="20" fill="#ffffff" font-weight="700">CloudTea V2</text>
-<text x="62" y="3981" font-size="15" fill="#dcf0e5" font-weight="400">代码仓库</text>
-<path class="branch" d="M230 3958 H249 V945 H268"/>
+<text x="54" y="183" font-size="17" fill="#52675e" font-weight="400">8 个仓库分区 · 37 个模块 · 86 个实现叶节点</text>
+<rect x="40" y="4040" width="190" height="82" rx="12" fill="#193f36" stroke="none"/>
+<text x="62" y="4077" font-size="20" fill="#ffffff" font-weight="700">CloudTea V2</text>
+<text x="62" y="4104" font-size="15" fill="#dcf0e5" font-weight="400">代码仓库</text>
+<path class="branch" d="M230 4081 H249 V945 H268"/>
 <rect x="268" y="909" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
 <text x="282" y="940" font-size="16" fill="#193f36" font-weight="700">1  微信小程序 wechat-miniprogram/</text>
 <text x="282" y="965" font-size="13" fill="#52675e" font-weight="400">5 个模块</text>
-<path class="branch" d="M230 3958 H249 V2052 H268"/>
+<path class="branch" d="M230 4081 H249 V2052 H268"/>
 <rect x="268" y="2016" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
 <text x="282" y="2047" font-size="16" fill="#193f36" font-weight="700">2  商家工作台 merchant-web/</text>
 <text x="282" y="2072" font-size="13" fill="#52675e" font-weight="400">3 个模块</text>
-<path class="branch" d="M230 3958 H249 V3979 H268"/>
-<rect x="268" y="3943" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
-<text x="282" y="3974" font-size="16" fill="#193f36" font-weight="700">3  统一后端 backend/</text>
-<text x="282" y="3999" font-size="13" fill="#52675e" font-weight="400">18 个模块</text>
-<path class="branch" d="M230 3958 H249 V5701 H268"/>
-<rect x="268" y="5665" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
-<text x="282" y="5696" font-size="16" fill="#193f36" font-weight="700">4  接口契约 contracts/</text>
-<text x="282" y="5721" font-size="13" fill="#52675e" font-weight="400">2 个模块</text>
-<path class="branch" d="M230 3958 H249 V6029 H268"/>
-<rect x="268" y="5993" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
-<text x="282" y="6024" font-size="16" fill="#193f36" font-weight="700">5  部署配置 deploy/</text>
-<text x="282" y="6049" font-size="13" fill="#52675e" font-weight="400">2 个模块</text>
-<path class="branch" d="M230 3958 H249 V6521 H268"/>
-<rect x="268" y="6485" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
-<text x="282" y="6516" font-size="16" fill="#193f36" font-weight="700">6  验证与交付</text>
-<text x="282" y="6541" font-size="13" fill="#52675e" font-weight="400">3 个模块</text>
-<path class="branch" d="M230 3958 H249 V6972 H268"/>
-<rect x="268" y="6936" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
-<text x="282" y="6967" font-size="16" fill="#193f36" font-weight="700">7  独立管理后台 admin-web/</text>
-<text x="282" y="6992" font-size="13" fill="#52675e" font-weight="400">2 个模块</text>
+<path class="branch" d="M230 4081 H249 V4020 H268"/>
+<rect x="268" y="3984" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
+<text x="282" y="4015" font-size="16" fill="#193f36" font-weight="700">3  统一后端 backend/</text>
+<text x="282" y="4040" font-size="13" fill="#52675e" font-weight="400">19 个模块</text>
+<path class="branch" d="M230 4081 H249 V5783 H268"/>
+<rect x="268" y="5747" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
+<text x="282" y="5778" font-size="16" fill="#193f36" font-weight="700">4  接口契约 contracts/</text>
+<text x="282" y="5803" font-size="13" fill="#52675e" font-weight="400">2 个模块</text>
+<path class="branch" d="M230 4081 H249 V6111 H268"/>
+<rect x="268" y="6075" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
+<text x="282" y="6106" font-size="16" fill="#193f36" font-weight="700">5  部署配置 deploy/</text>
+<text x="282" y="6131" font-size="13" fill="#52675e" font-weight="400">2 个模块</text>
+<path class="branch" d="M230 4081 H249 V6603 H268"/>
+<rect x="268" y="6567" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
+<text x="282" y="6598" font-size="16" fill="#193f36" font-weight="700">6  验证与交付</text>
+<text x="282" y="6623" font-size="13" fill="#52675e" font-weight="400">3 个模块</text>
+<path class="branch" d="M230 4081 H249 V7054 H268"/>
+<rect x="268" y="7018" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
+<text x="282" y="7049" font-size="16" fill="#193f36" font-weight="700">7  独立管理后台 admin-web/</text>
+<text x="282" y="7074" font-size="13" fill="#52675e" font-weight="400">2 个模块</text>
+<path class="branch" d="M230 4081 H249 V7218 H268"/>
+<rect x="268" y="7182" width="282" height="72" rx="12" fill="#dceae2" stroke="#c5d9ce"/>
+<text x="282" y="7213" font-size="16" fill="#193f36" font-weight="700">8  顾客网页体验版 h5-app/</text>
+<text x="282" y="7238" font-size="13" fill="#52675e" font-weight="400">1 个模块</text>
 <path class="branch" d="M550 945 H574 V289 H598"/>
 <rect x="598" y="257" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="284" font-size="16" fill="#193f36" font-weight="700">1.1  应用入口与全局配置</text>
@@ -70,114 +74,122 @@
 <rect x="598" y="2307" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="2334" font-size="16" fill="#193f36" font-weight="700">2.3  构建与静态服务</text>
 <text x="613" y="2358" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V2503 H598"/>
+<path class="branch" d="M550 4020 H574 V2503 H598"/>
 <rect x="598" y="2471" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="2498" font-size="16" fill="#193f36" font-weight="700">3.1  应用入口与构建</text>
 <text x="613" y="2522" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V2708 H598"/>
+<path class="branch" d="M550 4020 H574 V2708 H598"/>
 <rect x="598" y="2676" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="2703" font-size="16" fill="#193f36" font-weight="700">3.2  身份 identity/</text>
 <text x="613" y="2727" font-size="13" fill="#52675e" font-weight="400">3 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V2913 H598"/>
+<path class="branch" d="M550 4020 H574 V2913 H598"/>
 <rect x="598" y="2881" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="2908" font-size="16" fill="#193f36" font-weight="700">3.3  商品 catalog/</text>
 <text x="613" y="2932" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V3077 H598"/>
+<path class="branch" d="M550 4020 H574 V3077 H598"/>
 <rect x="598" y="3045" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="3072" font-size="16" fill="#193f36" font-weight="700">3.4  知识 knowledge/</text>
 <text x="613" y="3096" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V3323 H598"/>
+<path class="branch" d="M550 4020 H574 V3323 H598"/>
 <rect x="598" y="3291" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="3318" font-size="16" fill="#193f36" font-weight="700">3.5  AI 任务 assistant/</text>
 <text x="613" y="3342" font-size="13" fill="#52675e" font-weight="400">4 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V3651 H598"/>
+<path class="branch" d="M550 4020 H574 V3651 H598"/>
 <rect x="598" y="3619" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="3646" font-size="16" fill="#193f36" font-weight="700">3.6  交易 commerce/</text>
 <text x="613" y="3670" font-size="13" fill="#52675e" font-weight="400">4 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V3897 H598"/>
+<path class="branch" d="M550 4020 H574 V3897 H598"/>
 <rect x="598" y="3865" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="3892" font-size="16" fill="#193f36" font-weight="700">3.7  顾客 customer/</text>
 <text x="613" y="3916" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V4020 H598"/>
+<path class="branch" d="M550 4020 H574 V4020 H598"/>
 <rect x="598" y="3988" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="4015" font-size="16" fill="#193f36" font-weight="700">3.8  预约 booking/</text>
 <text x="613" y="4039" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V4225 H598"/>
+<path class="branch" d="M550 4020 H574 V4225 H598"/>
 <rect x="598" y="4193" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="4220" font-size="16" fill="#193f36" font-weight="700">3.9  运营 operations/</text>
 <text x="613" y="4244" font-size="13" fill="#52675e" font-weight="400">4 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V4594 H598"/>
+<path class="branch" d="M550 4020 H574 V4594 H598"/>
 <rect x="598" y="4562" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="4589" font-size="16" fill="#193f36" font-weight="700">3.10  外部适配 integration/</text>
 <text x="613" y="4613" font-size="13" fill="#52675e" font-weight="400">5 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V4881 H598"/>
+<path class="branch" d="M550 4020 H574 V4881 H598"/>
 <rect x="598" y="4849" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="4876" font-size="16" fill="#193f36" font-weight="700">3.11  共享能力 shared/</text>
 <text x="613" y="4900" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V5004 H598"/>
+<path class="branch" d="M550 4020 H574 V5004 H598"/>
 <rect x="598" y="4972" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="4999" font-size="16" fill="#193f36" font-weight="700">3.12  数据库资源 resources/</text>
 <text x="613" y="5023" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V5086 H598"/>
+<path class="branch" d="M550 4020 H574 V5086 H598"/>
 <rect x="598" y="5054" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="5081" font-size="16" fill="#193f36" font-weight="700">3.13  后端测试 src/test/</text>
 <text x="613" y="5105" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V5168 H598"/>
+<path class="branch" d="M550 4020 H574 V5168 H598"/>
 <rect x="598" y="5136" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="5163" font-size="16" fill="#193f36" font-weight="700">3.14  顾客智能体 customeragent/</text>
 <text x="613" y="5187" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V5250 H598"/>
+<path class="branch" d="M550 4020 H574 V5250 H598"/>
 <rect x="598" y="5218" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="5245" font-size="16" fill="#193f36" font-weight="700">3.15  顾客知识图谱 knowledgegraph/</text>
 <text x="613" y="5269" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V5332 H598"/>
+<path class="branch" d="M550 4020 H574 V5332 H598"/>
 <rect x="598" y="5300" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="5327" font-size="16" fill="#193f36" font-weight="700">3.16  独立管理 API admin/</text>
 <text x="613" y="5351" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V5414 H598"/>
+<path class="branch" d="M550 4020 H574 V5414 H598"/>
 <rect x="598" y="5382" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="5409" font-size="16" fill="#193f36" font-weight="700">3.17  商品上新 merchantworkflow/</text>
 <text x="613" y="5433" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 3979 H574 V5496 H598"/>
+<path class="branch" d="M550 4020 H574 V5496 H598"/>
 <rect x="598" y="5464" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
 <text x="613" y="5491" font-size="16" fill="#193f36" font-weight="700">3.18  素材与推广 marketing/</text>
 <text x="613" y="5515" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 5701 H574 V5660 H598"/>
-<rect x="598" y="5628" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
-<text x="613" y="5655" font-size="16" fill="#193f36" font-weight="700">4.1  HTTP 接口契约</text>
-<text x="613" y="5679" font-size="13" fill="#52675e" font-weight="400">3 个实现叶节点</text>
-<path class="branch" d="M550 5701 H574 V5824 H598"/>
-<rect x="598" y="5792" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
-<text x="613" y="5819" font-size="16" fill="#193f36" font-weight="700">4.2  结构化对象契约</text>
-<text x="613" y="5843" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 6029 H574 V5947 H598"/>
-<rect x="598" y="5915" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
-<text x="613" y="5942" font-size="16" fill="#193f36" font-weight="700">5.1  本地与生产编排</text>
-<text x="613" y="5966" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 6029 H574 V6111 H598"/>
-<rect x="598" y="6079" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
-<text x="613" y="6106" font-size="16" fill="#193f36" font-weight="700">5.2  环境变量与首位店主</text>
-<text x="613" y="6130" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 6521 H574 V6357 H598"/>
-<rect x="598" y="6325" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
-<text x="613" y="6352" font-size="16" fill="#193f36" font-weight="700">6.1  持续集成与本地脚本</text>
-<text x="613" y="6376" font-size="13" fill="#52675e" font-weight="400">4 个实现叶节点</text>
-<path class="branch" d="M550 6521 H574 V6603 H598"/>
-<rect x="598" y="6571" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
-<text x="613" y="6598" font-size="16" fill="#193f36" font-weight="700">6.2  评测资料与报告</text>
-<text x="613" y="6622" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 6521 H574 V6767 H598"/>
-<rect x="598" y="6735" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
-<text x="613" y="6762" font-size="16" fill="#193f36" font-weight="700">6.3  项目文档</text>
-<text x="613" y="6786" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
-<path class="branch" d="M550 6972 H574 V6890 H598"/>
-<rect x="598" y="6858" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
-<text x="613" y="6885" font-size="16" fill="#193f36" font-weight="700">7.1  平台管理界面</text>
-<text x="613" y="6909" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
-<path class="branch" d="M550 6972 H574 V7013 H598"/>
-<rect x="598" y="6981" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
-<text x="613" y="7008" font-size="16" fill="#193f36" font-weight="700">7.2  构建与部署</text>
-<text x="613" y="7032" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
+<path class="branch" d="M550 4020 H574 V5578 H598"/>
+<rect x="598" y="5546" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="5573" font-size="16" fill="#193f36" font-weight="700">3.19  顾客评价 reviews/</text>
+<text x="613" y="5597" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
+<path class="branch" d="M550 5783 H574 V5742 H598"/>
+<rect x="598" y="5710" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="5737" font-size="16" fill="#193f36" font-weight="700">4.1  HTTP 接口契约</text>
+<text x="613" y="5761" font-size="13" fill="#52675e" font-weight="400">3 个实现叶节点</text>
+<path class="branch" d="M550 5783 H574 V5906 H598"/>
+<rect x="598" y="5874" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="5901" font-size="16" fill="#193f36" font-weight="700">4.2  结构化对象契约</text>
+<text x="613" y="5925" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
+<path class="branch" d="M550 6111 H574 V6029 H598"/>
+<rect x="598" y="5997" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="6024" font-size="16" fill="#193f36" font-weight="700">5.1  本地与生产编排</text>
+<text x="613" y="6048" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
+<path class="branch" d="M550 6111 H574 V6193 H598"/>
+<rect x="598" y="6161" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="6188" font-size="16" fill="#193f36" font-weight="700">5.2  环境变量与首位店主</text>
+<text x="613" y="6212" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
+<path class="branch" d="M550 6603 H574 V6439 H598"/>
+<rect x="598" y="6407" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="6434" font-size="16" fill="#193f36" font-weight="700">6.1  持续集成与本地脚本</text>
+<text x="613" y="6458" font-size="13" fill="#52675e" font-weight="400">4 个实现叶节点</text>
+<path class="branch" d="M550 6603 H574 V6685 H598"/>
+<rect x="598" y="6653" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="6680" font-size="16" fill="#193f36" font-weight="700">6.2  评测资料与报告</text>
+<text x="613" y="6704" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
+<path class="branch" d="M550 6603 H574 V6849 H598"/>
+<rect x="598" y="6817" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="6844" font-size="16" fill="#193f36" font-weight="700">6.3  项目文档</text>
+<text x="613" y="6868" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
+<path class="branch" d="M550 7054 H574 V6972 H598"/>
+<rect x="598" y="6940" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="6967" font-size="16" fill="#193f36" font-weight="700">7.1  平台管理界面</text>
+<text x="613" y="6991" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
+<path class="branch" d="M550 7054 H574 V7095 H598"/>
+<rect x="598" y="7063" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="7090" font-size="16" fill="#193f36" font-weight="700">7.2  构建与部署</text>
+<text x="613" y="7114" font-size="13" fill="#52675e" font-weight="400">2 个实现叶节点</text>
+<path class="branch" d="M550 7218 H574 V7218 H598"/>
+<rect x="598" y="7186" width="290" height="64" rx="12" fill="#e9eee9" stroke="#d5dfd5"/>
+<text x="613" y="7213" font-size="16" fill="#193f36" font-weight="700">8.1  网页运行与构建</text>
+<text x="613" y="7237" font-size="13" fill="#52675e" font-weight="400">1 个实现叶节点</text>
 <path class="branch" d="M888 289 H902 V248 H916"/>
 <g>
 <title>1.1.1 启动、会话恢复与接口地址
@@ -622,11 +634,25 @@ wechat-miniprogram/assets/tabs/store.png
 wechat-miniprogram/assets/tabs/store.svg
 wechat-miniprogram/assets/visual/black-tea.png
 wechat-miniprogram/assets/visual/black-tea.svg
+wechat-miniprogram/assets/visual/four-season-gift.png
+wechat-miniprogram/assets/visual/four-season-gift.svg
 wechat-miniprogram/assets/visual/gift-illustration.png
+wechat-miniprogram/assets/visual/jasmine-tea.png
+wechat-miniprogram/assets/visual/jasmine-tea.svg
+wechat-miniprogram/assets/visual/lapsang-souchong.png
+wechat-miniprogram/assets/visual/lapsang-souchong.svg
+wechat-miniprogram/assets/visual/longjing-tea.png
+wechat-miniprogram/assets/visual/longjing-tea.svg
 wechat-miniprogram/assets/visual/oolong-tea.png
 wechat-miniprogram/assets/visual/oolong-tea.svg
+wechat-miniprogram/assets/visual/porcelain-gaiwan-set.png
+wechat-miniprogram/assets/visual/porcelain-gaiwan-set.svg
 wechat-miniprogram/assets/visual/porcelain-gaiwan.png
 wechat-miniprogram/assets/visual/porcelain-gaiwan.svg
+wechat-miniprogram/assets/visual/ripe-puer-tea.png
+wechat-miniprogram/assets/visual/ripe-puer-tea.svg
+wechat-miniprogram/assets/visual/roasted-oolong-tea.png
+wechat-miniprogram/assets/visual/roasted-oolong-tea.svg
 wechat-miniprogram/assets/visual/sources.json
 wechat-miniprogram/assets/visual/tea-gift-box.png
 wechat-miniprogram/assets/visual/tea-gift-box.svg
@@ -636,6 +662,8 @@ wechat-miniprogram/assets/visual/tea-mountain.jpg
 wechat-miniprogram/assets/visual/tea-pot.jpg
 wechat-miniprogram/assets/visual/tea-set.jpg
 wechat-miniprogram/assets/visual/teaware-illustration.png
+wechat-miniprogram/assets/visual/white-peony-tea.png
+wechat-miniprogram/assets/visual/white-peony-tea.svg
 wechat-miniprogram/components/brand-intro/index.js
 wechat-miniprogram/components/brand-intro/index.json
 wechat-miniprogram/components/brand-intro/index.wxml
@@ -651,7 +679,7 @@ wechat-miniprogram/custom-tab-bar/index.wxss</title>
 <rect x="916" y="1608" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="1630" font-size="16" fill="#193f36" font-weight="700">1.5.1  导航、品牌组件与本地素材</text>
 <text x="931" y="1651" font-size="13" fill="#2c6854" font-weight="400">技术：原生组件 / Canvas / SVG / PNG</text>
-<text x="931" y="1669" font-size="12" fill="#52675e" font-weight="400">位置：wechat-miniprogram/assets/  等 202 个文件</text>
+<text x="931" y="1669" font-size="12" fill="#52675e" font-weight="400">位置：wechat-miniprogram/assets/  等 218 个文件</text>
 </g>
 <path class="branch" d="M888 1888 H902 V1724 H916"/>
 <g>
@@ -700,13 +728,15 @@ merchant-web/src/handoffSession.ts</title>
 merchant-web/src/ContestMarketing.vue
 merchant-web/src/InventoryWorkspace.vue
 merchant-web/src/OrderDetails.vue
+merchant-web/src/ReviewWorkspace.vue
+merchant-web/src/features.ts
 merchant-web/src/workflows/PrivateAsset.vue
 merchant-web/src/workflows/WorkflowWorkspace.vue
 merchant-web/src/workflows/api.ts</title>
 <rect x="916" y="2018" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="2040" font-size="16" fill="#193f36" font-weight="700">2.1.5  上新、营销与库存工作区</text>
 <text x="931" y="2061" font-size="13" fill="#2c6854" font-weight="400">技术：Vue / TypeScript / 工作流与盘点</text>
-<text x="931" y="2079" font-size="12" fill="#52675e" font-weight="400">位置：merchant-web/src/workflows/  等 6 个文件</text>
+<text x="931" y="2079" font-size="12" fill="#52675e" font-weight="400">位置：merchant-web/src/workflows/  等 8 个文件</text>
 </g>
 <path class="branch" d="M888 2175 H902 V2134 H916"/>
 <g>
@@ -729,6 +759,7 @@ merchant-web/src/theme.css</title>
 <path class="branch" d="M888 2339 H902 V2298 H916"/>
 <g>
 <title>2.3.1 Vue 类型检查与生产构建
+merchant-web/.env.cloudlegacy
 merchant-web/index.html
 merchant-web/package-lock.json
 merchant-web/package.json
@@ -738,7 +769,7 @@ merchant-web/vite.config.ts</title>
 <rect x="916" y="2264" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="2286" font-size="16" fill="#193f36" font-weight="700">2.3.1  Vue 类型检查与生产构建</text>
 <text x="931" y="2307" font-size="13" fill="#2c6854" font-weight="400">技术：Vite 7 / vue-tsc / npm</text>
-<text x="931" y="2325" font-size="12" fill="#52675e" font-weight="400">位置：merchant-web/package.json  等 6 个文件</text>
+<text x="931" y="2325" font-size="12" fill="#52675e" font-weight="400">位置：merchant-web/package.json  等 7 个文件</text>
 </g>
 <path class="branch" d="M888 2339 H902 V2380 H916"/>
 <g>
@@ -1126,6 +1157,10 @@ backend/src/main/resources/db/migration/V30__miniprogram_order_demo_fixtures.sql
 backend/src/main/resources/db/migration/V31__refund_asset_consistency.sql
 backend/src/main/resources/db/migration/V32__customer_avatar_assets.sql
 backend/src/main/resources/db/migration/V33__verified_membership_points.sql
+backend/src/main/resources/db/migration/V34__paid_demo_membership_growth.sql
+backend/src/main/resources/db/migration/V35__merchant_review_replies.sql
+backend/src/main/resources/db/migration/V36__campaign_tasting_link.sql
+backend/src/main/resources/db/migration/V37__complete_order_product_names.sql
 backend/src/main/resources/db/migration/V3__service_ticket_idempotency.sql
 backend/src/main/resources/db/migration/V4__business_complete_baseline.sql
 backend/src/main/resources/db/migration/V5__complete_demo_seed.sql
@@ -1136,7 +1171,7 @@ backend/src/main/resources/db/migration/V9__p1_business_workflows.sql</title>
 <rect x="916" y="4970" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="4992" font-size="16" fill="#193f36" font-weight="700">3.12.1  业务、管理身份、图谱与智能体迁移</text>
 <text x="931" y="5013" font-size="13" fill="#2c6854" font-weight="400">技术：Flyway 版本迁移 / PostgreSQL</text>
-<text x="931" y="5031" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/main/resources/db/migration/  等 33 个文件</text>
+<text x="931" y="5031" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/main/resources/db/migration/  等 37 个文件</text>
 </g>
 <path class="branch" d="M888 5086 H902 V5086 H916"/>
 <g>
@@ -1147,6 +1182,9 @@ backend/src/test/java/com/cloudtea/assistant/api/AssistantRunIntegrationTest.jav
 backend/src/test/java/com/cloudtea/assistant/api/AssistantRunRequestValidationTest.java
 backend/src/test/java/com/cloudtea/assistant/api/CloudGatewayTest.java
 backend/src/test/java/com/cloudtea/assistant/api/SubmissionIntegrationTest.java
+backend/src/test/java/com/cloudtea/catalog/CatalogDeletionIntegrationTest.java
+backend/src/test/java/com/cloudtea/catalog/CatalogDisplayNameIntegrationTest.java
+backend/src/test/java/com/cloudtea/commerce/CommerceProductPresentationIntegrationTest.java
 backend/src/test/java/com/cloudtea/commerce/ContestStorefrontIntegrationTest.java
 backend/src/test/java/com/cloudtea/commerce/MembershipMigrationIntegrationTest.java
 backend/src/test/java/com/cloudtea/commerce/MembershipPointsIntegrationTest.java
@@ -1154,6 +1192,7 @@ backend/src/test/java/com/cloudtea/customer/CustomerProfileIntegrationTest.java
 backend/src/test/java/com/cloudtea/customeragent/AgentAnswerEvidenceTest.java
 backend/src/test/java/com/cloudtea/customeragent/AgentModelGatewayTest.java
 backend/src/test/java/com/cloudtea/customeragent/AgentToolPolicyTest.java
+backend/src/test/java/com/cloudtea/customeragent/CustomerAgentContextTest.java
 backend/src/test/java/com/cloudtea/customeragent/CustomerAgentIntegrationTest.java
 backend/src/test/java/com/cloudtea/customeragent/PageContextValidationTest.java
 backend/src/test/java/com/cloudtea/database/MigrationIntegrationTest.java
@@ -1168,11 +1207,15 @@ backend/src/test/java/com/cloudtea/knowledgegraph/CompatibleEmbeddingGatewayTest
 backend/src/test/java/com/cloudtea/knowledgegraph/CustomerKnowledgeGraphIntegrationTest.java
 backend/src/test/java/com/cloudtea/knowledgegraph/GraphMemoryUnitTest.java
 backend/src/test/java/com/cloudtea/merchantworkflow/MarketingCopyPolicyTest.java
-backend/src/test/java/com/cloudtea/merchantworkflow/MerchantWorkflowIntegrationTest.java</title>
+backend/src/test/java/com/cloudtea/merchantworkflow/MerchantWorkflowIntegrationTest.java
+backend/src/test/java/com/cloudtea/operations/CampaignTastingIntegrationTest.java
+backend/src/test/java/com/cloudtea/reviews/CompatibleReviewReplyGatewayTest.java
+backend/src/test/java/com/cloudtea/reviews/ReviewReplyIntegrationTest.java
+backend/src/test/java/com/cloudtea/shared/api/ApiProtocolErrorTest.java</title>
 <rect x="916" y="5052" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="5074" font-size="16" fill="#193f36" font-weight="700">3.13.1  真实数据库和网关测试</text>
 <text x="931" y="5095" font-size="13" fill="#2c6854" font-weight="400">技术：JUnit 5 / Testcontainers</text>
-<text x="931" y="5113" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/test/  等 28 个文件</text>
+<text x="931" y="5113" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/test/  等 36 个文件</text>
 </g>
 <path class="branch" d="M888 5168 H902 V5168 H916"/>
 <g>
@@ -1259,38 +1302,52 @@ backend/src/main/java/com/cloudtea/marketing/PublicPromotionService.java</title>
 <text x="931" y="5505" font-size="13" fill="#2c6854" font-weight="400">技术：海报渲染 / 素材 / 投放 / 归因</text>
 <text x="931" y="5523" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/main/java/com/cloudtea/marketing/  等 15 个文件</text>
 </g>
-<path class="branch" d="M888 5660 H902 V5578 H916"/>
+<path class="branch" d="M888 5578 H902 V5578 H916"/>
+<g>
+<title>3.19.1 商家评价回复与异步生成
+backend/src/main/java/com/cloudtea/reviews/CompatibleReviewReplyGateway.java
+backend/src/main/java/com/cloudtea/reviews/MerchantReviewController.java
+backend/src/main/java/com/cloudtea/reviews/ReviewReplyGateway.java
+backend/src/main/java/com/cloudtea/reviews/ReviewReplyService.java
+backend/src/main/java/com/cloudtea/reviews/ReviewReplyWorker.java</title>
+<rect x="916" y="5544" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="5566" font-size="16" fill="#193f36" font-weight="700">3.19.1  商家评价回复与异步生成</text>
+<text x="931" y="5587" font-size="13" fill="#2c6854" font-weight="400">技术：Spring Boot / Worker / 模型网关</text>
+<text x="931" y="5605" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/main/java/com/cloudtea/reviews/  等 5 个文件</text>
+</g>
+<path class="branch" d="M888 5742 H902 V5660 H916"/>
 <g>
 <title>4.1.1 助手、平台和提交接口描述
 contracts/openapi/assistant-v1.yaml
 contracts/openapi/platform-v1.yaml
 contracts/openapi/submission-v2.yaml</title>
-<rect x="916" y="5544" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="5566" font-size="16" fill="#193f36" font-weight="700">4.1.1  助手、平台和提交接口描述</text>
-<text x="931" y="5587" font-size="13" fill="#2c6854" font-weight="400">技术：OpenAPI YAML</text>
-<text x="931" y="5605" font-size="12" fill="#52675e" font-weight="400">位置：contracts/openapi/  等 3 个文件</text>
+<rect x="916" y="5626" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="5648" font-size="16" fill="#193f36" font-weight="700">4.1.1  助手、平台和提交接口描述</text>
+<text x="931" y="5669" font-size="13" fill="#2c6854" font-weight="400">技术：OpenAPI YAML</text>
+<text x="931" y="5687" font-size="12" fill="#52675e" font-weight="400">位置：contracts/openapi/  等 3 个文件</text>
 </g>
-<path class="branch" d="M888 5660 H902 V5660 H916"/>
+<path class="branch" d="M888 5742 H902 V5742 H916"/>
 <g>
 <title>4.1.2 顾客智能体与转人工接口
 contracts/customer-agent.md</title>
-<rect x="916" y="5626" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="5648" font-size="16" fill="#193f36" font-weight="700">4.1.2  顾客智能体与转人工接口</text>
-<text x="931" y="5669" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / 状态与权限契约</text>
-<text x="931" y="5687" font-size="12" fill="#52675e" font-weight="400">位置：contracts/customer-agent.md</text>
+<rect x="916" y="5708" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="5730" font-size="16" fill="#193f36" font-weight="700">4.1.2  顾客智能体与转人工接口</text>
+<text x="931" y="5751" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / 状态与权限契约</text>
+<text x="931" y="5769" font-size="12" fill="#52675e" font-weight="400">位置：contracts/customer-agent.md</text>
 </g>
-<path class="branch" d="M888 5660 H902 V5742 H916"/>
+<path class="branch" d="M888 5742 H902 V5824 H916"/>
 <g>
 <title>4.1.3 商城、上新与收口契约
 contracts/contest-storefront.md
+contracts/merchant-review-replies.md
 contracts/merchant-workflow.md
 contracts/release-closure.md</title>
-<rect x="916" y="5708" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="5730" font-size="16" fill="#193f36" font-weight="700">4.1.3  商城、上新与收口契约</text>
-<text x="931" y="5751" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / 权限及幂等契约</text>
-<text x="931" y="5769" font-size="12" fill="#52675e" font-weight="400">位置：contracts/contest-storefront.md  等 3 个文件</text>
+<rect x="916" y="5790" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="5812" font-size="16" fill="#193f36" font-weight="700">4.1.3  商城、上新与收口契约</text>
+<text x="931" y="5833" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / 权限及幂等契约</text>
+<text x="931" y="5851" font-size="12" fill="#52675e" font-weight="400">位置：contracts/contest-storefront.md  等 4 个文件</text>
 </g>
-<path class="branch" d="M888 5824 H902 V5824 H916"/>
+<path class="branch" d="M888 5906 H902 V5906 H916"/>
 <g>
 <title>4.2.1 AI 请求、结果及商品抽取约束
 contracts/schemas/assistant-answer.v1.json
@@ -1301,51 +1358,51 @@ contracts/schemas/merchant-marketing-copy.v1.json
 contracts/schemas/model-answer.v1.json
 contracts/schemas/product-extraction.v1.json
 contracts/schemas/search-products-input.v1.json</title>
-<rect x="916" y="5790" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="5812" font-size="16" fill="#193f36" font-weight="700">4.2.1  AI 请求、结果及商品抽取约束</text>
-<text x="931" y="5833" font-size="13" fill="#2c6854" font-weight="400">技术：JSON Schema</text>
-<text x="931" y="5851" font-size="12" fill="#52675e" font-weight="400">位置：contracts/schemas/  等 8 个文件</text>
+<rect x="916" y="5872" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="5894" font-size="16" fill="#193f36" font-weight="700">4.2.1  AI 请求、结果及商品抽取约束</text>
+<text x="931" y="5915" font-size="13" fill="#2c6854" font-weight="400">技术：JSON Schema</text>
+<text x="931" y="5933" font-size="12" fill="#52675e" font-weight="400">位置：contracts/schemas/  等 8 个文件</text>
 </g>
-<path class="branch" d="M888 5947 H902 V5906 H916"/>
+<path class="branch" d="M888 6029 H902 V5988 H916"/>
 <g>
 <title>5.1.1 本地服务与 pgvector 数据库
 deploy/compose.dev.yml</title>
-<rect x="916" y="5872" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="5894" font-size="16" fill="#193f36" font-weight="700">5.1.1  本地服务与 pgvector 数据库</text>
-<text x="931" y="5915" font-size="13" fill="#2c6854" font-weight="400">技术：Docker Compose 开发配置</text>
-<text x="931" y="5933" font-size="12" fill="#52675e" font-weight="400">位置：deploy/compose.dev.yml</text>
+<rect x="916" y="5954" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="5976" font-size="16" fill="#193f36" font-weight="700">5.1.1  本地服务与 pgvector 数据库</text>
+<text x="931" y="5997" font-size="13" fill="#2c6854" font-weight="400">技术：Docker Compose 开发配置</text>
+<text x="931" y="6015" font-size="12" fill="#52675e" font-weight="400">位置：deploy/compose.dev.yml</text>
 </g>
-<path class="branch" d="M888 5947 H902 V5988 H916"/>
+<path class="branch" d="M888 6029 H902 V6070 H916"/>
 <g>
 <title>5.1.2 后端、商家与管理端生产组合
 deploy/compose.production.yml</title>
-<rect x="916" y="5954" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="5976" font-size="16" fill="#193f36" font-weight="700">5.1.2  后端、商家与管理端生产组合</text>
-<text x="931" y="5997" font-size="13" fill="#2c6854" font-weight="400">技术：Docker Compose 生产配置</text>
-<text x="931" y="6015" font-size="12" fill="#52675e" font-weight="400">位置：deploy/compose.production.yml</text>
+<rect x="916" y="6036" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6058" font-size="16" fill="#193f36" font-weight="700">5.1.2  后端、商家与管理端生产组合</text>
+<text x="931" y="6079" font-size="13" fill="#2c6854" font-weight="400">技术：Docker Compose 生产配置</text>
+<text x="931" y="6097" font-size="12" fill="#52675e" font-weight="400">位置：deploy/compose.production.yml</text>
 </g>
-<path class="branch" d="M888 6111 H902 V6070 H916"/>
+<path class="branch" d="M888 6193 H902 V6152 H916"/>
 <g>
 <title>5.2.1 云账号和模型变量示例
 deploy/ai.env.example
 deploy/customer-agent.local.env.example
 deploy/merchant-workflow.local.env.example
 deploy/production.env.example</title>
-<rect x="916" y="6036" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6058" font-size="16" fill="#193f36" font-weight="700">5.2.1  云账号和模型变量示例</text>
-<text x="931" y="6079" font-size="13" fill="#2c6854" font-weight="400">技术：环境变量示例文件；无真实密钥</text>
-<text x="931" y="6097" font-size="12" fill="#52675e" font-weight="400">位置：deploy/ai.env.example  等 4 个文件</text>
+<rect x="916" y="6118" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6140" font-size="16" fill="#193f36" font-weight="700">5.2.1  云账号和模型变量示例</text>
+<text x="931" y="6161" font-size="13" fill="#2c6854" font-weight="400">技术：环境变量示例文件；无真实密钥</text>
+<text x="931" y="6179" font-size="12" fill="#52675e" font-weight="400">位置：deploy/ai.env.example  等 4 个文件</text>
 </g>
-<path class="branch" d="M888 6111 H902 V6152 H916"/>
+<path class="branch" d="M888 6193 H902 V6234 H916"/>
 <g>
 <title>5.2.2 首位店主初始化
 deploy/bootstrap-owner.sql</title>
-<rect x="916" y="6118" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6140" font-size="16" fill="#193f36" font-weight="700">5.2.2  首位店主初始化</text>
-<text x="931" y="6161" font-size="13" fill="#2c6854" font-weight="400">技术：PostgreSQL bootstrap SQL</text>
-<text x="931" y="6179" font-size="12" fill="#52675e" font-weight="400">位置：deploy/bootstrap-owner.sql</text>
+<rect x="916" y="6200" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6222" font-size="16" fill="#193f36" font-weight="700">5.2.2  首位店主初始化</text>
+<text x="931" y="6243" font-size="13" fill="#2c6854" font-weight="400">技术：PostgreSQL bootstrap SQL</text>
+<text x="931" y="6261" font-size="12" fill="#52675e" font-weight="400">位置：deploy/bootstrap-owner.sql</text>
 </g>
-<path class="branch" d="M888 6357 H902 V6234 H916"/>
+<path class="branch" d="M888 6439 H902 V6316 H916"/>
 <g>
 <title>6.1.1 跨端检查、评测、绘图、打包与启动
 scripts/check-contracts.py
@@ -1397,48 +1454,50 @@ scripts/verify-feedback-benefits.cjs
 scripts/verify-profile-ui.cjs
 scripts/verify-release.ps1
 scripts/verify-wechat-release.cjs</title>
-<rect x="916" y="6200" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6222" font-size="16" fill="#193f36" font-weight="700">6.1.1  跨端检查、评测、绘图、打包与启动</text>
-<text x="931" y="6243" font-size="13" fill="#2c6854" font-weight="400">技术：Node.js / Python / PowerShell</text>
-<text x="931" y="6261" font-size="12" fill="#52675e" font-weight="400">位置：scripts/  等 49 个文件</text>
+<rect x="916" y="6282" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6304" font-size="16" fill="#193f36" font-weight="700">6.1.1  跨端检查、评测、绘图、打包与启动</text>
+<text x="931" y="6325" font-size="13" fill="#2c6854" font-weight="400">技术：Node.js / Python / PowerShell</text>
+<text x="931" y="6343" font-size="12" fill="#52675e" font-weight="400">位置：scripts/  等 49 个文件</text>
 </g>
-<path class="branch" d="M888 6357 H902 V6316 H916"/>
+<path class="branch" d="M888 6439 H902 V6398 H916"/>
 <g>
 <title>6.1.2 自动构建与验证工作流
 .github/workflows/ci.yml</title>
-<rect x="916" y="6282" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6304" font-size="16" fill="#193f36" font-weight="700">6.1.2  自动构建与验证工作流</text>
-<text x="931" y="6325" font-size="13" fill="#2c6854" font-weight="400">技术：GitHub Actions</text>
-<text x="931" y="6343" font-size="12" fill="#52675e" font-weight="400">位置：.github/</text>
+<rect x="916" y="6364" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6386" font-size="16" fill="#193f36" font-weight="700">6.1.2  自动构建与验证工作流</text>
+<text x="931" y="6407" font-size="13" fill="#2c6854" font-weight="400">技术：GitHub Actions</text>
+<text x="931" y="6425" font-size="12" fill="#52675e" font-weight="400">位置：.github/</text>
 </g>
-<path class="branch" d="M888 6357 H902 V6398 H916"/>
+<path class="branch" d="M888 6439 H902 V6480 H916"/>
 <g>
 <title>6.1.3 根目录测试依赖与忽略规则
 .gitattributes
 .gitignore
 package-lock.json
 package.json</title>
-<rect x="916" y="6364" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6386" font-size="16" fill="#193f36" font-weight="700">6.1.3  根目录测试依赖与忽略规则</text>
-<text x="931" y="6407" font-size="13" fill="#2c6854" font-weight="400">技术：npm / gitignore / gitattributes</text>
-<text x="931" y="6425" font-size="12" fill="#52675e" font-weight="400">位置：package.json  等 4 个文件</text>
+<rect x="916" y="6446" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6468" font-size="16" fill="#193f36" font-weight="700">6.1.3  根目录测试依赖与忽略规则</text>
+<text x="931" y="6489" font-size="13" fill="#2c6854" font-weight="400">技术：npm / gitignore / gitattributes</text>
+<text x="931" y="6507" font-size="12" fill="#52675e" font-weight="400">位置：package.json  等 4 个文件</text>
 </g>
-<path class="branch" d="M888 6357 H902 V6480 H916"/>
+<path class="branch" d="M888 6439 H902 V6562 H916"/>
 <g>
 <title>6.1.4 商家会话、运营与回复回归
 merchant-web/BUGFIX-2026-10-02.md
+merchant-web/tests/campaign-tasting.test.mjs
 merchant-web/tests/handoff-api-session.test.mjs
 merchant-web/tests/handoff-reply-state.test.mjs
 merchant-web/tests/merchant-operations-api.test.mjs
 merchant-web/tests/merchant_browser_test.py
+merchant-web/tests/review_browser_test.py
 merchant-web/tests/workflow-api.test.mjs
 merchant-web/tests/workflow-workspace.test.mjs</title>
-<rect x="916" y="6446" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6468" font-size="16" fill="#193f36" font-weight="700">6.1.4  商家会话、运营与回复回归</text>
-<text x="931" y="6489" font-size="13" fill="#2c6854" font-weight="400">技术：Node.js test runner / Playwright</text>
-<text x="931" y="6507" font-size="12" fill="#52675e" font-weight="400">位置：merchant-web/tests/  等 7 个文件</text>
+<rect x="916" y="6528" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6550" font-size="16" fill="#193f36" font-weight="700">6.1.4  商家会话、运营与回复回归</text>
+<text x="931" y="6571" font-size="13" fill="#2c6854" font-weight="400">技术：Node.js test runner / Playwright</text>
+<text x="931" y="6589" font-size="12" fill="#52675e" font-weight="400">位置：merchant-web/tests/  等 9 个文件</text>
 </g>
-<path class="branch" d="M888 6603 H902 V6562 H916"/>
+<path class="branch" d="M888 6685 H902 V6644 H916"/>
 <g>
 <title>6.2.1 合成用例与图片样本
 evaluations/cases/guide-p0.jsonl
@@ -1463,24 +1522,24 @@ evaluations/fixtures/package-17.png
 evaluations/fixtures/package-18.png
 evaluations/fixtures/package-19.png
 evaluations/fixtures/package-20.png</title>
-<rect x="916" y="6528" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6550" font-size="16" fill="#193f36" font-weight="700">6.2.1  合成用例与图片样本</text>
-<text x="931" y="6571" font-size="13" fill="#2c6854" font-weight="400">技术：JSONL / PNG</text>
-<text x="931" y="6589" font-size="12" fill="#52675e" font-weight="400">位置：evaluations/cases/  等 22 个文件</text>
+<rect x="916" y="6610" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6632" font-size="16" fill="#193f36" font-weight="700">6.2.1  合成用例与图片样本</text>
+<text x="931" y="6653" font-size="13" fill="#2c6854" font-weight="400">技术：JSONL / PNG</text>
+<text x="931" y="6671" font-size="12" fill="#52675e" font-weight="400">位置：evaluations/cases/  等 22 个文件</text>
 </g>
-<path class="branch" d="M888 6603 H902 V6644 H916"/>
+<path class="branch" d="M888 6685 H902 V6726 H916"/>
 <g>
 <title>6.2.2 评测清单与本地结果
 evaluations/manifests/p0-baseline.json
 evaluations/manifests/submission-v1.json
 evaluations/reports/README.md
 evaluations/reports/local-regression.json</title>
-<rect x="916" y="6610" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6632" font-size="16" fill="#193f36" font-weight="700">6.2.2  评测清单与本地结果</text>
-<text x="931" y="6653" font-size="13" fill="#2c6854" font-weight="400">技术：JSON / 自动化报告</text>
-<text x="931" y="6671" font-size="12" fill="#52675e" font-weight="400">位置：evaluations/manifests/  等 4 个文件</text>
+<rect x="916" y="6692" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6714" font-size="16" fill="#193f36" font-weight="700">6.2.2  评测清单与本地结果</text>
+<text x="931" y="6735" font-size="13" fill="#2c6854" font-weight="400">技术：JSON / 自动化报告</text>
+<text x="931" y="6753" font-size="12" fill="#52675e" font-weight="400">位置：evaluations/manifests/  等 4 个文件</text>
 </g>
-<path class="branch" d="M888 6767 H902 V6726 H916"/>
+<path class="branch" d="M888 6849 H902 V6808 H916"/>
 <g>
 <title>6.3.1 方案、状态、图表与验收说明
 CloudTea_茶商产业服务重构技术方案.md
@@ -1795,12 +1854,12 @@ docs/validation/user-feedback-20261002/ui-profile.png
 docs/validation/user-feedback-20261002/wechat-release-native.json
 docs/validation/user-feedback-20261002/微信预览二维码.png
 wechat-miniprogram/SURFACE_BOUNDARY.md</title>
-<rect x="916" y="6692" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6714" font-size="16" fill="#193f36" font-weight="700">6.3.1  方案、状态、图表与验收说明</text>
-<text x="931" y="6735" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / SVG / PNG</text>
-<text x="931" y="6753" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 312 个文件</text>
+<rect x="916" y="6774" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6796" font-size="16" fill="#193f36" font-weight="700">6.3.1  方案、状态、图表与验收说明</text>
+<text x="931" y="6817" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / SVG / PNG</text>
+<text x="931" y="6835" font-size="12" fill="#52675e" font-weight="400">位置：docs/  等 312 个文件</text>
 </g>
-<path class="branch" d="M888 6767 H902 V6808 H916"/>
+<path class="branch" d="M888 6849 H902 V6890 H916"/>
 <g>
 <title>6.3.2 开发交接与阶段工作记录
 merchant-web/work/agent-handoff/notes.md
@@ -1811,24 +1870,24 @@ work/ai-architecture-draft/notes.md
 work/ai-architecture-draft/task_plan.md
 work/ai-architecture-draft/交付说明.md
 work/customer-agent-notes.md</title>
-<rect x="916" y="6774" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6796" font-size="16" fill="#193f36" font-weight="700">6.3.2  开发交接与阶段工作记录</text>
-<text x="931" y="6817" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / 历史验证边界</text>
-<text x="931" y="6835" font-size="12" fill="#52675e" font-weight="400">位置：task_plan.md  等 8 个文件</text>
+<rect x="916" y="6856" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6878" font-size="16" fill="#193f36" font-weight="700">6.3.2  开发交接与阶段工作记录</text>
+<text x="931" y="6899" font-size="13" fill="#2c6854" font-weight="400">技术：Markdown / 历史验证边界</text>
+<text x="931" y="6917" font-size="12" fill="#52675e" font-weight="400">位置：task_plan.md  等 8 个文件</text>
 </g>
-<path class="branch" d="M888 6890 H902 V6890 H916"/>
+<path class="branch" d="M888 6972 H902 V6972 H916"/>
 <g>
 <title>7.1.1 概览、租户、门店、账号、知识与审计
 admin-web/src/App.vue
 admin-web/src/api.ts
 admin-web/src/main.ts
 admin-web/src/style.css</title>
-<rect x="916" y="6856" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6878" font-size="16" fill="#193f36" font-weight="700">7.1.1  概览、租户、门店、账号、知识与审计</text>
-<text x="931" y="6899" font-size="13" fill="#2c6854" font-weight="400">技术：Vue 3 / TypeScript / 独立管理会话</text>
-<text x="931" y="6917" font-size="12" fill="#52675e" font-weight="400">位置：admin-web/src/  等 4 个文件</text>
+<rect x="916" y="6938" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="6960" font-size="16" fill="#193f36" font-weight="700">7.1.1  概览、租户、门店、账号、知识与审计</text>
+<text x="931" y="6981" font-size="13" fill="#2c6854" font-weight="400">技术：Vue 3 / TypeScript / 独立管理会话</text>
+<text x="931" y="6999" font-size="12" fill="#52675e" font-weight="400">位置：admin-web/src/  等 4 个文件</text>
 </g>
-<path class="branch" d="M888 7013 H902 V6972 H916"/>
+<path class="branch" d="M888 7095 H902 V7054 H916"/>
 <g>
 <title>7.2.1 类型检查与生产构建
 admin-web/index.html
@@ -1837,20 +1896,42 @@ admin-web/package.json
 admin-web/tsconfig.app.json
 admin-web/tsconfig.json
 admin-web/vite.config.ts</title>
-<rect x="916" y="6938" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="6960" font-size="16" fill="#193f36" font-weight="700">7.2.1  类型检查与生产构建</text>
-<text x="931" y="6981" font-size="13" fill="#2c6854" font-weight="400">技术：Vite / vue-tsc / npm</text>
-<text x="931" y="6999" font-size="12" fill="#52675e" font-weight="400">位置：admin-web/package.json  等 6 个文件</text>
+<rect x="916" y="7020" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="7042" font-size="16" fill="#193f36" font-weight="700">7.2.1  类型检查与生产构建</text>
+<text x="931" y="7063" font-size="13" fill="#2c6854" font-weight="400">技术：Vite / vue-tsc / npm</text>
+<text x="931" y="7081" font-size="12" fill="#52675e" font-weight="400">位置：admin-web/package.json  等 6 个文件</text>
 </g>
-<path class="branch" d="M888 7013 H902 V7054 H916"/>
+<path class="branch" d="M888 7095 H902 V7136 H916"/>
 <g>
 <title>7.2.2 独立站点与 API 代理
 admin-web/Dockerfile
 admin-web/nginx.conf</title>
-<rect x="916" y="7020" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
-<text x="931" y="7042" font-size="16" fill="#193f36" font-weight="700">7.2.2  独立站点与 API 代理</text>
-<text x="931" y="7063" font-size="13" fill="#2c6854" font-weight="400">技术：Docker / Nginx</text>
-<text x="931" y="7081" font-size="12" fill="#52675e" font-weight="400">位置：admin-web/Dockerfile  等 2 个文件</text>
+<rect x="916" y="7102" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="7124" font-size="16" fill="#193f36" font-weight="700">7.2.2  独立站点与 API 代理</text>
+<text x="931" y="7145" font-size="13" fill="#2c6854" font-weight="400">技术：Docker / Nginx</text>
+<text x="931" y="7163" font-size="12" fill="#52675e" font-weight="400">位置：admin-web/Dockerfile  等 2 个文件</text>
 </g>
-<text x="54" y="7145" font-size="15" fill="#52675e" font-weight="400">来源：docs/diagrams/architecture-inventory.json  ·  路径完整清单见叶节点悬浮提示及 JSON 文件</text>
+<path class="branch" d="M888 7218 H902 V7218 H916"/>
+<g>
+<title>8.1.1 浏览器运行时、构建与预览代理
+h5-app/assets/voice-sample.mp3
+h5-app/build.py
+h5-app/index.html
+h5-app/runtime/boot.js
+h5-app/runtime/builtins.js
+h5-app/runtime/core.js
+h5-app/runtime/css.js
+h5-app/runtime/dom.js
+h5-app/runtime/instance.js
+h5-app/runtime/router.js
+h5-app/runtime/runtime.css
+h5-app/runtime/ui.js
+h5-app/runtime/wx.js
+h5-app/serve.py</title>
+<rect x="916" y="7184" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
+<text x="931" y="7206" font-size="16" fill="#193f36" font-weight="700">8.1.1  浏览器运行时、构建与预览代理</text>
+<text x="931" y="7227" font-size="13" fill="#2c6854" font-weight="400">技术：JavaScript / Python / CloudBase</text>
+<text x="931" y="7245" font-size="12" fill="#52675e" font-weight="400">位置：h5-app/  等 14 个文件</text>
+</g>
+<text x="54" y="7309" font-size="15" fill="#52675e" font-weight="400">来源：docs/diagrams/architecture-inventory.json  ·  路径完整清单见叶节点悬浮提示及 JSON 文件</text>
 </svg>

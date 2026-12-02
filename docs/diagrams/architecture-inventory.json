@@ -309,7 +309,8 @@
                 "merchant-web/index.html",
                 "merchant-web/vite.config.ts",
                 "merchant-web/tsconfig.json",
-                "merchant-web/tsconfig.app.json"
+                "merchant-web/tsconfig.app.json",
+                "merchant-web/.env.cloudlegacy"
               ]
             },
             {
@@ -787,6 +788,20 @@
               ]
             }
           ]
+        },
+        {
+          "id": "3.19",
+          "label": "顾客评价 reviews/",
+          "leaves": [
+            {
+              "id": "3.19.1",
+              "label": "商家评价回复与异步生成",
+              "tech": "Spring Boot / Worker / 模型网关",
+              "sources": [
+                "backend/src/main/java/com/cloudtea/reviews/"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1042,6 +1057,26 @@
               "sources": [
                 "admin-web/Dockerfile",
                 "admin-web/nginx.conf"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": "顾客网页体验版 h5-app/",
+      "modules": [
+        {
+          "id": "8.1",
+          "label": "网页运行与构建",
+          "leaves": [
+            {
+              "id": "8.1.1",
+              "label": "浏览器运行时、构建与预览代理",
+              "tech": "JavaScript / Python / CloudBase",
+              "sources": [
+                "h5-app/"
               ]
             }
           ]
