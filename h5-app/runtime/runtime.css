@@ -1,0 +1,171 @@
+/* 知茶智坊 · 网页版外壳 —— 内置组件默认样式（照微信基础库）、手机外框、提示框 */
+html,body{margin:0;padding:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#ece9df;color:#183c34;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+*{-webkit-tap-highlight-color:transparent}
+
+/* ---------- 内置组件 ---------- */
+wx-page{display:block;min-height:100%;font-size:16px;position:relative}
+wx-view,wx-scroll-view,wx-swiper,wx-swiper-item,wx-form,wx-navigator,wx-picker,wx-canvas,wx-cover-view,wx-rich-text{display:block}
+wx-text{display:inline;white-space:pre-line;-webkit-user-select:text;user-select:text}
+wx-label{display:inline}
+[hidden]{display:none!important}
+wx-image{display:inline-block;overflow:hidden;position:relative;width:320px;height:240px}
+wx-image>img{display:block;width:100%;height:100%;object-fit:fill;-webkit-user-drag:none;user-select:none;pointer-events:none}
+wx-image[mode=aspectFit]>img{object-fit:contain}
+wx-image[mode=aspectFill]>img{object-fit:cover}
+wx-image[mode=widthFix]{height:auto!important}
+wx-image[mode=widthFix]>img{height:auto}
+wx-image[mode=heightFix]{width:auto!important}
+wx-image[mode=heightFix]>img{width:auto}
+wx-image[mode=center]>img{object-fit:none}
+wx-image[mode=top]>img{object-fit:none;object-position:top}
+wx-image[mode=bottom]>img{object-fit:none;object-position:bottom}
+wx-image[mode=left]>img{object-fit:none;object-position:left}
+wx-image[mode=right]>img{object-fit:none;object-position:right}
+
+wx-button{position:relative;display:block;margin-left:auto;margin-right:auto;padding-left:14px;padding-right:14px;box-sizing:border-box;font-size:18px;text-align:center;text-decoration:none;line-height:2.55555556;border-radius:5px;overflow:hidden;color:#000;background-color:#f8f8f8;cursor:pointer;user-select:none}
+wx-button::after{content:" ";width:200%;height:200%;position:absolute;top:0;left:0;border:1px solid rgba(0,0,0,.2);transform:scale(.5);transform-origin:0 0;box-sizing:border-box;border-radius:10px;pointer-events:none}
+wx-button[type=primary]{color:#fff;background-color:#1aad19}
+wx-button[type=warn]{color:#fff;background-color:#e64340}
+wx-button[size=mini]{display:inline-block;line-height:2.3;font-size:13px;padding:0 1.34em}
+wx-button[plain]{color:#353535;border:1px solid #353535;background-color:transparent}
+wx-button[plain]::after{border-width:0}
+wx-button[disabled]{color:rgba(0,0,0,.3);cursor:not-allowed}
+wx-button[disabled]:not([type]),wx-button[disabled][type=default]{background-color:#f7f7f7}
+wx-button[disabled][type=primary]{background-color:#9ed99d;color:rgba(255,255,255,.6)}
+wx-button:not([disabled]):active{opacity:.7}
+wx-button[loading]::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.4em;vertical-align:-.15em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mp-spin .8s linear infinite;opacity:.7}
+
+wx-input{display:block;height:1.4rem;min-height:1.4rem;overflow:hidden;white-space:nowrap;cursor:text}
+wx-input>input,wx-textarea>textarea{display:block;width:100%;height:100%;min-height:inherit;margin:0;padding:0;border:0;outline:0;background:transparent;font:inherit;color:inherit;text-align:inherit;letter-spacing:inherit;line-height:inherit;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+wx-input>input::placeholder,wx-textarea>textarea::placeholder{color:#a3aaa6}
+wx-input[disabled],wx-textarea[disabled]{opacity:.6}
+wx-textarea{display:block;position:relative;width:300px;height:150px;cursor:text}
+wx-textarea>textarea{resize:none;overflow:auto}
+wx-textarea[auto-height]{height:auto;min-height:1.5em}
+wx-textarea[auto-height]>textarea{height:auto;overflow:hidden}
+
+wx-switch{display:inline-block;vertical-align:middle;cursor:pointer;flex-shrink:0}
+wx-switch .wx-switch-input{position:relative;display:block;width:52px;height:32px;border:1px solid #dfdfdf;border-radius:16px;background:#dfdfdf;box-sizing:border-box;transition:background-color .1s,border .1s}
+wx-switch .wx-switch-input::before{content:"";position:absolute;top:0;left:0;width:50px;height:30px;border-radius:15px;background:#fdfdfd;transition:transform .3s}
+wx-switch .wx-switch-input::after{content:"";position:absolute;top:0;left:0;width:30px;height:30px;border-radius:15px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .3s}
+wx-switch[checked] .wx-switch-input{border-color:var(--switch-color,#04BE02);background:var(--switch-color,#04BE02)}
+wx-switch[checked] .wx-switch-input::before{transform:scale(0)}
+wx-switch[checked] .wx-switch-input::after{transform:translateX(20px)}
+wx-switch[disabled]{opacity:.6;cursor:not-allowed}
+
+wx-slider{display:flex;align-items:center;margin:10px 18px}
+wx-slider>input{flex:1;min-width:0;margin:0;accent-color:var(--slider-active,#1aad19);height:28px}
+wx-slider .wx-slider-value{display:none;margin-left:12px;min-width:2em;color:#888;font-size:14px}
+wx-slider[show-value] .wx-slider-value{display:block}
+
+wx-scroll-view{overflow:hidden;position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+wx-scroll-view::-webkit-scrollbar{display:none}
+wx-scroll-view[scroll-x]{overflow-x:auto}
+wx-scroll-view[scroll-y]{overflow-y:auto}
+
+wx-swiper{height:150px;overflow:hidden;position:relative;touch-action:pan-y}
+wx-swiper .wx-swiper-track{display:flex;height:100%;will-change:transform}
+wx-swiper-item{flex:0 0 100%;width:100%;height:100%;overflow:hidden;position:relative;box-sizing:border-box}
+wx-swiper .wx-swiper-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;pointer-events:none}
+wx-swiper .wx-swiper-dots i{width:8px;height:8px;border-radius:50%}
+
+wx-canvas{width:300px;height:150px;position:relative}
+wx-canvas>canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+wx-navigator{cursor:pointer}
+.navigator-hover{background-color:rgba(0,0,0,.1);opacity:.7}
+
+/* ---------- 手机外框与小程序界面 ---------- */
+.mp-stage{min-height:100%;display:flex;align-items:center;justify-content:center}
+.mp-device-wrap{position:relative}
+#mp-device{transform-origin:top center}
+#mp-screen{position:relative;overflow:hidden;background:#fff;--mp-nav-bg:#fff;display:flex;flex-direction:column;height:100vh;height:100dvh}
+.mp-statusbar{display:none}
+#mp-nav{flex:none;position:relative;height:44px;background:var(--mp-nav-bg);color:#000;display:flex;align-items:center;justify-content:center;z-index:5}
+#mp-screen[data-nav-text=white] #mp-nav,#mp-screen[data-nav-text=white] .mp-statusbar{color:#fff}
+.mp-nav-title{font-size:17px;font-weight:600;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-nav-back,.mp-nav-home{position:absolute;left:4px;top:0;height:44px;width:44px;border:0;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mp-nav-back svg,.mp-nav-home svg{width:22px;height:22px}
+.mp-capsule{position:absolute;right:7px;top:6px;height:32px;width:87px;box-sizing:border-box;border-radius:16px;border:.5px solid rgba(0,0,0,.12);background:rgba(255,255,255,.6);display:flex;align-items:center}
+#mp-screen[data-nav-text=white] .mp-capsule{border-color:rgba(255,255,255,.25);background:rgba(0,0,0,.15)}
+.mp-capsule button{flex:1;height:100%;border:0;background:transparent;color:inherit;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mp-capsule i{width:.5px;height:18px;background:rgba(0,0,0,.15)}
+#mp-pages{flex:1;position:relative;overflow:hidden;transform:translateZ(0)}
+.mp-page-host{position:absolute;left:0;top:0;right:0;bottom:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mp-page-host::-webkit-scrollbar{width:0;height:0}
+#mp-layer{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:9000}
+#mp-layer>*{pointer-events:auto}
+.mp-boot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7b8a83;font-size:14px;background:#f4f2eb;z-index:20}
+.mp-ready .mp-boot{display:none}
+
+/* 电脑上：左侧说明 + 手机外框 */
+.mp-side{display:none}
+.mp-desktop body{overflow:hidden}
+.mp-desktop .mp-stage{height:100%;gap:64px;padding:16px 40px;box-sizing:border-box;background:radial-gradient(ellipse at 20% 10%,#f7f4ea 0,#ebe7db 55%,#e3dfd2 100%)}
+.mp-desktop .mp-side{display:block;width:380px;flex:none}
+.mp-desktop #mp-device{width:414px;height:868px;box-sizing:border-box;padding:12px;border-radius:58px;background:#1d2a26;box-shadow:0 30px 60px -20px rgba(24,48,40,.45),inset 0 0 0 2px #34443e}
+.mp-desktop #mp-screen{width:390px;height:844px;border-radius:46px}
+.mp-desktop .mp-statusbar{display:flex;flex:none;height:44px;background:var(--mp-nav-bg);align-items:center;justify-content:space-between;padding:0 28px 0 34px;box-sizing:border-box;font-size:15px;font-weight:600;color:#000;position:relative;z-index:5}
+.mp-statusbar .mp-island{position:absolute;left:50%;top:9px;width:110px;height:30px;margin-left:-55px;border-radius:16px;background:#111}
+.mp-statusbar svg{height:12px;margin-left:5px}
+.mp-side-brand{display:flex;align-items:center;gap:14px}
+.mp-side-logo{width:52px;height:52px;border-radius:16px;background:#174b40;display:flex;align-items:center;justify-content:center}
+.mp-side-logo img{width:34px;height:34px}
+.mp-side-name{font-family:"Songti SC","STSong","SimSun",serif;font-size:26px;font-weight:700;letter-spacing:2px;color:#174b40}
+.mp-side-sub{font-size:13px;color:#7b8a83;margin-top:2px;letter-spacing:1px}
+.mp-side h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:30px;line-height:1.35;margin:34px 0 12px;color:#183c34;font-weight:700}
+.mp-side p{font-size:14px;line-height:1.85;color:#55665e;margin:0 0 10px}
+.mp-side-try{margin-top:24px;padding:20px 22px;border-radius:18px;background:#174b40;color:#e9efe9}
+.mp-side-try b{display:block;font-size:13px;letter-spacing:3px;color:#cdb57a;margin-bottom:10px;font-weight:600}
+.mp-side-try ol{margin:0;padding-left:20px;font-size:14px;line-height:1.9}
+.mp-side-note{margin-top:16px;font-size:12.5px!important;color:#8a978f!important}
+
+/* ---------- 提示框 ---------- */
+.mp-toast-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.mp-toast-wrap.mp-mask-clear{pointer-events:auto}
+.mp-toast{min-width:120px;max-width:70%;min-height:120px;box-sizing:border-box;padding:18px 16px;border-radius:12px;background:rgba(17,17,17,.78);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.4}
+.mp-toast--text{min-height:0;min-width:0;padding:11px 18px;border-radius:8px;font-size:14px}
+.mp-toast-icon{height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.mp-toast-image{width:40px;height:40px;margin-bottom:8px}
+.mp-spinner{display:block;width:34px;height:34px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:mp-spin .8s linear infinite}
+@keyframes mp-spin{to{transform:rotate(360deg)}}
+.mp-mask{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .2s;display:flex;align-items:center;justify-content:center}
+.mp-mask.mp-open{background:rgba(0,0,0,.6)}
+.mp-modal{width:80%;max-width:320px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;transform:scale(.96);opacity:0;transition:transform .2s,opacity .2s}
+.mp-open .mp-modal{transform:none;opacity:1}
+.mp-modal-title{padding:30px 24px 8px;font-size:17px;font-weight:600;color:#000}
+.mp-modal-content{padding:0 24px 28px;font-size:15px;line-height:1.6;color:rgba(0,0,0,.55);white-space:pre-wrap;word-break:break-word;max-height:50vh;overflow:auto}
+.mp-modal-content--only{padding-top:32px;color:#000}
+.mp-modal-input{display:block;width:calc(100% - 48px);margin:4px 24px 24px;min-height:64px;box-sizing:border-box;padding:8px 10px;border:1px solid #e5e5e5;border-radius:6px;font:inherit;font-size:15px;resize:none;outline:0}
+.mp-modal-foot{display:flex;border-top:.5px solid rgba(0,0,0,.12)}
+.mp-modal-btn{flex:1;height:54px;border:0;background:#fff;font-size:17px;font-weight:600;cursor:pointer}
+.mp-modal-btn+.mp-modal-btn{border-left:.5px solid rgba(0,0,0,.12)}
+.mp-modal-btn:active,.mp-sheet-item:active,.mp-picker-row:active{background:#f2f2f2}
+.mp-sheet,.mp-picker{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:12px 12px 0 0;overflow:hidden;transform:translateY(100%);transition:transform .2s}
+.mp-open .mp-sheet,.mp-open .mp-picker{transform:none}
+.mp-sheet-alert{padding:16px;font-size:13px;color:rgba(0,0,0,.5);text-align:center;border-bottom:.5px solid rgba(0,0,0,.1)}
+.mp-sheet-item{display:block;width:100%;height:56px;border:0;border-bottom:.5px solid rgba(0,0,0,.08);background:#fff;font-size:17px;color:#000;cursor:pointer}
+.mp-sheet-cancel{border-top:8px solid #f5f5f5;border-bottom:0}
+.mp-picker-head{display:flex;justify-content:space-between;align-items:center;height:52px;border-bottom:.5px solid rgba(0,0,0,.08)}
+.mp-picker-head button{border:0;background:transparent;font-size:17px;padding:0 18px;height:100%;cursor:pointer}
+.mp-picker-cancel{color:#888}
+.mp-picker-ok{color:#1aad19;font-weight:600}
+.mp-picker-list{max-height:260px;overflow-y:auto;padding:8px 0 16px}
+.mp-picker-row{height:48px;line-height:48px;text-align:center;font-size:17px;color:#555;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 20px}
+.mp-picker-row--on{color:#000;font-weight:600;background:#f4f6f3}
+.mp-picker-empty{padding:30px;text-align:center;color:#999}
+.mp-picker-native{display:block;margin:24px auto 32px;font-size:18px;padding:8px 12px;border:1px solid #ddd;border-radius:8px}
+.mp-preview{background:rgba(0,0,0,.92)!important}
+.mp-preview-img{max-width:100%;max-height:100%}
+
+#mp-debug{position:fixed;left:12px;bottom:12px;max-width:520px;max-height:40vh;overflow:auto;margin:0;padding:10px 12px;background:rgba(120,20,20,.92);color:#fff;font:12px/1.5 Consolas,monospace;border-radius:8px;z-index:99999;white-space:pre-wrap;cursor:pointer}
+
+/* 手机上：去掉外框，直接全屏 */
+html:not(.mp-desktop) .mp-stage{display:block;height:100%}
+html:not(.mp-desktop) .mp-device-wrap,html:not(.mp-desktop) #mp-device{width:100%;height:100%}
+html:not(.mp-desktop) #mp-screen{width:100%;padding-top:env(safe-area-inset-top);box-sizing:border-box}
+/* 电脑上：能点的地方显示手形 */
+[data-mp-tap],wx-picker,wx-navigator,wx-label{cursor:pointer}
+#mp-debug{cursor:default}
+#mp-debug pre{margin:0;white-space:pre-wrap;font:inherit}
+#mp-debug button{float:right;margin:0 0 6px 8px;font-size:12px}

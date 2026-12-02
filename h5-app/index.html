@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f0">
+<title>知茶智坊 · 网页体验版</title>
+<script>if(!/\/$|index\.html$/i.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
+<link rel="stylesheet" href="runtime.css?v=__VERSION__">
+</head>
+<body>
+<div class="mp-stage">
+  <aside class="mp-side">
+    <div class="mp-side-brand">
+      <div class="mp-side-logo"><img src="__LOGO__" alt=""></div>
+      <div><div class="mp-side-name">知茶智坊</div><div class="mp-side-sub">微信小程序 · 网页体验版</div></div>
+    </div>
+    <h1>不用打开微信，<br>也能体验茶顾问</h1>
+    <p>右边运行的是小程序用户端的同一套页面代码，连接同一个云端后端。需要登录时，可在「我的」中使用顾客账号。</p>
+    <div class="mp-side-try">
+      <b>建议这样体验</b>
+      <ol>
+        <li>点底部「AI 茶顾问」，选「红茶怎样泡更好喝」，展开回答下方的资料依据</li>
+        <li>说「把西湖龙井春茶 50g 加入购物车」，确认卡上点了确认才会执行</li>
+        <li>试试「条件选茶」「拍照识茶」，以及「口味记忆」里的逐条确认</li>
+      </ol>
+    </div>
+    <p class="mp-side-note">微信登录、分享、地图导航等只能在微信里使用，网页版会提示「H5 版本测试，该功能未开放」。</p>
+  </aside>
+  <div class="mp-device-wrap">
+    <div id="mp-device">
+      <div id="mp-screen">
+        <div class="mp-statusbar"><span>9:41</span><span class="mp-island"></span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".45"/></svg></span></div>
+        <div id="mp-nav">
+          <button class="mp-nav-back" hidden aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="mp-nav-home" hidden aria-label="回到首页"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+          <div class="mp-nav-title"></div>
+          <div class="mp-capsule"><button aria-label="更多"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button><i></i><button aria-label="关闭"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button></div>
+        </div>
+        <div id="mp-pages"></div>
+        <div id="mp-layer"></div>
+        <div class="mp-boot">正在打开知茶智坊…</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="runtime.js?v=__VERSION__"></script>
+<script src="mp-bundle.js?v=__VERSION__"></script>
+</body>
+</html>

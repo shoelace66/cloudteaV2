@@ -97,6 +97,7 @@ data/
 releases/
 .runtime/
 runtime/
+!/h5-app/runtime/
 project.private.config.json
 wechat-miniprogram/project.private.config.json
 work/merchant-workflow/demo-media/

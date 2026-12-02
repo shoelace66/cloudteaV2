@@ -23,6 +23,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: python scripts/draw_architecture.py --check
       - run: python scripts/check-contracts.py && npm run check && npm run test:frontend
+      - run: python h5-app/build.py && node --check h5-app/dist/runtime.js && node --check h5-app/dist/mp-bundle.js
       - run: mvn -B verify -Dcloudtea.test.jdbc-url=jdbc:postgresql://127.0.0.1:5432/cloudtea -Dcloudtea.test.jdbc-username=cloudtea -Dcloudtea.test.jdbc-password=cloudtea_dev_only
         working-directory: backend
       - run: npm run build:web && npm test --prefix merchant-web

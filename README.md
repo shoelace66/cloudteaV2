@@ -28,6 +28,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-demo.ps1
 
 ## 源码构建与验证
 
+### 顾客端网页体验版
+
+在仓库根目录运行 `python h5-app/build.py`，再运行 `python h5-app/serve.py`，打开 `http://127.0.0.1:8100/`。构建复用 `wechat-miniprogram/` 的顾客端源码，预览服务器将 `/api/` 请求转发到 CloudBase。默认可浏览公开内容，也可以在「我的」中使用顾客账号登录。
+
+如需自动登录，构建前在当前终端设置 `CLOUDTEA_H5_DEMO_USERNAME`、`CLOUDTEA_H5_DEMO_PASSWORD` 和 `CLOUDTEA_H5_DEMO_STORE_ID`。这三个值会写入浏览器可读的构建产物，仅适用于允许公开的演示顾客账号。部署时将 `h5-app/dist/` 的内容上传到 CloudBase 静态托管的 `/h5/`，并确保同源的 `/api/` 指向演示后端。
+
+### 参赛版构建
+
 准备 Java 21、Node.js 22、Python 3.11+ 与 Docker Desktop，安装依赖后执行收口验证脚本。脚本用隔离数据库运行后端完整回归，再验证前端并构建两个 Web；实际结果以验收索引链接的报告为准。
 
 ```powershell
