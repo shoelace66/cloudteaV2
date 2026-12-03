@@ -137,6 +137,18 @@ class AgentModelGatewayTest {
         assertThat(requests).isEmpty();
     }
 
+    @Test void classificationRequestsDoNotExposeToolSchemasAndRejectUnexpectedCalls() throws Exception {
+        respond("{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":\"ALLOW\"}}]}");
+        respond(toolResponse(List.of(function("unexpected", "search_products", "{}"))));
+        var model = gateway(true, TEST_KEY);
+        assertThat(model.classify(initialMessages())).isEqualTo("ALLOW");
+        assertThat(model.classify(initialMessages())).isEmpty();
+        assertThat(requests).hasSize(2).allSatisfy(request -> {
+            assertThat(request.body().has("tools")).isFalse();
+            assertThat(request.body().has("tool_choice")).isFalse();
+        });
+    }
+
     @ParameterizedTest @NullAndEmptySource @ValueSource(strings={" ", "\t\n"})
     void missingOrBlankCredentialsNeverMakeAnHttpRequest(String key) {
         var model = gateway(true, key);

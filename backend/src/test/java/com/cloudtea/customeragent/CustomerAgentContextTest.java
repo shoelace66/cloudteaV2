@@ -24,6 +24,8 @@ class CustomerAgentContextTest {
         fingerprint=AgentRepository.hash(db.write(List.of(List.of(),List.of())));
         db.previous.put("context_fingerprint",fingerprint);
         db.previous.put("answer","推荐云岭蜜香红茶100g，158元，库存11件。");
+        db.previous.put("request",db.write(Map.of("text","推荐一款红茶")));
+        db.previous.put("transcript","[]");
         db.previous.put("evidence","[]");db.previous.put("status","SUCCEEDED");
         when(graph.suppressedHistoryMessageIds(actor)).thenReturn(Set.of());
         when(graph.prepareCustomerContext(eq(actor),any())).thenReturn(new CustomerKnowledgeGraphService.RagContext("CUSTOMER_CONTEXT",List.of(),List.of(),List.of()));

@@ -41,7 +41,7 @@ function viewState(state) {
     ...state, actions, isRunning: !!state.run && ['QUEUED', 'RUNNING', 'WAITING_CONFIRMATION'].includes(state.run.status),
     messages: state.messages.map(message => ({ ...message, displayText: answerDisplayText(message, state.run) })),
     runStatus: STATUS[state.run?.status] || '', phaseText: PHASES[state.run?.phase] || state.run?.phase || '',
-    steps: (state.run?.steps || []).map((step, index) => ({ ...step, id: `${index}:${step.tool}`, label: TOOLS[step.tool] || step.tool, statusText: STATUS[step.status] || step.status })),
+    steps: (state.run?.steps || []).map((step, index) => ({ ...step, id: index, label: step.label || TOOLS[step.tool] || '操作请求', statusText: STATUS[step.status] || step.status })),
     handoffs: state.handoffs.map(item => ({ ...item, statusText: HANDOFF_STATUS[item.status] || item.status })),
     historyOptions: state.conversations.map((item, index) => ({ ...item, label: item.updatedAt ? `${String(item.updatedAt).replace('T', ' ').slice(0, 16)} 的对话` : `对话 ${index + 1}` })),
     lastMessageId: actions.some(action => action.canConfirm) ? `agent-action-${actions.find(action => action.canConfirm).id}` : state.messages.length ? `agent-message-${state.messages.length - 1}` : '',

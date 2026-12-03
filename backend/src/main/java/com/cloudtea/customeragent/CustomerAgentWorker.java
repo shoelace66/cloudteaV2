@@ -40,13 +40,31 @@ public class CustomerAgentWorker {
         try {
             if(!model.available()){service.fail(actor,run,fence,"MODEL_DISABLED");return;}
             if(!service.initialize(actor,run,fence))return;
+            Set<String> allowedTools=null;
             while(true){
                 var row=db.run(actor,run,false);if(!db.fenced(row,fence))return;
                 if(instant(row.get("deadline_at")).isBefore(Instant.now())){service.fail(actor,run,fence,"DEADLINE_EXCEEDED");return;}
                 if(((Number)row.get("model_rounds")).intValue()>=CustomerAgentService.MAX_ROUNDS || ((Number)row.get("tool_calls")).intValue()>=CustomerAgentService.MAX_TOOLS){service.fail(actor,run,fence,"AGENT_LIMIT");return;}
                 var messages=service.modelMessages(actor,run,fence);if(messages.isEmpty())return;
+                if(allowedTools==null){
+                    allowedTools=AgentResponsePolicy.allowedTools(model,messages,db);
+                    if(allowedTools.isEmpty()){
+                        service.refuse(actor,run,fence,AgentResponsePolicy.REFUSAL);return;
+                    }
+                }
                 if(instant(row.get("deadline_at")).isBefore(Instant.now())){service.fail(actor,run,fence,"DEADLINE_EXCEEDED");return;}
-                var reply=model.next(messages,AgentToolPolicy.definitions());
+                var authorized=allowedTools;
+                var reply=model.next(messages,AgentToolPolicy.definitions(authorized));
+                if(reply.calls().stream().anyMatch(call -> AgentToolPolicy.NAMES.contains(call.name()) && !authorized.contains(call.name()))){
+                    service.refuse(actor,run,fence,AgentResponsePolicy.REFUSAL);return;
+                }
+                if(reply.calls().stream().anyMatch(call -> AgentResponsePolicy.exposesSourceInDraft(call,messages,db.json()))){
+                    service.refuse(actor,run,fence,AgentResponsePolicy.UNSAFE_ANSWER);return;
+                }
+                if(reply.calls().isEmpty() && (AgentResponsePolicy.exposesSource(reply.text(),"",messages,db.json())
+                        || !AgentResponsePolicy.approvedAnswer(model,messages,reply.text(),db))){
+                    service.refuse(actor,run,fence,AgentResponsePolicy.UNSAFE_ANSWER);return;
+                }
                 if(!service.round(actor,run,fence,reply))return;
             }
         }catch(CompatibleAgentModelGateway.ModelFailure ex){recordFailure(actor,run,fence,ex.getMessage());}

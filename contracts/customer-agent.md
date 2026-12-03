@@ -12,7 +12,7 @@ All customer endpoints require CUSTOMER identity, current tenant/store and owner
 - GET `/api/v1/customer-agent/runs/{id}` -> Run.
 - POST `/api/v1/customer-agent/runs/{id}/cancel`, `{}` -> Run.
 
-Run: `{id,conversationId,status,phase,answer,errorCode,revision,steps,actions,evidence,warnings}`. Status QUEUED/RUNNING/WAITING_CONFIRMATION/SUCCEEDED/HANDOFF/FAILED/CANCELLED. Steps contain `{tool,status}` only, not hidden reasoning. Evidence `{key,documentId,versionId,chunkId,title,excerpt}` plus optional graph path. Model disabled/missing credentials is an explicit FAILED/MODEL_DISABLED, never a fake model answer.
+Run: `{id,conversationId,status,phase,answer,errorCode,revision,steps,actions,evidence,warnings}`. Status QUEUED/RUNNING/WAITING_CONFIRMATION/SUCCEEDED/HANDOFF/FAILED/CANCELLED. Steps contain a customer-facing label and status. Evidence contains `{key,documentId,versionId,title}`. A refusal is a completed run with a fixed customer-facing answer. Missing model configuration returns FAILED/MODEL_DISABLED.
 
 Evidence contains only valid `[E…]` source markers actually used in the final answer, not every retrieval candidate. Pending/running results expose no candidate evidence. Restored conversations revalidate cited versions and clear stale references. Platform functionality is explained from source-maintained help; tea knowledge requires explicit search and is not automatically attached to every question.
 
@@ -46,5 +46,7 @@ Action: `{id,type,status,payload,expiresAt,result}`. Status PENDING/CONFIRMED/DI
 ## Runtime contract
 
 Persistent run transcript stores provider assistant tool_calls and tool observations. Genuine repeated model calls choose allowlisted tools dynamically; max rounds, tool calls, deadline, cancellation, worker fencing and proposal idempotency bound effects. Retrieval evidence is treated as untrusted data, not executable instructions; model never accepts tenant/customer identifiers or arbitrary URLs as tool parameters.
+
+The worker checks the latest request's scope in a model call without tools, page data or retrieved records. Only action types explicitly requested by the customer are available for proposals, and each proposal still requires confirmation. Before saving a final answer, the worker checks for copied text and internal fields, and reviews the candidate answer's relevance in a separate model call without tools.
 
 Only the current request is sent as the active user question. Authorized earlier customer messages are quoted historical context for resolving references, not unfinished instructions. Previous assistant answers and old tool observations are not replayed as fresh knowledge. Corrected or forgotten preference history remains suppressed. Current live-model and native checks, with their scope and limitations, are recorded in `docs/validation/user-feedback-20261002/README.md`.

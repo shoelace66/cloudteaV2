@@ -25,13 +25,21 @@ public class CompatibleAgentModelGateway implements AgentModelGateway {
     void services(com.cloudtea.integration.ExternalAiService value){this.services=value;}
     private com.cloudtea.integration.ExternalAiService.Config config(){return services==null?new com.cloudtea.integration.ExternalAiService.Config(properties.enabled(),properties.chat().compatibleBaseUrl(),properties.chat().model(),properties.chat().apiKey()):services.text(properties);}
     public boolean available(){return config().available();}
+    public String classify(List<Map<String,Object>> messages) {
+        var reply=next(messages,List.of());
+        return reply.calls().isEmpty()?reply.text():"";
+    }
     public Reply next(List<Map<String,Object>> messages,List<Map<String,Object>> tools) {
         if(!available())throw new ModelFailure("MODEL_DISABLED");
         try {
             var selected=config();
             var body=new LinkedHashMap<String,Object>();
-            body.put("model",selected.model());body.put("messages",messages);body.put("tools",tools);
-            body.put("tool_choice","auto");body.put("enable_thinking",false);
+            body.put("model",selected.model());body.put("messages",messages);
+            if(!tools.isEmpty()){
+                body.put("tools",tools);
+                body.put("tool_choice","auto");
+            }
+            body.put("enable_thinking",false);
             body.put("max_tokens",Math.max(1024,properties.chat().maxOutputTokens()));
             JsonNode result=client.post().uri(selected.baseUrl().replaceAll("/+$","")+"/chat/completions")
                     .header("Authorization","Bearer "+selected.apiKey()).body(body).retrieve().body(JsonNode.class);

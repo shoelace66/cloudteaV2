@@ -10,6 +10,24 @@ public final class AgentToolPolicy {
     private AgentToolPolicy(){}
     public static final Set<String> PAGES=Set.of("home","store","guide","cabinet","profile","booking","tasting-events","orders","preferences","tickets","cart","recognize","addresses","coupons","personal","favorites","history","points","membership");
     public static final Set<String> NAMES=Set.of("search_products","search_knowledge","get_customer_context","navigate_page","prepare_order","draft_ticket","request_handoff","add_to_cart","save_address","update_profile");
+    static List<Map<String,Object>> definitions(Set<String> allowed) {
+        return definitions().stream().filter(def -> allowed.contains(((Map<?,?>)def.get("function")).get("name"))).toList();
+    }
+    static String publicLabel(String tool) {
+        return switch (tool) {
+            case "search_products" -> "核对商品";
+            case "search_knowledge" -> "查找茶品资料";
+            case "get_customer_context" -> "读取已授权偏好";
+            case "navigate_page" -> "准备页面跳转";
+            case "prepare_order" -> "准备选购信息";
+            case "add_to_cart" -> "准备购物车操作";
+            case "save_address" -> "准备收货地址";
+            case "update_profile" -> "准备昵称修改";
+            case "draft_ticket" -> "拟写服务工单";
+            case "request_handoff" -> "准备联系商家";
+            default -> "操作请求";
+        };
+    }
     public static List<Map<String,Object>> definitions(){return List.of(
         tool("search_products","查询本店实时在售茶品价格库存。预算以分计；不能编造商品或价格。",Map.of("budgetMaxFen",integer(0,10000000),"quantity",integer(1,99),"avoidTags",strings(),"teaTypes",strings()),List.of()),
         tool("search_knowledge","仅检索已发布茶品/门店知识，返回候选来源；只在回答实际使用相关摘录时引用其key。平台功能、积分会员、头像或页面入口请直接使用平台功能说明，不调用此工具。",Map.of("query",string(),"productIds",strings()),List.of("query")),
