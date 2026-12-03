@@ -1191,6 +1191,7 @@ backend/src/test/java/com/cloudtea/commerce/MembershipPointsIntegrationTest.java
 backend/src/test/java/com/cloudtea/customer/CustomerProfileIntegrationTest.java
 backend/src/test/java/com/cloudtea/customeragent/AgentAnswerEvidenceTest.java
 backend/src/test/java/com/cloudtea/customeragent/AgentModelGatewayTest.java
+backend/src/test/java/com/cloudtea/customeragent/AgentResponsePolicyTest.java
 backend/src/test/java/com/cloudtea/customeragent/AgentToolPolicyTest.java
 backend/src/test/java/com/cloudtea/customeragent/CustomerAgentContextTest.java
 backend/src/test/java/com/cloudtea/customeragent/CustomerAgentIntegrationTest.java
@@ -1215,7 +1216,7 @@ backend/src/test/java/com/cloudtea/shared/api/ApiProtocolErrorTest.java</title>
 <rect x="916" y="5052" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="5074" font-size="16" fill="#193f36" font-weight="700">3.13.1  真实数据库和网关测试</text>
 <text x="931" y="5095" font-size="13" fill="#2c6854" font-weight="400">技术：JUnit 5 / Testcontainers</text>
-<text x="931" y="5113" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/test/  等 36 个文件</text>
+<text x="931" y="5113" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/test/  等 37 个文件</text>
 </g>
 <path class="branch" d="M888 5168 H902 V5168 H916"/>
 <g>
@@ -1225,6 +1226,7 @@ backend/src/main/java/com/cloudtea/customeragent/AgentAnswerEvidence.java
 backend/src/main/java/com/cloudtea/customeragent/AgentBusinessTools.java
 backend/src/main/java/com/cloudtea/customeragent/AgentModelGateway.java
 backend/src/main/java/com/cloudtea/customeragent/AgentRepository.java
+backend/src/main/java/com/cloudtea/customeragent/AgentResponsePolicy.java
 backend/src/main/java/com/cloudtea/customeragent/AgentToolPolicy.java
 backend/src/main/java/com/cloudtea/customeragent/CompatibleAgentModelGateway.java
 backend/src/main/java/com/cloudtea/customeragent/CustomerAgentController.java
@@ -1235,7 +1237,7 @@ backend/src/main/java/com/cloudtea/customeragent/PlatformHelpContext.java</title
 <rect x="916" y="5134" width="942" height="68" rx="12" fill="#ffffff" stroke="#d8e3da"/>
 <text x="931" y="5156" font-size="16" fill="#193f36" font-weight="700">3.14.1  持久化循环、七个工具与人工闭环</text>
 <text x="931" y="5177" font-size="13" fill="#2c6854" font-weight="400">技术：Function Calling / JDBC / 用户确认</text>
-<text x="931" y="5195" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/main/java/com/cloudtea/customeragent/  等 12 个文件</text>
+<text x="931" y="5195" font-size="12" fill="#52675e" font-weight="400">位置：backend/src/main/java/com/cloudtea/customeragent/  等 13 个文件</text>
 </g>
 <path class="branch" d="M888 5250 H902 V5250 H916"/>
 <g>
